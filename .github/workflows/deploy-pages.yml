@@ -30,6 +30,8 @@ jobs:
         run: npm ci
       - name: Build Astro site
         run: npm run build
+      - name: Validate preview output and noindex
+        run: npm run validate:output
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload dist artifact

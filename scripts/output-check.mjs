@@ -38,8 +38,8 @@ const robots = await readFile(robotsPath, 'utf8').catch(() => null);
 if (!robots) {
   issues.push('robots.txt is missing from dist/.');
 } else if (process.env.GITHUB_ACTIONS === 'true') {
-  if (!robots.includes('Disallow: /') || robots.includes('Sitemap:')) {
-    issues.push('Preview robots.txt must disallow indexing and omit the production sitemap.');
+  if (!robots.includes('Allow: /') || /Disallow:\s*\//i.test(robots) || robots.includes('Sitemap:')) {
+    issues.push('Preview robots.txt must allow crawling to read noindex and omit the production sitemap.');
   }
 } else if (!robots.includes('Allow: /') || !robots.includes('Sitemap: https://tinaba.bancaprofilo.it/sitemap.xml')) {
   issues.push('Production robots.txt must allow indexing and expose the canonical sitemap.');
@@ -48,6 +48,13 @@ if (!robots) {
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const name = relative(root, file);
+  if (base) {
+    const directives = [...html.matchAll(/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']([^"']*)["'])[^>]*>/gi)]
+      .map((match) => match[1].toLowerCase().split(/\s*,\s*/));
+    if (!directives.length || directives.some((tokens) => !tokens.includes('noindex') || tokens.includes('index'))) {
+      issues.push(`${name}: preview HTML must explicitly use noindex.`);
+    }
+  }
   for (const match of html.matchAll(/(?:href|src)="([^"#?]+)"/g)) {
     const reference = match[1];
     if (!reference.startsWith('/') || reference.startsWith('//')) continue;

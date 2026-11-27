@@ -4,7 +4,7 @@ const isPreview = import.meta.env.BASE_URL === '/bancaprofilo-www/';
 
 export const GET: APIRoute = () => {
   const body = isPreview
-    ? ['User-agent: *', 'Disallow: /', ''].join('\n')
+    ? ['User-agent: *', 'Allow: /', ''].join('\n')
     : [
         'User-agent: *',
         'Allow: /',

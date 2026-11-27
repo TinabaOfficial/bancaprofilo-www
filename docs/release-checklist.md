@@ -95,3 +95,19 @@ Gli 8 test di navigazione sono passati. Build GitHub Pages, validazione dei
 - [x] Il workflow GitHub Pages di preview è stato eseguito con successo e l’URL generato
       è stato verificato; il deploy di produzione resta registrato separatamente dalla
       build locale.
+
+
+### Staging non indicizzata richiesta il 27 novembre 2026
+
+La preview resta pubblica tramite link. Tutti gli HTML devono contenere noindex,
+inclusi i redirect. Il controllo di output lo verifica prima del caricamento
+su Pages. robots.txt consente la scansione delle direttive e omette la sitemap.
+La produzione conserva index, follow. L'intervento aggiorna solo la configurazione
+della preview esistente, senza pubblicare le revisioni locali ancora in lavorazione.
+Non garantisce la rimozione immediata di eventuali risultati già presenti su Google.
+
+- [x] Build staging e controllo noindex su tutti i 57 HTML superati.
+- [x] Prova negativa: una pagina con index viene rifiutata dal controllo.
+- [x] Check Astro: zero errori, warning e hint.
+- [x] Build produzione verificata: conserva index, follow e sitemap canonica.
+

@@ -14,6 +14,8 @@ interface Props {
 }
 
 const { title, description, socialImage, socialImageAlt = '' } = Astro.props;
+const isPreview = import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/';
+const robotsDirective = isPreview ? 'noindex, follow' : 'index, follow';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const publicOrigin = import.meta.env.BASE_URL === '/bancaprofilo-www/'
   ? siteConfig.previewUrl
@@ -55,7 +57,7 @@ const canLoadConsent = consentEnabled && Boolean(cookiebotId) && Astro.url.hostn
       <meta name="twitter:image" content={socialImageUrl} />
       <meta name="twitter:image:alt" content={socialImageAlt} />
     </>}
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={robotsDirective} />
     <title>{title}</title>
     {canLoadConsent && <script is:inline define:vars={{ cookiebotId, productionHostname: siteConfig.productionHostname, cookiebotScript: siteConfig.services.cookiebotScript }}>
       (() => {

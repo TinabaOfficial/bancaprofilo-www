@@ -416,3 +416,12 @@ considerare superato il gate finché il comando interessato non è terminato con
   branch e pull request. Slack e un journal separato non fanno parte del flusso. Le
   modifiche economiche, finanziarie, legali e regolamentari richiedono approvazione
   esplicita; la richiesta o la PR non autorizzano da sole la pubblicazione in produzione.
+
+
+### Preview condivisibile senza indicizzazione — 27 novembre 2026
+
+Su richiesta dell'utente, la preview GitHub Pages è pubblica tramite link, con
+noindex, follow su tutti gli HTML, verificato prima di caricare dist/.
+robots.txt consente la scansione per leggere noindex e omette la sitemap.
+La produzione conserva index, follow. Non sono richiesti password o account.
+Noindex non implica riservatezza né rimozione immediata dai risultati esistenti.
