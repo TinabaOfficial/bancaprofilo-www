@@ -1,0 +1,341 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AssetImage from '../components/AssetImage.astro';
+import { privateSeo, privateSolutions } from '../data/privati';
+import { siteConfig, sitePath } from '../config/site';
+---
+
+<LandingPageLayout {...privateSeo} path="/privati/">
+  <main id="contenuto" class="home private-page">
+    <div class="home-wrap private-breadcrumb"><Breadcrumbs slug="privati" /></div>
+    <section class="home-hero home-wrap" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">Il Conto per <br /><em>ciò che conta.</em></h1>
+        <p class="lead">
+          Paga, condividi le spese e metti da parte per i tuoi progetti.
+          Con il conto di Banca Profilo e l’App Tinaba.
+        </p>
+        <div class="home-actions">
+          <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto</a>
+          <a class="home-link" href={sitePath('/privati/profili/confronta-i-profili/')}>Confronta i profili <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-product">
+        <div class="product-backdrop" aria-hidden="true"></div>
+        <AssetImage
+          src="/assets/editorial/app-community.png"
+          alt="Home dell’App Tinaba con conto, carta, denaro condiviso e pagamenti rapidi"
+          class="hero-phone" itemprop="image"
+          widths={[420, 650, 812]} sizes="(max-width: 760px) 90vw, 560px"
+          format="webp" loading="eager" fetchpriority="high"
+        />
+        <figcaption>Schermata dal sito attuale. Dati dimostrativi; versione da confermare.</figcaption>
+      </figure>
+    </section>
+
+    <section id="soluzioni" class="home-wrap home-section private-solutions" aria-labelledby="solutions-title">
+      <div class="home-heading">
+        <div>
+          <p class="eyebrow">Cosa vuoi fare oggi?</p>
+          <h2 id="solutions-title">Un conto che segue<br /><em>la tua vita.</em></h2>
+        </div>
+        <p>Dal primo caffè alla vacanza con gli amici: hai gli strumenti giusti,
+          senza cambiare modo di pensare.</p>
+      </div>
+      <div class="solution-grid">
+        {privateSolutions.map((solution) => (
+          <a class={`solution-card card-${solution.number}`} href={sitePath(solution.href)}>
+            <span class="card-object" aria-hidden="true">
+              <svg viewBox="0 0 64 48" focusable="false">
+                <use href={`#solution-object-${solution.number}`} />
+              </svg>
+            </span>
+            <span class="card-index">{solution.number}</span>
+            <h3>{solution.title}</h3>
+            <p>{solution.text}</p>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+      <svg class="solution-object-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="solution-object-01">
+            <rect
+              x="10"
+              y="14"
+              width="44"
+              height="22"
+              rx="3"
+              fill="currentColor"
+            />
+            <circle cx="32" cy="25" r="6" fill="var(--paper-strong)" />
+            <circle
+              cx="32"
+              cy="25"
+              r="3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M15 19h8M41 31h8"
+              stroke="var(--paper-strong)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </g>
+          <g id="solution-object-02">
+            <circle cx="24" cy="18" r="7" fill="currentColor" />
+            <circle cx="42" cy="22" r="6" fill="currentColor" opacity=".7" />
+            <path
+              d="M13 39c1-8 5-12 11-12s10 4 11 12M33 39c0-6 3-10 9-10 5 0 8 4 9 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </g>
+          <g id="solution-object-03">
+            <ellipse cx="32" cy="27" rx="19" ry="12" fill="currentColor" />
+            <circle cx="48" cy="27" r="7" fill="currentColor" />
+            <circle cx="51" cy="26" r="1.5" fill="var(--paper-strong)" />
+            <path
+              d="M20 17l4-6 6 5M25 16h14M20 38v5M42 38v5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M28 16h9"
+              stroke="var(--paper-strong)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="29" r="2" fill="var(--paper-strong)" />
+          </g>
+          <g id="solution-object-04">
+            <path
+              d="M15 36 25 26l7 5 16-18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="m41 13 7 0-1 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M15 40h35"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </g>
+          <g id="solution-object-05">
+            <path d="M15 18h34l3 23H12z" fill="currentColor" />
+            <path
+              d="M23 18c0-8 18-8 18 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M20 24h24M32 24v17"
+              fill="none"
+              stroke="var(--paper-strong)"
+              stroke-width="2"
+              opacity=".8"
+            />
+          </g>
+        </defs>
+      </svg>
+    </section>
+
+    <section id="valore" class="home-value home-section" aria-labelledby="value-title">
+      <div class="home-wrap">
+        <div class="home-heading">
+          <div>
+            <p class="eyebrow">Più valore per te</p>
+            <h2 id="value-title">Le spese di ogni giorno.<br /><em>Un’occasione di valore.</em></h2>
+          </div>
+          <p>Casa e scuola fanno parte della tua vita. Scopri le iniziative
+            di Banca Profilo dedicate a queste spese e come partecipare dall’App Tinaba.</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card">
+            <figure>
+              <AssetImage
+                src="/assets/home/coppia-spese-di-casa.png"
+                alt="Due persone al tavolo di casa, davanti a un computer e ai documenti delle spese"
+                width={1200} height={520} fit="cover" position="top"
+                widths={[500, 800, 1200]} sizes="(max-width: 760px) 92vw, 580px"
+                itemprop="image" format="webp" loading="lazy"
+              />
+              <figcaption>Visual dal sito attuale · origine fotografica e diritti da confermare.</figcaption>
+            </figure>
+            <div class="value-copy">
+              <p class="eyebrow">Le spese di casa</p>
+              <h3>Valore Mese</h3>
+              <p>Stipendio, domiciliazioni e Conto Deposito: conosci l’iniziativa
+                dedicata alle spese ricorrenti di casa, con i requisiti e le condizioni previsti.</p>
+              <a class="home-link" href={sitePath('/promo-casa/')}>
+                Scopri Valore Mese <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="value-card">
+            <figure>
+              <AssetImage
+                src="/assets/home/famiglia-spese-scolastiche.png"
+                alt="Un padre e suo figlio guardano uno smartphone, accanto a scene di vita scolastica"
+                width={1200} height={520} fit="cover" position="center"
+                widths={[500, 800, 1200]} sizes="(max-width: 760px) 92vw, 580px"
+                itemprop="image" format="webp" loading="lazy"
+              />
+              <figcaption>Foto proposta dal mirror · diritti da confermare.</figcaption>
+            </figure>
+            <div class="value-copy">
+              <p class="eyebrow">Le spese scolastiche</p>
+              <h3>Valore Scuola</h3>
+              <p>Retta e mensa scolastica: scopri come funzionano i pagamenti
+                previsti dall’iniziativa e quali condizioni servono per partecipare.</p>
+              <a class="home-link" href={sitePath('/privati/promozioni/valore-scuola/')}>
+                Scopri Valore Scuola <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="home-small value-note">
+          Iniziative promozionali di Banca Profilo, soggette a requisiti, termini e disponibilità.
+          Consulta i rispettivi regolamenti prima di aderire.
+        </p>
+      </div>
+    </section>
+
+    <section id="quotidiano" class="home-wrap home-section daily-grid" aria-labelledby="daily-title">
+      <figure class="daily-product">
+        <AssetImage
+          src="/assets/home/app-carta-prepagata.png"
+          alt="Carta prepagata Mastercard nell’App Tinaba: ricarica, movimenti e gestione della carta"
+          widths={[420, 650, 812]} sizes="(max-width: 760px) 90vw, 480px"
+          itemprop="image" format="webp" loading="lazy"
+        />
+        <figcaption>Schermata dimostrativa dal sito attuale.</figcaption>
+      </figure>
+      <div class="daily-copy">
+        <p class="eyebrow">Conto, carta e spese condivise</p>
+        <h2 id="daily-title">La tua giornata.<br /><em>Il tuo modo di gestirla.</em></h2>
+        <article id="pagare">
+          <h3>Dal conto alle spese di ogni giorno</h3>
+          <p>Controlla il conto di Banca Profilo, gestisci la carta prepagata
+            e accedi a bonifici, PagoPA e pagamenti delle utenze dall’App Tinaba.</p>
+          <div class="inline-links">
+            <a class="home-link" href={sitePath('/wallet/')}>Scopri il conto <span aria-hidden="true">↗</span></a>
+            <a class="home-link" href={sitePath('/carta/')}>Esplora la carta <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article id="condividere">
+          <h3>Una cena, un regalo, le spese di casa</h3>
+          <p>Crea un Gruppo per le spese in comune oppure una Raccolta Flash
+            per dividere un conto al volo. Tieni insieme contributi e spese.</p>
+          <a class="home-link" href={sitePath('/condivisione/')}>
+            Scopri Gruppi e Raccolte <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <p class="home-small">La carta prepagata Mastercard è emessa da Nexi in partnership con Banca Profilo.</p>
+      </div>
+    </section>
+
+    <section id="risparmi" class="home-finance home-section" aria-labelledby="finance-title">
+      <div class="home-wrap">
+        <div class="home-heading">
+          <div>
+            <p class="eyebrow">Dai spazio ai tuoi progetti</p>
+            <h2 id="finance-title">Risparmi e investimenti,<br /><em>con Banca Profilo.</em></h2>
+          </div>
+          <p>Mettere da parte e investire rispondono a esigenze diverse.
+            Conosci gli strumenti disponibili in App e valuta caratteristiche, costi e rischi.</p>
+        </div>
+        <div class="finance-grid">
+          <article class="finance-card finance-saving">
+            <p class="eyebrow">Mettere da parte</p>
+            <h3>Conto Deposito</h3>
+            <p>Valuta durata del vincolo, tasso e condizioni del Deposito Vincolato di Banca Profilo,
+              disponibile nell’App Tinaba.</p>
+            <a class="home-link" href={sitePath('/risparmio/conto-deposito/')}>
+              Esplora il Conto Deposito <span aria-hidden="true">↗</span>
+            </a>
+            <div class="finance-detail">
+              <h3>Un obiettivo con il Salvadanaio</h3>
+              <p>Organizza quello che metti da parte per un acquisto o un progetto.</p>
+              <a class="home-link" href={sitePath('/risparmio/salvadanaio/')}>
+                Scopri il Salvadanaio <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="finance-card finance-investing">
+            <p class="eyebrow">Scegliere come investire</p>
+            <h3>RoboAdvisor</h3>
+            <p>È il servizio di Gestione di Portafogli di Banca Profilo.
+              Conosci il funzionamento e i percorsi previsti per il tuo profilo.</p>
+            <a class="home-link" href={sitePath('/investimenti/roboadvisor/')}>
+              Conosci il RoboAdvisor <span aria-hidden="true">↗</span>
+            </a>
+            <div class="finance-detail">
+              <h3>Preferisci il Conto Titoli?</h3>
+              <p>Scopri il Deposito Titoli di Banca Profilo e le operazioni disponibili in App.</p>
+              <a class="home-link" href={sitePath('/investimenti/conto-titoli/')}>
+                Esplora il Conto Titoli <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="home-small financial-note">
+          Gli investimenti comportano rischi, inclusa la possibile perdita del capitale.
+          Prima di scegliere consulta i documenti ufficiali, i costi e le condizioni del servizio.
+        </p>
+      </div>
+    </section>
+
+
+    <section class="private-next home-wrap">
+      <div>
+        <p class="eyebrow">Scegli da dove partire</p>
+        <h2>Trova la soluzione per te.</h2>
+      </div>
+      <div class="inline-links">
+        <a class="button" href={sitePath('/privati/profili/confronta-i-profili/')}>Confronta i profili</a>
+        <a class="home-link" href={sitePath('/assistenza/')}>Hai bisogno di aiuto? <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>
+
+<script>
+  const solutions = document.querySelector('.private-solutions');
+  if (solutions && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    solutions.classList.add('icons-ready');
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        solutions.classList.add('icons-played');
+        observer.disconnect();
+      }
+    }, { threshold: .2 });
+    observer.observe(solutions);
+  }
+</script>
+
+<style>
+  @import '../styles/home.css';
+  @import '../styles/privati.css';
+</style>

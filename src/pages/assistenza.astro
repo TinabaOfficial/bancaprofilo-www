@@ -1,0 +1,32 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { sitePath } from '../config/site';
+import '../styles/contact.css';
+const faqPath = sitePath('/assistenza/faq/');
+const contactPath = sitePath('/assistenza/contattaci/');
+---
+
+<LandingPageLayout title="Assistenza | Tinaba di Banca Profilo"
+  description="Trova le risposte alle domande frequenti o scegli come contattare l’assistenza Tinaba di Banca Profilo."
+  path="/assistenza/" robots="noindex, follow">
+  <main id="contenuto" class="contact-page">
+    <header class="contact-hero page-wrap">
+      <Breadcrumbs slug="assistenza" />
+      <p class="eyebrow">Assistenza</p>
+      <h1>Come possiamo aiutarti?</h1>
+      <p class="contact-intro">Trova una risposta o scegli come contattarci.</p>
+      <div class="assistance-entry-links">
+        <a id="faq" class="contact-action" href={faqPath}>Leggi le FAQ <span aria-hidden="true">↗</span></a>
+        <a id="contatti" class="contact-action" href={contactPath}>Contattaci <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+  </main>
+</LandingPageLayout>
+
+<script is:inline define:vars={{ faqPath, contactPath }}>
+  // Conserva i collegamenti con frammento della precedente pagina unica.
+  const destinations = { '#faq': faqPath, '#contatti': contactPath };
+  const destination = destinations[window.location.hash];
+  if (destination) window.location.replace(destination);
+</script>

@@ -16,11 +16,14 @@
 
 - [Conto e gestione quotidiana del denaro](https://tinaba.bancaprofilo.it/wallet/): conto, carta e operatività quotidiana nell’App.
 - [Carta prepagata Mastercard](https://tinaba.bancaprofilo.it/carta/): caratteristiche e gestione della carta.
-- [Piani Start, Premium e Under 18](https://tinaba.bancaprofilo.it/piani/): confronto dei piani disponibili.
+- [Profili Start, Premium e Minori](https://tinaba.bancaprofilo.it/privati/profili/confronta-i-profili/): confronto dei profili disponibili; Premium aggiunge servizi al profilo base.
 - [Pagamenti e trasferimenti](https://tinaba.bancaprofilo.it/pagamenti/trasferimenti/): invio di denaro e bonifici dall’App.
 - [Gruppi e raccolte](https://tinaba.bancaprofilo.it/condivisione/): strumenti per il denaro condiviso.
 - [Risparmio e Salvadanaio](https://tinaba.bancaprofilo.it/risparmio/): obiettivi di risparmio e strumenti collegati.
 - [Conto Deposito di Banca Profilo](https://tinaba.bancaprofilo.it/risparmio/conto-deposito/): informazioni sul prodotto e documentazione applicabile.
+- [Valore Scuola](https://tinaba.bancaprofilo.it/privati/promozioni/valore-scuola/): iniziativa sulle spese scolastiche, percorsi di adesione e regolamento ufficiale; benefici soggetti alle condizioni previste.
+- [Valore per te](https://tinaba.bancaprofilo.it/privati/promozioni/): il conto di Banca Profilo in App Tinaba e il valore restituito sulle spese quotidiane attraverso le iniziative, con accesso a Valore Scuola e Valore Mese e ai rispettivi requisiti.
+- [Valore Mese](https://tinaba.bancaprofilo.it/promo-casa/): iniziativa su stipendio, domiciliazioni e Conto Deposito; consultare requisiti e regolamento ufficiale.
 - [Investimenti, roboadvisor e Conto Titoli](https://tinaba.bancaprofilo.it/investimenti/): panoramica dei servizi di investimento.
 - [Criptovalute](https://tinaba.bancaprofilo.it/investimenti/cripto/): acquisto, vendita e custodia, con i relativi rischi.
 - [Pagamenti internazionali e Alipay+](https://tinaba.bancaprofilo.it/pagamenti/alipay-plus/): pagamenti e utilizzo in viaggio.
@@ -36,12 +39,14 @@
 
 ## Assistenza e documenti
 
-- [Assistenza](https://tinaba.bancaprofilo.it/assistenza/): supporto, sicurezza e contatti.
+- [Assistenza](https://tinaba.bancaprofilo.it/assistenza/): accesso ai percorsi di supporto.
+- [FAQ](https://tinaba.bancaprofilo.it/assistenza/faq/): domande frequenti.
+- [Contattaci](https://tinaba.bancaprofilo.it/assistenza/contattaci/): telefono, email e accesso alla chat.
 - [Documenti e trasparenza](https://tinaba.bancaprofilo.it/documenti/): documenti informativi e canali formali.
 - [Accessibilità](https://tinaba.bancaprofilo.it/accessibilita/): dichiarazioni e informazioni sull’accessibilità.
 - [Privacy](https://tinaba.bancaprofilo.it/privacy/): informativa privacy del sito.
 - [Cookie](https://tinaba.bancaprofilo.it/cookie/): informativa sui cookie del runtime.
-- Numero Verde assistenza: 800 694 950, dal lunedì al venerdì, 09:00–17:00.
+- Numero Verde assistenza: 800 694 950. Email: tinaba@bancaprofilo.it.
 - Contatto generale: info@tinaba.it. Non inviare dati riservati via email.
 
 ## Regole per l’uso delle informazioni

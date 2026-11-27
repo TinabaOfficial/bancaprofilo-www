@@ -111,3 +111,26 @@ Non garantisce la rimozione immediata di eventuali risultati già presenti su Go
 - [x] Check Astro: zero errori, warning e hint.
 - [x] Build produzione verificata: conserva index, follow e sitemap canonica.
 
+### Aggiornamento Home, Profili, Valore e Assistenza — 27 novembre 2026
+
+- [x] Importate le revisioni dal commit locale `77cac1a`, con Privati e Power
+      come destinazioni collegate; escluse le nuove lavorazioni Conto/Carta/Pagamenti.
+- [x] Check Astro: zero errori, warning e hint.
+- [x] Build GitHub Pages: 59 pagine di contenuto e 15 redirect.
+- [x] Collegamenti locali e noindex verificati su tutti i 74 HTML.
+- [x] Controllo strutturale A11Y e audit degli asset superati.
+- [x] Controlli browser su navigazione, breadcrumb, Home, Profili e Valore
+      superati nella preview isolata. I controlli obsoleti su Home mobile e
+      Assistenza sono stati aggiornati e ripetuti con successo (7 test,
+      compreso il nuovo controllo Contattaci/FAQ/chat).
+- [x] Verificato che la chat non carichi servizi esterni prima dell'avvio
+      esplicito e che la chiusura ripristini il focus.
+- [x] Screenshot di Home mobile e indice Assistenza aggiornati e ispezionati.
+
+Il primo tentativo locale di check ha incontrato EPERM nella cache delle
+dipendenze condivise; il retry autorizzato ha completato check e build.
+Una prima prova browser riusava un server di un'altra lavorazione: esclusa
+dalle evidenze definitive e ripetuta sulla porta dedicata 4337.
+La verifica online segue il completamento del workflow Pages.
+Le approvazioni per la produzione restano separate dalla presente preview.
+

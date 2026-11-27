@@ -1,0 +1,241 @@
+.overview-hero {
+  gap: 3.5rem;
+  padding-block: 3.5rem 4.5rem;
+}
+.hero-people {
+  min-width: 0;
+  margin: 0;
+}
+.hero-people img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem 1.5rem 5rem 1.5rem;
+}
+.hero-people figcaption {
+  padding-top: .6rem;
+  text-align: right;
+}
+.brand-value {
+  background: #ffd9c2;
+  padding-block: 4rem;
+}
+.brand-value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.brand-value h2 {
+  margin-bottom: 1.3rem;
+}
+.value-statement {
+  font-size: 1.25rem;
+  margin-bottom: .7rem;
+}
+.overview-page .profiles-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.overview-page .profile-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.8rem;
+}
+.overview-page .profile-card .home-link {
+  margin-top: auto;
+}
+.overview-page .profile-card .eyebrow {
+  min-height: 2.5em;
+}
+.overview-page .profile-featured {
+  background: var(--home-blue);
+  border-color: var(--home-blue);
+  color: white;
+}
+.overview-page .profile-featured .eyebrow {
+  color: #ffb08a;
+}
+.overview-page .profile-featured p:not(.eyebrow) {
+  color: #e0e9ee;
+}
+.overview-business {
+  background: #cfe0ee;
+  padding-block: 4.5rem;
+}
+.business-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.business-photo {
+  min-width: 0;
+  margin: 0;
+}
+.business-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.2rem;
+}
+.business-photo figcaption {
+  padding-top: .6rem;
+}
+.business-copy > p:not(.eyebrow) {
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+.business-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.news-card {
+  padding: 1.8rem;
+}
+.news-meta {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  margin-bottom: 1.7rem;
+  font-size: .72rem;
+}
+.news-meta time {
+  color: var(--ink-soft);
+}
+.news-meta > span {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.news-card h3 {
+  font-size: 1.5rem;
+}
+.news-card > p {
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+.news-card .home-link {
+  margin-top: auto;
+  font-size: .75rem;
+}
+.home-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem;
+  padding-bottom: 5rem;
+}
+.information-card {
+  background: #eee9df;
+  border-radius: 1rem;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.home .information-card h2 {
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+}
+.information-card > p:not(.eyebrow) {
+  color: var(--ink-soft);
+  font-size: .9rem;
+  max-width: 48ch;
+}
+.information-card > .home-link, .information-card > .inline-links {
+  margin-top: auto;
+}
+.assistance-card {
+  background: #fffdf8;
+  border: 1px solid #dedbd1;
+}
+.next-step {
+  background: #eae5da;
+  padding-block: 3.5rem;
+}
+.next-step-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.next-step .eyebrow {
+  color: var(--home-blue);
+}
+.next-step h2 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+}
+.next-step .button {
+  border-radius: .4rem;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  min-height: 64px;
+}
+@media (max-width: 1050px) {
+  .overview-hero {
+    gap: 2rem;
+  }
+  .brand-value-grid, .business-overview-grid {
+    gap: 2.5rem;
+  }
+  .overview-page .profile-card, .news-card {
+    padding: 1.5rem;
+  }
+  .information-card {
+    padding: 2rem;
+  }
+}
+@media (max-width: 760px) {
+  .overview-hero {
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+  }
+  .hero-people {
+    max-width: 500px;
+    justify-self: center;
+  }
+  .brand-value, .overview-business {
+    padding-block: 3rem;
+  }
+  .brand-value-grid, .business-overview-grid, .overview-page .profiles-grid,
+  .news-grid, .home-information {
+    grid-template-columns: 1fr;
+  }
+  .brand-value-grid {
+    gap: 1.4rem;
+  }
+  .value-statement {
+    font-size: 1.1rem;
+  }
+  .overview-page .profile-card .eyebrow {
+    min-height: 0;
+  }
+  .business-overview-grid {
+    gap: 2rem;
+  }
+  .business-copy {
+    grid-row: 1;
+  }
+  .news-card {
+    min-height: 0;
+    padding: 1.7rem;
+  }
+  .home-information {
+    padding-bottom: 3.5rem;
+  }
+  .information-card {
+    padding: 1.7rem;
+  }
+  .next-step-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .next-step {
+    padding-block: 3rem;
+  }
+}

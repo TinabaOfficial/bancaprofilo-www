@@ -1,14 +1,92 @@
 [
   {
-    "source": "/confronta-i-piani.html",
-    "destination": "/piani/",
+    "source": "/promozioni/",
+    "destination": "/privati/promozioni/",
     "status": 301,
-    "reason": "La vecchia pagina di confronto corrisponde alla panoramica dei piani."
+    "reason": "Pagina Valore per te: URL dell’overview prevista dalla sitemap, Nuova struttura riga 21."
+  },
+  {
+    "source": "/promo-scuola/",
+    "destination": "/privati/promozioni/valore-scuola/",
+    "status": 301,
+    "reason": "Valore Scuola: destinazione approvata nel Piano di redirect, riga 26."
+  },
+  {
+    "source": "/promozioni/scuola/",
+    "destination": "/privati/promozioni/valore-scuola/",
+    "status": 301,
+    "reason": "Compatibilità con le anteprime locali già condivise, senza catene."
+  },
+  {
+    "source": "/confronta-i-piani.html",
+    "destination": "/privati/profili/confronta-i-profili/",
+    "status": 301,
+    "reason": "Confronto profili: destinazione approvata, senza catene."
   },
   {
     "source": "/chi-siamo/valori/",
     "destination": "/chi-siamo/#identita-e-valori",
     "status": 301,
     "reason": "Identità e valori è parte della pagina Tinaba di Banca Profilo."
+  },
+  {
+    "source": "/piani/",
+    "destination": "/privati/profili/confronta-i-profili/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/piani/start/",
+    "destination": "/privati/profili/start/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/piani/premium/",
+    "destination": "/privati/profili/premium/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/piani/under18/",
+    "destination": "/privati/profili/minorenni/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/start/",
+    "destination": "/privati/profili/start/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/conto-2/",
+    "destination": "/privati/profili/start/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/premium/",
+    "destination": "/privati/profili/premium/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/minorenni/",
+    "destination": "/privati/profili/minorenni/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/confronta-i-piani/",
+    "destination": "/privati/profili/confronta-i-profili/",
+    "status": 301,
+    "reason": "Gruppo Profili: URL approvata nella sitemap; compatibilità locale."
+  },
+  {
+    "source": "/aiuto/",
+    "destination": "/assistenza/faq/",
+    "status": 301,
+    "reason": "Piano di redirect riga 42: Aiuto confluisce in FAQ, Contattaci resta distinta."
   }
 ]

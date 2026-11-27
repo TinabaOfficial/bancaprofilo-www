@@ -1,0 +1,56 @@
+---
+import { siteConfig } from '../config/site';
+const chatUrl = siteConfig.destinations.supportChat;
+---
+
+<section id="supporto-chat" class="contact-chat-fallback page-wrap">
+  <h2>Supporto online</h2>
+  <p>La chat è gestita tramite Chorally, lo stesso servizio del sito attuale. Aprendola ti colleghi al servizio esterno. Prima di iniziare consulta la sua informativa privacy.</p>
+  <a href={chatUrl} target="_blank" rel="noopener noreferrer">Apri il servizio di chat (nuova scheda)</a>
+</section>
+
+<dialog class="contact-chat-dialog" aria-labelledby="chat-title">
+  <header class="contact-chat-header">
+    <h2 id="chat-title">Supporto online</h2>
+    <button type="button" data-close-chat aria-label="Chiudi chat">Chiudi <span aria-hidden="true">×</span></button>
+  </header>
+  <div class="contact-chat-welcome">
+    <p>Parla con un operatore attraverso la chat di assistenza.</p>
+    <p>Il servizio è fornito tramite Chorally, come sul sito attuale. Se scegli “Avvia chat” ti colleghi al servizio esterno: prima di iniziare consulta la sua informativa privacy.</p>
+    <button class="contact-action" type="button" data-start-chat data-chat-url={chatUrl}>Avvia chat</button>
+  </div>
+  <div class="contact-chat-frame" hidden></div>
+  <p class="contact-chat-alternative">Non riesci a visualizzarla? <a href={chatUrl} target="_blank" rel="noopener noreferrer">Apri la chat in una nuova scheda</a>.</p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.contact-chat-dialog');
+  const fallback = document.querySelector<HTMLElement>('.contact-chat-fallback');
+  if (dialog && typeof dialog.showModal === 'function') {
+    if (fallback) fallback.hidden = true;
+    let trigger: HTMLElement | null = null;
+    document.querySelectorAll<HTMLAnchorElement>('[data-open-chat]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        trigger = link;
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+    dialog.querySelector('[data-close-chat]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => trigger?.focus());
+    dialog.querySelector<HTMLButtonElement>('[data-start-chat]')?.addEventListener('click', event => {
+      const button = event.currentTarget as HTMLButtonElement;
+      const container = dialog.querySelector<HTMLElement>('.contact-chat-frame');
+      const welcome = dialog.querySelector<HTMLElement>('.contact-chat-welcome');
+      if (!container || !button.dataset.chatUrl || container.childElementCount) return;
+      const frame = document.createElement('iframe');
+      frame.title = 'Chat di assistenza Tinaba di Banca Profilo — Chorally';
+      frame.referrerPolicy = 'no-referrer';
+      frame.src = button.dataset.chatUrl;
+      container.appendChild(frame);
+      container.hidden = false;
+      if (welcome) welcome.hidden = true;
+      frame.focus();
+    });
+  }
+</script>

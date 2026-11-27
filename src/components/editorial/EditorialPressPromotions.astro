@@ -37,9 +37,13 @@ const { page } = Astro.props;
         <p>Le iniziative hanno periodi, requisiti e regolamenti specifici. Qui trovi il percorso corretto per arrivare alla pagina dedicata o alla documentazione aggiornata.</p>
       </div>
       <div class="promotion-index-grid">
-        <a class="promotion-index-card promotion-index-card--featured" href={sitePath('/promozioni/scuola/')}>
+        <a class="promotion-index-card promotion-index-card--featured" href={sitePath('/privati/promozioni/valore-scuola/')}>
           <AssetImage src="/assets/editorial/news-scuola-original.png" alt="Illustrazione dell'iniziativa Valore Scuola Tinaba" loading="lazy" />
           <div><p class="promotion-index-label">In evidenza</p><h3>Valore Scuola</h3><p>Ottieni 30€ + 5% di Cashback sulle spese scolastiche, secondo requisiti e regolamento.</p><span>Scopri la promozione <span aria-hidden="true">↗</span></span></div>
+        </a>
+        <a class="promotion-index-card" href={sitePath('/promo-casa/')}>
+          <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg" alt="Una famiglia insieme a casa" width={600} height={400} fit="cover" format="webp" loading="lazy" />
+          <div><p class="promotion-index-label">Valore Mese</p><h3>Dai più valore al tuo mese</h3><p>Ottieni Cashback sulle domiciliazioni delle spese di casa, partendo da quello che fai già.</p><span>Scopri Valore Mese <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="promotion-index-card" href={sitePath('/risparmio/conto-deposito/')}>
           <AssetImage src="/assets/editorial/news-conto-deposito-original.png" alt="Illustrazione del Conto Deposito di Banca Profilo" loading="lazy" />
@@ -57,7 +61,7 @@ const { page } = Astro.props;
           <h2 id="promotion-next-step-title">Vuoi capire da dove partire?</h2>
           <p>Confronta Start, Premium e Under 18 per orientarti tra i piani disponibili.</p>
         </div>
-        <a class="button" href={sitePath('/piani/')}>Confronta i piani <span aria-hidden="true">↗</span></a>
+        <a class="button" href={sitePath('/privati/profili/confronta-i-profili/')}>Confronta i profili <span aria-hidden="true">↗</span></a>
       </aside>
     </section>}
 

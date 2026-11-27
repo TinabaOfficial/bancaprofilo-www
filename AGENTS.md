@@ -425,3 +425,17 @@ noindex, follow su tutti gli HTML, verificato prima di caricare dist/.
 robots.txt consente la scansione per leggere noindex e omette la sitemap.
 La produzione conserva index, follow. Non sono richiesti password o account.
 Noindex non implica riservatezza né rimozione immediata dai risultati esistenti.
+
+### Aggiornamento della preview — 27 novembre 2026
+
+Su richiesta dell'utente, la preview include le revisioni di Home, Profili
+(Start, Premium, Minorenni e confronto), Valore per te, Valore Scuola,
+Valore Mese e Assistenza (FAQ e Contattaci), recuperate dal commit locale
+77cac1a. Sono inclusi la panoramica Privati e Power, collegati da queste pagine.
+I vecchi indirizzi dei profili, delle promozioni e dell'assistenza mantengono
+reindirizzamenti verso le destinazioni aggiornate. Menu, footer e breadcrumb
+usano le nuove route. Valore Mese ora è una pagina disponibile e cliccabile.
+Le ulteriori revisioni locali di Conto, Carta e Pagamenti restano escluse
+da questa pubblicazione. I documenti interni di riferimento non sono importati.
+Il noindex globale della preview prevale sulle impostazioni delle singole pagine.
+Le approvazioni editoriali e legali per la produzione restano separate.

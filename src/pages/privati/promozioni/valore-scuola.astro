@@ -1,0 +1,109 @@
+---
+import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import SchoolTexture from '../../../components/SchoolTexture.astro';
+import { siteConfig } from '../../../config/site';
+import { scuola } from '../../../data/valore-scuola';
+import '../../../styles/valore-scuola.css';
+const destinations = siteConfig.destinations;
+---
+<LandingPageLayout title="Valore Scuola: Cashback | Tinaba di Banca Profilo"
+  description="Valore Scuola: scopri la promozione sulle spese scolastiche, i passaggi per aderire e il Cashback previsto. Consulta il regolamento di Banca Profilo."
+  path="/privati/promozioni/valore-scuola/"
+  robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
+  <ProfileBreadcrumbData slug="privati/promozioni/valore-scuola" />
+  <main id="contenuto" class="school-page">
+    <div class="school-wrap school-breadcrumb"><Breadcrumbs slug="privati/promozioni/valore-scuola" /></div>
+    <section class="school-wrap school-hero" aria-labelledby="school-title">
+      <div class="school-hero-copy">
+        <p class="eyebrow">Valore Scuola</p>
+        <h1 id="school-title">Cashback sulle tue <em>spese scolastiche</em></h1>
+        <p class="school-lead">{scuola.hero.lead}</p>
+        <a class="button" href={destinations.onboarding}>
+          {scuola.hero.button} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <figure class="school-hero-photo">
+        <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg" alt="Una famiglia condivide un abbraccio"
+          width={900} height={1000} fit="cover" widths={[450, 700, 900]}
+          sizes="(max-width: 800px) 92vw, 48vw" format="webp" loading="eager" fetchpriority="high" />
+        <span class="school-photo-mark" aria-hidden="true">↗</span>
+      </figure>
+    </section>
+    <section class="school-wrap school-section school-how" aria-labelledby="how-title">
+      <div class="school-heading">
+        <h2 id="how-title">Paga come hai sempre fatto. <em>Ottieni qualcosa in più.</em></h2>
+        <p>{scuola.intro.text}</p>
+      </div>
+      <div class="school-steps">
+        {scuola.steps.slice(0, 3).map(step => <article class="school-step">
+          <ProfileServiceIcon service={step.icon} /><h3>{step.title}</h3><p>{step.text}</p>
+        </article>)}
+      </div>
+    </section>
+    <section class="school-extra" aria-labelledby="extra-title">
+      <div class="school-wrap school-section">
+        <h2 id="extra-title"><span class="school-highlight">{scuola.extraTitle}</span></h2>
+        <div class="school-steps">
+          {scuola.steps.slice(3).map(step => <article class="school-step">
+            <ProfileServiceIcon service={step.icon} /><h3>{step.title}</h3><p>{step.text}</p>
+          </article>)}
+        </div>
+        <div class="school-deposit">
+          <div class="school-deposit-heading">
+            <h3 id="deposit-title">{scuola.deposit.title}</h3>
+          </div>
+          <div>
+            <p>Con il <strong>Conto Deposito di Banca Profilo</strong>, disponibile in App Tinaba, puoi valorizzare i tuoi risparmi con un <strong>rendimento fino al 4%*</strong> su un <strong>vincolo a 12 mesi.</strong></p>
+            <p>E <strong>se hai aderito alla Promo Scuola</strong>, puoi ottenere anche un <strong>Cashback aggiuntivo del 5%</strong> sui pagamenti scolastici previsti dall’iniziativa.</p>
+            <p>{scuola.deposit.paragraphs[2]}</p>
+            <a class="button" href={destinations.scuolaDepositDetails}>{scuola.deposit.button} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="school-regulation">Per maggiori informazioni, consulta il regolamento:
+          <a href={destinations.scuolaRegulations}>{destinations.scuolaRegulations}</a>
+        </p>
+      </div>
+    </section>
+    <section id="aderisci" class="school-wrap school-section school-join" aria-labelledby="join-title">
+      <h2 id="join-title">Come aderire? <em>Scegli il percorso giusto per te</em></h2>
+      <div class="school-join-grid">
+        {scuola.join.paths.map((item, index) => <article class:list={['school-path', {'school-path-existing': index === 1}]}>
+          <SchoolTexture />
+          <span class="school-path-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" focusable="false">
+              {index === 0 ? <><rect x="13" y="4" width="22" height="40" rx="5" /><path d="M20 10h8M21 37h6M24 17v13M18 24h12" /></>
+                : <><circle cx="24" cy="14" r="8" /><path d="M8 43v-5c0-9 7-14 16-14s16 5 16 14v5M18 35l4 4 9-10" /></>}
+            </svg>
+          </span>
+          <h3>{item.title}</h3><p>{item.text}</p>
+          <a class="button" href={index === 0 ? destinations.scuolaDownload : destinations.promoScuolaForm}>
+            {item.button} <span aria-hidden="true">↗</span>
+          </a>
+        </article>)}
+      </div>
+    </section>
+    <section class="school-story" aria-labelledby="story-title">
+      <div class="school-wrap school-section school-story-grid">
+        <figure>
+          <AssetImage src="/assets/home/hero-famiglia-luce.jpg" alt="Un momento insieme in famiglia"
+            width={800} height={1000} fit="cover" widths={[400, 600, 800]}
+            sizes="(max-width: 800px) 92vw, 40vw" format="webp" loading="lazy" />
+        </figure>
+        <div>
+          <h2 id="story-title">Le spese scolastiche sono inevitabili. <em>Farle rendere, invece, è una scelta.</em></h2>
+          {scuola.story.paragraphs.map(text => <p>{text}</p>)}
+          <a class="school-link" href={destinations.promoScuola}>{scuola.story.button} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="school-wrap school-legal-wrap">
+      <p class="school-legal">Messaggio pubblicitario con finalità promozionale. Per le condizioni contrattuali ed economiche consultare i fogli informativi disponibili su
+        <a href={destinations.bankingTransparency}>{destinations.bankingTransparency}</a>
+      </p>
+    </div>
+  </main>
+</LandingPageLayout>

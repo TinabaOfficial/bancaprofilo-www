@@ -1,0 +1,51 @@
+/* Home only: keep the approved copy and compact trust strip intact. */
+@media (max-width: 760px) {
+  .home.overview-page .overview-hero {
+    padding-block: 1.75rem 2.5rem;
+    gap: 1.5rem;
+  }
+  .home.overview-page .hero-copy { padding-block: .5rem 0; }
+  .home.overview-page .hero-people { width: 100%; max-width: 30rem; }
+  .home.overview-page .hero-people img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 48%;
+    border-radius: 1.25rem 1.25rem 3rem 1.25rem;
+  }
+  .home.overview-page .home-section { padding-block: 2.75rem; }
+  .home.overview-page .home-trust-story { padding-bottom: 2rem; }
+  .home.overview-page .brand-value,
+  .home.overview-page .overview-business { padding-block: 2.75rem; }
+  .home.overview-page .home-heading { gap: .75rem; margin-bottom: 1.5rem; }
+  .home.overview-page .home-heading > div > p:last-child { margin-bottom: 0; }
+  .home.overview-page .hero-copy .lead,
+  .home.overview-page .profile-card .profile-copy > p:not(.eyebrow),
+  .home.overview-page .news-card .news-copy > p:not(.eyebrow),
+  .home.overview-page .business-copy > p:not(.eyebrow),
+  .home.overview-page .assistance-details > p { font-size: 1rem; }
+  .home.overview-page .profile-copy,
+  .home.overview-page .news-copy { padding: 1.25rem; }
+  .home.overview-page .profile-copy .eyebrow { margin-bottom: .75rem; }
+  .home.overview-page .profile-copy > p:not(.eyebrow) { margin-bottom: 1rem; }
+  .home.overview-page .news-copy h3 { margin-bottom: .75rem; }
+  .home.overview-page .news-copy .home-link { font-size: .875rem; padding-top: .5rem; }
+  .home.overview-page .profile-image img,
+  .home.overview-page .news-image img { width: 100%; height: 100%; }
+  .home.overview-page .news-card .news-image-banner img,
+  .home.overview-page .news-card .news-image-app img,
+  .home.overview-page .news-card .news-image-rates img { object-fit: contain; }
+  .home.overview-page .business-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    max-height: 22rem;
+  }
+  .home.overview-page .home-information { padding-bottom: 2.75rem; }
+  .home.overview-page .assistance-card { gap: 1.25rem; padding: 1.5rem; }
+  .home.overview-page .home-actions { gap: .5rem 1rem; }
+  .home.overview-page .home-link { min-height: 44px; }
+  .home.overview-page .home-small { font-size: .8125rem; }
+}

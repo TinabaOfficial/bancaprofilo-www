@@ -1,0 +1,45 @@
+---
+import { profiles, profileBase } from '../data/profiles';
+import { comparisonCostDisplay, comparisonOffers, type ComparisonRow } from '../data/profile-comparison';
+import { sitePath } from '../config/site';
+interface Props {
+  id: string;
+  caption: string;
+  rows: ComparisonRow[];
+  summary?: boolean;
+}
+const { id, caption, rows, summary = false } = Astro.props;
+const context: Record<string, string> = {
+  cashback: 'Con stipendio e almeno 2 addebiti diretti. Entro il 30/11/2026, salvo plafond.',
+};
+---
+<div class:list={['comparison-table-wrap', { 'comparison-table-wrap--summary': summary }]}>
+  <table class="comparison-table" role="table">
+    <caption id={`${id}-caption`}>{caption}</caption>
+    <colgroup><col class="comparison-label-column" /><col /><col /><col /></colgroup>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{summary ? 'Il costo del profilo' : 'Servizio'}</th>
+        {profiles.map((profile, index) => <th scope="col" role="columnheader" data-compare-profile={profile.id}>
+          <span class="comparison-profile-name">{profile.id === 'minorenni' ? 'Minorenni' : profile.name}</span>
+          {summary && <>
+            <span class="comparison-price"><strong>{comparisonCostDisplay[index].amount}</strong> <span>{comparisonCostDisplay[index].period}</span></span>
+            {comparisonCostDisplay[index].alternative && <span class="comparison-cost-regular">{comparisonCostDisplay[index].alternative}</span>}
+            <a href={sitePath(`${profileBase}${profile.id}/`)} class="comparison-profile-link">Esplora {profile.id === 'minorenni' ? 'Minorenni' : profile.name} <span aria-hidden="true">↗</span></a>
+          </>}
+        </th>)}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map(row => <tr role="row">
+        <th scope="row" role="rowheader">{row.label}
+          {row.note && row.note !== 'deposito' && row.note !== 'invito' && <span class="comparison-row-context">
+            {context[row.note]} <a href={comparisonOffers.find(offer => offer.id === row.note)?.href}
+              aria-label={`Dettagli offerta: ${row.label}`}>Dettagli</a>
+          </span>}
+        </th>
+        {row.values.map((value, index) => <td role="cell" data-compare-profile={profiles[index].id}>{value}</td>)}
+      </tr>)}
+    </tbody>
+  </table>
+</div>

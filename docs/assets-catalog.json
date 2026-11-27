@@ -4,8 +4,8 @@
     {
       "path": "about/accordo.svg",
       "format": "svg",
-      "bytes": 2752,
-      "sha256": "b7196b25d8dec5cb629b99bc80ca5a83f344b3f75dee292b66bc537ff442a585",
+      "bytes": 2762,
+      "sha256": "edaaa46ef4f0145cd6632e848d3fc761afa6ec0bdca5d52470db48ff585c61a0",
       "referenced": true,
       "duplicateGroup": null
     },
@@ -36,16 +36,16 @@
     {
       "path": "about/mondo.svg",
       "format": "svg",
-      "bytes": 2447,
-      "sha256": "2fdbb75c15de95ead5fd61bbe7f826736ea7da51dc85dc845306a75cd57bd856",
+      "bytes": 2469,
+      "sha256": "f8dd57c6de29973390a6f95aaca29e9c032175bfe3cf2801aea1644138a29207",
       "referenced": true,
       "duplicateGroup": null
     },
     {
       "path": "about/pagamenti-misti.svg",
       "format": "svg",
-      "bytes": 7548,
-      "sha256": "3fc7676988bf852ddde86a325953df69333aae7e2b7143e7f833e9af253de842",
+      "bytes": 7602,
+      "sha256": "522783eca073b28b1a64461d53f65ff9f22505887b73e34f03707e6b03d3ab3e",
       "referenced": true,
       "duplicateGroup": null
     },
@@ -68,8 +68,8 @@
     {
       "path": "brand/tinaba.svg",
       "format": "svg",
-      "bytes": 12832,
-      "sha256": "6cfb61fe06961e2005639b094ff834d621e147871c1d3ed49901ba03ac250d6a",
+      "bytes": 12873,
+      "sha256": "1bf2e2be5e54ed879cc39d59bbc3158bc9f907a8adf97406a1f0ebeeda0a9fbc",
       "referenced": true,
       "duplicateGroup": null
     },
@@ -132,8 +132,8 @@
     {
       "path": "community/wishope-esperienza.svg",
       "format": "svg",
-      "bytes": 2303,
-      "sha256": "335e9a64f3d57a67f78065f8412c9e24d0e1395768093affe74f6d1165500ae5",
+      "bytes": 2317,
+      "sha256": "23d751215e683a4405778cc24073409f334ab6ab64b825eddebec85e39eac254",
       "referenced": true,
       "duplicateGroup": null
     },
@@ -172,16 +172,16 @@
     {
       "path": "community/wishope-racconto.svg",
       "format": "svg",
-      "bytes": 1436,
-      "sha256": "4424d5e8f5ba12ddd8a6f6d3d043ce4c63ebc35af620b3c469d86ad86e13fb04",
+      "bytes": 1448,
+      "sha256": "9170dc529c8c9ea4acbf1dd5280b7fcb61066630ba42fde11cfd928eb5c59a81",
       "referenced": true,
       "duplicateGroup": null
     },
     {
       "path": "community/wishope-ricordo.svg",
       "format": "svg",
-      "bytes": 1854,
-      "sha256": "e57d09a0899ab4105c5014a26485ef12ff757cf92cded2eb488c8ab0969f3baa",
+      "bytes": 1867,
+      "sha256": "9bd57375c0306d2ccd86b811535d18e35a7e2f3a3e63adace6287a3aa44f1c71",
       "referenced": true,
       "duplicateGroup": null
     },
@@ -286,7 +286,7 @@
       "format": "png",
       "bytes": 181767,
       "sha256": "ed4f267a3a206c3b5bb61236835bb0f8bbdb809c656f9360f4dcb2a7825d46b9",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -294,7 +294,7 @@
       "format": "png",
       "bytes": 2157336,
       "sha256": "11822544c6f9d4e7f9b535991f534461e2ce20f1f6f464c452b683eeb715dcd4",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -302,7 +302,7 @@
       "format": "png",
       "bytes": 2183204,
       "sha256": "78b1c86701b8ef4e53e7fbd968ff3465e339e60dd933de814fa0be5a1ad41040",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -318,7 +318,7 @@
       "format": "png",
       "bytes": 2095113,
       "sha256": "2552242bb29d96b85a49dcc623171a485f9b5a7dbb7292a640d840214c4389ad",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -326,7 +326,7 @@
       "format": "png",
       "bytes": 1630252,
       "sha256": "662e8c5637f585fd49e2738cd390040cd23dc08edd9b62dad2f9bc653a82255a",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -362,6 +362,158 @@
       "duplicateGroup": null
     },
     {
+      "path": "home/app-carta-prepagata.png",
+      "format": "png",
+      "bytes": 123762,
+      "sha256": "ceb0487c7cf93bef3f7a9c12a2a1da0a8fd98f8be3e68fc2f4f7df039a96bbd1",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/coppia-spese-di-casa.png",
+      "format": "png",
+      "bytes": 2526000,
+      "sha256": "d8fcf293465f10158c4c6b96435fa2032a3070feb1f11a0b2ad80ac68a828046",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/deposito-novembre.png",
+      "format": "png",
+      "bytes": 615872,
+      "sha256": "009d34f4154547e4b1ef4ac24c32b33af8071710f86ea419bd28c2e7ed5d8198",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/famiglia-fiducia.png",
+      "format": "png",
+      "bytes": 1132470,
+      "sha256": "ae326be75fe8fadd816be63aa73220b137128b7c0a6828127be6bdf0392b3c20",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/famiglia-spese-scolastiche.png",
+      "format": "png",
+      "bytes": 2704069,
+      "sha256": "c895d82b7d4b90a8141dfa52d8f442dc4bcbf00af0001dec70aefb1ba7b1921c",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/hero-famiglia-abbraccio.jpg",
+      "format": "jpg",
+      "bytes": 457813,
+      "sha256": "b8a6ab70fbdedffe1b4cade4f745a9ac505bef7c03b0cd7ef475b1e341566f6b",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/hero-famiglia-luce.jpg",
+      "format": "jpg",
+      "bytes": 256061,
+      "sha256": "8a09a2a0d244d5076594f34d26ae193c94accaf131af8bd8f86c9d942331ce72",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/hero-momenti-insieme.jpg",
+      "format": "jpg",
+      "bytes": 154010,
+      "sha256": "74d39960176f31e274ad02989e08f3b04ebcc5afe414cd54671b9c219d0a1abc",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/hero-persone-brooke-cagle.jpg",
+      "format": "jpg",
+      "bytes": 555757,
+      "sha256": "adc4067f4e13a17d7cae54e33b5fadfca10a184bf9fa11b8d10c10991537c11f",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/pagamenti-cina.png",
+      "format": "png",
+      "bytes": 1480019,
+      "sha256": "74fd6cc2a22a1848530ecd3c774238b9a889e31bb92805c4322bb1213ae781a2",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/pagamento-al-bar.png",
+      "format": "png",
+      "bytes": 2391662,
+      "sha256": "55438520cabcbe8b76a05c2bb441604c8cfbfc222bf4856da55c0a4d23e30a9d",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/power-app.png",
+      "format": "png",
+      "bytes": 109286,
+      "sha256": "07dee65747fa6de3b86660816f6f753909708f3cf62ba27b59aa3761f38ccacb",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/premium-servizi-riservati.jpg",
+      "format": "jpg",
+      "bytes": 140189,
+      "sha256": "403e09548df44230f99dfaaceadb4766ce95f7d0207f9d0f23cdb262c2b805f9",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/profilo-premium-tempo-libero.jpg",
+      "format": "jpg",
+      "bytes": 151239,
+      "sha256": "e50acb801ea24a810099b918222859ef78a13332fe4625e8c7198de554f952aa",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/profilo-premium-vantaggi.jpg",
+      "format": "jpg",
+      "bytes": 175603,
+      "sha256": "1c557df577a451e696f68e3b12306cb4c81239043839e6d001fd37f1e11f704a",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/profilo-premium-viaggio.jpg",
+      "format": "jpg",
+      "bytes": 153713,
+      "sha256": "1a44ddde3ee8dab40dab5c121c58e4d9735a16e9285b1c0c4c8e5208cff9962d",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/profilo-premium.jpg",
+      "format": "jpg",
+      "bytes": 193227,
+      "sha256": "94af944393efba4647495978dad25e7c70fb3634d0b0db5616bc8bd2e54d96e6",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/profilo-start.jpg",
+      "format": "jpg",
+      "bytes": 159053,
+      "sha256": "5f7985c3da23f3ee2162790e6cb8027a19116d9386455bb0ec3a5fb10c3aef5d",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "home/wishope-natale-2026.png",
+      "format": "png",
+      "bytes": 1137269,
+      "sha256": "c3fa62e096708fc2a701055fc61badb6952365814d45a89570c270588929261e",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
       "path": "press/area-stampa-banner.png",
       "format": "png",
       "bytes": 1061760,
@@ -374,7 +526,7 @@
       "format": "png",
       "bytes": 203337,
       "sha256": "6babf2e393bef4b37e2f32a9b6b35f5f3de875f6294dd9f41c70b49f1b5ecfe4",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -382,7 +534,7 @@
       "format": "png",
       "bytes": 234497,
       "sha256": "cf3656781bfeb55c1a5806ea933af8879cbddb1047af54a377bf296e4ce37edb",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -390,7 +542,7 @@
       "format": "png",
       "bytes": 1397904,
       "sha256": "3acee36b352ab913cfdd476f9c53e9a39107cecf924bc1b208e5574a45c19f8d",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -398,7 +550,7 @@
       "format": "png",
       "bytes": 240951,
       "sha256": "2653ac688cff6a767f2b4188a84471dd4bf9d06487924f996e99e7b08069880f",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -406,7 +558,7 @@
       "format": "png",
       "bytes": 211808,
       "sha256": "95926da62bda6919690b92838bc1433c2cd27b25bb4dd02104416e8ea1c464f5",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -428,40 +580,40 @@
     {
       "path": "social/facebook.svg",
       "format": "svg",
-      "bytes": 942,
-      "sha256": "341b5e3b9cba7bbc8cd6a285395d1ed7ce9543c0aa101f1a715e39dc739d8206",
+      "bytes": 950,
+      "sha256": "bc625727785e346983f313f6aa5e3764f2ca737bc567e87758bf128cfbdb4d54",
       "referenced": true,
       "duplicateGroup": null
     },
     {
       "path": "social/instagram.svg",
       "format": "svg",
-      "bytes": 3787,
-      "sha256": "ef658c891328c6a4c60083b9b908777a276a8ef181e13d3fbe89f4168b31fd25",
+      "bytes": 3804,
+      "sha256": "21d4352561215e3f085a8d4565f1475ad412862f15529a460e46a66107d04877",
       "referenced": true,
       "duplicateGroup": null
     },
     {
       "path": "social/linkedin.svg",
       "format": "svg",
-      "bytes": 1657,
-      "sha256": "cc415671ac0c2ca325f802346301bee4d00d72cb629d94f16cb5d895f1b2ca05",
+      "bytes": 1674,
+      "sha256": "376715dc313773608d11956d1416cd0b117a89b4543fbd87780562fe6463f058",
       "referenced": true,
       "duplicateGroup": null
     },
     {
       "path": "social/x.svg",
       "format": "svg",
-      "bytes": 595,
-      "sha256": "7efeb063fb010926ebeb48202aedd0100f6a8d00f21280a0b57c1d1cf729ad0d",
+      "bytes": 607,
+      "sha256": "dffcb87ea684e6d7edc56253976eaf6389e7e27b6eee7b84027217550a3ba7ab",
       "referenced": true,
       "duplicateGroup": null
     },
     {
       "path": "social/youtube.svg",
       "format": "svg",
-      "bytes": 1500,
-      "sha256": "fe149c35a6242d21c5f5199a4fbd59c53cb31492ac3f18161d7274f0c655a134",
+      "bytes": 1517,
+      "sha256": "255069b785a7db08552f4a334ba38646131318a8d659fcf9162388c4c4d07b4e",
       "referenced": true,
       "duplicateGroup": null
     },

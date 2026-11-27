@@ -135,7 +135,7 @@ export const communityPathways = [
     eyebrow: 'Per premiare la partecipazione',
     title: 'Contenuti esclusivi',
     text: 'Dedica promozioni, contenuti e iniziative alla tua community, con una relazione più diretta.',
-    href: '/promozioni/',
+    href: '/privati/promozioni/',
     label: 'Scopri le iniziative',
     tone: 'orange',
   },

@@ -1,0 +1,9 @@
+---
+import ProfilePageLayout from '../../../layouts/ProfilePageLayout.astro';
+import { profiles } from '../../../data/profiles';
+export function getStaticPaths() {
+  return profiles.map(profile => ({ params: { profile: profile.id }, props: { profile } }));
+}
+const { profile } = Astro.props;
+---
+<ProfilePageLayout {profile} />

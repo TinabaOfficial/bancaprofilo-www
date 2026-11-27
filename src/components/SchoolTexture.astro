@@ -1,0 +1,9 @@
+---
+import ProfileServiceIcon from './ProfileServiceIcon.astro';
+const icons = ['pagamenti', 'investimenti', 'risparmi', 'conto-carta', 'promozioni', 'condivisione'];
+---
+<div class="school-texture" aria-hidden="true">
+  {icons.map((icon, index) => <span class={`school-texture-mark school-texture-mark-${index + 1}`}>
+    <ProfileServiceIcon service={icon} />
+  </span>)}
+</div>

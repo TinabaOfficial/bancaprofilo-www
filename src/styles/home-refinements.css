@@ -1,0 +1,185 @@
+.value-visual {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.value-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem 1.5rem 4rem 1.5rem;
+}
+.home .value-caption {
+  margin-top: 1.2rem;
+  border-left: 2px solid var(--accent-dark);
+  padding-left: 1rem;
+  font-size: .82rem;
+  color: var(--ink);
+}
+.value-story .home-link {
+  border-bottom: 1px solid currentColor;
+}
+.overview-page .profile-card {
+  padding: 0;
+  overflow: hidden;
+}
+.profile-image, .news-image {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.profile-image img, .news-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.8rem;
+}
+.profile-copy .home-link {
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid #ccd1d1;
+  justify-content: space-between;
+}
+.profile-featured .profile-copy .home-link {
+  border-color: #ffffff55;
+}
+.profile-copy > p:not(.eyebrow) {
+  margin-bottom: 1.7rem;
+}
+.overview-page .profile-card .eyebrow {
+  min-height: 2.5em;
+}
+.news-card {
+  padding: 0;
+}
+.news-primary {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+.news-primary:focus-visible {
+  outline-offset: -4px;
+}
+.news-image-rates {
+  background: #faf1e6;
+}
+.news-image-rates img {
+  object-fit: contain;
+}
+.news-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.7rem;
+}
+.news-copy > p:not(.eyebrow) {
+  color: var(--ink-soft);
+  font-size: .88rem;
+}
+.news-image-app {
+  background: #cfe0ee;
+  padding: .75rem;
+}
+.news-image-app img {
+  object-fit: contain;
+}
+.home-information {
+  display: block;
+}
+.assistance-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  background: var(--home-blue);
+  color: white;
+  border: 0;
+  padding: 3rem;
+}
+.assistance-card .eyebrow {
+  color: #ffb08a;
+}
+.assistance-card h2 {
+  margin-bottom: 0;
+}
+.assistance-details p {
+  font-size: .95rem;
+  color: #e0e9ee;
+}
+.overview-page .profile-card, .overview-page .news-card {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.overview-page .profile-image img, .overview-page .news-image img,
+.overview-page .value-visual img, .overview-page .business-photo img {
+  transition: transform .45s ease;
+}
+.overview-page .home-link > span, .overview-page .button > span {
+  transition: transform .2s ease;
+}
+.overview-page .profile-card:focus-within, .overview-page .news-card:focus-within {
+  border-color: var(--accent-dark);
+  box-shadow: 0 12px 26px #102d4318;
+}
+.overview-page .home-link:focus-visible > span, .overview-page .button:focus-visible > span {
+  transform: translate(3px, -3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .overview-page .profile-card:hover, .overview-page .news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px #102d431a;
+  }
+  .profile-card:hover .profile-image img, .news-card:hover .news-image img {
+    transform: scale(1.035);
+  }
+  .value-visual:hover img, .business-photo:hover img {
+    transform: translateY(-4px);
+  }
+  .overview-page .home-link:hover > span, .overview-page .button:hover > span {
+    transform: translate(3px, -3px);
+  }
+}
+@media (max-width: 1050px) {
+  .profile-copy, .news-copy {
+    padding: 1.4rem;
+  }
+  .assistance-card {
+    gap: 2rem;
+    padding: 2rem;
+  }
+}
+@media (max-width: 760px) {
+  .value-story {
+    grid-row: 1;
+  }
+  .overview-page .profile-card .eyebrow {
+    min-height: 0;
+  }
+  .profile-copy, .news-copy {
+    padding: 1.6rem;
+  }
+  .assistance-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-page .profile-card, .overview-page .news-card,
+  .overview-page .profile-image img, .overview-page .news-image img,
+  .overview-page .value-visual img, .overview-page .business-photo img,
+  .overview-page .home-link > span, .overview-page .button > span {
+    transition: none;
+  }
+  .overview-page .profile-card:hover, .overview-page .news-card:hover,
+  .overview-page .profile-image img, .overview-page .news-image img,
+  .overview-page .value-visual img, .overview-page .business-photo img,
+  .overview-page .home-link > span, .overview-page .button > span {
+    transform: none;
+  }
+}

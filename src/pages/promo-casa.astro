@@ -1,0 +1,100 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import AssetImage from '../components/AssetImage.astro';
+import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
+import ValueTexture from '../components/SchoolTexture.astro';
+import { siteConfig } from '../config/site';
+import { valoreMese as mese } from '../data/valore-mese';
+import '../styles/valore-scuola.css';
+import '../styles/valore-mese.css';
+
+const destinations = siteConfig.destinations;
+const emphasize = (text: string) => text.split(/(20€ di Cashback|5% di Cashback|Conto Deposito a 12 mesi|stipendio|domiciliazioni valide)/gi);
+const stepEmphasis = [
+  /(Accredita lo stipendio sul tuo Conto)/g,
+  /(stipendio|almeno una domiciliazione valida|20€ di Cashback)/g,
+  /(Conto Deposito a 12 mesi|5% di Cashback|successive domiciliazioni)/g,
+];
+---
+<LandingPageLayout title="Valore Mese: Cashback | Tinaba di Banca Profilo"
+  description="Scopri Valore Mese: la promozione su stipendio, domiciliazioni delle spese di casa e Conto Deposito. Leggi come aderire e consulta il regolamento."
+  path="/promo-casa/"
+  robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
+  <ProfileBreadcrumbData slug="promo-casa" />
+  <main id="contenuto" class="school-page mese-page">
+    <div class="school-wrap school-breadcrumb"><Breadcrumbs slug="promo-casa" /></div>
+    <section class="school-wrap school-hero" aria-labelledby="mese-title">
+      <div class="school-hero-copy">
+        <p class="eyebrow">Valore Mese</p>
+        <h1 id="mese-title">Dai più valore <em>al tuo mese</em></h1>
+        <p class="school-lead">{emphasize(mese.hero.lead).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
+        <a class="button" href={destinations.onboarding}>{mese.hero.button} <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="school-hero-photo mese-hero-photo">
+        <AssetImage src="/assets/home/coppia-spese-di-casa.png"
+          alt="Una coppia condivide un momento al tavolo di casa"
+          width={1200} height={1000} fit="cover" widths={[450, 700, 1200]}
+          sizes="(max-width: 800px) 92vw, 48vw" format="webp" loading="eager" fetchpriority="high" />
+      </figure>
+    </section>
+    <section class="school-wrap school-section school-how" aria-labelledby="mese-how-title">
+      <div class="school-heading">
+        <h2 id="mese-how-title">Le tue abitudini valgono. <em>E da oggi, ancora di più.</em></h2>
+        <p>{mese.intro.text}</p>
+      </div>
+      <div class="school-steps">
+        {mese.steps.map((step, stepIndex) => <article class="school-step">
+          <ProfileServiceIcon service={step.icon} />
+          <h3>{step.title}</h3>
+          <p>{step.text.split(stepEmphasis[stepIndex]).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
+        </article>)}
+      </div>
+    </section>
+    <section class="school-extra" aria-labelledby="mese-existing-title mese-deposit-title">
+      <div class="school-wrap school-section">
+        <article id="aderisci" class="school-path mese-existing">
+          <ValueTexture />
+          <div class="mese-existing-heading">
+            <span class="school-path-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" focusable="false"><circle cx="24" cy="14" r="8" /><path d="M8 43v-5c0-9 7-14 16-14s16 5 16 14v5M18 35l4 4 9-10" /></svg>
+            </span>
+            <h2 id="mese-existing-title">{mese.existing.title}</h2>
+          </div>
+          <div class="mese-existing-copy">
+            <p>{emphasize(mese.existing.text).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
+            <a class="button" href={destinations.meseApp}>{mese.existing.button} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <h2 id="mese-deposit-title"><span class="school-highlight">{mese.deposit.title}</span></h2>
+        <div class="mese-deposit-copy">
+          {mese.deposit.paragraphs.map(text => <p>{emphasize(text).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>)}
+          <a class="button" href={destinations.scuolaDepositDetails}>{mese.deposit.button} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="school-regulation">Per conoscere nel dettaglio requisiti, condizioni, domiciliazioni valide e termini dell’iniziativa, consulta il Regolamento:
+          <a href={destinations.meseRegulations}>{destinations.meseRegulations}</a>
+        </p>
+      </div>
+    </section>
+    <section class="school-story" aria-labelledby="mese-story-title">
+      <div class="school-wrap school-section school-story-grid">
+        <figure>
+          <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg" alt="Una famiglia condivide un abbraccio a casa"
+            width={800} height={1000} fit="cover" widths={[400, 600, 800]}
+            sizes="(max-width: 800px) 92vw, 40vw" format="webp" loading="lazy" />
+        </figure>
+        <div>
+          <h2 id="mese-story-title">{mese.story.title}</h2>
+          {mese.story.paragraphs.map(text => <p>{text}</p>)}
+          <a class="school-link" href={destinations.promoMeseLanding}>{mese.story.button} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="school-wrap school-legal-wrap">
+      <p class="school-legal">Messaggio pubblicitario con finalità promozionale. Per le condizioni contrattuali ed economiche consultare i fogli informativi disponibili su
+        <a href={destinations.bankingTransparency}>{destinations.bankingTransparency}</a>
+      </p>
+    </div>
+  </main>
+</LandingPageLayout>

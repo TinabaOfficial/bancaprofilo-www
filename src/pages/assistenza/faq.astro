@@ -1,0 +1,22 @@
+---
+import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EditorialAssistance from '../../components/editorial/EditorialAssistance.astro';
+import { sitePath } from '../../config/site';
+import '../../styles/contact.css';
+---
+
+<LandingPageLayout title="FAQ e domande frequenti | Tinaba di Banca Profilo"
+  description="Consulta le domande frequenti su conto, carta e App Tinaba. Trova informazioni utili e il percorso per contattare l’assistenza."
+  path="/assistenza/faq/" robots="noindex, follow">
+  <main id="contenuto" class="contact-page">
+    <header class="contact-hero page-wrap">
+      <Breadcrumbs slug="assistenza/faq" />
+      <p class="eyebrow">Assistenza</p>
+      <h1>Domande frequenti</h1>
+      <p class="contact-intro">Le risposte e i percorsi di aiuto per usare il conto e l’App Tinaba.</p>
+      <a class="contact-text-link" href={sitePath('/assistenza/contattaci/')}>Hai bisogno di supporto? Contattaci <span aria-hidden="true">↗</span></a>
+    </header>
+    <EditorialAssistance />
+  </main>
+</LandingPageLayout>

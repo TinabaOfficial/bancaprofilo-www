@@ -1,0 +1,156 @@
+---
+import LandingPageLayout from './LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AssetImage from '../components/AssetImage.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
+import { comparePath, profileBase, powerPath, profiles, type Profile } from '../data/profiles';
+import { siteConfig, sitePath } from '../config/site';
+import '../styles/profiles.css';
+
+interface Props { profile: Profile }
+const { profile } = Astro.props;
+const path = `${profileBase}${profile.id}/`;
+const isStart = profile.id === 'start';
+const isPremium = profile.id === 'premium';
+const isMinor = profile.id === 'minorenni';
+const usesCards = isStart || isPremium || isMinor;
+---
+<LandingPageLayout title={profile.title} description={profile.description} {path}>
+  <ProfileBreadcrumbData slug={path.slice(1, -1)} />
+  <main id="contenuto" class:list={['profile-page', { 'profile-start': isStart, 'profile-premium': isPremium, 'profile-minorenni': isMinor }]}>
+    <section class="profile-hero profile-wrap" aria-labelledby="profile-title">
+      <div>
+        <Breadcrumbs slug={path.slice(1, -1)} />
+        <p class="eyebrow">{profile.eyebrow}</p>
+        <h1 id="profile-title">{profile.headingAccent
+          ? <>{profile.headingPrefix ?? profile.name}. <em>{profile.headingAccent}</em></>
+          : profile.heading}</h1>
+        <p class="profile-lead">{profile.intro}</p>
+        <ul class="profile-summary">{profile.summary.map(item => <li>{item}</li>)}</ul>
+        <div class="profile-actions">
+          <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto</a>
+          <a class="profile-link" href={sitePath(comparePath)}>Confronta i profili <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure>
+        <AssetImage src={profile.image} alt={profile.alt} width={900} height={900}
+          fit="cover" widths={[450, 700, 900]} sizes="(max-width: 760px) 92vw, 500px"
+          format="webp" loading="eager" fetchpriority="high" />
+        <figcaption>Immagine provvisoria per la revisione.</figcaption>
+      </figure>
+    </section>
+
+    {!usesCards && <nav class="profile-jumps profile-wrap" aria-label={`In questa pagina: ${profile.name}`}>
+      <a href="#servizi">Servizi</a>
+      {profile.power && <a href="#power">Power</a>}
+      <a href="#come-iniziare">Come iniziare</a>
+      <a href="#costi">Quanto costa</a>
+    </nav>}
+
+    <section id="servizi" class="profile-wrap profile-section" aria-labelledby="services-title">
+      <div class="profile-heading">
+        <p class="eyebrow">Il profilo, nel concreto</p>
+        <h2 id="services-title">{isMinor ? 'Cosa offre il profilo Minorenni' : `Cosa puoi fare con ${profile.name}`}{usesCards ? '' : '.'}</h2>
+      </div>
+      <div class:list={['profile-services', { 'profile-services--cards': usesCards }]}>
+        {profile.sections.map((section, index) => (
+          <article id={section.id}>
+            {usesCards ? <ProfileServiceIcon service={section.icon ?? section.id} /> : <span class="profile-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+            <div>
+              <h3>{section.title}</h3>
+              <p>{section.text}</p>
+              {section.detail && <details class="profile-service-detail">
+                <summary>Dettagli <span class="visually-hidden">su {section.title}</span></summary>
+                {section.detail.split('\n').map(paragraph => <p>{paragraph}</p>)}
+              </details>}
+              {section.items && <ul>{section.items.map(item => <li>{item}</li>)}</ul>}
+              {section.link && <a class="profile-link" href={sitePath(section.link.href)}>
+                {section.link.label} <span aria-hidden="true">↗</span>
+              </a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {profile.power && <section id="power" class="profile-power" aria-labelledby="power-title">
+      {usesCards ? <div class="profile-wrap power-teaser-grid">
+        <figure class="power-teaser-visual">
+          <AssetImage src="/assets/home/power-app.png"
+            alt="Schermata della sezione Power nell’App Tinaba"
+            width={450} height={900} fit="contain" widths={[240, 450]}
+            sizes="(max-width: 760px) 220px, 250px" format="webp" loading="lazy" />
+        </figure>
+        <div class="power-teaser-copy">
+          <h2 id="power-title">{profile.power.title}</h2>
+          <p>{profile.power.text}</p>
+          <a class="button" href={sitePath(powerPath)}>Scopri Power <span aria-hidden="true">↗</span></a>
+        </div>
+      </div> : <div class="profile-wrap profile-split">
+        <div><p class="eyebrow">Power</p><h2 id="power-title">{profile.power.title}</h2></div>
+        <div>
+          <p>{profile.power.text}</p>
+          <ul>{profile.power.items.map(item => <li>{item}</li>)}</ul>
+          <p class="profile-small">Importi, durata e disponibilità seguono il regolamento applicabile. Verifica le condizioni mostrate in App prima dell’attivazione.</p>
+          <a class="profile-link" href={siteConfig.destinations.powerRegulations}>Leggi il regolamento Power <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>}
+    </section>}
+
+    {!usesCards && <section id="come-iniziare" class="profile-wrap profile-section" aria-labelledby="opening-title">
+      <div class="profile-heading"><p class="eyebrow">Il prossimo passo</p><h2 id="opening-title">{profile.opening.title}</h2>{profile.opening.text && <p>{profile.opening.text}</p>}</div>
+      <ol class="profile-steps">{profile.opening.steps.map((step, index) => <li>
+        <span aria-hidden="true">{isStart ? index + 1 : `0${index + 1}`}</span>
+        <div>
+          {profile.opening.stepTitles?.[index] && <h3>{profile.opening.stepTitles[index]}</h3>}
+          <p>{step}</p>
+        </div>
+      </li>)}</ol>
+      <div class="profile-actions">
+        <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto</a>
+        <a class="profile-link" href={sitePath('/assistenza/')}>Hai bisogno di aiuto? <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>}
+
+    {!usesCards && <section class="profile-related" aria-labelledby="related-title">
+      <div class="profile-wrap profile-split">
+        <div><p class="eyebrow">La scelta parte da te</p><h2 id="related-title">Vuoi confrontare le possibilità?</h2></div>
+        <nav aria-label="Altri profili" class="profile-related-links">
+          {profiles.filter(item => item.id !== profile.id).map(item => <a href={sitePath(`${profileBase}${item.id}/`)}>Scopri {item.name} <span aria-hidden="true">↗</span></a>)}
+          <a href={sitePath(comparePath)}>Confronta i profili <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>}
+
+    <section id="costi" class="profile-wrap profile-section profile-costs" aria-labelledby="cost-title">
+      <div class="profile-heading"><p class="eyebrow">Costi e condizioni</p><h2 id="cost-title">Quanto costa {isMinor ? 'il profilo Minorenni' : profile.name}?</h2><p>{profile.costIntro}</p></div>
+      {!usesCards && <p class="profile-small">Sintesi dei documenti ufficiali consultati il 12 novembre 2026. Le voci riportate non esauriscono tutti i costi del servizio.</p>}
+      <div class="profile-cost-grid">
+        {profile.costs.map(group => <article>
+          <h3>{group.title}</h3>
+          <dl>{group.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </article>)}
+      </div>
+      <aside class="profile-documentation" aria-label="Documentazione sui costi">
+        <p>Per le condizioni complete, i rischi e le imposte consulta i fogli informativi e il FID.{!usesCards && ' Eventuali costi di cambio e commissioni applicate dal gestore dell’ATM si aggiungono quando previsti.'}</p>
+        {!usesCards && <>
+          <p class="profile-small">La voce “imposta di bollo gratuita” del sito attuale richiede riconciliazione con la documentazione: non è inclusa tra le gratuità di questa sintesi.</p>
+          <ul>{profile.documents.map(document => <li><a href={document.href}>{document.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
+        </>}
+        <a class="profile-link" href={siteConfig.destinations.bankingTransparency}>{usesCards ? 'Trasparenza Bancaria' : 'Tutta la trasparenza bancaria'} <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+    {usesCards && <section id="come-iniziare" class="profile-next-step" aria-labelledby="next-step-title">
+      <div class="profile-wrap profile-next-step-inner">
+        <div>
+          <p class="eyebrow">Il prossimo passo è tuo</p>
+          <h2 id="next-step-title">Parti da ciò che conta.</h2>
+        </div>
+        <a class="button" href={siteConfig.destinations.onboarding}>
+          Apri il conto <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>}
+  </main>
+</LandingPageLayout>

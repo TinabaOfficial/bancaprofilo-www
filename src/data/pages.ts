@@ -5,7 +5,7 @@ import { supportPages } from './editorial/support';
 export type { EditorialAsset, EditorialLink, EditorialPage, EditorialSection } from './editorial/types';
 
 export const editorialPages = [
-  ...productsPages,
+  ...productsPages.filter(page => !['piani', 'piani/start', 'piani/premium', 'piani/under18'].includes(page.slug)),
   ...institutionalPages,
   ...supportPages,
 ];

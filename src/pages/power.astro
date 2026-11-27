@@ -1,0 +1,31 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import { siteConfig, sitePath } from '../config/site';
+import '../styles/profiles.css';
+---
+<LandingPageLayout title="Power: risparmia sulle commissioni | Tinaba di Banca Profilo"
+  description="Scopri Power nell’App Tinaba: un credito per le commissioni di bonifici, ricariche e altri servizi. Consulta il funzionamento e il regolamento."
+  path="/power/">
+  <ProfileBreadcrumbData slug="power" />
+  <main id="contenuto" class="profile-page">
+    <section class="profile-wrap profile-compare-hero">
+      <Breadcrumbs slug="power" />
+      <p class="eyebrow">Power</p>
+      <h1>Più valore alle tue operazioni.</h1>
+      <p class="profile-lead">Con Power utilizzi un credito per coprire le commissioni dei servizi previsti, direttamente nell’App Tinaba.</p>
+    </section>
+    <section class="profile-wrap profile-section" aria-labelledby="power-use-title">
+      <div class="profile-heading">
+        <h2 id="power-use-title">Dai pagamenti ai tuoi progetti.</h2>
+        <p>Puoi usare Power per le commissioni di bonifici e ricariche, per acquistare la carta fisica e per i servizi di investimento e Cripto coperti. Il credito viene utilizzato sulle commissioni delle operazioni ammesse.</p>
+        <p>Dalla sezione Power dell’App controlli il credito residuo e quanto hai risparmiato. Importi, validità e disponibilità sono indicati nel regolamento e nelle condizioni mostrate prima dell’attivazione.</p>
+      </div>
+      <div class="profile-actions">
+        <a class="button" href={siteConfig.destinations.powerRegulations}>Consulta il regolamento Power</a>
+        <a class="profile-link" href={sitePath('/privati/profili/start/')}>Scopri Start <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>

@@ -1,0 +1,13 @@
+---
+import { getBreadcrumbs } from '../data/breadcrumbs';
+import { siteUrl } from '../config/site';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const data = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: getBreadcrumbs(slug).map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, name: item.label, item: siteUrl(item.href),
+  })),
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />

@@ -1,0 +1,22 @@
+---
+import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
+import EditorialPlans from '../../../components/editorial/EditorialPlans.astro';
+import { compareSeo, comparePath } from '../../../data/profiles';
+import '../../../styles/editorial/plans.css';
+import '../../../styles/profiles.css';
+import '../../../styles/profile-comparison.css';
+---
+<LandingPageLayout {...compareSeo} path={comparePath}>
+  <ProfileBreadcrumbData slug="privati/profili/confronta-i-profili" />
+  <main id="contenuto" class="profile-page profile-comparison">
+    <section class="profile-compare-hero profile-wrap">
+      <Breadcrumbs slug="privati/profili/confronta-i-profili" />
+      <p class="eyebrow">Le differenze</p>
+      <h1>A ciascuno <em>il suo profilo</em></h1>
+      <p class="profile-lead">Confronta servizi, costi e condizioni e scegli il profilo più adatto a te.</p>
+    </section>
+    <EditorialPlans />
+  </main>
+</LandingPageLayout>

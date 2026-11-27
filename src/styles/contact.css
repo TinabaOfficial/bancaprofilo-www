@@ -1,0 +1,136 @@
+body:has(.contact-page) { min-width: 0; }
+.contact-page {
+  --contact-blue: #11456c;
+  color: var(--contact-blue);
+}
+.contact-hero { padding-block: 2rem 3.5rem; }
+.contact-hero h1 {
+  margin: 1rem 0 1.5rem;
+  max-width: 18ch;
+  font-size: clamp(2.6rem, 5.5vw, 4.7rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.contact-hero h1 span { color: var(--accent-dark); }
+.contact-hero h1.contact-title { max-width: 28ch; }
+.contact-intro { max-width: 46ch; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.assistance-entry-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.contact-text-link { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; text-underline-offset: .25em; }
+.contact-section-heading { margin-bottom: 1.75rem; }
+.contact-section-heading h2, .contact-formal h2 { margin: .5rem 0 1rem; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; letter-spacing: -.035em; }
+.contact-channels { padding-bottom: 4rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.contact-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  gap: 1.25rem;
+  padding: 1.8rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.contact-card-email { background: #f0ece2; }
+.contact-card-chat { background: #cfe0ee; border-color: #b6cddf; }
+.contact-card .profile-service-icon, .contact-symbol { display: block; color: var(--contact-blue); width: 3.6rem; height: 3rem; }
+.contact-card svg, .contact-formal svg { display: block; width: 100%; height: 100%; }
+.contact-card h3 { margin: 0; font-size: 1.65rem; letter-spacing: -.035em; }
+.contact-card p { margin: 0; }
+.contact-card-detail { display: flex; flex-direction: column; gap: 1rem; font-size: .94rem; }
+.contact-card-detail a { text-underline-offset: .2em; }
+.contact-number { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 700; letter-spacing: -.04em; }
+.contact-email { font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact-action {
+  display: inline-flex;
+  gap: .7rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: .85rem 1rem;
+  border: 1px solid var(--contact-blue);
+  border-radius: .65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.contact-action:hover { background: #11456c12; }
+.contact-chat-welcome .contact-action { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.contact-card-chat .contact-action { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.contact-card-chat .contact-action:hover { background: #8c3000; border-color: #8c3000; }
+.contact-safety { margin: 1.5rem 0 0; font-size: .88rem; color: var(--ink-soft); }
+.contact-formal { padding-block: 3.5rem; background: var(--contact-blue); color: var(--white); }
+.contact-formal-inner { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(13rem, 20rem); gap: 2rem; align-items: center; }
+.contact-formal .profile-service-icon { display: block; width: 4rem; height: 3rem; color: var(--accent-light); }
+.contact-formal p { max-width: 64ch; margin-bottom: 0; }
+.contact-formal .eyebrow { color: var(--accent-light); margin: 0; }
+.contact-formal .contact-action { border-color: #ffffff80; }
+.contact-formal .contact-action:hover { background: #ffffff15; }
+.contact-page .assistance-topics { padding-top: 4rem; }
+.contact-page .assistance-faq { padding-bottom: 5rem; }
+.contact-page .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 3rem; margin-bottom: 2rem; }
+.contact-page .section-heading h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.15; }
+.contact-page .section-heading h2 em { color: var(--accent-dark); font-style: normal; }
+.contact-page .section-heading > p { max-width: 30rem; margin: 0; color: var(--ink-soft); }
+.contact-page .assistance-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.contact-page .assistance-topic { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.contact-page .topic-index { color: var(--accent-dark); font-size: .8rem; font-weight: 700; }
+.contact-page .assistance-topic h3 { margin: 1rem 0 .5rem; font-size: 1.25rem; }
+.contact-page .assistance-topic p { margin: 0 0 1rem; color: var(--ink-soft); }
+.contact-page .topic-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: auto; font-weight: 700; font-size: .9rem; text-underline-offset: .25em; }
+.contact-page .assistance-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 4rem; }
+.contact-page .assistance-faq .section-heading { display: block; }
+.contact-page .assistance-faq .section-heading > p { margin-top: 1.5rem; }
+.contact-page .faq-list { border-top: 1px solid var(--line); }
+.contact-page .faq-list details { border-bottom: 1px solid var(--line); }
+.contact-page .faq-list summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font-weight: 700; list-style: none; cursor: pointer; }
+.contact-page .faq-list summary::-webkit-details-marker { display: none; }
+.contact-page .faq-list summary::after { content: '+'; color: var(--accent-dark); }
+.contact-page .faq-list details[open] summary::after { content: '−'; }
+.contact-page .faq-list details p { margin: 0 0 1.25rem; color: var(--ink-soft); }
+.contact-chat-dialog {
+  --contact-blue: #11456c;
+  position: fixed; inset: auto 1rem 1rem auto;
+  width: min(420px, calc(100% - 2rem)); max-width: none;
+  max-height: calc(100dvh - 2rem); margin: 0; padding: 0;
+  color: var(--ink); background: var(--white);
+  border: 1px solid var(--line); border-radius: 1.25rem;
+  box-shadow: var(--shadow); font-family: 'Be Vietnam Pro', Arial, sans-serif;
+}
+.contact-chat-dialog::backdrop { background: #102d4366; }
+.contact-chat-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.2rem; background: var(--contact-blue); color: var(--white); }
+.contact-chat-header h2 { font-size: 1.05rem; margin: 0; }
+.contact-chat-header button { min-height: 44px; padding: .5rem; background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.contact-chat-welcome { padding: 1.25rem; }
+.contact-chat-welcome p { margin: 0 0 1.25rem; }
+.contact-chat-frame iframe { display: block; width: 100%; height: min(580px, calc(100dvh - 12rem)); border: 0; background: white; }
+.contact-chat-alternative { margin: 0; padding: 1rem 1.25rem; font-size: .8rem; }
+.contact-chat-alternative a { display: inline-block; padding-block: .5rem; text-underline-offset: .2em; }
+.contact-chat-fallback { padding-block: 2rem 6rem; }
+@media (max-width: 1050px) {
+  .contact-card { padding: 1.3rem; }
+  .contact-grid { gap: .8rem; }
+  .contact-formal-inner { grid-template-columns: 3rem 1fr; }
+  .contact-formal .contact-action { grid-column: 2; justify-self: start; }
+  .contact-page .section-heading { display: block; }
+  .contact-page .section-heading > p { margin-top: 1.5rem; }
+  .contact-page .assistance-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-page .assistance-faq { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 760px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .contact-card { grid-template-rows: auto; grid-row: auto; padding: 1.5rem; gap: 1rem; }
+  .contact-hero { padding-bottom: 2.5rem; }
+  .contact-formal-inner { grid-template-columns: 1fr; gap: 1rem; }
+  .contact-formal .contact-action { grid-column: auto; }
+  .contact-page .assistance-faq { padding-bottom: 6rem; }
+  .contact-page .assistance-topic-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-page *, .contact-chat-dialog * { transition: none; }
+}

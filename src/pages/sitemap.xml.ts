@@ -2,13 +2,25 @@ import type { APIRoute } from 'astro';
 import { editorialPages } from '../data/pages';
 import { siteUrl } from '../config/site';
 import { navigationPages } from '../data/navigation';
+import { homeLastModified } from '../data/home';
+import { privateLastModified } from '../data/privati';
+import { profiles, profileBase, comparePath, profileLastModified } from '../data/profiles';
 
 export const GET: APIRoute = () => {
-  const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/promozioni/scuola/',
-    '/chi-siamo/educazione-finanziaria/',
-    ...editorialPages.filter((page) => page.slug !== 'chi-siamo/valori').map((page) => `/${page.slug}/`)];
+  const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/promo-casa/',
+    '/chi-siamo/educazione-finanziaria/', '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
+    ...profiles.map(profile => `${profileBase}${profile.id}/`),
+    ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
-  const urls = [...new Set(paths)].map((path) => `  <url><loc>${siteUrl(path)}</loc></url>`).join('\n');
+  const urls = [...new Set(paths)].map((path) => {
+    const modified = path === '/'
+      ? homeLastModified
+      : path === '/privati/' ? privateLastModified
+      : path.startsWith(profileBase) ? profileLastModified
+      : ['/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/promo-casa/'].includes(path) ? '2026-11-13' : undefined;
+    const lastModified = modified ? `<lastmod>${modified}</lastmod>` : '';
+    return `  <url><loc>${siteUrl(path)}</loc>${lastModified}</url>`;
+  }).join('\n');
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

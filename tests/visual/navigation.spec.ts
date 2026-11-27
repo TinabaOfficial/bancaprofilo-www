@@ -37,12 +37,11 @@ for (const width of [1440, 768, 390, 320]) {
           .toHaveAttribute('href', '/privati/');
         await expect(section.getByRole('link', { name: 'Confronta i profili' })).toBeVisible();
         await expect(section.locator('.navigation-feature')).toContainText('Più valore per te');
-        await expect(section.getByRole('link', { name: 'Tutte le promozioni' }))
-          .toHaveAttribute('href', '/promozioni/');
+        await expect(section.getByRole('link', { name: 'Valore per te', exact: true }))
+          .toHaveAttribute('href', '/privati/promozioni/');
         await expect(section.getByRole('link', { name: 'Scopri le iniziative' })).toHaveCount(0);
-        await expect(section.locator('[data-pending-link]')).toContainText('Valore Mese');
-        await expect(section.locator('[data-pending-link]')).toHaveText('Valore Mese');
-        await expect(section.locator('[data-pending-link] small')).toHaveCount(0);
+        await expect(section.getByRole('link', { name: 'Valore Mese', exact: true }))
+          .toHaveAttribute('href', '/promo-casa/');
       }
 
       if (label === 'Business') {
@@ -115,13 +114,14 @@ test('the highlighted menu links directly to initiatives on desktop and mobile',
       .first().click();
     const feature = page.locator(mobile ? '#mobile-privati-panel' : '#desktop-privati-panel')
       .locator('.navigation-feature');
-    await expect(feature.getByRole('link', { name: 'Tutte le promozioni' }))
-      .toHaveAttribute('href', '/promozioni/');
+    await expect(feature.getByRole('link', { name: 'Valore per te', exact: true }))
+      .toHaveAttribute('href', '/privati/promozioni/');
     await expect(feature.getByRole('link', { name: 'Altri vantaggi' }))
       .toHaveAttribute('href', '/privati/vantaggi/');
-    await expect(feature.getByRole('link', { name: 'Valore Mese' })).toHaveCount(0);
+    await expect(feature.getByRole('link', { name: 'Valore Mese' }))
+      .toHaveAttribute('href', '/promo-casa/');
     await feature.getByRole('link', { name: 'Valore Scuola' }).click();
-    await expect(page).toHaveURL(/\/promozioni\/scuola\/$/);
+    await expect(page).toHaveURL(/\/privati\/promozioni\/valore-scuola\/$/);
   }
 });
 

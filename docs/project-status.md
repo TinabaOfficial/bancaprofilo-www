@@ -1,5 +1,23 @@
 # Perimetro e verifiche del progetto
 
+## Aggiornamento staging del 27 novembre 2026
+
+La consegna richiesta include Home, Profili (Start, Premium, Minorenni,
+confronto), Valore per te, Valore Scuola, Valore Mese e Assistenza
+(indice, FAQ, Contattaci). Include Privati e Power, necessari ai percorsi
+di navigazione. Il riferimento sorgente è il commit locale `77cac1a`;
+le revisioni successive non ancora salvate di Conto, Carta e Pagamenti
+non fanno parte di questo aggiornamento.
+
+La build di staging genera 59 pagine di contenuto e 15 redirect statici.
+Check Astro senza errori, warning o hint; validazione dei collegamenti
+locali, noindex su tutti i 74 HTML e controllo strutturale A11Y superati.
+La verifica del sito pubblicato deve confermare gli stessi percorsi,
+il prefisso GitHub Pages e il noindex. Le approvazioni per la produzione
+restano separate. I documenti originali interni non sono inclusi.
+
+## Baseline precedente (ottobre 2026)
+
 La preview GitHub Pages è aggiornata al 23 ottobre 2026: commit `e02ac1b`,
 workflow `39969877870` concluso con successo. Verificati online homepage,
 Privati, Chi Siamo e Conto Deposito, inclusi menu/footer, breadcrumb e prefisso

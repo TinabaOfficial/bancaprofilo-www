@@ -1,0 +1,56 @@
+---
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/latin-700.css';
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { siteUrl } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  robots?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
+}
+
+const { title, description, path, robots, socialImage, socialImageAlt } = Astro.props;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': siteUrl('/#website'),
+      url: siteUrl('/'), name: 'Tinaba di Banca Profilo', inLanguage: 'it-IT',
+    },
+    {
+      '@type': 'WebPage', '@id': siteUrl(`${path}#webpage`),
+      url: siteUrl(path), name: title, description, inLanguage: 'it-IT',
+      isPartOf: { '@id': siteUrl('/#website') },
+      about: [{ '@id': siteUrl('/#banca-profilo') }, { '@id': siteUrl('/#tinaba') }],
+    },
+    {
+      '@type': 'Organization', '@id': siteUrl('/#tinaba'), name: 'Tinaba S.p.A.',
+      description: 'Abilitatore tecnologico e operativo dell’esperienza digitale.',
+    },
+    {
+      '@type': 'BankOrCreditUnion', '@id': siteUrl('/#banca-profilo'),
+      name: 'Banca Profilo S.p.A.',
+      description: 'Banca che offre il conto corrente e i servizi bancari e di investimento.',
+    },
+  ],
+};
+---
+
+<BaseLayout {title} {description} {robots} {socialImage} {socialImageAlt}
+  canonicalPath={path} font="be-vietnam-pro">
+  <script slot="head" is:inline type="application/ld+json"
+    set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+  <SiteHeader />
+  <slot />
+  <SiteFooter />
+</BaseLayout>
+
+<style is:global>
+  .home-proposal { font-family: 'Be Vietnam Pro', Arial, sans-serif; }
+</style>

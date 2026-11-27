@@ -1,0 +1,97 @@
+---
+import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import SupportChat from '../../components/SupportChat.astro';
+import { contact } from '../../data/contact';
+import { sitePath, siteUrl } from '../../config/site';
+import '../../styles/contact.css';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage', '@id': siteUrl('/assistenza/contattaci/#webpage'),
+      url: siteUrl('/assistenza/contattaci/'), name: contact.title,
+      description: contact.description, inLanguage: 'it-IT',
+      breadcrumb: { '@id': siteUrl('/assistenza/contattaci/#breadcrumb') },
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': siteUrl('/assistenza/contattaci/#breadcrumb'),
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Assistenza', item: siteUrl('/assistenza/') },
+        { '@type': 'ListItem', position: 3, name: 'Contattaci', item: siteUrl('/assistenza/contattaci/') },
+      ],
+    },
+  ],
+};
+---
+
+<LandingPageLayout title={contact.title} description={contact.description}
+  path="/assistenza/contattaci/" robots="noindex, follow">
+  <main id="contenuto" class="contact-page">
+    <script is:inline type="application/ld+json"
+      set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+    <header class="contact-hero page-wrap">
+      <Breadcrumbs slug="assistenza/contattaci" />
+      <p class="eyebrow">Assistenza</p>
+      <h1 class="contact-title">Non trovi risposta nelle FAQ?<br /><span>Contattaci, siamo qui per te</span></h1>
+      <p class="contact-intro">Hai una domanda o un problema da risolvere?<br />Scegli come metterti in contatto con noi</p>
+    </header>
+
+    <section id="contatti" class="contact-channels page-wrap" aria-labelledby="contact-title">
+      <div class="contact-section-heading">
+        <p class="eyebrow">I tuoi canali di assistenza</p>
+        <h2 id="contact-title">Come preferisci contattarci?</h2>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <ProfileServiceIcon service="supporto" />
+          <h3>Chiamaci</h3>
+          <p>Per parlare con il Servizio Clienti, usa il numero verde.</p>
+          <div class="contact-card-detail">
+            <a class="contact-number" href={contact.phone.href}>{contact.phone.label}</a>
+            <p>Dall’estero<br /><a href={contact.abroad.href}>{contact.abroad.label}</a></p>
+          </div>
+          <a class="contact-action" href={contact.phone.href}>Chiama il Servizio Clienti <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="contact-card contact-card-email">
+          <span class="contact-symbol" aria-hidden="true">
+            <svg viewBox="0 0 64 48" focusable="false"><rect x="7" y="8" width="50" height="33" rx="5" fill="currentColor" /><path d="m9 11 23 18 23-18" fill="none" stroke="var(--white)" stroke-width="3" stroke-linejoin="round" /></svg>
+          </span>
+          <h3>Scrivici</h3>
+          <p>Per ricevere supporto via email, scrivi al nostro indirizzo.</p>
+          <div class="contact-card-detail">
+            <a class="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+          <a class="contact-action" href={`mailto:${contact.email}`}>Invia un’email <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="contact-card contact-card-chat">
+          <ProfileServiceIcon service="supporto" />
+          <h3>Apri la chat</h3>
+          <p>Accedi al supporto online per parlare con un operatore.</p>
+          <div class="contact-card-detail">
+            <p>Per iniziare ti verranno richiesti i tuoi dati e l’accettazione dell’informativa privacy del servizio.</p>
+          </div>
+          <a class="contact-action" href="#supporto-chat" data-open-chat>Apri chat <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="contact-safety">Non condividere password, PIN o codici di sicurezza nei messaggi.</p>
+    </section>
+
+    <section class="contact-formal" aria-labelledby="formal-title">
+      <div class="page-wrap contact-formal-inner">
+        <ProfileServiceIcon service="controllo" />
+        <div>
+          <p class="eyebrow">Un percorso dedicato</p>
+          <h2 id="formal-title">Reclami e disconoscimenti</h2>
+          <p>Vuoi presentare un reclamo a Banca Profilo o segnalare un’operazione di pagamento non autorizzata? Trovi canali, modalità e documenti nella sezione dedicata.</p>
+        </div>
+        <a class="contact-action" href={sitePath('/documenti/reclami/')}>Vai a reclami e disconoscimenti <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <SupportChat />
+  </main>
+</LandingPageLayout>

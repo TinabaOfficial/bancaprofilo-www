@@ -6,11 +6,13 @@ import { navigationPages } from '../data/navigation';
 
 export function getStaticPaths() {
   const editorialPaths = editorialPages
-    .filter((page) => !['chi-siamo', 'chi-siamo/valori'].includes(page.slug))
+    .filter((page) => !['chi-siamo', 'chi-siamo/valori', 'assistenza', 'promozioni'].includes(page.slug))
     .map((page) => ({ params: { slug: page.slug } }));
   return [
     ...editorialPaths,
-    ...navigationPages.map((page) => ({ params: { slug: page.slug } })),
+    ...navigationPages
+      .filter((page) => page.slug !== 'privati')
+      .map((page) => ({ params: { slug: page.slug } })),
   ];
 }
 

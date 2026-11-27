@@ -1,0 +1,118 @@
+---
+import AssetImage from './AssetImage.astro';
+import { sitePath } from '../config/site';
+---
+
+<figure class="hero-people hero-moment">
+  <AssetImage
+    src="/assets/home/hero-momenti-insieme.jpg"
+    alt="Una famiglia si abbraccia all’aperto in una giornata di sole"
+    width={960} height={1000} widths={[480, 720, 960]}
+    sizes="(max-width: 760px) 92vw, 560px"
+    class="hero-moment-poster" loading="eager" fetchpriority="high" format="webp"
+  />
+  <video id="hero-moment-video" class="hero-moment-video" muted playsinline
+    preload="none" aria-hidden="true" tabindex="-1"
+    data-video-src={sitePath('/media/home/momenti-insieme.webm')}></video>
+  <button type="button" class="hero-moment-control" aria-controls="hero-moment-video">
+    Guarda il video
+  </button>
+</figure>
+
+<script>
+  const moment = document.querySelector<HTMLElement>('.hero-moment');
+  const video = moment?.querySelector<HTMLVideoElement>('video');
+  const control = moment?.querySelector<HTMLButtonElement>('button');
+  if (moment && video && control) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let autoAttempted = false;
+    moment.classList.add('js-ready');
+    const reset = () => {
+      video.pause();
+      moment.classList.remove('video-visible');
+      control.textContent = 'Guarda il video';
+    };
+    const play = async () => {
+      if (!video.getAttribute('src')) video.src = video.dataset.videoSrc ?? '';
+      if (video.ended) video.currentTime = 0;
+      try {
+        await video.play();
+        moment.classList.add('video-visible');
+        control.textContent = 'Metti in pausa';
+      } catch { reset(); }
+    };
+    control.addEventListener('click', () => {
+      if (video.paused) void play();
+      else video.pause();
+    });
+    video.addEventListener('pause', () => {
+      control.textContent = video.ended ? 'Rivedi il video' : 'Riprendi il video';
+    });
+    video.addEventListener('ended', () => { control.textContent = 'Rivedi il video'; });
+    video.addEventListener('error', reset);
+    motion.addEventListener('change', () => { if (motion.matches) reset(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !video.paused) video.pause();
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        if (!video.paused) video.pause();
+      } else if (!autoAttempted && !motion.matches && !connection?.saveData && !document.hidden) {
+        autoAttempted = true;
+        void play();
+      }
+    }, { threshold: .3 });
+    observer.observe(moment);
+  }
+</script>
+
+<style>
+.hero-moment {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  min-width: 0;
+  border-radius: 1.5rem 1.5rem 5rem 1.5rem;
+}
+.hero-moment :global(.hero-moment-poster) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-moment-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.video-visible .hero-moment-video {
+  opacity: 1;
+}
+.hero-moment-control {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #ffffff88;
+  border-radius: 2rem;
+  background: #0c2e47;
+  color: white;
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+.js-ready .hero-moment-control {
+  display: block;
+}
+.hero-moment-control:focus-visible {
+  outline: 3px solid #0c2e47;
+  outline-offset: 3px;
+}
+</style>

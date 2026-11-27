@@ -1,0 +1,115 @@
+.school-page { --ink: #11456c; --ink-soft: #3e586b; --accent: #ff5e00; --accent-dark: #a83900; --white: #fffdf8; color: var(--ink); background: #fffdf8; }
+.school-wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+.school-page h1, .school-page h2, .school-page h3 { letter-spacing: -.045em; line-height: 1.15; text-wrap: balance; }
+.school-page h1 { font-size: clamp(2.7rem, 4.8vw, 4.6rem); margin: 1rem 0 1.5rem; }
+.school-page h2 { font-size: clamp(2rem, 3.2vw, 3rem); margin: 0 0 1.5rem; }
+.school-page h3 { font-size: 1.25rem; margin: 0 0 1rem; }
+.school-page em { font-style: normal; color: var(--accent-dark); }
+.school-page p { line-height: 1.75; color: var(--ink-soft); }
+.school-page p { font-weight: 400; }
+.school-page strong { font-weight: 700; }
+.school-page .eyebrow { text-transform: uppercase; font-size: .75rem; letter-spacing: .13em; color: var(--accent-dark); font-weight: 700; }
+.school-page .button { color: #102d43; min-height: 48px; gap: .8rem; }
+.school-page a { overflow-wrap: anywhere; }
+.school-page :focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 5px; }
+.school-page :is(h1, h2, h3)[id] { scroll-margin-top: 8rem; }
+.school-breadcrumb { padding-top: 2.5rem; }
+.school-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding-block: 2.5rem 5rem; }
+.school-hero h1 em { display: block; }
+@media (min-width: 801px) {
+  .school-hero h1 { font-size: clamp(2rem, 3.4vw, 3rem); max-width: none; text-wrap: nowrap; }
+}
+.school-lead { font-size: 1.2rem; max-width: 36ch; margin-bottom: 2rem; }
+.school-hero .button { max-width: 100%; text-align: left; }
+.school-hero-photo { position: relative; margin: 0; aspect-ratio: 1.1; max-height: 520px; border-radius: 8rem 1.5rem 1.5rem 1.5rem; }
+.school-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.school-photo-mark { position: absolute; bottom: -1.3rem; right: 1.5rem; display: grid; place-items: center; width: 5rem; height: 5rem; background: var(--accent); color: var(--ink); border: 6px solid #faf8f2; border-radius: 50%; font-size: 2.5rem; }
+.school-section { padding-block: 4.5rem; scroll-margin-top: 110px; }
+.school-heading { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin-bottom: 3rem; }
+.school-heading h2 { margin-bottom: 0; }
+.school-heading h2 em { display: block; }
+.school-heading > p { margin: 0; max-width: 74ch; }
+.school-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.school-step { position: relative; isolation: isolate; overflow: hidden; min-width: 0; background: var(--white); border: 1px solid #d7d4ca; padding: 2rem; border-radius: 1.2rem; transition: transform .2s ease, box-shadow .2s ease; }
+.school-step h3 { min-height: 2.3em; }
+.school-step p { margin: 0; font-size: .95rem; }
+.school-step .profile-service-icon { display: block; width: 4rem; height: 3rem; color: var(--accent); margin-bottom: 1.5rem; transition: transform .2s ease; }
+.school-step svg { display: block; width: 100%; height: 100%; }
+.school-extra { background: var(--ink); color: var(--white); }
+.school-extra h2 { max-width: 23ch; margin-bottom: 2.5rem; }
+.school-extra .school-step { background: rgb(255 255 255 / 5%); border-color: rgb(255 255 255 / 25%); }
+.school-extra p { color: #e0e9ef; }
+.school-extra a { color: #ffb08a; }
+.school-extra :focus-visible { outline-color: #ffb08a; }
+.school-regulation { font-size: .8rem; margin: 2rem 0 0; }
+.school-regulation a { display: inline-block; padding-block: .4rem; }
+.school-join > h2 { max-width: 25ch; margin-bottom: 2.5rem; }
+.school-join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.school-path { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; background: var(--accent); color: #102d43; padding: 2.5rem; border-radius: 1.5rem; }
+.school-path-existing { background: #e7eef2; }
+.school-path h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+.school-path p { margin: 0 0 1.5rem; max-width: 40ch; }
+.school-path .button { margin-top: auto; }
+.school-path-icon { display: block; width: 3rem; height: 3rem; color: var(--accent-dark); margin-bottom: 1.5rem; }
+.school-path-icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.school-story { background: #e7eef2; }
+.school-story-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 4rem; align-items: center; }
+.school-story figure { margin: 0; }
+.school-story img { width: 100%; height: 600px; object-fit: cover; border-radius: 1.5rem 1.5rem 5rem 1.5rem; }
+.school-story h2 { font-size: clamp(1.9rem, 2.8vw, 2.7rem); }
+.school-story p { font-size: .95rem; }
+.school-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.school-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+.school-deposit { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; padding-top: 3rem; margin-top: 3rem; border-top: 1px solid rgb(255 255 255 / 25%); }
+.school-deposit p { font-weight: 400; }
+.school-deposit strong { font-weight: 700; color: #fffdf8; }
+.school-deposit h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); max-width: 20ch; color: #fff; }
+.school-highlight { background: var(--accent); color: #fff; padding-inline: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.school-deposit p:first-child { margin-top: 0; }
+.school-deposit .button { margin-top: 1rem; }
+.school-legal { font-size: .8rem; margin: 2rem 0 0; }
+.school-legal a { color: var(--ink); }
+.school-legal-wrap { padding-block: 1rem 3rem; }
+.school-how { background: #e7eef2; border-radius: 2rem; padding: 3rem; margin-bottom: 4.5rem; }
+.school-path:not(.school-path-existing) p,
+.school-path:not(.school-path-existing) .school-path-icon { color: #102d43; }
+.school-path:not(.school-path-existing) .button { background: #11456c; color: #fffdf8; }
+.school-path > :not(.school-texture),
+.school-step > :not(.school-texture) { position: relative; z-index: 1; }
+.school-texture { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #11456c; opacity: .16; mask-image: radial-gradient(ellipse at center, transparent 25%, #000 100%); }
+.school-texture-mark { position: absolute; display: block; width: 4.5rem; height: 4.5rem; }
+.school-texture .profile-service-icon { display: block; width: 100%; height: 100%; margin: 0; color: inherit; }
+.school-texture svg { width: 100%; height: 100%; }
+.school-texture svg [fill="currentColor"],
+.school-texture svg [fill="var(--white)"] { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.school-texture-mark-1 { left: -1.6rem; top: 1rem; transform: rotate(-18deg); }
+.school-texture-mark-2 { right: -1rem; top: 28%; transform: rotate(15deg); }
+.school-texture-mark-3 { left: 20%; bottom: -1.7rem; transform: rotate(-15deg); }
+.school-texture-mark-4 { right: 9%; top: -2rem; transform: rotate(22deg); }
+.school-texture-mark-5 { right: -1.5rem; bottom: -1rem; transform: rotate(-16deg); }
+.school-texture-mark-6 { left: -1.6rem; bottom: 20%; transform: rotate(20deg); }
+@media (hover: hover) { .school-step:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgb(17 69 108 / 8%); } .school-step:hover .profile-service-icon { transform: rotate(-5deg); } }
+@media (min-width: 801px) {
+  .school-step { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  .school-step .profile-service-icon { margin-bottom: 0; }
+  .school-step h3 { min-height: 0; margin-bottom: 0; }
+}
+@media (max-width: 1000px) { .school-hero, .school-heading, .school-story-grid, .school-deposit { gap: 2rem; } .school-step { padding: 1.5rem; } }
+@media (max-width: 800px) {
+  .school-hero, .school-heading, .school-story-grid, .school-deposit { grid-template-columns: 1fr; }
+  .school-steps { grid-template-columns: 1fr; }
+  .school-step h3 { min-height: 0; }
+  .school-story img { height: 400px; }
+  .school-join-grid { grid-template-columns: 1fr; }
+  .school-section { padding-block: 3rem; }
+  .school-how { padding: 2rem; margin-bottom: 3rem; }
+}
+@media (max-width: 500px) {
+  .school-wrap { width: calc(100% - 2rem); }
+  .school-breadcrumb { padding-top: 1.5rem; }
+  .school-hero { padding-block: 1.5rem 3rem; }
+  .school-hero-photo { border-top-left-radius: 5rem; }
+  .school-path, .school-how { padding: 1.5rem; }
+  .school-hero .button { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .school-page *, .school-page *::before { animation: none !important; transition: none !important; } }

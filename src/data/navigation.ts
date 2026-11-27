@@ -31,9 +31,9 @@ export interface NavigationFeature {
 export const initiativesGroup: NavigationGroup = {
   label: 'Più valore per te',
   links: [
-    { label: 'Tutte le promozioni', href: '/promozioni/' },
-    { label: 'Valore Scuola', href: '/promozioni/scuola/' },
-    { label: 'Valore Mese' },
+    { label: 'Valore per te', href: '/privati/promozioni/' },
+    { label: 'Valore Scuola', href: '/privati/promozioni/valore-scuola/' },
+    { label: 'Valore Mese', href: '/promo-casa/' },
     { label: 'Altri vantaggi', href: '/privati/vantaggi/' },
   ],
 };
@@ -42,10 +42,10 @@ export const privateGroups: NavigationGroup[] = [
   {
     label: 'Profili',
     links: [
-      { label: 'Start', href: '/piani/start/' },
-      { label: 'Premium', href: '/piani/premium/' },
-      { label: 'Minorenni', href: '/piani/under18/' },
-      { label: 'Confronta i profili', href: '/piani/' },
+      { label: 'Start', href: '/privati/profili/start/' },
+      { label: 'Premium', href: '/privati/profili/premium/' },
+      { label: 'Minorenni', href: '/privati/profili/minorenni/' },
+      { label: 'Confronta i profili', href: '/privati/profili/confronta-i-profili/' },
     ],
   },
   {
@@ -118,9 +118,9 @@ export const mainNavigation: NavigationSection[] = [
     label: 'Privati',
     overview: { label: 'Tutto per i privati', href: '/privati/' },
     activePaths: [
-      '/soluzioni/', '/privati/', '/piani/', '/wallet/', '/carta/',
+      '/soluzioni/', '/privati/', '/privati/profili/confronta-i-profili/', '/wallet/', '/carta/',
       '/pagamenti/', '/risparmio/', '/investimenti/', '/condivisione/',
-      '/promozioni/',
+      '/privati/promozioni/',
     ],
     groups: privateGroups.filter((group) => group !== initiativesGroup),
     featured: {
@@ -166,11 +166,11 @@ export const mainNavigation: NavigationSection[] = [
     groups: [
       {
         label: 'FAQ',
-        links: [{ label: 'FAQ', href: '/assistenza/#faq' }],
+        links: [{ label: 'FAQ', href: '/assistenza/faq/' }],
       },
       {
         label: 'Contattaci',
-        links: [{ label: 'Contattaci', href: '/assistenza/#contatti' }],
+        links: [{ label: 'Contattaci', href: '/assistenza/contattaci/' }],
       },
     ],
   },
@@ -180,8 +180,8 @@ export const footerGroups: NavigationGroup[] = [
   {
     label: 'Assistenza',
     links: [
-      { label: 'FAQ', href: '/assistenza/#faq' },
-      { label: 'Contattaci', href: '/assistenza/#contatti' },
+      { label: 'FAQ', href: '/assistenza/faq/' },
+      { label: 'Contattaci', href: '/assistenza/contattaci/' },
       { label: 'Manuale d’uso', href: siteConfig.destinations.userManual, external: true },
       { label: 'Accessibilità', href: '/accessibilita/' },
       { label: 'Reclami e disconoscimenti', href: '/documenti/reclami/' },
@@ -196,7 +196,7 @@ export const footerGroups: NavigationGroup[] = [
     links: [
       { label: 'Trasparenza', href: '/documenti/#trasparenza' },
       { label: 'Documenti legali', href: '/documenti/' },
-      { label: 'Promozioni e regolamenti', href: '/promozioni/' },
+      { label: 'Promozioni e regolamenti', href: siteConfig.destinations.promotionRegulations, external: true },
       { label: 'PSD2', href: siteConfig.destinations.psd2, external: true },
       { label: 'Whistleblowing', href: siteConfig.destinations.whistleblowing, external: true },
     ],
@@ -266,7 +266,7 @@ export const navigationPages = [
       {
         label: 'Altri vantaggi',
         links: [
-          { label: 'Premium', href: '/piani/premium/' },
+          { label: 'Premium', href: '/privati/profili/premium/' },
           { label: 'Viaggi', href: '/pagamenti/mondiali/' },
           { label: 'Ambassador', href: '/community/ambassador/' },
         ],
