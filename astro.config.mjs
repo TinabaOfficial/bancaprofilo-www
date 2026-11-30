@@ -21,7 +21,7 @@ export default defineConfig({
   base: githubPagesBase || undefined,
   trailingSlash: 'always',
   devToolbar: {
-    enabled: true,
+    enabled: process.env.PLAYWRIGHT_TEST !== 'true',
   },
   vite: {
     server: {

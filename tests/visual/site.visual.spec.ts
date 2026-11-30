@@ -98,7 +98,7 @@ test.describe('visual smoke checks', () => {
   test('specialized editorial sections retain their visual system', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    for (const route of ['/investimenti/', '/community/', '/assistenza/', '/pagamenti/alipay-plus/']) {
+    for (const route of ['/investimenti/', '/community/']) {
       await page.goto(route);
       await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
       await expect(page.locator('.page-hero')).toHaveCSS('background-color', 'rgb(16, 45, 67)');
@@ -107,5 +107,29 @@ test.describe('visual smoke checks', () => {
         maxDiffPixelRatio: 0.02,
       });
     }
+  });
+  test('assistance overview retains its dedicated layout', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/assistenza/');
+    await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
+    await expect(page.locator('.contact-hero')).toBeVisible();
+    await expect(page.locator('main h1')).toHaveText('Come possiamo aiutarti?');
+    await expect(page.locator('#faq')).toHaveAttribute('href', '/assistenza/faq/');
+    await expect(page.locator('#contatti')).toHaveAttribute('href', '/assistenza/contattaci/');
+    await expect(page).toHaveScreenshot('specialized-assistenza.png', {
+      animations: 'disabled', maxDiffPixelRatio: 0.02,
+    });
+  });
+
+  test('Alipay retains its dedicated payment layout', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/privati/pagamenti/alipay-plus/');
+    await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
+    await expect(page.locator('.pay-page--alipay .cc-hero')).toBeVisible();
+    await expect(page.locator('#pay-title')).toHaveText('Paga smart in tutta la Cina continentale!');
+    await expect(page.locator('.cc-hero-photo img')).toBeVisible();
+    await expect(page).toHaveScreenshot('specialized-pagamenti-alipay-plus.png', {
+      animations: 'disabled', maxDiffPixelRatio: 0.02,
+    });
   });
 });
