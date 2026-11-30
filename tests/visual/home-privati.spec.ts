@@ -4,6 +4,8 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('main h1')).toHaveText('Il Conto per ciò che conta.');
+  await expect(page.locator('.hero-copy .lead')).toHaveText('Paga, condividi le spese, risparmia e investi. Con il conto di Banca Profilo e l’App Tinaba.');
+  await expect(page.locator('.hero-copy .lead br')).toHaveCount(1);
   await expect(page.locator('.hero-phone, #quotidiano, #risparmi, .value-card')).toHaveCount(0);
   await expect(page.locator('.hero-people img')).toBeVisible();
   await expect(page.locator('.profile-card')).toHaveCount(3);
