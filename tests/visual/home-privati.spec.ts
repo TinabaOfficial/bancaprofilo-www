@@ -29,7 +29,7 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await expect(page.locator('.news-disclosure, .news-note, .business-photo figcaption')).toHaveCount(0);
   await expect(page.locator('.profile-card').first()).toContainText('Conto e carta per gestire il tuo denaro nella tua App Tinaba.');
   await expect(page.locator('.profile-card').last()).toContainText('Conto e carta dedicati e il supporto di un genitore.');
-  await expect(page.locator('#help-title')).toHaveText('Domande? Parti da qui.');
+  await expect(page.locator('#help-title')).toHaveText('Domande? Siamo qui per te.');
   await expect(page.locator('.news-card')).toHaveCount(3);
   await expect(page.locator('.news-image img')).toHaveCount(3);
   await expect(page.locator('.value-story a')).toHaveAttribute('href', /\/privati\/promozioni\/$/);
