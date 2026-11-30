@@ -16,4 +16,20 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install chromium
-      - run: npm run validate
+      - name: Check Astro
+        run: npm run check
+      - name: Build static site
+        run: npm run build
+      - name: Validate output and preview indexing
+        run: npm run validate:output
+      - name: Check accessibility structure
+        run: npm run check:a11y
+      - name: Audit assets
+        run: npm run audit:assets
+      - name: Run browser checks
+        run: npx playwright test --reporter=line,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/ci-report.json
+      - name: Report browser failures
+        if: failure()
+        run: node scripts/report-browser-failures.mjs
