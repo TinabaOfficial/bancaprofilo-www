@@ -1,0 +1,72 @@
+---
+import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
+import AccountCardFeatures from '../../components/AccountCardFeatures.astro';
+import AccountCardComparison from '../../components/AccountCardComparison.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import { amex } from '../../data/conto-carta';
+import comparison from '../../data/conto-carta/amex-comparison.json';
+import terms from '../../data/conto-carta/amex-terms.json';
+import { siteConfig, sitePath } from '../../config/site';
+const names = amex.cards.map(card => card.short);
+const groups = [
+  { title: 'In generale', rows: comparison.slice(0, 3) },
+  { title: 'Premi', rows: comparison.slice(3, 5) },
+  { title: 'Assicurazioni e viaggi', rows: comparison.slice(5, 12) },
+  { title: 'Documentazione', rows: comparison.slice(12) },
+];
+---
+<AccountCardLayout kind="amex" title={amex.title} description={amex.description}
+  eyebrow="American Express" heading="Richiedi una Carta" accent="American Express!"
+  intro={amex.intro} image="/assets/home/profilo-premium-viaggio.jpg"
+  alt="Una coppia con una valigia passeggia abbracciata lungo una strada cittadina"
+  socialImage="/social/american-express.png" jump="#carte" jumpLabel="Esplora Blu, Oro e Platino">
+  <p slot="hero-note" class="cc-small">L’emissione della Carta è a discrezione di American Express. <a href="#condizioni">Leggi Termini e Condizioni.</a></p>
+  <section class="cc-white cc-section" aria-labelledby="partnership-title">
+    <div class="cc-wrap cc-split cc-partnership">
+      <figure class="cc-partnership-cards">
+        {amex.cards.map(card => <AssetImage src={card.image} alt={card.name}
+          width={360} height={235} fit="contain" widths={[240, 360]}
+          sizes="(max-width: 760px) 180px, 250px" format="webp" loading="lazy" />)}
+      </figure>
+      <div><p class="eyebrow">La partnership</p><h2 id="partnership-title">La nostra partnership con American Express</h2><p>{amex.partnership}</p></div>
+    </div>
+  </section>
+  <section class="cc-band" aria-labelledby="benefits-title">
+    <div class="cc-wrap"><div class="cc-heading"><h2 id="benefits-title">Quali sono i vantaggi delle Carte American Express?</h2><p>Non solo pagamenti in sicurezza, anche vantaggi per migliorare ogni giorno il tuo stile di vita e accedere a offerte dedicate.</p></div><AccountCardFeatures features={amex.features} /></div>
+  </section>
+  <section id="carte" class="cc-wrap cc-section" aria-labelledby="cards-title">
+    <div class="cc-heading"><p class="eyebrow">Tre carte a confronto</p><h2 id="cards-title">Scegli la Carta che fa per te!</h2><p>Messaggio pubblicitario con finalità promozionale. Le offerte sono soggette a requisiti, soglie di spesa e condizioni.</p></div>
+    <div class="cc-amex-cards">
+      {amex.cards.map((card, index) => <article>
+        <figure><AssetImage src={card.image} alt={card.name} width={480} height={310} fit="contain" widths={[260, 480]} sizes="(max-width: 760px) 240px, 26vw" format="webp" loading="lazy" /></figure>
+        <h3>{card.name}</h3><p class="cc-benefit">{card.benefit}</p>
+        <p>{comparison[0].cells[index].value}</p>
+        <p class="cc-small">{comparison[2].cells[index].value}</p>
+        <a class="cc-link" href={`#condizioni-${index === 0 ? 'blu' : index === 1 ? 'oro' : 'platino'}`}>Leggi le condizioni {card.short} <span aria-hidden="true">↓</span></a>
+      </article>)}
+    </div>
+    <div class="cc-notice">
+      <p>Le offerte Oro e Platino sono valide fino al 18/01/2027. Gli sconti derivano dall’utilizzo dei punti Membership Rewards e richiedono le spese previste nelle condizioni riportate sotto. Il cashback Blu è soggetto a esclusioni e viene riaccreditato ogni 12 mesi.</p>
+      <a class="cc-link" href="#condizioni">Leggi tutti i requisiti delle offerte <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section id="confronto" class="cc-section cc-white" aria-labelledby="comparison-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Costi, servizi e documenti</p><h2 id="comparison-title">Le Carte in breve: principali differenze</h2><p>Informazioni dalla pagina ufficiale American Express di Tinaba di Banca Profilo, consultata il 27 novembre 2026. Leggi i dettagli di ogni voce prima di richiedere la Carta.</p></div>
+      {groups.map((group, index) => <section class="cc-comparison-group" aria-labelledby={`compare-group-${index}`}><h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3><AccountCardComparison rows={group.rows} {names} headingLevel={4} /></section>)}
+    </div>
+  </section>
+  <section id="condizioni" class="cc-wrap cc-section cc-legal" aria-labelledby="terms-title">
+    <div class="cc-heading"><p class="eyebrow">Prima della richiesta</p><h2 id="terms-title">Termini e Condizioni</h2></div>
+    {terms.map((text, index) => index === 0 ? <h3>{text}</h3>
+      : text === 'Carta di Credito Oro American Express' ? <h3 id="condizioni-oro">{text}</h3>
+      : text === 'Carta Platino American Express' ? <h3 id="condizioni-platino">{text}</h3>
+      : <p>{text}</p>)}
+    <h3 id="condizioni-blu">Blu American Express® — Cashback</h3>
+    {comparison[3].cells[0].notes.map(note => <p>{note}</p>)}
+    <a class="cc-link" href={siteConfig.destinations.americanExpressTerms}>Consulta Termini e Condizioni American Express <span aria-hidden="true">↗</span></a>
+  </section>
+  <section id="richiedi" class="cc-band" aria-labelledby="request-title">
+    <div class="cc-wrap cc-split"><div><p class="eyebrow">Il percorso in App</p><h2 id="request-title">Come richiedere la tua Carta</h2></div><div><p>{amex.request}</p><p>Accedendo alla sezione «i tuoi soldi» puoi richiedere anche una carta di credito American Express!</p><p>Prima di procedere alla richiesta della Carta, ricordati di scaricare e conservare una copia della documentazione pre-contrattuale e contrattuale relativa alla Carta da te richiesta. L’emissione della Carta è a discrezione di American Express.</p><a class="button" href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+</AccountCardLayout>

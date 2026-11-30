@@ -42,6 +42,13 @@ for (const width of [1440, 768, 390, 320]) {
         await expect(section.getByRole('link', { name: 'Scopri le iniziative' })).toHaveCount(0);
         await expect(section.getByRole('link', { name: 'Valore Mese', exact: true }))
           .toHaveAttribute('href', '/promo-casa/');
+        await expect(section.locator('[data-pending-link]')).toHaveCount(0);
+        await expect(section.getByRole('link', { name: 'Conto', exact: true }))
+          .toHaveAttribute('href', '/privati/conto/');
+        await expect(section.getByRole('link', { name: 'Carta prepagata', exact: true }))
+          .toHaveAttribute('href', '/privati/carta-prepagata/');
+        await expect(section.getByRole('link', { name: 'American Express', exact: true }))
+          .toHaveAttribute('href', '/privati/american-express/');
       }
 
       if (label === 'Business') {
@@ -118,7 +125,7 @@ test('the highlighted menu links directly to initiatives on desktop and mobile',
       .toHaveAttribute('href', '/privati/promozioni/');
     await expect(feature.getByRole('link', { name: 'Altri vantaggi' }))
       .toHaveAttribute('href', '/privati/vantaggi/');
-    await expect(feature.getByRole('link', { name: 'Valore Mese' }))
+    await expect(feature.getByRole('link', { name: 'Valore Mese', exact: true }))
       .toHaveAttribute('href', '/promo-casa/');
     await feature.getByRole('link', { name: 'Valore Scuola' }).click();
     await expect(page).toHaveURL(/\/privati\/promozioni\/valore-scuola\/$/);

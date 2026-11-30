@@ -134,3 +134,18 @@ dalle evidenze definitive e ripetuta sulla porta dedicata 4337.
 La verifica online segue il completamento del workflow Pages.
 Le approvazioni per la produzione restano separate dalla presente preview.
 
+
+### Aggiornamento staging richiesto il 30 novembre 2026
+
+- [x] Richiesta esplicita di aggiornare la preview, inclusa la notizia Sphere/MDOTM.
+- [x] Copia runtime aggiornata dal progetto locale, senza originali interni o output.
+- [x] Astro check: 82 file, nessun errore, warning o hint.
+- [x] Build di staging completata con prefisso /bancaprofilo-www/.
+- [x] Validazione output: 87 HTML, noindex in tutte le pagine.
+- [x] A11Y strutturale: 54 contenuti e 33 redirect.
+- [x] Test negativo: originale interno rinominato respinto dal controllo SHA-256.
+
+I cinque originali restano locali. La CI usa soltanto i nomi e le impronte
+registrati in docs/Riferimenti/source-fingerprints.json per escluderli anche
+quando rinominati. Nessuna autorizzazione alla produzione implicata.
+Esito della pubblicazione da verificare dopo il workflow GitHub Actions.

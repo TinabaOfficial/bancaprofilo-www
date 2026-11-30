@@ -65,7 +65,7 @@ export const homeNews = [
   {
     category: 'Innovazione',
     title: 'Il RoboAdvisor incontra l’AI di Sphere.',
-    text: 'La tecnologia di MDOTM supporta il processo di investimento. Le proposte sono valutate e validate dal team di Banca Profilo.',
+    text: 'Banca Profilo ha integrato Sphere, la piattaforma AI di MDOTM per l’Investment Management, nel processo di investimento del RoboAdvisor.',
     image: '/assets/editorial/app-roboadvisor.png',
     alt: 'Schermata dimostrativa del RoboAdvisor nell’App Tinaba con il report Sphere',
     visual: 'app', href: '/investimenti/roboadvisor/', link: 'Scopri il RoboAdvisor',

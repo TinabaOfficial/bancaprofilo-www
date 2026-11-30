@@ -79,7 +79,7 @@ export const profiles: Profile[] = [
                     "detail": "Accredita lo stipendio, effettua bonifici e consulta saldo e movimenti direttamente dall’App. Ricarica il tuo conto come preferisci: con bonifico bancario, carta di credito, debito e prepagata, ricevendo denaro dai tuoi contatti o in un tap con Apple Pay e Google Pay.\nLa carta prepagata è emessa da Nexi e opera sul circuito Mastercard: la ricarichi dall’App e la utilizzi per i tuoi acquisti online e nei negozi fisici.",
                     "link": {
                               "label": "Esplora conto e carta",
-                              "href": "/carta/"
+                              "href": "/privati/carta-prepagata/"
                     }
           },
           {
@@ -89,7 +89,7 @@ export const profiles: Profile[] = [
                     "detail": "Paga bollettini, PagoPA, MAV, RAV e bollo auto. Per le utenze ricorrenti puoi attivare la domiciliazione e addebitare gli importi direttamente sul conto. Puoi anche ricaricare il tuo telefono o quello di un contatto e acquistare buoni regalo da usare online, in negozio o da regalare.\nCollega la carta ad Apple Pay, Google Pay e agli altri wallet compatibili per pagare con smartphone e dispositivi indossabili. Nella sezione Negozi trovi gli esercenti convenzionati per pagare direttamente dall’App; all’estero puoi farlo presso gli esercenti della rete Alipay+.",
                     "link": {
                               "label": "Esplora i pagamenti",
-                              "href": "/pagamenti/"
+                              "href": "/privati/pagamenti/pagare-e-trasferire-denaro/"
                     }
           },
           {
@@ -99,7 +99,7 @@ export const profiles: Profile[] = [
                     "detail": "Devi restituire una somma o inviare denaro a familiari o amici? Scegli un contatto Tinaba dalla rubrica e indica l’importo: il trasferimento avviene in tempo reale, senza dover inserire l’IBAN. Puoi accedere alla funzione anche dal menu rapido nella schermata Home dell’App.",
                     "link": {
                               "label": "Esplora i trasferimenti",
-                              "href": "/pagamenti/trasferimenti/"
+                              "href": "/privati/pagamenti/pagare-e-trasferire-denaro/"
                     }
           },
           {
@@ -307,13 +307,13 @@ export const profiles: Profile[] = [
                 id: 'conto', icon: 'pagamenti', title: 'Conto e App',
                 text: 'Un conto con IBAN italiano per la paghetta e le prime spese, da gestire nell’App Tinaba.',
                 detail: 'Il conto è dedicato a chi ha dai 12 ai 17 anni, per iniziare a gestire il denaro consultando saldo e movimenti nell’App.\nPuoi inviare la paghetta con un bonifico o con un trasferimento tra contatti in tempo reale. Il conto può essere ricaricato anche con carta di credito, debito o prepagata.',
-                link: { label: 'Esplora il conto', href: '/wallet/' }
+                link: { label: 'Esplora il conto', href: '/privati/conto/' }
             },
             {
                 id: 'carta', icon: 'conto-carta', title: 'Carta prepagata Mastercard',
                 text: 'Accompagna i primi acquisti online e nei negozi con una carta prepagata che puoi ricaricare comodamente dall’App, impostando i limiti di spesa che desideri.',
                 detail: 'La carta prepagata opera sul circuito Mastercard ed è gestita da Nexi. Si ricarica dal conto o dai Gruppi.\nCome genitore o tutore puoi impostare limiti di spesa e accompagnare i tuoi figli verso acquisti più consapevoli.',
-                link: { label: 'Esplora la carta', href: '/carta/' }
+                link: { label: 'Esplora la carta', href: '/privati/carta-prepagata/' }
             },
             {
                 id: 'gruppi', icon: 'condivisione', title: 'Spese condivise',

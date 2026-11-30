@@ -11,6 +11,11 @@ export interface BreadcrumbItem {
 // La gerarchia segue il menu approvato, anche quando differisce dal percorso URL.
 const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   privati: { label: 'Privati' },
+  'privati/conto': { label: 'Conto', parent: 'privati' },
+  'privati/carta-prepagata': { label: 'Carta prepagata', parent: 'privati' },
+  'privati/american-express': { label: 'American Express', parent: 'privati' },
+  'privati/pagamenti/pagare-e-trasferire-denaro': { label: 'Pagare e trasferire denaro', parent: 'privati' },
+  'privati/pagamenti/alipay-plus': { label: 'Alipay+', parent: 'privati' },
   power: { label: 'Power', parent: 'privati' },
   'privati/profili/start': { label: 'Start', parent: 'privati' },
   'privati/profili/premium': { label: 'Premium', parent: 'privati' },

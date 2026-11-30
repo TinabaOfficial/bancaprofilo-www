@@ -194,6 +194,30 @@
       "duplicateGroup": null
     },
     {
+      "path": "conto-carta/amex-blu.png",
+      "format": "png",
+      "bytes": 385311,
+      "sha256": "e4fda296dbf83ff63585832cfe2f54532f8560b1c4cb784c70b9c4c2f03ebba0",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "conto-carta/amex-oro.png",
+      "format": "png",
+      "bytes": 720253,
+      "sha256": "4500608d0edb6cb9d4ae8a1cc9a1c4c17f045fe8bf5b63a8f1b010c5b22f9b52",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "conto-carta/amex-platino.png",
+      "format": "png",
+      "bytes": 591701,
+      "sha256": "54ecbca0226cb259e0a07ed1f7e19ddf384dadad54cfebda195bbca751860937",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
       "path": "editorial/alipay-map.png",
       "format": "png",
       "bytes": 734994,
@@ -486,7 +510,7 @@
       "format": "jpg",
       "bytes": 153713,
       "sha256": "1a44ddde3ee8dab40dab5c121c58e4d9735a16e9285b1c0c4c8e5208cff9962d",
-      "referenced": false,
+      "referenced": true,
       "duplicateGroup": null
     },
     {
@@ -510,6 +534,14 @@
       "format": "png",
       "bytes": 1137269,
       "sha256": "c3fa62e096708fc2a701055fc61badb6952365814d45a89570c270588929261e",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "payments/alipay-qr.png",
+      "format": "png",
+      "bytes": 106680,
+      "sha256": "07521928e2a1b70583236ccf8fe6312333393b6176d7505ebc34054a640953d6",
       "referenced": true,
       "duplicateGroup": null
     },

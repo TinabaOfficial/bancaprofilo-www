@@ -51,16 +51,16 @@ export const privateGroups: NavigationGroup[] = [
   {
     label: 'Conto e carta',
     links: [
-      { label: 'Conto', href: '/wallet/' },
-      { label: 'Carta prepagata', href: '/carta/' },
-      { label: 'American Express', href: '/pagamenti/american-express/' },
+      { label: 'Conto', href: '/privati/conto/' },
+      { label: 'Carta prepagata', href: '/privati/carta-prepagata/' },
+      { label: 'American Express', href: '/privati/american-express/' },
     ],
   },
   {
     label: 'Pagamenti',
     links: [
-      { label: 'Pagare e trasferire denaro', href: '/pagamenti/trasferimenti/' },
-      { label: 'Alipay+', href: '/pagamenti/alipay-plus/' },
+      { label: 'Pagare e trasferire denaro', href: '/privati/pagamenti/pagare-e-trasferire-denaro/' },
+      { label: 'Alipay+', href: '/privati/pagamenti/alipay-plus/' },
     ],
   },
   {
@@ -118,8 +118,8 @@ export const mainNavigation: NavigationSection[] = [
     label: 'Privati',
     overview: { label: 'Tutto per i privati', href: '/privati/' },
     activePaths: [
-      '/soluzioni/', '/privati/', '/privati/profili/confronta-i-profili/', '/wallet/', '/carta/',
-      '/pagamenti/', '/risparmio/', '/investimenti/', '/condivisione/',
+      '/soluzioni/', '/privati/', '/privati/profili/confronta-i-profili/', '/privati/conto/', '/privati/carta-prepagata/',
+      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/risparmio/', '/investimenti/', '/condivisione/',
       '/privati/promozioni/',
     ],
     groups: privateGroups.filter((group) => group !== initiativesGroup),
@@ -239,8 +239,8 @@ export const navigationPages = [
       {
         label: 'Approfondimenti',
         links: [
-          { label: 'Alipay+', href: '/pagamenti/alipay-plus/' },
-          { label: 'American Express', href: '/pagamenti/american-express/' },
+          { label: 'Alipay+', href: '/privati/pagamenti/alipay-plus/' },
+          { label: 'American Express', href: '/privati/american-express/' },
           { label: 'Corso ICE SDA Bocconi', href: siteConfig.destinations.course, external: true },
         ],
       },
@@ -267,7 +267,7 @@ export const navigationPages = [
         label: 'Altri vantaggi',
         links: [
           { label: 'Premium', href: '/privati/profili/premium/' },
-          { label: 'Viaggi', href: '/pagamenti/mondiali/' },
+          { label: 'Viaggi', href: '/privati/pagamenti/pagare-e-trasferire-denaro/' },
           { label: 'Ambassador', href: '/community/ambassador/' },
         ],
       },

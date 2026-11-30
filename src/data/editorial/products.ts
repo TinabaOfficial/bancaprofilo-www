@@ -303,9 +303,9 @@ export const productsPages = defineEditorialPages('product', [
     intro: 'Sblocca lo schermo e avvicina il tuo smartphone al POS contactless. Conferma il pagamento con Touch ID o Face ID.',
     summary: 'Apple Pay, Google Pay, Samsung Pay, Garmin Pay, Fitbit Pay e SwatchPay! per pagare in modo semplice e sicuro.',
     links: [
-      { label: 'Approfondisci Apple Pay', href: '/pagamenti/apple-pay/' },
-      { label: 'Approfondisci Google Pay', href: '/pagamenti/google-pay/' },
-      { label: 'Scopri Alipay+ in viaggio', href: '/pagamenti/alipay-plus/' },
+      { label: 'Approfondisci Apple Pay', href: '/privati/pagamenti/pagare-e-trasferire-denaro/#wallet' },
+      { label: 'Approfondisci Google Pay', href: '/privati/pagamenti/pagare-e-trasferire-denaro/#wallet' },
+      { label: 'Scopri Alipay+ in viaggio', href: '/privati/pagamenti/alipay-plus/' },
     ],
     sections: [
       { title: 'Contactless', body: 'Paga nei negozi con POS contactless e online, usando il dispositivo compatibile che preferisci.' },

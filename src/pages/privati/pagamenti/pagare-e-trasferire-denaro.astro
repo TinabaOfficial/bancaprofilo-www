@@ -1,0 +1,91 @@
+---
+import PaymentsLayout from '../../../layouts/PaymentsLayout.astro';
+import AccountCardFeatures from '../../../components/AccountCardFeatures.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import { transfers, sharing, wallets, gift, paymentPaths } from '../../../data/payments';
+import { siteConfig, sitePath } from '../../../config/site';
+---
+<PaymentsLayout kind="payments"
+  title="Pagare e trasferire denaro | Tinaba di Banca Profilo"
+  description="Invia denaro ai contatti, fai bonifici e paga con la carta o lo smartphone. Esplora wallet, Gift Card e pagamenti in viaggio nell’App Tinaba."
+  heading="Pagare e trasferire" accent="denaro."
+  intro="Paga più velocemente con il tuo smartphone o il tuo smartwatch, online, nelle app e nei negozi."
+  image="/assets/home/hero-persone-brooke-cagle.jpg"
+  alt="Due amiche guardano insieme lo smartphone al tavolo di un caffè"
+  jump="#trasferimenti" jumpLabel="Esplora le possibilità">
+  <nav class="pay-jumps" aria-label="In questa pagina">
+    <div class="cc-wrap">
+      <a href="#trasferimenti">Invia denaro</a><a href="#carta">Paga con la carta</a>
+      <a href="#wallet">Usa lo smartphone</a><a href="#gift-card">Regala una Gift Card</a>
+      <a href="#in-viaggio">Paga in viaggio</a>
+    </div>
+  </nav>
+  <section id="trasferimenti" class="cc-section cc-white" aria-labelledby="transfers-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Tra persone, tra conti</p><h2 id="transfers-title">Trasferisci denaro in pochi tap</h2></div>
+      <p class="cc-context">I trasferimenti istantanei tra contatti Tinaba sono distinti dai bonifici bancari. Costi e limiti dei bonifici dipendono dal profilo: <a href={sitePath('/privati/profili/confronta-i-profili/')}>confronta i profili</a>.</p>
+      <AccountCardFeatures features={transfers} columns={2} />
+    </div>
+  </section>
+  <section id="carta" class="cc-band" aria-labelledby="card-title">
+    <div class="cc-wrap cc-split">
+      <div><ProfileServiceIcon service="conto-carta" /><h2 id="card-title">Carta Mastercard virtuale: pagamenti nel mondo</h2></div>
+      <div>
+        <p>La Carta prepagata virtuale emessa da Nexi in partnership con Banca Profilo, opera su circuito Mastercard ed è accettata in tutto il mondo. Richiedila gratuitamente durante l’attivazione del Conto.</p>
+        <p>Ricaricabile in pochi tap: dal Conto Corrente, da un Salvadanaio o da uno dei tuoi Gruppi.</p>
+        <a class="button" href={sitePath('/privati/carta-prepagata/')}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
+        <p class="cc-small">La carta fisica, i costi, i limiti e le condizioni di utilizzo sono descritti nella pagina Carta prepagata e nei documenti ufficiali.</p>
+      </div>
+    </div>
+  </section>
+  <section id="wallet" class="cc-section cc-light" aria-labelledby="wallet-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Smartphone e smartwatch</p><h2 id="wallet-title">Paga ovunque e come vuoi</h2>
+        <p>Registra la tua carta su Nexi.it e inizia a fare acquisti in totale sicurezza e nel rispetto della tua privacy.</p>
+      </div>
+      <p class="cc-context">Verifica la compatibilità del dispositivo, della carta e del wallet prima dell’attivazione. Segui le istruzioni aggiornate del servizio scelto.</p>
+      <AccountCardFeatures features={wallets} />
+      <p class="pay-wallet-note">Usi un dispositivo Fitbit? Fitbit Pay è stato sostituito da Google Wallet. <a href={siteConfig.destinations.fitbitWallet}>Verifica carte e dispositivi compatibili nella guida Google</a>.</p>
+    </div>
+  </section>
+  <section class="cc-wrap cc-section" aria-labelledby="sharing-title">
+    <div class="cc-heading"><p class="eyebrow">Le spese, insieme</p><h2 id="sharing-title">Dalla paghetta alle spese comuni.</h2></div>
+    <AccountCardFeatures features={sharing} columns={2} />
+  </section>
+  <section id="gift-card" class="pay-gift" aria-labelledby="gift-title">
+    <div class="cc-wrap pay-gift-grid">
+      <div><ProfileServiceIcon service="promozioni" /><p class="eyebrow">Un regalo in Euro</p><h2 id="gift-title">{gift.title}</h2><p>{gift.text}</p></div>
+      <div>
+        <h3>Con la bustarella è impossibile sbagliare</h3>
+        <p>Compleanno? Festa di laurea? Oppure un semplice pensiero, vai sul sicuro! Crea una Gift Card in Euro, tre semplici step:</p>
+        <ol class="pay-gift-steps">{gift.steps.map(step => <li>{step}</li>)}</ol>
+        <p>{gift.closing}</p>
+        <p class="pay-gift-closing">Personalizza la tua Gift Card con una dedica unica!</p>
+      </div>
+    </div>
+  </section>
+  <section id="in-viaggio" class="cc-section cc-white" aria-labelledby="world-title">
+    <div class="cc-wrap cc-split">
+      <div><p class="eyebrow">Oltre i confini</p><h2 id="world-title">Paga Smart in tutto il mondo con Alipay+ dalla tua App Tinaba</h2></div>
+      <div><p>Paga in Italia e all’estero tramite QR Code in oltre 90 milioni di negozi nel mondo in real time, in Euro e in italiano.</p>
+        <p class="cc-small">Disponibilità e copertura dipendono dai Paesi e dagli esercenti aderenti. Verifica le modalità aggiornate prima di partire.</p>
+        <a class="cc-link" href={sitePath(paymentPaths.alipay)}>Esplora Alipay+ <span aria-hidden="true">↗</span></a>
+        <details><summary>Vantaggi e sicurezza con le carte American Express</summary>
+          <p>Richiedi la tua Carta American Express direttamente in App per accedere ai vantaggi esclusivi. Scegli tra le Carte disponibili e approfitta delle promozioni in corso.</p>
+          <a class="cc-link" href={sitePath('/privati/american-express/')}>Esplora American Express <span aria-hidden="true">↗</span></a>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="documenti" class="cc-wrap cc-section cc-split" aria-labelledby="documents-title">
+    <div><p class="eyebrow">Prima di operare</p><h2 id="documents-title">Costi e condizioni, a portata di mano.</h2></div>
+    <div><p>Consulta i fogli informativi per costi, commissioni, limiti e condizioni delle operazioni e della carta.</p>
+      <ul class="cc-document-links">
+        <li><a href={siteConfig.destinations.consumerInformation}>Foglio informativo e FID — Clienti Consumer (PDF)</a></li>
+        <li><a href={siteConfig.destinations.adultCardInformation}>Foglio informativo carta per maggiorenni (PDF)</a></li>
+        <li><a href={siteConfig.destinations.bankingTransparency}>Trasparenza Bancaria</a></li>
+        <li><a href={sitePath('/assistenza/faq/')}>Consulta le FAQ</a></li>
+      </ul>
+    </div>
+  </section>
+</PaymentsLayout>

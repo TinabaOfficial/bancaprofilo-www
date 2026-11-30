@@ -46,7 +46,7 @@ const destinations = siteConfig.destinations;
     </section>
     <section class="school-extra" aria-labelledby="extra-title">
       <div class="school-wrap school-section">
-        <h2 id="extra-title"><span class="school-highlight">{scuola.extraTitle}</span></h2>
+        <h2 id="extra-title"><span class="school-highlight">{scuola.extraTitle.replace('Conto Deposito', 'Conto\u00a0Deposito')}</span></h2>
         <div class="school-steps">
           {scuola.steps.slice(3).map(step => <article class="school-step">
             <ProfileServiceIcon service={step.icon} /><h3>{step.title}</h3><p>{step.text}</p>
@@ -69,7 +69,7 @@ const destinations = siteConfig.destinations;
       </div>
     </section>
     <section id="aderisci" class="school-wrap school-section school-join" aria-labelledby="join-title">
-      <h2 id="join-title">Come aderire? <em>Scegli il percorso giusto per te</em></h2>
+      <h2 id="join-title">Come aderire? <br /><em>Scegli il percorso giusto per te</em></h2>
       <div class="school-join-grid">
         {scuola.join.paths.map((item, index) => <article class:list={['school-path', {'school-path-existing': index === 1}]}>
           <SchoolTexture />

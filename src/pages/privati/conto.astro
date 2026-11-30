@@ -1,0 +1,63 @@
+---
+import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
+import AccountCardFeatures from '../../components/AccountCardFeatures.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import { account } from '../../data/conto-carta';
+import { siteConfig, sitePath } from '../../config/site';
+---
+<AccountCardLayout kind="conto" title={account.title} description={account.description}
+  eyebrow="Conto" heading={account.heading} accent={account.accent} intro={account.intro}
+  image="/assets/home/hero-momenti-insieme.jpg" alt="Due genitori abbracciano la loro bambina all’aperto"
+  socialImage="/social/conto.png" jump="#funzionalita" jumpLabel="Esplora le funzionalità">
+  <p slot="hero-note" class="cc-small">Costi, imposte e condizioni dipendono dal profilo e dalla documentazione contrattuale. <a href="#documenti">Consulta i documenti.</a></p>
+  <section id="funzionalita" class="cc-section cc-white" aria-labelledby="services-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Il conto, ogni giorno</p><h2 id="services-title">Di cosa hai bisogno?</h2><p>{account.servicesIntro}</p></div>
+      <p class="cc-small cc-context">I trasferimenti tra contatti Tinaba sono distinti dai bonifici. Gratuità e limiti delle operazioni variano in base al profilo.</p>
+      <AccountCardFeatures features={account.features} columns={4} />
+    </div>
+  </section>
+  <section class="cc-band" aria-labelledby="savings-title">
+    <div class="cc-wrap cc-split cc-product-split">
+      <figure class="cc-app">
+        <AssetImage src="/assets/editorial/app-wallet-home.png" alt="Saldo e servizi nella schermata Home dell’App Tinaba"
+          width={600} height={1000} fit="contain" widths={[300, 600]} sizes="(max-width: 760px) 220px, 300px" format="webp" loading="lazy" />
+      </figure>
+      <div><p class="eyebrow">Oltre le spese</p><h2 id="savings-title">{account.savings.title}</h2><p>{account.savings.text}</p>
+        <a class="button" href={sitePath('/risparmio/')}>Esplora le soluzioni di risparmio <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="cc-wrap cc-section cc-split" aria-labelledby="sharing-title">
+    <div><ProfileServiceIcon service="condivisione" /><h2 id="sharing-title">{account.sharing.title}</h2></div>
+    <div><p>{account.sharing.text}</p><a class="cc-link" href={sitePath('/condivisione/')}>Esplora Gruppi e raccolte <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section id="profili" class="cc-section cc-light" aria-labelledby="profiles-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Start, Premium, Minorenni</p><h2 id="profiles-title">Scegli l’offerta per te</h2></div>
+      <div class="cc-profile-list">
+        <a href={sitePath('/privati/profili/start/')}><span>01</span><h3>Start</h3><p>Gestisci il tuo denaro, tutto in una sola App.</p><strong>Esplora Start <span aria-hidden="true">↗</span></strong></a>
+        <a href={sitePath('/privati/profili/premium/')}><span>02</span><h3>Premium</h3><p>Funzionalità illimitate, servizi e promozioni riservate, sconti e commissioni ridotte.</p><strong>Esplora Premium <span aria-hidden="true">↗</span></strong></a>
+        <a href={sitePath('/privati/profili/minorenni/')}><span>03</span><h3>Minorenni</h3><p>Conto a partire dai 12 anni per imparare a gestire il denaro in sicurezza grazie al Parental Control.</p><strong>Esplora Minorenni <span aria-hidden="true">↗</span></strong></a>
+      </div>
+      <a class="cc-link" href={sitePath('/privati/profili/confronta-i-profili/')}>Confronta i profili <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="come-iniziare" class="cc-wrap cc-section" aria-labelledby="opening-title">
+    <div class="cc-heading"><p class="eyebrow">Bastano pochi passaggi</p><h2 id="opening-title">Come posso aprire il Conto?</h2></div>
+    <ol class="cc-steps">{account.opening.map(([title, text], index) => <li><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
+  </section>
+  <section id="documenti" class="cc-section cc-white" aria-labelledby="documents-title">
+    <div class="cc-wrap cc-split">
+      <div><p class="eyebrow">Costi e condizioni</p><h2 id="documents-title">Prima di aprire il conto.</h2></div>
+      <div><p>Per le condizioni complete, i rischi e le imposte consulta i fogli informativi e il FID.</p>
+        <ul class="cc-document-links">
+          <li><a href={siteConfig.destinations.consumerInformation}>Foglio informativo e FID — Clienti Consumer (PDF) <span aria-hidden="true">↗</span></a></li>
+          <li><a href={siteConfig.destinations.bankingTransparency}>Trasparenza Bancaria <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</AccountCardLayout>

@@ -1,0 +1,65 @@
+---
+import LandingPageLayout from './LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import AssetImage from '../components/AssetImage.astro';
+import { siteConfig, sitePath } from '../config/site';
+import { accountCardPaths } from '../data/conto-carta';
+import '../styles/conto-carta.css';
+interface Props {
+  title: string;
+  description: string;
+  kind: 'conto' | 'carta' | 'amex';
+  eyebrow: string;
+  heading: string;
+  accent?: string;
+  intro: string;
+  image: string;
+  alt: string;
+  socialImage: string;
+  jump: string;
+  jumpLabel: string;
+}
+const { title, description, kind, eyebrow, heading, accent, intro, image, alt, socialImage, jump, jumpLabel } = Astro.props;
+const path = accountCardPaths[kind];
+const slug = path.slice(1, -1);
+---
+<LandingPageLayout {title} {description} {path} {socialImage} socialImageAlt={alt}
+  robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
+  <ProfileBreadcrumbData {slug} />
+  <main id="contenuto" class:list={['cc-page', `cc-page--${kind}`]}>
+    <div class="cc-wrap cc-breadcrumb"><Breadcrumbs {slug} /></div>
+    <section class="cc-wrap cc-hero" aria-labelledby="cc-title">
+      <div class="cc-hero-copy">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 id="cc-title">{heading}{accent && <> <em>{accent}</em></>}</h1>
+        <p class="cc-lead">{intro}</p>
+        <div class="cc-actions">
+          <a class="button" href={kind === 'amex' ? '#richiedi' : siteConfig.destinations.onboarding}>
+            {kind === 'amex' ? 'Come richiedere la carta' : 'Apri il conto'} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="cc-link" href={jump}>{jumpLabel} <span aria-hidden="true">↓</span></a>
+        </div>
+        <slot name="hero-note" />
+      </div>
+      <figure class="cc-hero-photo">
+        <AssetImage src={image} {alt} width={1100} height={1000} fit="cover"
+          widths={[440, 700, 1100]} sizes="(max-width: 760px) 92vw, 43vw"
+          format="webp" loading="eager" fetchpriority="high" />
+        <slot name="product" />
+      </figure>
+    </section>
+    <slot />
+    <section class="cc-next" aria-labelledby="cc-next-title">
+      <div class="cc-wrap cc-split">
+        <div><p class="eyebrow">Conto e carta</p><h2 id="cc-next-title">Continua a esplorare.</h2></div>
+        <nav aria-label="Conto e carte" class="cc-next-links">
+          {kind !== 'conto' && <a href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a>}
+          {kind !== 'carta' && <a href={sitePath(accountCardPaths.carta)}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>}
+          {kind !== 'amex' && <a href={sitePath(accountCardPaths.amex)}>Esplora American Express <span aria-hidden="true">↗</span></a>}
+          <a href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>

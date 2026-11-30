@@ -5,7 +5,12 @@ import { supportPages } from './editorial/support';
 export type { EditorialAsset, EditorialLink, EditorialPage, EditorialSection } from './editorial/types';
 
 export const editorialPages = [
-  ...productsPages.filter(page => !['piani', 'piani/start', 'piani/premium', 'piani/under18'].includes(page.slug)),
+  ...productsPages.filter(page => ![
+    'piani', 'piani/start', 'piani/premium', 'piani/under18',
+    'wallet', 'carta', 'pagamenti/american-express',
+    'pagamenti', 'pagamenti/trasferimenti', 'pagamenti/alipay-plus',
+    'pagamenti/apple-pay', 'pagamenti/google-pay', 'pagamenti/gift-card', 'pagamenti/mondiali',
+  ].includes(page.slug)),
   ...institutionalPages,
   ...supportPages,
 ];

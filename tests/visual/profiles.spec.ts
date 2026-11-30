@@ -161,7 +161,7 @@ test('Minorenni follows the profile layout and preserves guardian authorization'
   await expect(page.locator('#gruppi > div > p')).toHaveText('Aiuta nell’organizzazione delle spese con amici e familiari: con i Gruppi è possibile tenere sotto controllo contributi e pagamenti.');
   await expect(page.locator('#controllo details')).toContainText('sei tu ad autorizzare l’apertura del conto per ciascuno dei tuoi figli');
   await expect(page.locator('#servizi .profile-link')).toHaveText(['Esplora il conto ↗', 'Esplora la carta ↗', 'Esplora i Gruppi ↗']);
-  await expect(page.locator('#conto .profile-link')).toHaveAttribute('href', '/wallet/');
+  await expect(page.locator('#conto .profile-link')).toHaveAttribute('href', '/privati/conto/');
   await expect(page.locator('#controllo a')).toHaveCount(0);
   await page.locator('#controllo summary').focus();
   await page.keyboard.press('Enter');

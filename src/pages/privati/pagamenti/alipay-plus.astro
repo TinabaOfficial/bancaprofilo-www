@@ -1,0 +1,70 @@
+---
+import PaymentsLayout from '../../../layouts/PaymentsLayout.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import { alipay } from '../../../data/payments';
+import { alipayPlusCountries } from '../../../data/editorial/sections';
+import { siteConfig, sitePath } from '../../../config/site';
+---
+<PaymentsLayout kind="alipay"
+  title="Alipay+: paga in Cina e in viaggio | Tinaba di Banca Profilo"
+  description="Paga con l’App Tinaba in euro nella rete Alipay+, anche in Cina continentale. Esplora QR Code, Paesi aderenti e informazioni prima di partire."
+  heading="Paga smart in tutta" accent="la Cina continentale!"
+  intro={alipay.intro} image="/assets/home/profilo-premium-viaggio.jpg"
+  alt="Una coppia con una valigia davanti all’ingresso di un albergo"
+  jump="#come-funziona" jumpLabel="Come pagare con Alipay+">
+  <section id="cina" class="cc-section cc-white" aria-labelledby="china-title">
+    <div class="cc-wrap cc-split pay-china">
+      <div><p class="eyebrow">Il tuo viaggio in Cina</p><h2 id="china-title">Dimentica carte e complicazioni e goditi il viaggio!</h2><p>{alipay.china}</p></div>
+      <div><p>{alipay.chinaDetail}</p><p class="cc-small">I dati sulla rete si riferiscono alle informazioni pubblicate dal servizio. La disponibilità effettiva dipende dagli esercenti aderenti e può cambiare.</p></div>
+    </div>
+  </section>
+  <section id="come-funziona" class="cc-band" aria-labelledby="how-title">
+    <div class="cc-wrap cc-split pay-how">
+      <figure class="pay-app">
+        <AssetImage src="/assets/payments/alipay-qr.png" alt="Schermata dimostrativa dell’App Tinaba: pagamento Alipay+ con Paese Cina, codice QR e conto di addebito"
+          width={390} height={800} fit="cover" widths={[240, 390]}
+          sizes="(max-width: 760px) 240px, 300px" format="webp" loading="lazy" />
+        <figcaption>Schermata dimostrativa. Importi e dati visualizzati sono di esempio.</figcaption>
+      </figure>
+      <div><p class="eyebrow">Come funziona</p><h2 id="how-title">Il pagamento passa dal QR Code.</h2>
+        <ol class="pay-how-steps">
+          <li><h3>Apri l’App Tinaba</h3><p>Accedi alla sezione Viaggia e seleziona il Paese in cui vuoi pagare.</p></li>
+          <li><h3>Genera o inquadra il codice</h3><p>Cerca il logo Alipay+ presso l’esercente. Usa “Genera QR Code” o “Inquadra QR Code”, secondo la modalità richiesta.</p></li>
+          <li><h3>Controlla e conferma in App</h3><p>Verifica importo, cambio applicato e conto di addebito. Segui le indicazioni mostrate in App per completare il pagamento.</p></li>
+        </ol>
+        <p class="cc-small">Mostra il codice solo all’esercente. Le modalità operative possono variare in base al Paese e al negozio.</p>
+      </div>
+    </div>
+  </section>
+  <section id="paesi" class="cc-section cc-light" aria-labelledby="countries-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Pagamenti senza frontiere</p><h2 id="countries-title">Dove vuoi andare? Noi ci siamo!</h2><p>{alipay.world}</p></div>
+      <div class="pay-countries-layout">
+        <figure class="pay-map">
+          <AssetImage src="/assets/editorial/alipay-map.png" alt="Mappa illustrativa della rete Alipay+ nel mondo"
+            width={1100} widths={[440, 700, 1100]} sizes="(max-width: 760px) 92vw, 50vw" format="webp" loading="lazy" />
+          <figcaption>Mappa indicativa: verifica il dettaglio aggiornato dei Paesi aderenti.</figcaption>
+        </figure>
+        <div><h3>I Paesi della rete</h3><ul class="pay-countries">{alipayPlusCountries.map(country => <li>{country}</li>)}</ul></div>
+      </div>
+      <aside class="pay-before-travel" aria-labelledby="before-travel-title">
+        <div><h3 id="before-travel-title">Prima di partire</h3><p>Copertura, negozi e modalità possono cambiare. Consulta il dettaglio dei Paesi aderenti e controlla in App le informazioni aggiornate. Il pagamento in euro non implica l’assenza di costi di conversione: verifica le condizioni applicate.</p>
+          <a class="cc-link" href={siteConfig.destinations.consumerInformation}>Consulta costi e condizioni del conto (PDF) <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="button" href={siteConfig.destinations.alipayCountriesPdf}>Consulta i Paesi aderenti (PDF) <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+  <section class="cc-wrap cc-section cc-split" aria-labelledby="programs-title">
+    <div><p class="eyebrow">Oltre i pagamenti</p><h2 id="programs-title">Mini Program per un’esperienza integrata</h2></div>
+    <div><p>{alipay.programs}</p><a class="cc-link" href={sitePath('/privati/vantaggi/')}>Esplora gli altri vantaggi <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="pay-business" aria-labelledby="business-title">
+    <div class="cc-wrap cc-split">
+      <div><p class="eyebrow">Per la tua attività</p><h2 id="business-title">Apriti a un mercato mondiale.</h2></div>
+      <div><p>Hai un’attività e vuoi aprirti a un mercato mondiale? Aumenta la tua visibilità, fatti trovare dai clienti asiatici tramite geolocalizzazione, consenti pagamenti con QR code e senza cambio di valuta. Esplora tutte le opportunità per il tuo business.</p>
+        <a class="cc-link" href={sitePath('/business/')}>Esplora Tinaba Business <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</PaymentsLayout>

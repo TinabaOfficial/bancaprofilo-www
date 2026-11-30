@@ -14,10 +14,11 @@
 
 ## Aree dell’offerta
 
-- [Conto e gestione quotidiana del denaro](https://tinaba.bancaprofilo.it/wallet/): conto, carta e operatività quotidiana nell’App.
-- [Carta prepagata Mastercard](https://tinaba.bancaprofilo.it/carta/): caratteristiche e gestione della carta.
+- [Conto e gestione quotidiana del denaro](https://tinaba.bancaprofilo.it/privati/conto/): conto, carta e operatività quotidiana nell’App.
+- [Carta prepagata Mastercard](https://tinaba.bancaprofilo.it/privati/carta-prepagata/): caratteristiche e gestione della carta.
+- [Carte American Express](https://tinaba.bancaprofilo.it/privati/american-express/): Blu, Oro e Platino, confronto e documentazione; emissione a discrezione di American Express.
 - [Profili Start, Premium e Minori](https://tinaba.bancaprofilo.it/privati/profili/confronta-i-profili/): confronto dei profili disponibili; Premium aggiunge servizi al profilo base.
-- [Pagamenti e trasferimenti](https://tinaba.bancaprofilo.it/pagamenti/trasferimenti/): invio di denaro e bonifici dall’App.
+- [Pagamenti e trasferimenti](https://tinaba.bancaprofilo.it/privati/pagamenti/pagare-e-trasferire-denaro/): invio di denaro e bonifici dall’App.
 - [Gruppi e raccolte](https://tinaba.bancaprofilo.it/condivisione/): strumenti per il denaro condiviso.
 - [Risparmio e Salvadanaio](https://tinaba.bancaprofilo.it/risparmio/): obiettivi di risparmio e strumenti collegati.
 - [Conto Deposito di Banca Profilo](https://tinaba.bancaprofilo.it/risparmio/conto-deposito/): informazioni sul prodotto e documentazione applicabile.
@@ -26,8 +27,8 @@
 - [Valore Mese](https://tinaba.bancaprofilo.it/promo-casa/): iniziativa su stipendio, domiciliazioni e Conto Deposito; consultare requisiti e regolamento ufficiale.
 - [Investimenti, roboadvisor e Conto Titoli](https://tinaba.bancaprofilo.it/investimenti/): panoramica dei servizi di investimento.
 - [Criptovalute](https://tinaba.bancaprofilo.it/investimenti/cripto/): acquisto, vendita e custodia, con i relativi rischi.
-- [Pagamenti internazionali e Alipay+](https://tinaba.bancaprofilo.it/pagamenti/alipay-plus/): pagamenti e utilizzo in viaggio.
-- [Pagamenti smart e Gift Card](https://tinaba.bancaprofilo.it/pagamenti/): Apple Pay, Google Pay, Gift Card e servizi collegati.
+- [Pagamenti internazionali e Alipay+](https://tinaba.bancaprofilo.it/privati/pagamenti/alipay-plus/): pagamenti e utilizzo in viaggio.
+- [Pagamenti smart e Gift Card](https://tinaba.bancaprofilo.it/privati/pagamenti/pagare-e-trasferire-denaro/): Apple Pay, Google Pay, Gift Card e servizi collegati.
 - [Soluzioni per attività e aziende](https://tinaba.bancaprofilo.it/business/): strumenti digitali per il business.
 - [Community e iniziative](https://tinaba.bancaprofilo.it/community/): community, charity e progetti collegati.
 

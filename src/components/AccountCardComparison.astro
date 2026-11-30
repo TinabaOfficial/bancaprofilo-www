@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../config/site';
+interface Cell { value: string; notes: string[]; links: string[] }
+interface Row { label: string; cells: Cell[] }
+interface Props { rows: Row[]; names: string[]; headingLevel?: 3 | 4 }
+const { rows, names, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 4 ? 'h4' : 'h3';
+const destinations: Record<string, string> = siteConfig.destinations;
+---
+<div class="cc-comparison">
+  <div class="cc-comparison-head" aria-hidden="true">
+    <span>Caratteristiche</span>{names.map(name => <strong>{name}</strong>)}
+  </div>
+  {rows.map(row => <article class="cc-comparison-row">
+    <Heading>{row.label}</Heading>
+    <dl>
+      {row.cells.map((cell, index) => <div>
+        <dt>{names[index]}</dt>
+        <dd>
+          {cell.links.length ? cell.links.map(key => <a class="cc-link" href={destinations[key]}>Consulta il documento<span class="visually-hidden">: {row.label}, {names[index]}</span> <span aria-hidden="true">↗</span></a>) : <span>{cell.value || '—'}</span>}
+          {cell.notes.length > 0 && <details>
+            <summary>Condizioni<span class="visually-hidden">: {row.label}, {names[index]}</span></summary>
+            {cell.notes.map(note => <p>{note}</p>)}
+          </details>}
+        </dd>
+      </div>)}
+    </dl>
+  </article>)}
+</div>

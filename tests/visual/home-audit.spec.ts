@@ -19,7 +19,7 @@ test('Home links resolve locally and retain valid anchor targets', async ({ page
 
 test('Home metadata identifies the bank, the platform and the canonical page', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveCount(1);
+  expect(await page.evaluate(() => document.querySelectorAll('h1').length)).toBe(1);
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://tinaba.bancaprofilo.it/');
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /Il Conto per ciò che conta/);

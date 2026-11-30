@@ -1,0 +1,23 @@
+---
+import ProfileServiceIcon from './ProfileServiceIcon.astro';
+import type { AccountCardFeature } from '../data/conto-carta';
+import { sitePath } from '../config/site';
+interface Props { features: AccountCardFeature[]; columns?: number }
+const { features, columns = 3 } = Astro.props;
+---
+<div class:list={['cc-features', `cc-features--${columns}`]}>
+  {features.map(feature => <article>
+    <ProfileServiceIcon service={feature.icon} />
+    <h3>{feature.title}</h3>
+    <p>{feature.text}</p>
+    <div class="cc-feature-bottom">
+      {feature.detail && <details>
+        <summary>Dettagli<span class="visually-hidden">: {feature.title}</span></summary>
+        {feature.detail.split('\n').map(paragraph => <p>{paragraph}</p>)}
+      </details>}
+    </div>
+    <div class="cc-feature-action">
+      {feature.href && <a class="cc-link" href={sitePath(feature.href)}>{feature.action}<span aria-hidden="true">↗</span></a>}
+    </div>
+  </article>)}
+</div>

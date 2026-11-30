@@ -5,16 +5,22 @@ import { navigationPages } from '../data/navigation';
 import { homeLastModified } from '../data/home';
 import { privateLastModified } from '../data/privati';
 import { profiles, profileBase, comparePath, profileLastModified } from '../data/profiles';
+import { accountCardPaths } from '../data/conto-carta';
+import { paymentPaths } from '../data/payments';
 
 export const GET: APIRoute = () => {
   const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/promo-casa/',
     '/chi-siamo/educazione-finanziaria/', '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
     ...profiles.map(profile => `${profileBase}${profile.id}/`),
+    ...Object.values(accountCardPaths),
+    ...Object.values(paymentPaths),
     ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
   const urls = [...new Set(paths)].map((path) => {
     const modified = path === '/'
       ? homeLastModified
+      : Object.values(accountCardPaths).includes(path) ? '2026-11-27'
+      : Object.values(paymentPaths).includes(path) ? '2026-11-27'
       : path === '/privati/' ? privateLastModified
       : path.startsWith(profileBase) ? profileLastModified
       : ['/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/promo-casa/'].includes(path) ? '2026-11-13' : undefined;

@@ -3,14 +3,14 @@ export const solutions = [
     number: '01',
     title: 'Conto e carta',
     text: 'Il punto di partenza per gestire il quotidiano dall’App: conto, carta e una vista chiara dei tuoi movimenti.',
-    href: '/wallet/',
+    href: '/privati/conto/',
     label: 'Scopri conto e carta',
   },
   {
     number: '02',
     title: 'Pagamenti',
     text: 'Trasferimenti, pagamenti digitali e strumenti per usare il denaro dove ti serve, anche in viaggio.',
-    href: '/pagamenti/',
+    href: '/privati/pagamenti/pagare-e-trasferire-denaro/',
     label: 'Scopri i pagamenti',
   },
   {

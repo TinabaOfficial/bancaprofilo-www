@@ -1,0 +1,65 @@
+---
+import LandingPageLayout from './LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import AssetImage from '../components/AssetImage.astro';
+import { paymentPaths } from '../data/payments';
+import { siteConfig, sitePath } from '../config/site';
+import '../styles/conto-carta.css';
+import '../styles/payments.css';
+
+interface Props {
+  kind: 'payments' | 'alipay';
+  title: string;
+  description: string;
+  heading: string;
+  accent: string;
+  intro: string;
+  image: string;
+  alt: string;
+  jump: string;
+  jumpLabel: string;
+}
+const { kind, title, description, heading, accent, intro, image, alt, jump, jumpLabel } = Astro.props;
+const path = paymentPaths[kind];
+const slug = path.slice(1, -1);
+const socialImage = `/social/${kind === 'alipay' ? 'alipay-plus' : 'pagamenti'}.png`;
+---
+<LandingPageLayout {title} {description} {path} {socialImage} socialImageAlt={alt}
+  robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
+  <ProfileBreadcrumbData {slug} />
+  <main id="contenuto" class:list={['cc-page', 'pay-page', `pay-page--${kind}`]}>
+    <div class="cc-wrap cc-breadcrumb"><Breadcrumbs {slug} /></div>
+    <section class="cc-wrap cc-hero" aria-labelledby="pay-title">
+      <div>
+        <p class="eyebrow">{kind === 'alipay' ? 'Alipay+' : 'Pagamenti'}</p>
+        <h1 id="pay-title">{heading} <em>{accent}</em></h1>
+        <p class="cc-lead">{intro}</p>
+        <div class="cc-actions">
+          <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
+          <a class="cc-link" href={jump}>{jumpLabel} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="cc-hero-photo">
+        <AssetImage src={image} {alt} width={1100} height={1000} fit="cover"
+          widths={[440, 700, 1100]} sizes="(max-width: 760px) 92vw, 43vw"
+          format="webp" loading="eager" fetchpriority="high" />
+        <figcaption class="pay-photo-label">{kind === 'alipay' ? 'La tua App, anche in viaggio.' : 'Il denaro si muove con te.'}</figcaption>
+      </figure>
+    </section>
+    <slot />
+    <section class="cc-next" aria-labelledby="pay-next-title">
+      <div class="cc-wrap cc-split">
+        <div><p class="eyebrow">Il prossimo passo</p><h2 id="pay-next-title">Tutto parte dal conto.</h2></div>
+        <nav aria-label="Continua a esplorare" class="cc-next-links">
+          <a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a>
+          <a href={sitePath('/privati/carta-prepagata/')}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
+          <a href={sitePath(kind === 'alipay' ? paymentPaths.payments : paymentPaths.alipay)}>
+            {kind === 'alipay' ? 'Esplora pagamenti e trasferimenti' : 'Esplora Alipay+'} <span aria-hidden="true">↗</span>
+          </a>
+          <a href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>

@@ -1,0 +1,66 @@
+/* Il gruppo Pagamenti prosegue il sistema Conto e carta senza modificarlo. */
+.pay-page h1 { max-width: 19ch; }
+.pay-page--alipay h1 { font-size: clamp(2.3rem, 4vw, 3.7rem); }
+.pay-page .cc-hero-photo > img { aspect-ratio: 1.1; }
+.pay-photo-label { margin-top: 1rem; font-size: .9rem; }
+.pay-page .cc-features--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pay-jumps { background: #11456c; color: #fffdf8; }
+.pay-jumps > div { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1rem; }
+.pay-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .94rem; text-underline-offset: .3em; }
+.pay-page .cc-context { font-size: 1rem; }
+.pay-wallet-note { margin: 2rem 0 0 !important; max-width: 85ch; }
+.pay-wallet-note a { text-underline-offset: .25em; }
+.pay-gift { padding-block: 4.5rem; background: #ff5e00; color: #102d43; }
+.pay-gift .eyebrow, .pay-business .eyebrow { color: #102d43; }
+.pay-gift .profile-service-icon { color: #102d43; margin-bottom: 1.5rem; }
+.pay-gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.pay-gift-steps { padding-left: 1.5rem; }
+.pay-gift-steps li { padding: .8rem 0 .8rem .5rem; border-bottom: 1px solid #a93d00; }
+.pay-gift-closing { font-weight: 700; }
+.pay-page .cc-features details p { white-space: pre-line; }
+.pay-page .cc-features article > :is(h3, p) { margin: 0; }
+.pay-how { gap: 2rem; }
+.pay-app { margin: 0; text-align: center; }
+.pay-app img { width: 300px; max-width: 100%; height: auto; margin-inline: auto; }
+.pay-app figcaption { font-size: .9rem; color: #e1eaf0; max-width: 36ch; margin: -1rem auto 0; }
+.pay-how-steps { padding-left: 1.3rem; }
+.pay-how-steps li { padding-left: .5rem; margin-block: 1.5rem; }
+.pay-how-steps li::marker { color: #ffb08a; font-weight: 700; }
+.pay-how-steps h3 { margin-bottom: .5rem; }
+.pay-countries-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+.pay-map { margin: 0; }
+.pay-map img { width: 100%; height: auto; }
+.pay-map figcaption { font-size: .9rem; margin-top: 1rem; }
+.pay-countries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; padding-left: 1.2rem; }
+.pay-countries li { padding-left: .2rem; font-size: 1rem; }
+.pay-before-travel { margin-top: 3rem; border-top: 1px solid #8ca9bc; padding-top: 2rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+.pay-before-travel p { margin: 0; }
+.pay-before-travel .button { justify-self: end; }
+.pay-business { padding-block: 4rem; background: #ffd9c4; color: #102d43; }
+@media (max-width: 1000px) {
+  .pay-page .cc-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pay-countries-layout { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .pay-gift-grid { gap: 2rem; }
+}
+@media (max-width: 760px) {
+  .pay-page h1 { font-size: clamp(2.2rem, 8.5vw, 3.1rem); }
+  .pay-page--alipay h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
+  .pay-page .cc-hero-photo { max-width: 500px; width: 100%; margin-inline: auto; }
+  .pay-page .cc-hero-photo > img { aspect-ratio: 4 / 3; max-height: 320px; }
+  .pay-jumps > div { gap: .25rem 1.2rem; }
+  .pay-jumps a { font-size: .9rem; }
+  .pay-gift, .pay-business { padding-block: 3rem; }
+  .pay-gift-grid, .pay-countries-layout, .pay-before-travel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .pay-page .cc-features--2 { grid-template-columns: minmax(0, 1fr); }
+  .pay-map { position: static; max-width: 520px; margin-inline: auto; }
+  .pay-how { gap: 1rem; }
+  .pay-how > div { grid-row: 1; }
+  .pay-app { max-width: 420px; margin-inline: auto; }
+  .pay-app img { width: 240px; max-width: 100%; }
+  .pay-app figcaption { margin-top: -.5rem; }
+  .pay-before-travel .button { justify-self: start; }
+  .pay-photo-label { margin-top: .7rem; }
+}
+@media (max-width: 560px) {
+  .pay-page .cc-features { grid-template-columns: minmax(0, 1fr); }
+}

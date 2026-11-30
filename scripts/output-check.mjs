@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { readdir, readFile, stat } from 'node:fs/promises';
-import { extname, join, relative, resolve } from 'node:path';
+import { basename, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -25,6 +26,40 @@ try {
 }
 
 const outputFiles = await filesIn(dist);
+// CI keeps only fingerprints in Git; the original internal documents stay local.
+const sourceFingerprints = JSON.parse(await readFile(join(root, 'docs', 'Riferimenti', 'source-fingerprints.json'), 'utf8'));
+if (sourceFingerprints.length !== 5
+  || new Set(sourceFingerprints.map((source) => source.name)).size !== 5
+  || sourceFingerprints.some((source) => !/^[a-f0-9]{64}$/.test(source.sha256))) {
+  issues.push('Permanent reference fingerprints are incomplete or invalid.');
+}
+const referenceFiles = (await filesIn(join(root, 'docs', 'Riferimenti')))
+  .filter((file) => ['.pdf', '.pptx', '.xlsx', '.docx'].includes(extname(file).toLowerCase()));
+if (process.env.GITHUB_ACTIONS !== 'true' && referenceFiles.length < 5) {
+  issues.push('Permanent references are incomplete: expected the five source documents.');
+}
+const localHashes = await Promise.all(referenceFiles.map(async (file) => (
+  createHash('sha256').update(await readFile(file)).digest('hex')
+)));
+for (const [index, file] of referenceFiles.entries()) {
+  const expected = sourceFingerprints.find((source) => source.name === basename(file));
+  if (!expected || expected.sha256 !== localHashes[index]) {
+    issues.push(`Reference fingerprint mismatch: ${basename(file)}.`);
+  }
+}
+const referenceNames = new Set(sourceFingerprints.map((source) => source.name.toLowerCase()));
+const referenceHashes = new Set([...sourceFingerprints.map((source) => source.sha256), ...localHashes]);
+
+for (const file of [...await filesIn(join(root, 'public')), ...outputFiles]) {
+  const name = relative(root, file).replaceAll('\\', '/');
+  const hash = createHash('sha256').update(await readFile(file)).digest('hex');
+  if (referenceNames.has(basename(file).toLowerCase())
+    || referenceHashes.has(hash)
+    || /(?:^|\/)docs\/riferimenti(?:\/|$)/i.test(name)) {
+    issues.push(`${name}: internal reference must not be published.`);
+  }
+}
+
 const htmlFiles = outputFiles.filter((file) => extname(file) === '.html');
 const localReferences = new Set(outputFiles.map((file) => relative(dist, file).replaceAll('\\', '/')));
 const robotsPath = join(dist, 'robots.txt');

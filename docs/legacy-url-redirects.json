@@ -88,5 +88,113 @@
     "destination": "/assistenza/faq/",
     "status": 301,
     "reason": "Piano di redirect riga 42: Aiuto confluisce in FAQ, Contattaci resta distinta."
+  },
+  {
+    "source": "/wallet/",
+    "destination": "/privati/conto/",
+    "status": 301,
+    "reason": "Conto e carta: sitemap righe 8–10 e compatibilità delle anteprime, destinazione diretta."
+  },
+  {
+    "source": "/carta/",
+    "destination": "/privati/carta-prepagata/",
+    "status": 301,
+    "reason": "Conto e carta: sitemap righe 8–10 e compatibilità delle anteprime, destinazione diretta."
+  },
+  {
+    "source": "/american-express/",
+    "destination": "/privati/american-express/",
+    "status": 301,
+    "reason": "Conto e carta: sitemap righe 8–10 e compatibilità delle anteprime, destinazione diretta."
+  },
+  {
+    "source": "/pagamenti/american-express/",
+    "destination": "/privati/american-express/",
+    "status": 301,
+    "reason": "Conto e carta: sitemap righe 8–10 e compatibilità delle anteprime, destinazione diretta."
+  },
+  {
+    "source": "/pagamenti/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti/trasferimenti/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/trasferimenti/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/un-mondo-di-pay/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/apple-pay/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/google-pay/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/gift-card/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti/apple-pay/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti/google-pay/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti/gift-card/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti/mondiali/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti-mondiali/",
+    "destination": "/privati/pagamenti/pagare-e-trasferire-denaro/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/pagamenti/alipay-plus/",
+    "destination": "/privati/pagamenti/alipay-plus/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/tinaba-e-alipayplus/",
+    "destination": "/privati/pagamenti/alipay-plus/",
+    "status": 301,
+    "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
   }
 ]

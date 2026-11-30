@@ -1,0 +1,54 @@
+---
+import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
+import AccountCardFeatures from '../../components/AccountCardFeatures.astro';
+import AccountCardComparison from '../../components/AccountCardComparison.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import { prepaid } from '../../data/conto-carta';
+import comparison from '../../data/conto-carta/prepagata-comparison.json';
+import { siteConfig, sitePath } from '../../config/site';
+---
+<AccountCardLayout kind="carta" title={prepaid.title} description={prepaid.description}
+  eyebrow="Carta prepagata Mastercard" heading="Pagamenti" accent="in tutto il mondo"
+  intro={prepaid.intro} image="/assets/home/hero-persone-brooke-cagle.jpg"
+  alt="Due amiche al tavolo di un caffè con uno smartphone"
+  socialImage="/social/carta-prepagata.png" jump="#costi" jumpLabel="Consulta costi e limiti">
+  <p slot="hero-note" class="cc-small">La gratuità si riferisce ai pagamenti con carta. Ricariche, prelievi e carta fisica seguono le condizioni del tuo profilo. <a href="#costi">Consulta il confronto.</a></p>
+  <div slot="product" class="cc-product-overlay">
+    <AssetImage src="/assets/home/app-carta-prepagata.png" alt="Carta prepagata Mastercard e saldo nell’App Tinaba"
+      width={406} height={385} widths={[250, 406]} sizes="(max-width: 760px) 150px, 240px" format="webp" loading="eager" />
+  </div>
+  <section class="cc-section cc-white" aria-labelledby="features-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">La tua carta, nella tua App</p><h2 id="features-title">Online, in negozio.<br />A portata di App.</h2></div>
+      <p class="cc-small cc-context">Costi e prelievi gratuiti indicati nei dettagli possono variare per profilo. Per commissioni e soglie di ricarica consulta il foglio informativo del tuo profilo prima di ricaricare.</p>
+      <AccountCardFeatures features={prepaid.features} columns={4} />
+    </div>
+  </section>
+  <section class="cc-band" aria-labelledby="mobile-title">
+    <div class="cc-wrap cc-split cc-product-split">
+      <figure class="cc-app">
+        <AssetImage src="/assets/home/app-carta-prepagata.png" alt="Numero, saldo e comandi della carta nell’App Tinaba"
+          width={812} height={769} widths={[400, 812]} sizes="(max-width: 760px) 300px, 400px" format="webp" loading="lazy" />
+      </figure>
+      <div><p class="eyebrow">Virtuale e fisica</p><h2 id="mobile-title">{prepaid.mobile.title}</h2><p>{prepaid.mobile.text}</p><p>{prepaid.mobile.physical}</p><a class="cc-link" href="#costi">Confronta i costi per profilo <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+  <section class="cc-wrap cc-section cc-split" aria-labelledby="world-title">
+    <div><p class="eyebrow">Anche in viaggio</p><h2 id="world-title">{prepaid.world.title}</h2></div>
+    <div><p>{prepaid.world.text}</p><p class="cc-small">La disponibilità dei pagamenti dipende dal circuito e dagli esercenti aderenti. Copertura e modalità del servizio Alipay+ possono cambiare.</p><a class="cc-link" href={sitePath('/privati/pagamenti/alipay-plus/')}>Esplora Alipay+ <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="cc-section cc-light" aria-labelledby="safety-title">
+    <div class="cc-wrap cc-split"><div><ProfileServiceIcon service="controllo" /><h2 id="safety-title">{prepaid.safety.title}</h2></div><div><p>{prepaid.safety.text}</p><a class="cc-link" href={sitePath('/assistenza/sicurezza/')}>Leggi i consigli sulla sicurezza <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+  <section id="costi" class="cc-wrap cc-section" aria-labelledby="cost-title">
+    <div class="cc-heading"><p class="eyebrow">Start, Premium, Minorenni</p><h2 id="cost-title">Quanto costa la carta?</h2><p>Costi e limiti riportati nella pagina ufficiale Carta, consultata il 27 novembre 2026. Le condizioni complete sono disponibili nei documenti informativi.</p></div>
+    <AccountCardComparison rows={comparison} names={['Start', 'Premium', 'Minorenni']} />
+    <aside class="cc-notice" aria-label="Condizioni della carta"><p>Per le condizioni complete, i rischi e le imposte consulta i fogli informativi e il FID. Eventuali costi di cambio e commissioni applicate dal gestore dell’ATM si aggiungono quando previsti.</p><p>La fonte riporta “12 gratuiti” per Start e “24 gratuiti” per Minorenni senza precisare qui il periodo di riferimento. Verifica il periodo e le commissioni di ricarica nel foglio informativo del tuo profilo.</p></aside>
+    <ul class="cc-document-links">
+      <li><a href={siteConfig.destinations.adultCardInformation}>Foglio informativo carta per maggiorenni (PDF) <span aria-hidden="true">↗</span></a></li>
+      <li><a href={siteConfig.destinations.minorCardInformation}>Foglio informativo carta per minorenni (PDF) <span aria-hidden="true">↗</span></a></li>
+      <li><a href={siteConfig.destinations.bankingTransparency}>Trasparenza Bancaria <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+</AccountCardLayout>

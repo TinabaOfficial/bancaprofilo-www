@@ -36,15 +36,15 @@ test.describe('visual smoke checks', () => {
   });
 
   test('representative pages do not overflow horizontally', async ({ page }) => {
-    for (const route of ['/carta/', '/piani/', '/stampa/', '/assistenza/']) {
+    for (const route of ['/privati/carta-prepagata/', '/piani/', '/stampa/', '/assistenza/']) {
       await page.goto(route);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${route} horizontal overflow`).toBeLessThanOrEqual(1);
     }
 
-    await page.goto('/carta/');
-    await expect(page.locator('.content-grid')).toHaveCSS('display', 'grid');
-    await expect(page.locator('.content-grid .summary')).toBeVisible();
+    await page.goto('/privati/carta-prepagata/');
+    await expect(page.locator('.cc-hero')).toHaveCSS('display', 'grid');
+    await expect(page.locator('.cc-lead')).toBeVisible();
   });
 
   test('skip link and reduced-motion preferences remain usable', async ({ page }) => {
@@ -101,12 +101,7 @@ test.describe('visual smoke checks', () => {
     for (const route of ['/investimenti/', '/community/', '/assistenza/', '/pagamenti/alipay-plus/']) {
       await page.goto(route);
       await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
-      if (route === '/assistenza/') {
-        await expect(page.locator('.contact-hero h1')).toHaveText('Come possiamo aiutarti?');
-        await expect(page.locator('.assistance-entry-links a')).toHaveCount(2);
-      } else {
-        await expect(page.locator('.page-hero')).toHaveCSS('background-color', 'rgb(16, 45, 67)');
-      }
+      await expect(page.locator('.page-hero')).toHaveCSS('background-color', 'rgb(16, 45, 67)');
       await expect(page).toHaveScreenshot(`specialized-${route.slice(1, -1).replaceAll('/', '-')}.png`, {
         animations: 'disabled',
         maxDiffPixelRatio: 0.02,

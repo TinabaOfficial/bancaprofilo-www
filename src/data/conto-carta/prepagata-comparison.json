@@ -1,0 +1,202 @@
+[
+  {
+    "label": "Emissione carta virtuale",
+    "cells": [
+      {
+        "value": "Gratuita",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "Gratuita",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "Gratuita",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "Carta fisica",
+    "cells": [
+      {
+        "value": "7,99€",
+        "notes": [
+          "Una volta sola"
+        ],
+        "links": []
+      },
+      {
+        "value": "7,99€",
+        "notes": [
+          "Una volta sola"
+        ],
+        "links": []
+      },
+      {
+        "value": "Gratuita",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "E-wallet",
+    "cells": [
+      {
+        "value": "Incluso",
+        "notes": [
+          "Apple Pay, Google Pay, Samsung Pay, Swatch Pay, Fitbit Pay, Garmin Pay"
+        ],
+        "links": []
+      },
+      {
+        "value": "Incluso",
+        "notes": [
+          "Apple Pay, Google Pay, Samsung Pay, Swatch Pay, Fitbit Pay, Garmin Pay"
+        ],
+        "links": []
+      },
+      {
+        "value": "Incluso",
+        "notes": [
+          "Apple Pay, Google Pay, Samsung Pay, Swatch Pay, Fitbit Pay, Garmin Pay"
+        ],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "3d secure code",
+    "cells": [
+      {
+        "value": "Incluso",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "Incluso",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "Incluso",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "Ricarica prepagata",
+    "cells": [
+      {
+        "value": "2 gratis/mese poi 0,99€",
+        "notes": [
+          "0,99€ per importi inferiori a 20€"
+        ],
+        "links": []
+      },
+      {
+        "value": "Gratuita e illimitata",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "Gratuita e illimitata",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "Prelievo ATM in UE​",
+    "cells": [
+      {
+        "value": "12 gratuiti poi 2€",
+        "notes": [
+          "solo con carta fisica"
+        ],
+        "links": []
+      },
+      {
+        "value": "illimitati e gratuiti",
+        "notes": [
+          "solo con carta fisica"
+        ],
+        "links": []
+      },
+      {
+        "value": "24 gratuiti poi 2€",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "Prelievo ATM fuori UE​",
+    "cells": [
+      {
+        "value": "4€",
+        "notes": [
+          "solo con carta fisica"
+        ],
+        "links": []
+      },
+      {
+        "value": "4€",
+        "notes": [
+          "solo con carta fisica"
+        ],
+        "links": []
+      },
+      {
+        "value": "4€",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "Prelievo giornaliero",
+    "cells": [
+      {
+        "value": "250€",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "250€",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "250€",
+        "notes": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "label": "Importo singola ricarica",
+    "cells": [
+      {
+        "value": "2.500€",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "2.500€",
+        "notes": [],
+        "links": []
+      },
+      {
+        "value": "2.500€",
+        "notes": [],
+        "links": []
+      }
+    ]
+  }
+]
