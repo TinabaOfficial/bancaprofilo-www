@@ -4,7 +4,7 @@ const root = '/privati/profili/';
 test('comparison emphasizes costs and active offers without horizontal scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(root + 'confronta-i-profili/');
-  await expect(page.locator('main h1')).toHaveText('A ciascuno il suo profilo');
+  await expect(page.locator('main h1')).toHaveText('Ad ognuno il suo profilo');
   await expect(page.locator('main h1 em')).toHaveText('il suo profilo');
   await expect(page.locator('.profile-compare-hero .eyebrow')).toHaveText('Le differenze');
   await expect(page.locator('.comparison-scroll-hint, .plan-choice')).toHaveCount(0);
