@@ -275,6 +275,14 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging Carte, 1 dicembre 2026: trasferite su richiesta esplicita tutte le
+  ultime modifiche approvate di Carta prepagata e American Express. Prepagata
+  con testi finali, quattro box azzurri bianchi al mouse, foto viaggio e FAQ
+  separate. American Express con titolo “Molto di più di una carta.”, richiesta
+  prima dei termini, condizioni allineate su desktop e FAQ separate. Conservati
+  gli aggiornamenti precedenti del Conto e il noindex della preview.
+  I futuri aggiornamenti dello staging richiedono una nuova richiesta esplicita.
+  Perimetro e destinazioni: `docs/carte-staging-20261201.md`.
 - Staging Conto, 1 dicembre 2026: trasferita su richiesta esplicita la revisione
   approvata del Conto, con nove servizi in ordine Bonifici, Trasferimenti
   istantanei, Pagamenti e altre sei voci. Desktop 3×3 con Dettagli nativi;

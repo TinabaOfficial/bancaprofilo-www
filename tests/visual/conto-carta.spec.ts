@@ -43,11 +43,14 @@ for (const route of routes) {
         .evaluateAll(elements => elements.map(el => parseFloat(getComputedStyle(el).fontSize)));
       expect(sizes.every(size => size >= 16)).toBe(true);
       for (const summary of await page.locator('main details summary:visible').all()) {
+        const disclosure = summary.locator('..');
+        const initiallyOpen = await disclosure.evaluate(element => (element as HTMLDetailsElement).open);
         await summary.focus();
         await page.keyboard.press('Enter');
-        await expect(summary.locator('..')).toHaveAttribute('open', '');
+        await expect(disclosure).toHaveJSProperty('open', !initiallyOpen);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
         await page.keyboard.press('Enter');
+        await expect(disclosure).toHaveJSProperty('open', initiallyOpen);
       }
     }
     expect(await page.evaluate(() => document.querySelectorAll('h1').length)).toBe(1);
@@ -127,6 +130,31 @@ test('account services remain readable with native details without JavaScript', 
   await expect(grid.getByRole('link', { name: 'Esplora Alipay+' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   await context.close();
+});
+
+test('American Express condition controls align across each desktop row', async ({ page }) => {
+  for (const width of [768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/privati/american-express/');
+    await page.evaluate(() => document.fonts.ready);
+    const rows = page.locator('.cc-comparison-row').filter({ has: page.locator('summary') });
+    let checked = 0;
+    for (const row of await rows.all()) {
+      const controls = row.locator('summary');
+      if (await controls.count() < 2) continue;
+      const assertAlignment = async () => {
+        const tops = await controls.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().top));
+        expect(Math.max(...tops) - Math.min(...tops), `row alignment at ${width}px`).toBeLessThan(1);
+      };
+      await assertAlignment();
+      await controls.first().click();
+      await expect(controls.first().locator('..')).toHaveAttribute('open', '');
+      await assertAlignment();
+      await controls.first().click();
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(3);
+  }
 });
 
 test('financial comparisons and all disclosures survive without JavaScript', async ({ browser }) => {

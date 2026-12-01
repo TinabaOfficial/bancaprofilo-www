@@ -72,6 +72,11 @@ const { service } = Astro.props;
       <circle cx="44" cy="26" r="12" fill="currentColor" stroke="var(--white)" stroke-width="2" />
       <path d="M44 20v12m-6-6h12" stroke="var(--white)" stroke-width="3" stroke-linecap="round" />
     </>}
+    {service === 'contactless' && <>
+      <rect x="5" y="17" width="27" height="24" rx="4" fill="currentColor" />
+      <path d="M10 24h8M23 35h4" stroke="var(--white)" stroke-width="2" stroke-linecap="round" />
+      <path d="M37 18a11 11 0 0 1 0 15m6-21a19 19 0 0 1 0 27m6-33a27 27 0 0 1 0 39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    </>}
     {service === 'trasferimenti' && <>
       <path d="M10 16h42m-9-9 9 9-9 9M54 33H12m9-9-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
     </>}

@@ -46,6 +46,16 @@ completato solo quando esiste un’evidenza verificabile o un’approvazione esp
       verificati.
 
 ## Build e pubblicazione
+### Staging Carta prepagata e American Express — 1 dicembre 2026
+
+- [x] Richiesta esplicita per tutte le ultime modifiche approvate delle due pagine.
+- [x] Trasferimento selettivo nel checkout dedicato, preservando il Conto online.
+- [x] Check Astro, build GitHub Pages, output, A11Y strutturale e audit asset superati.
+- [x] Otto test browser del gruppo superati, inclusi tastiera, mobile e condizioni desktop.
+- [x] Noindex e controllo di esclusione dei documenti interni conservati.
+
+Destinazioni ed evidenze: `docs/carte-staging-20261201.md`. Questa checklist
+riguarda la preview GitHub Pages; produzione e WordPress restano esclusi.
 
 ### Aggiornamento staging richiesto il 29 ottobre 2026
 

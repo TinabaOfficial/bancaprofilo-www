@@ -3,6 +3,7 @@ export const siteConfig = {
   previewUrl: 'https://tinabaofficial.github.io/bancaprofilo-www',
   productionHostname: 'tinaba.bancaprofilo.it',
   destinations: {
+    cardFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/carta',
     accountFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/app-e-conto',
     securityFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/sicurezza',
     supportChat: 'https://tinaba.chorally.com/messenger?token=14c003c555b1153b0a05a10db38537fe54301aa024b5b519&language=&show-form=true&header=default&logo-url=&privacy-url=&theme=#F36E36',

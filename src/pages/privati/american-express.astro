@@ -3,7 +3,8 @@ import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
 import AccountCardFeatures from '../../components/AccountCardFeatures.astro';
 import AccountCardComparison from '../../components/AccountCardComparison.astro';
 import AssetImage from '../../components/AssetImage.astro';
-import { amex } from '../../data/conto-carta';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import { amex, accountCardPaths } from '../../data/conto-carta';
 import comparison from '../../data/conto-carta/amex-comparison.json';
 import terms from '../../data/conto-carta/amex-terms.json';
 import { siteConfig, sitePath } from '../../config/site';
@@ -16,11 +17,10 @@ const groups = [
 ];
 ---
 <AccountCardLayout kind="amex" title={amex.title} description={amex.description}
-  eyebrow="American Express" heading="Richiedi una Carta" accent="American Express!"
+  eyebrow="American Express" heading="American Express." accent="Molto di più di una carta."
   intro={amex.intro} image="/assets/home/profilo-premium-viaggio.jpg"
   alt="Una coppia con una valigia passeggia abbracciata lungo una strada cittadina"
   socialImage="/social/american-express.png" jump="#carte" jumpLabel="Esplora Blu, Oro e Platino">
-  <p slot="hero-note" class="cc-small">L’emissione della Carta è a discrezione di American Express. <a href="#condizioni">Leggi Termini e Condizioni.</a></p>
   <section class="cc-white cc-section" aria-labelledby="partnership-title">
     <div class="cc-wrap cc-split cc-partnership">
       <figure class="cc-partnership-cards">
@@ -32,10 +32,10 @@ const groups = [
     </div>
   </section>
   <section class="cc-band" aria-labelledby="benefits-title">
-    <div class="cc-wrap"><div class="cc-heading"><h2 id="benefits-title">Quali sono i vantaggi delle Carte American Express?</h2><p>Non solo pagamenti in sicurezza, anche vantaggi per migliorare ogni giorno il tuo stile di vita e accedere a offerte dedicate.</p></div><AccountCardFeatures features={amex.features} /></div>
+    <div class="cc-wrap"><div class="cc-heading"><h2 id="benefits-title">Quali sono i vantaggi delle Carte American Express?</h2><p>Non solo pagamenti in sicurezza, ma anche vantaggi per migliorare ogni giorno il tuo stile di vita e accedere a offerte dedicate.</p></div><AccountCardFeatures features={amex.features} /></div>
   </section>
   <section id="carte" class="cc-wrap cc-section" aria-labelledby="cards-title">
-    <div class="cc-heading"><p class="eyebrow">Tre carte a confronto</p><h2 id="cards-title">Scegli la Carta che fa per te!</h2><p>Messaggio pubblicitario con finalità promozionale. Le offerte sono soggette a requisiti, soglie di spesa e condizioni.</p></div>
+    <div class="cc-heading"><p class="eyebrow">Tre carte a confronto</p><h2 id="cards-title">Scegli la Carta che fa per te</h2></div>
     <div class="cc-amex-cards">
       {amex.cards.map((card, index) => <article>
         <figure><AssetImage src={card.image} alt={card.name} width={480} height={310} fit="contain" widths={[260, 480]} sizes="(max-width: 760px) 240px, 26vw" format="webp" loading="lazy" /></figure>
@@ -52,9 +52,12 @@ const groups = [
   </section>
   <section id="confronto" class="cc-section cc-white" aria-labelledby="comparison-title">
     <div class="cc-wrap">
-      <div class="cc-heading"><p class="eyebrow">Costi, servizi e documenti</p><h2 id="comparison-title">Le Carte in breve: principali differenze</h2><p>Informazioni dalla pagina ufficiale American Express di Tinaba di Banca Profilo, consultata il 27 novembre 2026. Leggi i dettagli di ogni voce prima di richiedere la Carta.</p></div>
+      <div class="cc-heading"><p class="eyebrow">Costi, servizi e documenti</p><h2 id="comparison-title">Le Carte in breve: principali differenze</h2></div>
       {groups.map((group, index) => <section class="cc-comparison-group" aria-labelledby={`compare-group-${index}`}><h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3><AccountCardComparison rows={group.rows} {names} headingLevel={4} /></section>)}
     </div>
+  </section>
+  <section id="richiedi" class="cc-band" aria-labelledby="request-title">
+    <div class="cc-wrap cc-split"><div><p class="eyebrow">Per iniziare</p><h2 id="request-title">Come richiedere la tua Carta</h2></div><div><p>{amex.request}</p><p>Prima di procedere alla richiesta della Carta, ricordati di scaricare e conservare una copia della documentazione pre-contrattuale e contrattuale relativa alla Carta da te richiesta. L’emissione della Carta è a discrezione di American Express.</p><a class="button" href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a></div></div>
   </section>
   <section id="condizioni" class="cc-wrap cc-section cc-legal" aria-labelledby="terms-title">
     <div class="cc-heading"><p class="eyebrow">Prima della richiesta</p><h2 id="terms-title">Termini e Condizioni</h2></div>
@@ -66,7 +69,24 @@ const groups = [
     {comparison[3].cells[0].notes.map(note => <p>{note}</p>)}
     <a class="cc-link" href={siteConfig.destinations.americanExpressTerms}>Consulta Termini e Condizioni American Express <span aria-hidden="true">↗</span></a>
   </section>
-  <section id="richiedi" class="cc-band" aria-labelledby="request-title">
-    <div class="cc-wrap cc-split"><div><p class="eyebrow">Il percorso in App</p><h2 id="request-title">Come richiedere la tua Carta</h2></div><div><p>{amex.request}</p><p>Accedendo alla sezione «i tuoi soldi» puoi richiedere anche una carta di credito American Express!</p><p>Prima di procedere alla richiesta della Carta, ricordati di scaricare e conservare una copia della documentazione pre-contrattuale e contrattuale relativa alla Carta da te richiesta. L’emissione della Carta è a discrezione di American Express.</p><a class="button" href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a></div></div>
-  </section>
+  <aside class="cc-wrap cc-section cc-legal" aria-label="Informazioni promozionali">
+    <p>Messaggio pubblicitario con finalità promozionale. Le offerte sono soggette a requisiti, soglie di spesa e condizioni.</p>
+  </aside>
+  <Fragment slot="next">
+    <section class="cc-section cc-light" aria-labelledby="amex-next-title">
+      <div class="cc-wrap cc-split">
+        <div><p class="eyebrow">Conto e carta</p><h2 id="amex-next-title">Continua a esplorare.</h2></div>
+        <nav class="cc-next-links" aria-label="Conto e carta prepagata">
+          <a href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a>
+          <a href={sitePath(accountCardPaths.carta)}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>
+    <section id="assistenza-amex" class="cc-next" aria-labelledby="amex-help-title">
+      <div class="cc-wrap cc-split">
+        <div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" /><h2 id="amex-help-title">Domande su American Express?</h2></div>
+        <div><p>Consulta le risposte alle domande frequenti sulle carte.</p><a class="cc-link" href={siteConfig.destinations.cardFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </Fragment>
 </AccountCardLayout>

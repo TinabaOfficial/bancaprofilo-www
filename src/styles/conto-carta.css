@@ -106,6 +106,15 @@
 .cc-comparison-row details p { font-size: .94rem; overflow-wrap: anywhere; }
 .cc-comparison-row summary { font-size: .9rem; }
 .cc-comparison-row .cc-link { font-size: .92rem; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    .cc-page--amex .cc-comparison-row dl { grid-template-rows: auto auto; row-gap: .4rem; }
+    .cc-page--amex .cc-comparison-row dl > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+    .cc-page--amex .cc-comparison-row dd { display: contents; }
+    .cc-page--amex .cc-comparison-row dd > :is(span, a) { grid-row: 1; align-self: start; }
+    .cc-page--amex .cc-comparison-row details { grid-row: 2; align-self: start; margin-top: 0; }
+  }
+}
 .cc-comparison-group { margin-top: 3rem; }
 .cc-page .cc-group-title { font-size: 1.3rem; padding-block: .5rem; }
 .cc-partnership figure { margin: 0; }
@@ -330,6 +339,45 @@
 }
 @media (max-width: 560px) {
   .cc-features--profile article { grid-row: auto; grid-template-rows: auto; gap: .75rem; }
+}
+
+/* Carta: quattro funzioni leggibili senza aperture aggiuntive. */
+.cc-prepaid-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.cc-prepaid-features article {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+  padding: 2rem;
+  border: 1px solid #dce9f1;
+  border-radius: 1.2rem;
+  background: #dce9f1;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cc-prepaid-features article:hover { background: #fff; border-color: #c5d5df; }
+}
+.cc-prepaid-features article h3, .cc-prepaid-features article p { margin: 0; }
+.cc-prepaid-features article h3 { font-size: 1.35rem; }
+.cc-prepaid-features article p { color: var(--ink-soft); font-size: 1rem; }
+@supports (grid-template-rows: subgrid) {
+  .cc-prepaid-features article { grid-template-rows: subgrid; grid-row: span 3; }
+}
+.cc-prepaid-world figure { margin: 0; min-width: 0; }
+.cc-prepaid-world figure img { width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; object-position: 65% center; border-radius: 1.2rem 1.2rem 3rem 1.2rem; }
+.cc-prepaid-amex-art { margin: 0; display: grid; place-items: center; }
+.cc-prepaid-amex-art img { width: 340px; height: 220px; object-fit: contain; max-width: 100%; }
+@media (max-width: 760px) {
+  .cc-prepaid-world figure { width: min(100%, 480px); margin-inline: auto; }
+  .cc-prepaid-world figure img { aspect-ratio: 16/10; max-height: 300px; }
+  .cc-prepaid-amex-art img { width: 260px; height: 170px; }
+}
+@media (max-width: 600px) {
+  .cc-prepaid-features { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .cc-prepaid-features article { grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto; grid-row: auto; padding: 1.25rem; gap: .9rem 1rem; align-items: center; }
+  .cc-prepaid-features article h3 { font-size: 1.2rem; }
+  .cc-prepaid-features article p { grid-column: 1 / -1; }
 }
 
 /* Account services: native disclosures on desktop, compact paired tiles on phones. */

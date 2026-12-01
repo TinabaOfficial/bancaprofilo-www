@@ -113,36 +113,32 @@ export const account = {
 export const prepaid = {
   title: 'Carta prepagata Mastercard | Tinaba di Banca Profilo',
   description: 'La carta prepagata Mastercard emessa da Nexi: acquisti online e in negozio, gestione in App, pagamenti da smartphone, costi e limiti.',
-  intro: 'La tua Carta Prepagata Mastercard, emessa da Nexi in partnership con Banca Profilo, viene accettata in tutti il mondo. Ricaricala in un istante dall’App Tinaba e fai acquisti in negozio e online, quando vuoi e senza commissioni',
+  intro: 'Ottieni una carta prepagata Mastercard emessa da Nexi per i tuoi acquisti online e nei negozi di tutto il mondo. La ricarichi e controlli spese e movimenti direttamente dall’App Tinaba.',
   features: [
     {
-      title: 'Universale e senza commissioni', icon: 'conto-carta',
-      text: 'Ottieni la tua carta prepagata per pagare ovunque, online e in negozio',
-      detail: 'Ottieni una carta prepagata Mastercard per effettuare tutti i pagamenti senza commissioni. Puoi anche richiedere la carta fisica in fase di registrazione o in un secondo momento alla voce “La mia carta” nella Home Page al costo di 7,99€. Ricaricala e usala in tutto il mondo senza limiti. Con la carta fisica puoi ritirare da qualsiasi ATM, i primi 12 prelievi in tutta UE sono gratuiti.',
+      title: 'Acquisti e prelievi', icon: 'conto-carta',
+      text: 'Effettua pagamenti online e nei negozi senza commissioni. Con la carta fisica puoi anche prelevare da qualsiasi ATM. Richiedila durante l’apertura del conto oppure dalla sezione “La mia carta” nella Home Page al costo di 7,99€.',
     },
     {
-      title: 'A portata di App', icon: 'pagamenti',
-      text: 'Direttamente in App trovi numero, dettagli e Pin della carta. Ricaricala in pochi tap!',
-      detail: 'Verifica la disponibilità della tua carta nella Home page dell’App Tinaba. Cliccando su “Sulla carta” trovi i dettagli di tutti i movimenti e puoi ricaricare in pochi tap la carta dal conto corrente, da un Salvadanaio o da uno dei tuoi Gruppi Tinaba. Ricorda di ricaricare più di 20€ per non pagare le commissioni.',
+      title: 'Gestione dall’App', icon: 'pagamenti',
+      text: 'La carta è sempre disponibile nella Home dell’App Tinaba. Consulta disponibilità, numero, PIN e movimenti e ricaricala dal conto corrente, da un Salvadanaio o da uno dei tuoi Gruppi.',
     },
     {
-      title: 'Semplice e sicura', icon: 'controllo',
-      text: 'Transazioni verificate e conferma di tutti i pagamenti con Pin o riconoscimento facciale.',
-      detail: 'Ogni transazione viene sottoposta a controlli e trovi in App il riepilogo di tutti i movimenti per assicurarti il massimo della trasparenza. Conferma tutte le operazioni con codice o con riconoscimento facciale, registra la carta sul sito www.nexi.it e verificare che sia attivo il 3d secure code che ti consente di effettuare operazioni online.',
+      title: 'Sicurezza dei pagamenti', icon: 'controllo',
+      text: 'Le transazioni sono sottoposte a controlli di sicurezza e in App trovi il riepilogo dei movimenti per verificare le tue spese. Conferma tutte le operazioni con codice o con riconoscimento facciale e verifica che sia attivo il 3D secure code che ti consente di effettuare operazioni online.',
     },
     {
-      title: 'Pagamenti smart', icon: 'pagamenti',
-      text: 'Collega la carta ad Apple Pay, Google Pay, Samsung Pay, Swatch Pay, Fitbit Pay o Garmin Pay e paga in un istante.',
-      detail: 'Pagamenti contactless con carta, smartphone o smartwatch. Collega la carta a Apple Pay, Google Pay, Samsung Pay, Swatch Pay, Fitbit Pay o Garmin Pay e usa tutti i tuoi dispositivi.',
+      title: 'Pagamenti contactless', icon: 'contactless',
+      text: 'Paga avvicinando la carta, lo smartphone o lo smartwatch al terminale. Collega la carta ad Apple Pay, Google Pay, Samsung Pay, Swatch Pay o Garmin Pay.',
     },
   ] satisfies AccountCardFeature[],
   mobile: {
     title: 'Paga da smartphone con la tua carta virtuale',
-    text: 'Lascia il portafoglio a casa! Ottieni una carta virtuale che puoi usare sin da subito e che puoi collegare ad Apple Pay, Google Pay, Samsung Pay, Swatch Pay, Fitbit Pay o Garmin Pay per pagare sia online che in negozio in assoluta sicurezza.',
-    physical: 'Vuoi anche la carta fisica? Richiedila in fase di registrazione o in un secondo momento dalla tua App nella sezione “La mia Carta”.',
+    text: 'Lascia il portafoglio a casa! Richiedi gratuitamente la carta virtuale durante l’attivazione del conto. Puoi usarla sin da subito e collegarla ad Apple Pay, Google Pay, Samsung Pay, Swatch Pay o Garmin Pay per pagare sia online che in negozio in assoluta sicurezza.',
+    physical: 'Contestualmente alla carta virtuale, puoi richiedere anche la carta fisica oppure farlo più avanti in App nella sezione “La mia Carta”.',
   },
   world: {
-    title: 'Dalla carta allo smartphone: paga ovunque nel mondo',
+    title: 'Paga ovunque nel mondo',
     text: 'La tua carta viene accettata in qualsiasi Paese e, grazie alla partnership con Alipay+, puoi pagare direttamente dall’App tramite QR Code in oltre 90 milioni di negozi nel mondo in real time, in euro e in italiano.',
   },
   safety: {
@@ -154,13 +150,13 @@ export const prepaid = {
 export const amex = {
   title: 'Carte American Express | Tinaba di Banca Profilo',
   description: 'Esplora Blu, Oro e Platino American Express: vantaggi, quote, modalità di pagamento, offerte e documentazione per una scelta consapevole.',
-  intro: 'Comodità, sicurezza e vantaggi legati al mondo lifestyle. Scopri i vantaggi delle Carte American Express e accedi a servizi dedicati.',
+  intro: 'Comodità, sicurezza e vantaggi legati al mondo lifestyle. Scopri le Carte American Express e accedi a offerte e servizi dedicati.',
   partnership: 'Presente in Italia dal 1901, American Express è una società globale di servizi di pagamento integrato che permette ai clienti di accedere a prodotti, benefici ed esperienze. Principale emittente di carte di credito per volume di acquisti, gestisce una vasta rete capace di elaborare milioni di transazioni commerciali in tutto il mondo ogni giorno.',
-  request: 'Richiedi la tua Carta American Express direttamente in App per accedere ai vantaggi esclusivi. Scegli tra le Carte disponibili e approfitta delle promozioni in corso.',
+  request: 'Richiedi la tua Carta American Express in App nella sezione “I tuoi soldi” per accedere ai vantaggi esclusivi. Scegli tra le Carte disponibili e approfitta delle promozioni in corso.',
   features: [
     { title: 'Assistenza', icon: 'supporto', text: 'Servizio Clienti disponibile ogni giorno 24H sia dall’Italia che dall’Estero.' },
-    { title: 'Sicurezza', icon: 'controllo', text: 'Protezione contro le frodi e grazie alle notifiche push sarai aggiornato in tempo reale sulle transazioni effettuate.' },
-    { title: 'Lifestyle', icon: 'sconti', text: 'Grazie alla rete di partner commerciali troverai sempre nuove offerte.' },
+    { title: 'Sicurezza', icon: 'controllo', text: 'Protezione contro le frodi e aggiornamenti in tempo reale sulle transazioni effettuate grazie alle notifiche push.' },
+    { title: 'Lifestyle', icon: 'sconti', text: 'Nuove offerte e vantaggi dedicati, grazie alla rete di partner commerciali American Express.' },
   ] satisfies AccountCardFeature[],
   cards: [
     { name: 'Blu American Express®', short: 'Blu', image: '/assets/conto-carta/amex-blu.png', benefit: '1% di Cashback sugli acquisti con Carta!' },
