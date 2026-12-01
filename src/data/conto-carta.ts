@@ -57,7 +57,7 @@ export const account = {
     },
     {
       title: 'Bollettini, PagoPA e bollo auto',
-      icon: 'pagamenti',
+      icon: 'bollettini',
       text: 'Paga bollettini, PagoPA, MAV, RAV e bollo auto dall’App, senza andare allo sportello.',
       detail: 'Con Premium hai 5 operazioni gratuite all’anno. Per valutare un risparmio sulle utenze, puoi anche accedere a Switcho dalla tua App Tinaba.',
       href: '/privati/profili/premium/',
@@ -71,7 +71,7 @@ export const account = {
     },
     {
       title: 'Ricariche telefoniche',
-      icon: 'pagamenti',
+      icon: 'ricariche-telefoniche',
       text: 'Ricarica il tuo telefono o quello di un contatto direttamente dall’App.',
       detail: 'Scegli numero, operatore e importo. Sono disponibili Fastweb, TIM, Vodafone, WINDTRE, Tiscali, PosteMobile, Digi Mobil, CoopVoce e ho.',
     },

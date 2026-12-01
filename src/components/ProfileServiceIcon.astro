@@ -62,6 +62,16 @@ const { service } = Astro.props;
       <path d="M27 10h10M29 38h6" stroke="var(--white)" stroke-width="2" stroke-linecap="round" />
       <path d="m25 24 5 5 9-11" fill="none" stroke="var(--white)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     </>}
+    {service === 'bollettini' && <>
+      <path d="M17 4h30v40l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="currentColor" />
+      <path d="M24 13h16M24 20h12M24 27h16M25 33v4m5-4v4m5-4v4m5-4v4" fill="none" stroke="var(--white)" stroke-width="2.5" stroke-linecap="round" />
+    </>}
+    {service === 'ricariche-telefoniche' && <>
+      <rect x="15" y="5" width="25" height="38" rx="5" fill="currentColor" />
+      <path d="M22 10h11M25 38h5" stroke="var(--white)" stroke-width="2" stroke-linecap="round" />
+      <circle cx="44" cy="26" r="12" fill="currentColor" stroke="var(--white)" stroke-width="2" />
+      <path d="M44 20v12m-6-6h12" stroke="var(--white)" stroke-width="3" stroke-linecap="round" />
+    </>}
     {service === 'trasferimenti' && <>
       <path d="M10 16h42m-9-9 9 9-9 9M54 33H12m9-9-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
     </>}
