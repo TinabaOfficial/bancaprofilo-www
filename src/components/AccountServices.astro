@@ -1,0 +1,115 @@
+---
+import ProfileServiceIcon from './ProfileServiceIcon.astro';
+import type { AccountCardFeature } from '../data/conto-carta';
+import { sitePath } from '../config/site';
+
+interface Props { features: AccountCardFeature[] }
+const { features } = Astro.props;
+---
+<div class="cc-features cc-features--3 cc-features--profile account-services" data-account-services>
+  {features.map((feature, index) => {
+    const panelId = `account-service-panel-${index}`;
+    const triggerId = `account-service-trigger-${index}`;
+    const links = feature.links ?? (feature.href
+      ? [{ label: feature.action, href: feature.href }]
+      : []);
+    return (
+      <article
+        data-account-service
+        style={`--service-column: ${index % 2 + 1}; --service-row: ${Math.floor(index / 2) * 2 + 1}`}
+      >
+        <button
+          class="cc-service-mobile-trigger"
+          type="button"
+          id={triggerId}
+          aria-expanded="false"
+          aria-controls={panelId}
+        >
+          <ProfileServiceIcon service={feature.icon} />
+          <span>{feature.title}</span>
+          <span class="cc-service-indicator" aria-hidden="true">+</span>
+        </button>
+        <div class="cc-service-desktop-icon">
+          <ProfileServiceIcon service={feature.icon} />
+        </div>
+        <h3 class="cc-service-desktop-title">{feature.title}</h3>
+        <div class="cc-service-panel" id={panelId} data-service-panel>
+          <h3 class="cc-service-panel-title">{feature.title}</h3>
+          <p class="cc-service-intro">{feature.text}</p>
+          <div class="cc-feature-bottom">
+            <details data-service-details>
+              <summary>Dettagli<span class="visually-hidden">: {feature.title}</span></summary>
+              {feature.detail?.split('\n').map(paragraph => <p>{paragraph}</p>)}
+              {links.length > 0 && (
+                <div class="cc-service-links">
+                  {links.map(link => (
+                    <a class="cc-link" href={sitePath(link.href)}>
+                      {link.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </details>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>
+
+<script>
+  const compactScreen = window.matchMedia('(max-width: 600px)');
+
+  document.querySelectorAll<HTMLElement>('[data-account-services]').forEach(root => {
+    const services = Array.from(root.querySelectorAll<HTMLElement>('[data-account-service]'))
+      .map(article => ({
+        article,
+        trigger: article.querySelector<HTMLButtonElement>('.cc-service-mobile-trigger')!,
+        panel: article.querySelector<HTMLElement>('[data-service-panel]')!,
+        details: article.querySelector<HTMLDetailsElement>('[data-service-details]')!,
+        desktopOpen: false,
+      }));
+    let active: (typeof services)[number] | undefined;
+
+    function render() {
+      services.forEach(service => {
+        const expanded = compactScreen.matches && active === service;
+        service.trigger.setAttribute('aria-expanded', String(expanded));
+        service.panel.hidden = compactScreen.matches && !expanded;
+        service.details.open = compactScreen.matches || service.desktopOpen;
+        if (compactScreen.matches) {
+          service.panel.setAttribute('role', 'region');
+          service.panel.setAttribute('aria-labelledby', service.trigger.id);
+        } else {
+          service.panel.removeAttribute('role');
+          service.panel.removeAttribute('aria-labelledby');
+        }
+      });
+    }
+
+    services.forEach(service => {
+      service.trigger.addEventListener('click', () => {
+        active = active === service ? undefined : service;
+        render();
+      });
+      service.details.addEventListener('toggle', () => {
+        if (!compactScreen.matches) service.desktopOpen = service.details.open;
+      });
+      service.panel.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && compactScreen.matches && active === service) {
+          event.preventDefault();
+          active = undefined;
+          render();
+          service.trigger.focus();
+        }
+      });
+    });
+
+    compactScreen.addEventListener('change', () => {
+      active = undefined;
+      render();
+    });
+    root.dataset.servicesEnhanced = 'true';
+    render();
+  });
+</script>

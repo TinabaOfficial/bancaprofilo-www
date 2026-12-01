@@ -1,7 +1,10 @@
 /** Testi delle pagine ufficiali letti il 27 novembre 2026.
+ * Conto: feedback dell’utente del 1 dicembre 2026 applicato ai testi e ai blocchi.
  * Matrice, incongruenze e provenienza: docs/conto-carta-20261127.md.
  * Le intestazioni di navigazione e le CTA sono adattate al nuovo sito.
  */
+import { paymentPaths } from './payments';
+
 export const accountCardPaths = {
   conto: '/privati/conto/',
   carta: '/privati/carta-prepagata/',
@@ -15,67 +18,95 @@ export interface AccountCardFeature {
   detail?: string;
   href?: string;
   action?: string;
+  links?: { label: string; href: string }[];
 }
 
 export const account = {
   title: 'Conto con IBAN italiano | Tinaba di Banca Profilo',
-  description: 'Gestisci spese, bonifici, carta e risparmi nell’App Tinaba. Esplora il conto di Banca Profilo, le funzionalità e i profili disponibili.',
-  heading: 'Tecnologia evoluta,',
-  accent: 'affidabilità bancaria',
-  intro: 'Un conto corrente con IBAN italiano senza canone fisso e imposta di bollo per gestire le spese quotidiane, gli investimenti e i risparmi, tutto da una sola App.',
-  servicesIntro: 'Con i prodotti di Banca Profilo messi a disposizione nell’app Tinaba gestisci le tue finanze in modo semplice e sicuro. Scopri la comodità di avere tutto a portata di App!',
+  description: 'Un conto corrente con IBAN italiano per gestire le tue finanze in modo semplice e sicuro. Esplora le funzionalità e i profili in App Tinaba.',
+  heading: 'Tutto ciò che ti serve',
+  accent: 'in un unico posto',
+  intro: 'Un conto corrente con IBAN italiano per gestire le tue finanze in modo semplice e sicuro',
+  servicesIntro: 'Dai trasferimenti ai pagamenti, dagli investimenti ai risparmi: gestisci il tuo conto dall’App Tinaba e tieni sotto controllo entrate e uscite.',
   features: [
     {
-      title: 'Trasferimenti istantanei', icon: 'trasferimenti',
-      text: 'Invia e richiedi denaro a tutti i tuoi contatti in maniera istantanea e senza commissioni.',
-      detail: 'La funzione “Invia e Richiedi Denaro” permette trasferimenti istantanei senza costi aggiuntivi. Invia o richiedi denaro dal tuo smartphone in un tap, monitora le transazioni e ricevi notifiche in tempo reale.\n– Transazioni istantanee: invia e ricevi denaro in tempo reale\n– Zero commissioni: nessun costo aggiuntivo per i trasferimenti\n– Facilità d’uso: interfaccia intuitiva e semplice da usare\n– Sicurezza: protezione avanzata per tutte le tue transazioni',
+      title: 'Bonifici',
+      icon: 'banca',
+      text: 'Invia e ricevi bonifici con il tuo IBAN italiano, direttamente dall’App.',
+      detail: 'Le operazioni sono protette da sistemi di sicurezza, tra cui crittografia, riconoscimento biometrico, monitoraggio in tempo reale e protezione dei dati.\nCon Premium puoi inviare bonifici illimitati e senza costi aggiuntivi.',
+      href: `${paymentPaths.payments}#trasferimenti`,
+      action: 'Esplora i bonifici',
     },
     {
-      title: 'Bonifici illimitati', icon: 'banca',
-      text: 'Ottieni un IBAN italiano, ricevi e invia bonifici da App. Con Premium i bonifici gratuiti sono illimitati!',
-      detail: 'Ottieni un IBAN italiano, ricevi e invia bonifici protetti da avanzati sistemi di sicurezza sfruttando crittografia avanzata, riconoscimento biometrico, monitoraggio in tempo reale e Protezione dei dati. Con Premium puoi inviare bonifici illimitati e senza costi aggiuntivi.',
+      title: 'Trasferimenti istantanei',
+      icon: 'trasferimenti',
+      text: 'Invia e richiedi denaro in tempo reale ai tuoi contatti, senza commissioni.',
+      detail: 'Con la funzione “Invia e Richiedi Denaro” scegli il contatto e l’importo. Segui le operazioni dall’App e ricevi notifiche in tempo reale.',
+      href: `${paymentPaths.payments}#trasferimenti`,
+      action: 'Esplora i trasferimenti',
     },
     {
-      title: 'Bolli, bollettini, MAV/RAV e PagoPA', icon: 'pagamenti',
-      text: 'Dimentica le file! Paga in App le utenze e, se vuoi risparmiare, scopri Switcho.',
+      title: 'Pagamenti',
+      icon: 'pagamenti',
+      text: 'Paga in negozio, online e in viaggio con la carta o dall’App.',
+      detail: 'Usa la carta prepagata per i tuoi acquisti online e nei negozi. Con Alipay+ puoi pagare tramite QR Code direttamente dall’App Tinaba presso gli esercenti aderenti, in Italia e all’estero, inclusa la Cina continentale.',
+      links: [
+        { label: 'Esplora i pagamenti', href: paymentPaths.payments },
+        { label: 'Esplora Alipay+', href: paymentPaths.alipay },
+      ],
     },
     {
-      title: 'Ricariche telefoniche', icon: 'pagamenti',
-      text: 'Fastweb, Tim, Vodafone, Windtre, Tiscali, Postemobile, Digimobil, Coopvoce e Ho: ricarica il credito in pochi tap.',
+      title: 'Bollettini, PagoPA e bollo auto',
+      icon: 'pagamenti',
+      text: 'Paga bollettini, PagoPA, MAV, RAV e bollo auto dall’App, senza andare allo sportello.',
+      detail: 'Con Premium hai 5 operazioni gratuite all’anno. Per valutare un risparmio sulle utenze, puoi anche accedere a Switcho dalla tua App Tinaba.',
+      href: '/privati/profili/premium/',
+      action: 'Esplora Premium',
     },
     {
-      title: 'Gift Card', icon: 'promozioni',
-      text: 'Personalizza e invia una Gift Card in Euro per ogni ricorrenza',
-      detail: 'Con l’App Tinaba puoi inviare a tutti i tuoi contatti gift card in euro. Una volta scelti importo e destinatario potrai indicare la data in cui potrà essere aperta e personalizzarla con un messaggio.',
+      title: 'Domiciliazioni',
+      icon: 'domiciliazioni',
+      text: 'Attiva sul conto gli addebiti di utenze, servizi e abbonamenti senza preoccuparti delle scadenze.',
+      detail: 'Attiva gli addebiti diretti di servizi o abbonamenti e tieni traccia dei pagamenti consultando i movimenti nell’App.',
     },
     {
-      title: 'Addebiti diretti', icon: 'domiciliazioni',
-      text: 'Attiva un addebito diretto dei tuoi servizi, Paypal o abbonamenti. Tieni traccia dei pagamenti, senza il pensiero delle scadenze.',
+      title: 'Ricariche telefoniche',
+      icon: 'pagamenti',
+      text: 'Ricarica il tuo telefono o quello di un contatto direttamente dall’App.',
+      detail: 'Scegli numero, operatore e importo. Sono disponibili Fastweb, TIM, Vodafone, WINDTRE, Tiscali, PosteMobile, Digi Mobil, CoopVoce e ho.',
     },
     {
-      title: 'Salvadanai e risparmi', icon: 'risparmi',
-      text: 'Raggiungi i tuoi obiettivi di risparmio: apri gratuitamente uno o più Salvadanai e scopri le altre funzionalità in App.',
-      href: '/risparmio/', action: 'Esplora le soluzioni di risparmio',
+      title: 'Gift Card',
+      icon: 'promozioni',
+      text: 'Regala una somma in euro ai tuoi contatti, accompagnata da un messaggio personale.',
+      detail: 'Scegli importo e destinatario, personalizza la Gift Card e indica la data in cui potrà essere aperta. Per un compleanno, una ricorrenza o una sorpresa.',
+      href: `${paymentPaths.payments}#gift-card`,
+      action: 'Esplora le Gift Card',
     },
     {
-      title: 'Carta e pagamenti', icon: 'conto-carta',
-      text: 'Ottieni una carta prepagata emessa da Nexi in partnership con Banca Profilo. Puoi richiedere anche una carta di credito American Express!',
-      detail: 'Aprendo il conto con Banca Profilo da app Tinaba ottieni una carta prepagata virtuale gratuita emessa da Nexi in partnership con Banca Profilo e, se vuoi, richiedi anche la fisica direttamente in App.\nAccedendo alla sezione «i tuoi soldi» puoi richiedere anche una carta di credito American Express!',
-      href: accountCardPaths.carta, action: 'Esplora la carta prepagata',
+      title: 'Risparmi',
+      icon: 'risparmi',
+      text: 'Metti da parte per i tuoi obiettivi con i Salvadanai e ottieni interessi con il Conto Deposito.',
+      detail: 'Crea gratuitamente uno o più Salvadanai e metti da parte nel tempo. Con il Conto Deposito puoi invece vincolare una somma, scegliendo tra le durate disponibili e i relativi tassi.',
+      href: '/risparmio/',
+      action: 'Esplora le soluzioni di risparmio',
+    },
+    {
+      title: 'Investimenti',
+      icon: 'investimenti',
+      text: 'Accedi al RoboAdvisor, al Conto Titoli e a Cripto.',
+      detail: 'Con il RoboAdvisor investi con una strategia adatta al tuo profilo. Con il Conto Titoli costruisci in autonomia il tuo portafoglio. Con Cripto scopri il mondo degli asset digitali grazie al servizio offerto da CheckSig.',
+      href: '/investimenti/',
+      action: 'Esplora le soluzioni di investimento',
     },
   ] satisfies AccountCardFeature[],
-  savings: {
-    title: 'Dalla gestione quotidiana ai risparmi: tutto in una sola App',
-    text: 'Un conto corrente senza canone, una carta prepagata Mastercard inclusa, un’App sicura e intuitiva. Non solo! Scopri tutte le potenzialità dell’integrazione tra le competenze tecnologiche di Tinaba e i prodotti bancari e finanziari di Banca Profilo per dare nuova vita al tuo denaro, partendo proprio dai risparmi.',
-  },
-  sharing: {
-    title: 'Non più soli! Dai trasferimenti alla condivisione',
-    text: 'Ottieni una suite di Funzionalità Social per condividere le spese con coinquilini, amici, parenti, colleghi e chi vuoi! Dalle uscite quotidiane agli appuntamenti, dimentica i debiti e salda con un tap!',
-  },
   opening: [
-    ['Scarica l’App', 'Tinaba è un’App gratuita e disponibile per dispositivi Android e IOS.'],
-    ['Registrati', 'Inserisci i tuoi dati, registra un breve video e leggi con attenzione i documenti.'],
-    ['Apri il conto', 'Concludi il processo di registrazione e attendi la conferma di attivazione del conto con Banca Profilo. Ci siamo!'],
+    ['Scarica l’App Tinaba', 'Scarica l’App Tinaba da App Store o Google Play Store.'],
+    ['Apri il conto', 'Inserisci i tuoi dati, registra un breve video e leggi con attenzione i documenti'],
+    [
+      'Attendi l’apertura del conto',
+      'Una volta caricati i documenti e verificata l’identità, attendi la conferma di attivazione. Il conto è attivo in poche ore.',
+    ],
   ],
 };
 

@@ -50,16 +50,35 @@ const slug = path.slice(1, -1);
       </figure>
     </section>
     <slot />
-    <section class="cc-next" aria-labelledby="cc-next-title">
-      <div class="cc-wrap cc-split">
-        <div><p class="eyebrow">Conto e carta</p><h2 id="cc-next-title">Continua a esplorare.</h2></div>
-        <nav aria-label="Conto e carte" class="cc-next-links">
-          {kind !== 'conto' && <a href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a>}
-          {kind !== 'carta' && <a href={sitePath(accountCardPaths.carta)}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>}
-          {kind !== 'amex' && <a href={sitePath(accountCardPaths.amex)}>Esplora American Express <span aria-hidden="true">↗</span></a>}
-          <a href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
-    </section>
+    <slot name="next">
+      <section class="cc-next" aria-labelledby="cc-next-title">
+        <div class="cc-wrap cc-split">
+          <div>
+            <p class="eyebrow">Conto e carta</p>
+            <h2 id="cc-next-title">Continua a esplorare.</h2>
+          </div>
+          <nav aria-label="Conto e carte" class="cc-next-links">
+            {kind !== 'conto' && (
+              <a href={sitePath(accountCardPaths.conto)}>
+                Esplora il conto <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {kind !== 'carta' && (
+              <a href={sitePath(accountCardPaths.carta)}>
+                Esplora la carta prepagata <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {kind !== 'amex' && (
+              <a href={sitePath(accountCardPaths.amex)}>
+                Esplora American Express <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <a href={sitePath('/assistenza/contattaci/')}>
+              Contatta l’assistenza <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+    </slot>
   </main>
 </LandingPageLayout>

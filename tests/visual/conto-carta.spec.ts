@@ -5,7 +5,7 @@ const prepaidComparison: Row[] = JSON.parse(readFileSync('src/data/conto-carta/p
 const amexComparison: Row[] = JSON.parse(readFileSync('src/data/conto-carta/amex-comparison.json', 'utf8'));
 
 const routes = ['conto', 'carta-prepagata', 'american-express'];
-const evidence = 'outputs/conto-carta-20261127';
+const evidence = process.env.TINABA_QA_OUTPUT ?? 'outputs/conto-carta-20261127';
 mkdirSync(evidence, { recursive: true });
 
 for (const route of routes) {
@@ -17,9 +17,15 @@ for (const route of routes) {
       if (!new URL(req.url()).hostname.match(/^(127\.0\.0\.1|localhost)$/)) external.push(req.url());
     });
     page.on('pageerror', error => errors.push(error.message));
-    for (const width of [320, 390, 600, 768, 1024, 1440]) {
+    const widths = route === 'conto'
+      ? [320, 390, 563, 600, 768, 1024, 1440]
+      : [320, 390, 600, 768, 1024, 1440];
+    for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/privati/${route}/`);
+      if (route === 'conto') {
+        await expect(page.locator('[data-account-services]')).toHaveAttribute('data-services-enhanced', 'true');
+      }
       await page.locator('.cc-hero-photo > img').waitFor();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
@@ -33,10 +39,10 @@ for (const route of routes) {
           style: 'astro-dev-toolbar { display: none !important; }',
         });
       }
-      const sizes = await page.locator('.cc-lead, .cc-features article > p, .cc-comparison-row dd > span')
+      const sizes = await page.locator('.cc-lead, .cc-features article > p, .cc-service-intro, .cc-comparison-row dd > span')
         .evaluateAll(elements => elements.map(el => parseFloat(getComputedStyle(el).fontSize)));
       expect(sizes.every(size => size >= 16)).toBe(true);
-      for (const summary of await page.locator('main details summary').all()) {
+      for (const summary of await page.locator('main details summary:visible').all()) {
         await summary.focus();
         await page.keyboard.press('Enter');
         await expect(summary.locator('..')).toHaveAttribute('open', '');
@@ -68,6 +74,60 @@ for (const route of routes) {
     expect(external).toEqual([]);
   });
 }
+
+test('account service panels span both mobile columns and support keyboard controls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/privati/conto/');
+  const grid = page.locator('[data-account-services]');
+  const buttons = grid.locator('.cc-service-mobile-trigger');
+  const panels = grid.locator('[data-service-panel]:visible');
+  await expect(buttons).toHaveCount(9);
+  await expect(panels).toHaveCount(0);
+  const first = await buttons.nth(0).boundingBox();
+  const second = await buttons.nth(1).boundingBox();
+  expect(first!.y).toBe(second!.y);
+  expect(second!.x).toBeGreaterThan(first!.x + first!.width);
+  for (const button of await buttons.all()) {
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(panels).toHaveCount(1);
+    const bounds = await panels.boundingBox();
+    const gridBounds = await grid.boundingBox();
+    expect(bounds!.width).toBeCloseTo(gridBounds!.width, 0);
+    expect(bounds!.x).toBeCloseTo(gridBounds!.x, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  }
+  const paymentsButton = grid.getByRole('button', { name: 'Pagamenti', exact: true });
+  await paymentsButton.click();
+  await expect(panels).toContainText('Alipay+');
+  await expect(panels.getByRole('link')).toHaveCount(2);
+  await panels.getByRole('link').first().focus();
+  await page.keyboard.press('Escape');
+  await expect(panels).toHaveCount(0);
+  await expect(paymentsButton).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(buttons.first()).toBeHidden();
+  await expect(grid.locator('summary:visible')).toHaveCount(9);
+  const cards = await grid.locator('article').evaluateAll(elements => elements.map(el => {
+    const box = el.getBoundingClientRect(); return { x: box.x, y: box.y };
+  }));
+  expect(new Set(cards.map(card => card.x)).size).toBe(3);
+  expect(new Set(cards.map(card => card.y)).size).toBe(3);
+});
+
+test('account services remain readable with native details without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto('/privati/conto/');
+  const grid = page.locator('[data-account-services]');
+  await expect(grid.locator('.cc-service-intro:visible')).toHaveCount(9);
+  await expect(grid.locator('summary:visible')).toHaveCount(9);
+  await grid.locator('summary').filter({ hasText: 'Pagamenti' }).click();
+  await expect(grid.getByRole('link', { name: 'Esplora Alipay+' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  await context.close();
+});
 
 test('financial comparisons and all disclosures survive without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });

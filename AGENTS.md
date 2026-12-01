@@ -275,6 +275,13 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging Conto, 1 dicembre 2026: trasferita su richiesta esplicita la revisione
+  approvata del Conto, con nove servizi in ordine Bonifici, Trasferimenti
+  istantanei, Pagamenti e altre sei voci. Desktop 3×3 con Dettagli nativi;
+  telefono due colonne compatte e un pannello a tutta larghezza. Nuovo hero,
+  profili fotografici e chiusure Carta/FAQ secondo i feedback della chat.
+  Le altre pagine e il noindex della preview restano conservati.
+  Perimetro e controlli: `docs/conto-staging-20261201.md`.
 
 - La route `/chi-siamo/` usa una pagina dedicata, allineata alla struttura editoriale
   verificata nel mirror: hero illustrato, piattaforma aperta, tre principi, community e
