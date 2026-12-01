@@ -81,15 +81,18 @@ test('Start feedback keeps services compact, restores operations and simplifies 
   const cards = page.locator('.profile-services--cards article');
   await expect(cards).toHaveCount(6);
   await expect(cards.locator('.profile-service-icon svg')).toHaveCount(6);
-  await expect(cards.locator('h3')).toHaveText(['Conto e carta', 'Pagamenti e ricariche', 'Trasferimenti di denaro', 'Risparmio e investimenti', 'Spese condivise', 'Raccolte fondi e donazioni']);
+  await expect(cards.locator('h3')).toHaveText(['Conto', 'Carta', 'Pagamenti e trasferimenti', 'Risparmio e investimenti', 'Spese condivise', 'Raccolte fondi e donazioni']);
   const tops = await cards.evaluateAll(elements => elements.slice(0, 3).map(element => Math.round(element.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
   await expect(page.locator('#pagamenti')).toContainText('Paga bollettini, PagoPA, MAV, RAV e bollo auto.');
-  const disclosure = page.locator('#conto-carta summary');
+  await expect(page.locator('#conto .profile-link')).toHaveAttribute('href', '/privati/conto/');
+  await expect(page.locator('#carta .profile-link')).toHaveAttribute('href', '/privati/carta-prepagata/');
+  await expect(page.locator('#pagamenti .profile-link')).toHaveAttribute('href', '/privati/pagamenti/pagare-e-trasferire-denaro/');
+  const disclosure = page.locator('#carta summary');
   await disclosure.focus();
   await disclosure.press('Enter');
-  await expect(page.locator('#conto-carta details')).toHaveAttribute('open', '');
-  await expect(page.locator('#conto-carta details')).toContainText('Nexi');
+  await expect(page.locator('#carta details')).toHaveAttribute('open', '');
+  await expect(page.locator('#carta details')).toContainText('Nexi');
   await expect(page.locator('#come-iniziare .eyebrow')).toHaveText('Il prossimo passo è tuo');
   await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta.');
   await expect(page.locator('#come-iniziare .profile-steps')).toHaveCount(0);
@@ -173,7 +176,7 @@ test('Minorenni follows the profile layout and preserves guardian authorization'
   const accountIcon = await page.locator('#conto .profile-service-icon svg').innerHTML();
   const groupsIcon = await page.locator('#gruppi .profile-service-icon svg').innerHTML();
   await page.goto(root + 'start/');
-  expect(accountIcon).toBe(await page.locator('#pagamenti .profile-service-icon svg').innerHTML());
+  expect(accountIcon).toBe(await page.locator('#conto .profile-service-icon svg').innerHTML());
   expect(groupsIcon).toBe(await page.locator('#condivisione .profile-service-icon svg').innerHTML());
 });
 

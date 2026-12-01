@@ -73,32 +73,35 @@ export const profiles: Profile[] = [
         alt: 'Due amiche guardano insieme lo smartphone al tavolo di un caffè',
         sections: [
           {
-                    "id": "conto-carta",
-                    "title": "Conto e carta",
-                    "text": "Gestisci il tuo denaro con un conto corrente con IBAN italiano e una carta prepagata Mastercard, direttamente dall’App Tinaba.",
-                    "detail": "Accredita lo stipendio, effettua bonifici e consulta saldo e movimenti direttamente dall’App. Ricarica il tuo conto come preferisci: con bonifico bancario, carta di credito, debito e prepagata, ricevendo denaro dai tuoi contatti o in un tap con Apple Pay e Google Pay.\nLa carta prepagata è emessa da Nexi e opera sul circuito Mastercard: la ricarichi dall’App e la utilizzi per i tuoi acquisti online e nei negozi fisici.",
+                    "id": "conto",
+                    "icon": "pagamenti",
+                    "title": "Conto",
+                    "text": "Gestisci il tuo denaro con un conto corrente con IBAN italiano, direttamente dall’App Tinaba.",
+                    "detail": "Accredita lo stipendio, effettua bonifici e consulta saldo e movimenti direttamente dall’App. Ricarica il tuo conto come preferisci: con bonifico bancario, carta di credito, debito e prepagata, ricevendo denaro dai tuoi contatti o in un tap con Apple Pay e Google Pay",
                     "link": {
-                              "label": "Esplora conto e carta",
+                              "label": "Esplora il conto",
+                              "href": "/privati/conto/"
+                    }
+          },
+          {
+                    "id": "carta",
+                    "icon": "conto-carta",
+                    "title": "Carta",
+                    "text": "Paga online e nei negozi con la tua carta prepagata Mastercard, anche dal tuo smartphone.",
+                    "detail": "La carta prepagata è emessa da Nexi e opera sul circuito Mastercard. La ricarichi dall’App e la utilizzi per i tuoi acquisti in Italia e all’estero. Puoi collegarla ad Apple Pay, Google Pay e agli altri wallet compatibili per pagare anche con smartphone e dispositivi indossabili.",
+                    "link": {
+                              "label": "Esplora la carta",
                               "href": "/privati/carta-prepagata/"
                     }
           },
           {
                     "id": "pagamenti",
-                    "title": "Pagamenti e ricariche",
-                    "text": "Paga con la carta o con lo smartphone ovunque vuoi, online e nei negozi fisici. Gestisci dall’App anche bollettini, utenze e ricariche.",
-                    "detail": "Paga bollettini, PagoPA, MAV, RAV e bollo auto. Per le utenze ricorrenti puoi attivare la domiciliazione e addebitare gli importi direttamente sul conto. Puoi anche ricaricare il tuo telefono o quello di un contatto e acquistare buoni regalo da usare online, in negozio o da regalare.\nCollega la carta ad Apple Pay, Google Pay e agli altri wallet compatibili per pagare con smartphone e dispositivi indossabili. Nella sezione Negozi trovi gli esercenti convenzionati per pagare direttamente dall’App; all’estero puoi farlo presso gli esercenti della rete Alipay+.",
+                    "icon": "trasferimenti",
+                    "title": "Pagamenti e trasferimenti",
+                    "text": "Invia bonifici, scambia denaro con i tuoi contatti e gestisci bollettini, domiciliazioni e ricariche dall’App.",
+                    "detail": "Paga bollettini, PagoPA, MAV, RAV e bollo auto. Attiva la domiciliazione di utenze e abbonamenti, ricarica il telefono e acquista buoni regalo.\nPuoi inoltre inviare bonifici oppure trasferire e richiedere denaro in tempo reale ai tuoi contatti Tinaba, senza commissioni. Presso gli esercenti convenzionati puoi pagare direttamente dall’App; all’estero puoi farlo presso gli esercenti della rete Alipay+.",
                     "link": {
-                              "label": "Esplora i pagamenti",
-                              "href": "/privati/pagamenti/pagare-e-trasferire-denaro/"
-                    }
-          },
-          {
-                    "id": "trasferimenti",
-                    "title": "Trasferimenti di denaro",
-                    "text": "Invia e ricevi denaro in tempo reale tra contatti Tinaba, senza commissioni.",
-                    "detail": "Devi restituire una somma o inviare denaro a familiari o amici? Scegli un contatto Tinaba dalla rubrica e indica l’importo: il trasferimento avviene in tempo reale, senza dover inserire l’IBAN. Puoi accedere alla funzione anche dal menu rapido nella schermata Home dell’App.",
-                    "link": {
-                              "label": "Esplora i trasferimenti",
+                              "label": "Esplora pagamenti e trasferimenti",
                               "href": "/privati/pagamenti/pagare-e-trasferire-denaro/"
                     }
           },
