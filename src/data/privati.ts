@@ -12,7 +12,7 @@ export const privateSolutions = [
     text: 'Carta, trasferimenti e pagamenti quotidiani in un unico posto.',
   },
   {
-    number: '02', title: 'Condividere', href: '/condivisione/',
+    number: '02', title: 'Condividere', href: '/privati/spese-condivise/gruppi-e-raccolte/',
     text: 'Gruppi e raccolte per dividere le spese senza complicazioni.',
   },
   {

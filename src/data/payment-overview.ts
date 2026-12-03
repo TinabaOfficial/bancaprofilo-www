@@ -69,7 +69,7 @@ export const paymentOverview = {
       {
         icon: 'condivisione', title: 'Trasferisci denaro nei Gruppi',
         paragraphs: ['Per le spese con amici, familiari o colleghi, crea un Gruppo e invita i tuoi contatti. Riunisci contributi e pagamenti in un unico spazio: ogni movimento è tracciato e visibile ai partecipanti.'],
-        href: '/condivisione/', action: 'Esplora Gruppi e raccolte',
+        href: '/privati/spese-condivise/gruppi-e-raccolte/', action: 'Esplora Gruppi e raccolte',
       },
     ],
   },

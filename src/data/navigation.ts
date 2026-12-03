@@ -82,7 +82,7 @@ export const privateGroups: NavigationGroup[] = [
   },
   {
     label: 'Spese Condivise',
-    links: [{ label: 'Gruppi e raccolte', href: '/condivisione/' }],
+    links: [{ label: 'Gruppi e raccolte', href: '/privati/spese-condivise/gruppi-e-raccolte/' }],
   },
   initiativesGroup,
 ];
@@ -119,7 +119,7 @@ export const mainNavigation: NavigationSection[] = [
     overview: { label: 'Tutto per i privati', href: '/privati/' },
     activePaths: [
       '/soluzioni/', '/privati/', '/privati/profili/confronta-i-profili/', '/privati/conto/', '/privati/carta-prepagata/',
-      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/risparmio/', '/investimenti/', '/condivisione/',
+      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/risparmio/', '/investimenti/', '/privati/spese-condivise/gruppi-e-raccolte/',
       '/privati/promozioni/',
     ],
     groups: privateGroups.filter((group) => group !== initiativesGroup),

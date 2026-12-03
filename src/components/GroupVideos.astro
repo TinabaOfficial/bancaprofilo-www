@@ -1,0 +1,79 @@
+---
+import { sharing } from '../data/sharing';
+import { siteConfig } from '../config/site';
+interface Props {
+  id?: string;
+  items?: {title:string; destination:string}[];
+  title?: string;
+  eyebrow?: string;
+  headingTag?: 'h2' | 'h3' | 'h4';
+}
+const {id='group-videos',items=sharing.videos,title='Guarda i Gruppi in azione.',eyebrow='Storie di tutti i giorni',headingTag:Heading='h3'} = Astro.props;
+const videos = items.map(video => {
+  const href = siteConfig.destinations[video.destination];
+  const id = new URL(href).searchParams.get('v');
+  return { ...video, href, embed: `${siteConfig.services.youtubeEmbed}${id}?rel=0` };
+});
+---
+<section id={id} class:list={['sharing-videos',{'sharing-video-single':videos.length===1}]} aria-labelledby={`${id}-title`} data-group-videos>
+  <div class="sharing-videos-heading">
+    <div>{eyebrow && <p class="eyebrow">{eyebrow}</p>}<Heading id={`${id}-title`}>{title}</Heading></div>
+  </div>
+  <div class="sharing-video-layout">
+    <div>
+      <div class="sharing-video-screen">
+        <div class="sharing-video-placeholder">
+          <span class="sharing-video-play" aria-hidden="true">▶</span>
+          <a class="cc-link" href={videos[0].href} data-group-video data-embed={videos[0].embed}
+            data-title={videos[0].title}>Guarda il video</a>
+        </div>
+        <div class="sharing-video-frame" hidden></div>
+      </div>
+      <div class="sharing-video-controls" hidden>
+        <button type="button" class="sharing-video-close">Chiudi il video</button>
+      </div>
+    </div>
+    {videos.length > 1 && <nav class="sharing-video-choices" aria-label={`Scegli un video: ${title}`}>
+      {videos.map((video, index) => <a href={video.href} data-group-video data-embed={video.embed}
+        data-title={video.title}>
+        <span class="sharing-video-choice-number" aria-hidden="true">0{index + 1}</span>
+        <span>{video.title}<small>Guarda il video</small></span><span class="sharing-video-choice-play" aria-hidden="true">▶</span>
+      </a>)}
+    </nav>}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-group-videos]').forEach(gallery => {
+    const placeholder = gallery.querySelector<HTMLElement>('.sharing-video-placeholder')!;
+    const frame = gallery.querySelector<HTMLElement>('.sharing-video-frame')!;
+    const controls = gallery.querySelector<HTMLElement>('.sharing-video-controls')!;
+    const links = gallery.querySelectorAll<HTMLAnchorElement>('[data-group-video]');
+    let active: HTMLAnchorElement | undefined;
+    links.forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const video = document.createElement('iframe');
+      video.src = link.dataset.embed!;
+      video.title = `Video Tinaba: ${link.dataset.title}`;
+      video.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      video.allowFullscreen = true;
+      video.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(video);
+      placeholder.hidden = true;
+      frame.hidden = false;
+      controls.hidden = false;
+      links.forEach(item => item.removeAttribute('aria-current'));
+      link.setAttribute('aria-current', 'true');
+      active = link;
+      video.focus();
+    }));
+    gallery.querySelector<HTMLButtonElement>('.sharing-video-close')!.addEventListener('click', () => {
+      frame.replaceChildren();
+      frame.hidden = true;
+      placeholder.hidden = false;
+      controls.hidden = true;
+      links.forEach(link => link.removeAttribute('aria-current'));
+      active?.focus();
+    });
+  });
+</script>

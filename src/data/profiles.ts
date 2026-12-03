@@ -122,7 +122,7 @@ export const profiles: Profile[] = [
                     "detail": "Per una cena, un regalo o una singola spesa condivisa, avvia una Raccolta Flash e invita i partecipanti a versare la propria quota.\nSe condividi le spese con familiari, amici o coinquilini, crea un Gruppo. Puoi tenere traccia dei contributi e delle uscite e usare la chat per organizzarti con gli altri partecipanti e aggiornarli sulle spese comuni.",
                     "link": {
                               "label": "Esplora Gruppi e raccolte",
-                              "href": "/condivisione/"
+                              "href": "/privati/spese-condivise/gruppi-e-raccolte/"
                     }
           },
           {
@@ -132,7 +132,7 @@ export const profiles: Profile[] = [
                     "detail": "Avvia una Raccolta Fondi per un progetto personale o un obiettivo comune e condividi il link sui social o su WhatsApp. Chi desidera partecipare può contribuire tramite Tinaba, PayPal o carta di pagamento.\nSe vuoi sostenere un’iniziativa benefica, nella sezione Donazioni dell’App trovi le raccolte delle organizzazioni presenti e puoi scegliere a quale destinare il tuo contributo.",
                     "link": {
                               "label": "Esplora le raccolte fondi",
-                              "href": "/condivisione/raccolte/"
+                              "href": "/privati/spese-condivise/gruppi-e-raccolte/#raccolte"
                     }
           }
 ],
@@ -268,7 +268,7 @@ export const profiles: Profile[] = [
                 "detail": "Con Premium puoi creare tutte le Raccolte Fondi che vuoi e gestire più iniziative contemporaneamente, senza limiti al numero di raccolte aperte.\nCondividi il link sui social o su WhatsApp per invitare altri a partecipare. Chi desidera contribuire può farlo tramite Tinaba oppure con PayPal o carta di pagamento, anche senza utilizzare l’App.",
                 "link": {
                     "label": "Esplora le raccolte fondi",
-                    "href": "/condivisione/raccolte/"
+                    "href": "/privati/spese-condivise/gruppi-e-raccolte/#raccolte"
                 }
             }
         ],
@@ -322,7 +322,7 @@ export const profiles: Profile[] = [
                 id: 'gruppi', icon: 'condivisione', title: 'Spese condivise',
                 text: 'Aiuta nell’organizzazione delle spese con amici e familiari: con i Gruppi è possibile tenere sotto controllo contributi e pagamenti.',
                 detail: 'Per una pizza con gli amici o una spesa in famiglia, la sezione Community dell’App permette di creare un Gruppo, scegliere chi invitare e indicarne la durata.\nPuoi partecipare anche tu, per contribuire e accompagnare i tuoi figli nella gestione delle spese comuni.',
-                link: { label: 'Esplora i Gruppi', href: '/condivisione/gruppi/' }
+                link: { label: 'Esplora i Gruppi', href: '/privati/spese-condivise/gruppi-e-raccolte/#gruppi' }
             },
             {
                 id: 'controllo', icon: 'controllo', title: 'Parental control',

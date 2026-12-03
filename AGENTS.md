@@ -460,3 +460,14 @@ Le ulteriori revisioni locali di Conto, Carta e Pagamenti restano escluse
 da questa pubblicazione. I documenti interni di riferimento non sono importati.
 Il noindex globale della preview prevale sulle impostazioni delle singole pagine.
 Le approvazioni editoriali e legali per la produzione restano separate.
+
+## Staging Gruppi e raccolte — 3 dicembre 2026
+
+Su richiesta esplicita, preparata la versione approvata di Gruppi e raccolte
+nella route /privati/spese-condivise/gruppi-e-raccolte/, con tutti gli ultimi
+feedback della chat. Raccolte Fondi centrata su desktop; Charity e trasferimenti
+impilati. Sei video ufficiali caricati solo su richiesta, nessun autoplay,
+nessuna Gift Card. Incluse navigazione, compatibilità legacy e note sui video
+nelle pagine Privacy/Cookie. Produzione e WordPress esclusi. Pubblicazione solo
+tramite il workflow GitHub Pages esistente; nessun originale o mockup in dist.
+Fonti e perimetro: docs/gruppi-raccolte-staging-20261203.md.

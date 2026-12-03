@@ -16,6 +16,7 @@ const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   'privati/american-express': { label: 'American Express', parent: 'privati' },
   'privati/pagamenti/pagare-e-trasferire-denaro': { label: 'Pagare e trasferire denaro', parent: 'privati' },
   'privati/pagamenti/alipay-plus': { label: 'Alipay+', parent: 'privati' },
+  'privati/spese-condivise/gruppi-e-raccolte': { label: 'Gruppi e raccolte', parent: 'privati' },
   power: { label: 'Power', parent: 'privati' },
   'privati/profili/start': { label: 'Start', parent: 'privati' },
   'privati/profili/premium': { label: 'Premium', parent: 'privati' },

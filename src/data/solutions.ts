@@ -17,7 +17,7 @@ export const solutions = [
     number: '03',
     title: 'Condividere',
     text: 'Gruppi e raccolte per organizzare le spese con le persone che contano.',
-    href: '/condivisione/',
+    href: '/privati/spese-condivise/gruppi-e-raccolte/',
     label: 'Scopri la condivisione',
   },
   {

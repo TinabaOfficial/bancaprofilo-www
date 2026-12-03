@@ -1,0 +1,101 @@
+---
+import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import GroupVideos from '../../../components/GroupVideos.astro';
+import { sharingPath, sharing as content } from '../../../data/sharing';
+import { siteConfig, sitePath } from '../../../config/site';
+import { paymentPaths } from '../../../data/payments';
+import '../../../styles/conto-carta.css';
+import '../../../styles/sharing.css';
+const slug = sharingPath.slice(1, -1);
+---
+<LandingPageLayout title="Gruppi e raccolte: condividi le spese | Tinaba di Banca Profilo"
+  description="Organizza le spese comuni con i Gruppi, dividi uno scontrino con le Raccolte Flash e raccogli contributi con le Raccolte Fondi nell’App Tinaba."
+  path={sharingPath} socialImage="/social/gruppi-raccolte.jpg" socialImageAlt="Un gruppo di amici seduti insieme davanti al mare"
+  robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
+  <ProfileBreadcrumbData {slug} />
+  <main id="contenuto" class="cc-page sharing-page">
+    <div class="cc-wrap cc-breadcrumb"><Breadcrumbs {slug} /></div>
+    <section class="cc-wrap sharing-hero" aria-labelledby="sharing-title">
+      <div class="sharing-hero-copy">
+        <p class="eyebrow">Gruppi e raccolte</p>
+        <h1 id="sharing-title">{content.hero.heading} <em>{content.hero.accent}</em></h1>
+        <p class="cc-lead">{content.hero.intro}</p>
+        <div class="cc-actions">
+          <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
+          <a class="cc-link" href="#strumenti">Esplora Gruppi e raccolte <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="sharing-hero-photo">
+        <AssetImage src="/assets/home/profilo-start.jpg" alt="Un gruppo di amici seduti insieme davanti al mare"
+          width={1300} widths={[440, 700, 1000, 1300]} sizes="(max-width: 760px) calc(100vw - 32px), 1200px"
+          format="webp" loading="eager" fetchpriority="high" />
+      </figure>
+    </section>
+    <section id="strumenti" class="sharing-tools cc-wrap" aria-label="Scegli lo strumento per le tue spese condivise">
+      {content.tools.map((tool, index) => <article>
+        <div class="sharing-tool-mark"><span aria-hidden="true">0{index + 1}</span><ProfileServiceIcon service={tool.icon} /></div><h2>{tool.title}</h2><p>{tool.text}</p>
+        <a class="cc-link" href={`#${tool.id}`}>{tool.action} <span aria-hidden="true">↓</span></a>
+      </article>)}
+    </section>
+    <section id="gruppi" class="sharing-groups" aria-labelledby="groups-title">
+      <div class="cc-band sharing-groups-intro"><div class="cc-wrap sharing-groups-layout">
+        <div class="sharing-editorial-heading">
+          <div><p class="eyebrow">I Gruppi</p><h2 id="groups-title">{content.groups.heading}</h2></div>
+          <p class="sharing-section-intro">{content.groups.intro}</p>
+          <p class="sharing-group-transactions">{content.groups.transactionsLead}, {content.groups.transactionsDetail}</p>
+        </div>
+        <div class="sharing-occasions">
+          {content.groups.occasions.map((item, index) => <article><span aria-hidden="true">0{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
+        </div>
+      </div><div class="cc-wrap"><GroupVideos /></div></div>
+      <div class="cc-wrap sharing-group-features">
+          {content.groups.features.map((feature, index) => <div><span class="sharing-number" aria-hidden="true">0{index + 1}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></div>)}
+      </div>
+    </section>
+    <section id="raccolte" class="cc-white sharing-collections" aria-labelledby="collections-title">
+      <div class="cc-wrap">
+        <div class="cc-heading"><p class="eyebrow">Le raccolte</p><h2 id="collections-title">Una spesa da dividere o un obiettivo da raggiungere.</h2></div>
+        <section id="raccolta-flash" class="sharing-flash" aria-labelledby="flash-title">
+          <div class="sharing-flash-copy"><p class="eyebrow">Raccolte Flash</p><h3 id="flash-title">{content.flash.heading}</h3><p>{content.flash.intro}</p>
+            <ol class="sharing-flash-steps" role="list">{content.flash.steps.map((step, index) => <li><span class="sharing-number" aria-hidden="true">0{index + 1}</span><div><h4>{step.title}</h4><p>{step.text}</p></div></li>)}</ol>
+          </div>
+          <div class="sharing-flash-media">
+            <GroupVideos id="flash-tutorial" items={[content.tutorials[1]]} title="Come funziona la Raccolta Flash" eyebrow="" headingTag="h4" />
+          </div>
+        </section>
+      </div>
+      <section id="raccolta-fondi" class="sharing-funds" aria-labelledby="funds-title">
+        <div class="cc-wrap sharing-funds-panel">
+          <div class="sharing-funds-heading"><ProfileServiceIcon service="progetti-comuni" /><p class="eyebrow">Raccolte Fondi</p><h3 id="funds-title">{content.funds.heading}</h3></div>
+          <div class="sharing-funds-copy"><p>{content.funds.text}</p><p>{content.funds.methodsIntro}</p></div>
+          <div class="sharing-funds-video">
+            <GroupVideos id="funds-tutorial" items={[content.tutorials[2]]} title="Come funziona la Raccolta Fondi" eyebrow="" headingTag="h4" />
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="cc-section cc-white" aria-label="Altri modi di condividere">
+      <div class="cc-wrap sharing-related">
+        <article><ProfileServiceIcon service="progetti-comuni" /><h2>{content.charity.heading}</h2><p>{content.charity.text}</p>
+          <p>{content.charity.details}</p><p>{content.charity.donations}</p><p>{content.charity.costs}</p>
+          <a class="cc-link" href={sitePath('/community/charity/')}>Esplora le iniziative solidali <span aria-hidden="true">↗</span></a></article>
+        <article><ProfileServiceIcon service="trasferimenti" /><h2>{content.transfers.heading}</h2><p>{content.transfers.text}</p>
+          <a class="cc-link" href={sitePath(`${paymentPaths.payments}#trasferimenti`)}>Esplora i trasferimenti di denaro <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="cc-next sharing-next" aria-labelledby="sharing-next-title">
+      <div class="cc-wrap cc-split"><div><h2 id="sharing-next-title">Tutto parte dal conto.</h2><p>Esplora il conto e gli altri modi per pagare e trasferire denaro dalla tua App Tinaba.</p></div>
+        <nav class="cc-next-links" aria-label="Conto e pagamenti"><a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a><a href={sitePath(paymentPaths.payments)}>Esplora pagamenti e trasferimenti <span aria-hidden="true">↗</span></a></nav>
+      </div>
+    </section>
+    <section id="assistenza-gruppi" class="cc-next sharing-help" aria-labelledby="sharing-help-title">
+      <div class="cc-wrap cc-split"><div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" /><h2 id="sharing-help-title">Domande su Gruppi e raccolte?</h2></div>
+        <div><p>Consulta le risposte alle domande frequenti sulla condivisione delle spese.</p><div class="cc-actions"><a class="cc-link" href={siteConfig.destinations.sharingFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a><a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>

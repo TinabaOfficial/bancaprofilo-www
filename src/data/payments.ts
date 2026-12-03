@@ -30,7 +30,7 @@ export const sharing = [
     title: 'Trasferimenti ricorrenti con Gruppi', icon: 'condivisione',
     text: 'Rivoluziona i trasferimenti ricorrenti di denaro tra amici, familiari e colleghi con i Gruppi. Crea Gruppi per condividere facilmente denaro e gestire spese comuni.',
     detail: 'Gestione centralizzata: tutte le transazioni del gruppo in un unico posto\nTrasferimenti istantanei: invia e ricevi denaro in tempo reale\nSicurezza e trasparenza: ogni movimento è tracciato e visibile a tutti i membri\nFacilità d’uso: crea gruppi e invita contatti in pochi tap tramite l’App Tinaba',
-    href: '/condivisione/', action: 'Esplora Gruppi e raccolte',
+    href: '/privati/spese-condivise/gruppi-e-raccolte/', action: 'Esplora Gruppi e raccolte',
   },
 ];
 

@@ -10,6 +10,7 @@ export const editorialPages = [
     'wallet', 'carta', 'pagamenti/american-express',
     'pagamenti', 'pagamenti/trasferimenti', 'pagamenti/alipay-plus',
     'pagamenti/apple-pay', 'pagamenti/google-pay', 'pagamenti/gift-card', 'pagamenti/mondiali',
+    'condivisione', 'condivisione/gruppi', 'condivisione/raccolte',
   ].includes(page.slug)),
   ...institutionalPages,
   ...supportPages,

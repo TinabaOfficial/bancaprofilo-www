@@ -196,5 +196,41 @@
     "destination": "/privati/pagamenti/alipay-plus/",
     "status": 301,
     "reason": "Pagamenti: sitemap righe 11–12; accorpamento e compatibilità locale senza catene. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/denaro-collaborativo/",
+    "destination": "/privati/spese-condivise/gruppi-e-raccolte/",
+    "status": 301,
+    "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
+  },
+  {
+    "source": "/gruppi/",
+    "destination": "/privati/spese-condivise/gruppi-e-raccolte/",
+    "status": 301,
+    "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
+  },
+  {
+    "source": "/raccogli-soldi/",
+    "destination": "/privati/spese-condivise/gruppi-e-raccolte/",
+    "status": 301,
+    "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
+  },
+  {
+    "source": "/condivisione/",
+    "destination": "/privati/spese-condivise/gruppi-e-raccolte/",
+    "status": 301,
+    "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
+  },
+  {
+    "source": "/condivisione/gruppi/",
+    "destination": "/privati/spese-condivise/gruppi-e-raccolte/#gruppi",
+    "status": 301,
+    "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
+  },
+  {
+    "source": "/condivisione/raccolte/",
+    "destination": "/privati/spese-condivise/gruppi-e-raccolte/#raccolte",
+    "status": 301,
+    "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
   }
 ]

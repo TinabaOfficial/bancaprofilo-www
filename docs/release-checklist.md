@@ -46,6 +46,18 @@ completato solo quando esiste un’evidenza verificabile o un’approvazione esp
       verificati.
 
 ## Build e pubblicazione
+
+### Staging Gruppi e raccolte — 3 dicembre 2026
+
+- [x] Richiesta esplicita per tutte le ultime modifiche della pagina.
+- [x] Trasferimento selettivo su ramo dedicato, altre pagine preservate.
+- [x] Check senza diagnostiche e build con configurazione GitHub Pages.
+- [x] Validazione di 91 HTML, A11Y e audit asset superati.
+- [x] Suite completa di 64 test browser superata.
+- [x] Noindex, canonical, prefisso preview ed esclusione degli originali verificati.
+
+Perimetro e successiva verifica online: docs/gruppi-raccolte-staging-20261203.md.
+Solo preview GitHub Pages; produzione e WordPress esclusi.
 ### Staging Carta prepagata e American Express — 1 dicembre 2026
 
 - [x] Richiesta esplicita per tutte le ultime modifiche approvate delle due pagine.

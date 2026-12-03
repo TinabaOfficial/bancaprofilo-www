@@ -19,7 +19,7 @@
 - [Carte American Express](https://tinaba.bancaprofilo.it/privati/american-express/): Blu, Oro e Platino, confronto e documentazione; emissione a discrezione di American Express.
 - [Profili Start, Premium e Minori](https://tinaba.bancaprofilo.it/privati/profili/confronta-i-profili/): confronto dei profili disponibili; Premium aggiunge servizi al profilo base.
 - [Pagamenti e trasferimenti](https://tinaba.bancaprofilo.it/privati/pagamenti/pagare-e-trasferire-denaro/): invio di denaro e bonifici dall’App.
-- [Gruppi e raccolte](https://tinaba.bancaprofilo.it/condivisione/): strumenti per il denaro condiviso.
+- [Gruppi e raccolte](https://tinaba.bancaprofilo.it/privati/spese-condivise/gruppi-e-raccolte/): strumenti per il denaro condiviso.
 - [Risparmio e Salvadanaio](https://tinaba.bancaprofilo.it/risparmio/): obiettivi di risparmio e strumenti collegati.
 - [Conto Deposito di Banca Profilo](https://tinaba.bancaprofilo.it/risparmio/conto-deposito/): informazioni sul prodotto e documentazione applicabile.
 - [Valore Scuola](https://tinaba.bancaprofilo.it/privati/promozioni/valore-scuola/): iniziativa sulle spese scolastiche, percorsi di adesione e regolamento ufficiale; benefici soggetti alle condizioni previste.

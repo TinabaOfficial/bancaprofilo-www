@@ -58,6 +58,7 @@ export const supportPages = defineEditorialPages('support', [
       { title: 'Titolare e servizi', body: 'Per i servizi bancari e finanziari offerti attraverso l’App Tinaba, Banca Profilo è il soggetto bancario di riferimento e Tinaba abilita la piattaforma e il supporto tecnologico. Per i trattamenti del sito valgono i documenti e i ruoli indicati nell’informativa pubblicata.' },
       { title: 'Informativa completa', body: 'Leggi l’informativa privacy aggiornata prima di utilizzare i servizi o inviare richieste. La versione pubblicata indica titolare, finalità, basi giuridiche, conservazione, destinatari e diritti.' },
       { title: 'Preferenze cookie', body: 'Cookiebot consente di accettare, rifiutare o modificare le categorie non necessarie. Google Tag Manager deve rispettare la scelta registrata e non attivare tag non autorizzati.' },
+      { title: 'Video YouTube', body: 'Nella pagina Gruppi e raccolte, il player YouTube viene caricato solo quando scegli un video. Il collegamento trasmette dati al servizio esterno; puoi chiudere il player in qualsiasi momento oppure guardare il video direttamente su YouTube.' },
     ],
     links: [
       { label: 'Informativa Privacy Banca Profilo — luglio 2026', href: '/documents/Privacy-policy-Banca-Profilo-luglio-2026.pdf' },
@@ -74,6 +75,7 @@ export const supportPages = defineEditorialPages('support', [
       { title: 'Cookie tecnici', body: 'Sono necessari per il funzionamento del sito e per ricordare la scelta espressa nel pannello Cookiebot. Categoria, fornitore e durata devono restare allineati alla configurazione effettivamente pubblicata.' },
       { title: 'Categorie opzionali', body: 'Cookie funzionali, statistici o di profilazione possono essere attivati solo dopo una scelta informata. Le categorie disponibili, i fornitori e le finalità sono mostrati da Cookiebot.' },
       { title: 'Google Tag Manager', body: 'Google Tag Manager è utilizzato come contenitore tecnico per i tag autorizzati. Non deve attivare analytics, advertising o altri servizi prima del consenso richiesto.' },
+      { title: 'Video su richiesta', body: 'I video dei Gruppi usano il player YouTube con dominio youtube-nocookie.com. Non viene caricato all’apertura della pagina: il collegamento al servizio esterno si attiva solo quando scegli un video. Chiudendo il player interrompi il contenuto incorporato; la chiusura non elimina eventuali dati già trattati dal servizio.' },
       { title: 'Modificare la scelta', body: 'Puoi modificare o revocare le preferenze dal pannello Cookiebot oppure dalle impostazioni del browser. Ogni modifica sostanziale del runtime richiede l’aggiornamento di questa informativa.' },
     ],
     links: [
