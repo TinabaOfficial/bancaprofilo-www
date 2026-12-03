@@ -33,7 +33,7 @@ export const initiativesGroup: NavigationGroup = {
   links: [
     { label: 'Valore per te', href: '/privati/promozioni/' },
     { label: 'Valore Scuola', href: '/privati/promozioni/valore-scuola/' },
-    { label: 'Valore Mese', href: '/promo-casa/' },
+    { label: 'Valore Mese', href: '/privati/promozioni/valore-mese/' },
     { label: 'Altri vantaggi', href: '/privati/vantaggi/' },
   ],
 };

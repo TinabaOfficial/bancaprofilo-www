@@ -275,6 +275,14 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging Valore, richiesta del 3 dicembre 2026: titoli e introduzioni di
+  Valore Scuola e Valore Mese allineati ai Profili con token condivisi.
+  Valore Mese passa a `/privati/promozioni/valore-mese/`, con collegamenti,
+  canonical, sitemap e rimando diretto dalla vecchia URL aggiornati.
+  Questa scelta supera la precedente conservazione di `/promo-casa/`.
+  Landing esterna conservata. Nessuna modifica a produzione o WordPress.
+  Esiti: `docs/valore-staging-20261203.md`.
+
 - Staging Pagamenti e Alipay+, richiesta del 2 dicembre 2026: trasferite le
   revisioni approvate e gli occhielli mancanti, preservando la homepage.
   Conto, Carta e American Express già allineati; nel Conto aggiornato il solo

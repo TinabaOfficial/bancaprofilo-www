@@ -4,7 +4,7 @@ test('Valore Mese and Scuola share responsive visual rules', async ({ page }) =>
   for (const width of [390, 744, 1024, 1440]) {
     await page.setViewportSize({width, height: 900});
     const states = [];
-    for (const route of ['/promo-casa/', '/privati/promozioni/valore-scuola/']) {
+    for (const route of ['/privati/promozioni/valore-mese/', '/privati/promozioni/valore-scuola/']) {
       await page.goto(route);
       states.push(await page.evaluate(() => {
         const style = (selector: string) => {

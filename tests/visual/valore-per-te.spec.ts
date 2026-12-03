@@ -26,7 +26,7 @@ test('Valore per te explains the positioning and opens the two initiative pages'
   await expect(page.locator('.value-promo-card h3')).toHaveText(['Un aiuto oggi, pensando al loro domani.', 'Ogni mese può darti di più']);
   await expect(page.locator('.value-promo-action')).toHaveText([/^Scopri di più\s*↗$/, /^Scopri di più\s*↗$/]);
   await expect(page.locator('.value-promo-card').nth(0)).toHaveAttribute('href', '/privati/promozioni/valore-scuola/');
-  await expect(page.locator('.value-promo-card').nth(1)).toHaveAttribute('href', '/promo-casa/');
+  await expect(page.locator('.value-promo-card').nth(1)).toHaveAttribute('href', '/privati/promozioni/valore-mese/');
   expect(await page.locator('main').innerText()).not.toMatch(/30€|20€|4%|5%/);
   await page.locator('.value-promo-card').first().focus();
   await expect(page.locator('.value-promo-card').first()).toBeFocused();
@@ -50,13 +50,13 @@ test('Valore per te follows the approved route and metadata', async ({ page }) =
   expect(graphs.find(x => x['@type'] === 'BreadcrumbList').itemListElement.at(-1)).toMatchObject({name: 'Valore per te', item: canonical});
   expect(graphs.find(x => x['@type'] === 'ItemList').itemListElement).toEqual([
     { '@type': 'ListItem', position: 1, name: 'Valore Scuola', url: 'https://tinaba.bancaprofilo.it/privati/promozioni/valore-scuola/' },
-    { '@type': 'ListItem', position: 2, name: 'Valore Mese', url: 'https://tinaba.bancaprofilo.it/promo-casa/' },
+    { '@type': 'ListItem', position: 2, name: 'Valore Mese', url: 'https://tinaba.bancaprofilo.it/privati/promozioni/valore-mese/' },
   ]);
   expect(graphs.map(x => x['@type'])).not.toEqual(expect.arrayContaining(['Offer']));
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   expect(sitemap).toContain(`<loc>${canonical}</loc><lastmod>2026-11-13</lastmod>`);
   expect(sitemap).not.toContain('<loc>https://tinaba.bancaprofilo.it/promozioni/</loc>');
-  for (const child of ['/promo-casa/', '/privati/promozioni/valore-scuola/']) {
+  for (const child of ['/privati/promozioni/valore-mese/', '/privati/promozioni/valore-scuola/']) {
     await page.goto(child);
     await expect(page.locator('main .breadcrumbs a[href="' + route + '"]')).toHaveText('Valore per te');
   }

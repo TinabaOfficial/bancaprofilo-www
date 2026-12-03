@@ -10,6 +10,9 @@
   --line: #d9d8d0;
   --radius: 1.25rem;
   --shadow: 0 1.5rem 4rem rgb(16 45 67 / 12%);
+  --page-title-size: clamp(2.4rem, 4.2vw, 4rem);
+  --page-section-title-size: clamp(2rem, 3.5vw, 3.2rem);
+  --page-lead-size: 1.1rem;
   --content-width: 76rem;
   --content-gutter: 1.5rem;
   --motion-fast: 0.2s ease;

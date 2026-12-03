@@ -50,7 +50,7 @@ const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   promozioni: { label: 'Tutte le promozioni', parent: 'privati' },
   'privati/promozioni': { label: 'Valore per te', parent: 'privati' },
   'privati/promozioni/valore-scuola': { label: 'Valore Scuola', parent: 'privati/promozioni' },
-  'promo-casa': { label: 'Valore Mese', parent: 'privati/promozioni' },
+  'privati/promozioni/valore-mese': { label: 'Valore Mese', parent: 'privati/promozioni' },
   'privati/vantaggi': { label: 'Altri vantaggi', parent: 'privati' },
   'business/panoramica': { label: 'Business' },
   business: { label: 'Business', parent: 'business/panoramica' },

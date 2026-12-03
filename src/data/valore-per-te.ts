@@ -37,7 +37,7 @@ export const valuePage = {
         text: 'Le bollette e le spese di casa scandiscono la tua quotidianità. Per ottenere di più non devi necessariamente fare di più: puoi partire dalle spese che sostieni già.',
         image: '/assets/home/coppia-spese-di-casa.png',
         alt: 'Una coppia condivide un momento al tavolo di casa',
-        href: '/promo-casa/', action: 'Scopri di più',
+        href: '/privati/promozioni/valore-mese/', action: 'Scopri di più',
       },
     ],
   },

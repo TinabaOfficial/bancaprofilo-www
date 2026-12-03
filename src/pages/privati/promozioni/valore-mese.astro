@@ -1,14 +1,14 @@
 ---
-import LandingPageLayout from '../layouts/LandingPageLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
-import AssetImage from '../components/AssetImage.astro';
-import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
-import ValueTexture from '../components/SchoolTexture.astro';
-import { siteConfig } from '../config/site';
-import { valoreMese as mese } from '../data/valore-mese';
-import '../styles/valore-scuola.css';
-import '../styles/valore-mese.css';
+import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import ValueTexture from '../../../components/SchoolTexture.astro';
+import { siteConfig } from '../../../config/site';
+import { valoreMese as mese } from '../../../data/valore-mese';
+import '../../../styles/valore-scuola.css';
+import '../../../styles/valore-mese.css';
 
 const destinations = siteConfig.destinations;
 const emphasize = (text: string) => text.split(/(20€ di Cashback|5% di Cashback|Conto Deposito a 12 mesi|stipendio|domiciliazioni valide)/gi);
@@ -20,11 +20,11 @@ const stepEmphasis = [
 ---
 <LandingPageLayout title="Valore Mese: Cashback | Tinaba di Banca Profilo"
   description="Scopri Valore Mese: la promozione su stipendio, domiciliazioni delle spese di casa e Conto Deposito. Leggi come aderire e consulta il regolamento."
-  path="/promo-casa/"
+  path="/privati/promozioni/valore-mese/"
   robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
-  <ProfileBreadcrumbData slug="promo-casa" />
+  <ProfileBreadcrumbData slug="privati/promozioni/valore-mese" />
   <main id="contenuto" class="school-page mese-page">
-    <div class="school-wrap school-breadcrumb"><Breadcrumbs slug="promo-casa" /></div>
+    <div class="school-wrap school-breadcrumb"><Breadcrumbs slug="privati/promozioni/valore-mese" /></div>
     <section class="school-wrap school-hero" aria-labelledby="mese-title">
       <div class="school-hero-copy">
         <p class="eyebrow">Valore Mese</p>

@@ -76,7 +76,7 @@ test('Scuola follows the approved route, metadata and structured-data mapping', 
   const breadcrumb = entities.find(x => x['@type'] === 'BreadcrumbList');
   expect(breadcrumb.itemListElement.at(-1)).toMatchObject({ name: 'Valore Scuola', item: canonical });
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
-  expect(sitemap).toContain(`<loc>${canonical}</loc><lastmod>2026-11-13</lastmod>`);
+  expect(sitemap).toContain(`<loc>${canonical}</loc><lastmod>2026-12-03</lastmod>`);
   expect(sitemap).not.toContain('<loc>https://tinaba.bancaprofilo.it/promozioni/scuola/</loc>');
   await expect(page.locator('#extra-title .school-highlight')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('#deposit-title')).toHaveCSS('color', 'rgb(255, 255, 255)');

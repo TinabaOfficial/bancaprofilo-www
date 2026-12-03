@@ -8,7 +8,7 @@ test('Valore Mese retains the source copy, local media and official actions', as
   page.on('request', request => {
     if (new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url());
   });
-  await page.goto('/promo-casa/');
+  await page.goto('/privati/promozioni/valore-mese/');
   const copy = (await page.locator('main').innerText()).replace(/\s+/g, ' ').trim();
   for (const block of original) {
     const approved = block.replace('Dai più valore alle spese di casa', 'Attiva una domiciliazione')
@@ -38,7 +38,7 @@ test('Valore Mese retains the source copy, local media and official actions', as
 test('Valore Mese reflows and loads its images on phones and desktops', async ({ page }) => {
   for (const width of [320, 390, 744, 810, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/promo-casa/');
+    await page.goto('/privati/promozioni/valore-mese/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.locator('main img').evaluateAll(images => Promise.all(images.map(image => {
       image.loading = 'eager';
@@ -65,15 +65,15 @@ test('Valore Mese anchors stay below the sticky header', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({width, height: 900});
     for (const anchor of ['aderisci', 'mese-existing-title', 'mese-deposit-title', 'mese-story-title']) {
-      await page.goto('/promo-casa/#' + anchor);
+      await page.goto('/privati/promozioni/valore-mese/#' + anchor);
       await expect.poll(() => page.locator('#' + anchor).evaluate(element => element.getBoundingClientRect().top >= document.querySelector('header')!.getBoundingClientRect().bottom - 1)).toBe(true);
     }
   }
 });
 
-test('Valore Mese uses the preserved route and consistent metadata and navigation', async ({ page }) => {
-  await page.goto('/promo-casa/');
-  const canonical = 'https://tinaba.bancaprofilo.it/promo-casa/';
+test('Valore Mese uses the approved Valore Mese route and consistent metadata and navigation', async ({ page }) => {
+  await page.goto('/privati/promozioni/valore-mese/');
+  const canonical = 'https://tinaba.bancaprofilo.it/privati/promozioni/valore-mese/';
   await expect(page).toHaveTitle('Valore Mese: Cashback | Tinaba di Banca Profilo');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
@@ -84,9 +84,9 @@ test('Valore Mese uses the preserved route and consistent metadata and navigatio
   expect(entities.map(x => x['@type'])).toEqual(expect.arrayContaining(['WebSite', 'WebPage', 'Organization', 'BankOrCreditUnion', 'BreadcrumbList']));
   expect(entities.find(x => x['@type'] === 'WebPage').url).toBe(canonical);
   expect(entities.find(x => x['@type'] === 'BreadcrumbList').itemListElement.at(-1)).toMatchObject({ name: 'Valore Mese', item: canonical });
-  expect(await (await page.request.get('/sitemap.xml')).text()).toContain(`<loc>${canonical}</loc><lastmod>2026-11-13</lastmod>`);
+  expect(await (await page.request.get('/sitemap.xml')).text()).toContain(`<loc>${canonical}</loc><lastmod>2026-12-03</lastmod>`);
   for (const entry of ['/privati/', '/promozioni/']) {
     await page.goto(entry);
-    expect(await page.locator('main a[href="/promo-casa/"]').count()).toBeGreaterThan(0);
+    expect(await page.locator('main a[href="/privati/promozioni/valore-mese/"]').count()).toBeGreaterThan(0);
   }
 });

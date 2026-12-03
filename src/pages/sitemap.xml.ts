@@ -10,7 +10,7 @@ import { paymentPaths } from '../data/payments';
 import { sharingPath } from '../data/sharing';
 
 export const GET: APIRoute = () => {
-  const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/promo-casa/',
+  const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/',
     '/chi-siamo/educazione-finanziaria/', '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
     ...profiles.map(profile => `${profileBase}${profile.id}/`),
     ...Object.values(accountCardPaths),
@@ -26,7 +26,8 @@ export const GET: APIRoute = () => {
       : path === sharingPath ? '2026-12-03'
       : path === '/privati/' ? privateLastModified
       : path.startsWith(profileBase) ? profileLastModified
-      : ['/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/promo-casa/'].includes(path) ? '2026-11-13' : undefined;
+      : ['/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/'].includes(path) ? '2026-12-03'
+      : ['/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/'].includes(path) ? '2026-11-13' : undefined;
     const lastModified = modified ? `<lastmod>${modified}</lastmod>` : '';
     return `  <url><loc>${siteUrl(path)}</loc>${lastModified}</url>`;
   }).join('\n');

@@ -24,7 +24,7 @@
 - [Conto Deposito di Banca Profilo](https://tinaba.bancaprofilo.it/risparmio/conto-deposito/): informazioni sul prodotto e documentazione applicabile.
 - [Valore Scuola](https://tinaba.bancaprofilo.it/privati/promozioni/valore-scuola/): iniziativa sulle spese scolastiche, percorsi di adesione e regolamento ufficiale; benefici soggetti alle condizioni previste.
 - [Valore per te](https://tinaba.bancaprofilo.it/privati/promozioni/): il conto di Banca Profilo in App Tinaba e il valore restituito sulle spese quotidiane attraverso le iniziative, con accesso a Valore Scuola e Valore Mese e ai rispettivi requisiti.
-- [Valore Mese](https://tinaba.bancaprofilo.it/promo-casa/): iniziativa su stipendio, domiciliazioni e Conto Deposito; consultare requisiti e regolamento ufficiale.
+- [Valore Mese](https://tinaba.bancaprofilo.it/privati/promozioni/valore-mese/): iniziativa su stipendio, domiciliazioni e Conto Deposito; consultare requisiti e regolamento ufficiale.
 - [Investimenti, roboadvisor e Conto Titoli](https://tinaba.bancaprofilo.it/investimenti/): panoramica dei servizi di investimento.
 - [Criptovalute](https://tinaba.bancaprofilo.it/investimenti/cripto/): acquisto, vendita e custodia, con i relativi rischi.
 - [Pagamenti internazionali e Alipay+](https://tinaba.bancaprofilo.it/privati/pagamenti/alipay-plus/): pagamenti e utilizzo in viaggio.

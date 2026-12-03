@@ -1,5 +1,11 @@
 [
   {
+    "source": "/promo-casa/",
+    "destination": "/privati/promozioni/valore-mese/",
+    "status": 301,
+    "reason": "Valore Mese: nuova URL richiesta dall’utente il 3 dicembre 2026; supera la precedente conservazione della URL legacy."
+  },
+  {
     "source": "/promozioni/",
     "destination": "/privati/promozioni/",
     "status": 301,

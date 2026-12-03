@@ -3,7 +3,7 @@
 .profile-page h1, .profile-page h2, .profile-page h3 { letter-spacing: -.045em; line-height: 1.13; }
 .profile-page h1 { font-size: clamp(2.6rem, 5vw, 4.75rem); margin: 1rem 0 1.5rem; max-width: 20ch; }
 .profile-page h1 em { color: var(--accent-dark); font-style: normal; }
-.profile-page h2 { font-size: clamp(2rem, 3.5vw, 3.2rem); margin: .7rem 0 1.5rem; }
+.profile-page h2 { font-size: var(--page-section-title-size); margin: .7rem 0 1.5rem; }
 .profile-page h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin: 0 0 1rem; }
 .profile-page p, .profile-page li { line-height: 1.7; }
 .profile-page .eyebrow { color: var(--accent-dark); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
@@ -12,7 +12,7 @@
 .profile-hero figure { margin: 0; }
 .profile-hero img { width: 100%; height: auto; border-radius: 1.5rem 1.5rem 4rem 1.5rem; }
 .profile-hero figcaption { color: var(--ink-soft); font-size: .7rem; margin-top: .6rem; }
-.profile-lead { font-size: 1.1rem; max-width: 55ch; color: var(--ink-soft); }
+.profile-lead { font-size: var(--page-lead-size); max-width: 55ch; color: var(--ink-soft); }
 .profile-summary { list-style: none; margin: 1.7rem 0; padding: 0; display: grid; gap: .45rem; }
 .profile-summary li::before { content: '✓'; color: var(--accent-dark); margin-right: .7rem; font-weight: 700; }
 .profile-actions { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin-block: 1.8rem; }
@@ -151,7 +151,7 @@
   .profile-start .profile-services--cards .profile-link,
   .profile-premium .profile-services--cards .profile-link { align-self: end; }
 }
-.profile-page #profile-title { font-size: clamp(2.4rem, 4.2vw, 4rem); max-width: 22ch; text-wrap: balance; }
+.profile-page #profile-title { font-size: var(--page-title-size); max-width: 22ch; text-wrap: balance; }
 .profile-page #profile-title em { display: block; }
 @media (max-width: 1100px) { .profile-minorenni .profile-services--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .profile-minorenni .profile-services--cards { grid-template-columns: 1fr; } }
