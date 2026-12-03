@@ -34,7 +34,7 @@ export const account = {
       icon: 'banca',
       text: 'Invia e ricevi bonifici con il tuo IBAN italiano, direttamente dall’App.',
       detail: 'Le operazioni sono protette da sistemi di sicurezza, tra cui crittografia, riconoscimento biometrico, monitoraggio in tempo reale e protezione dei dati.\nCon Premium puoi inviare bonifici illimitati e senza costi aggiuntivi.',
-      href: `${paymentPaths.payments}#trasferimenti`,
+      href: `${paymentPaths.payments}#bonifici`,
       action: 'Esplora i bonifici',
     },
     {

@@ -1,0 +1,87 @@
+/* Alipay+: struttura ispirata ai wireframe interni, testi conservati. */
+.pay-page--alipay { --alipay-space: 4.5rem; }
+.pay-page--alipay :is(.cc-section, .cc-band, .pay-business, .cc-next) { padding-block: var(--alipay-space); }
+.pay-page--alipay .cc-hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; padding-bottom: 4rem; }
+.pay-page--alipay .cc-hero h1 { max-width: none; font-size: clamp(2.5rem, 3.8vw, 3.5rem); }
+.pay-page--alipay .cc-hero .cc-lead { font-size: 1.05rem; }
+.pay-page--alipay .alipay-hero-mosaic { position: relative; margin: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 1rem; padding: 1rem 0 0 1rem; }
+.pay-page--alipay .alipay-hero-mosaic::before { content: ''; position: absolute; inset: 0 2rem 2rem 0; background: #dce9f1; border-radius: 2rem; }
+.pay-page--alipay .alipay-hero-person { position: relative; grid-column: 1 / -1; grid-row: 1; width: 82%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 1.2rem 1.2rem 4rem 1.2rem; }
+.pay-page--alipay .alipay-hero-china { position: relative; grid-column: 2; grid-row: 1; align-self: end; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 6px solid #faf8f2; border-radius: 1.2rem; }
+.pay-page--alipay .alipay-hero-person { object-position: 76% center; }
+.pay-page--alipay .alipay-hero-mosaic figcaption { position: relative; grid-column: 1 / -1; font-size: .9rem; margin: 0; }
+.pay-page--alipay .alipay-intro-strip { background: #ff5e00; }
+.pay-page--alipay .alipay-intro-strip ul { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-block: 0; padding-block: 1.3rem; padding-inline: 0; }
+.pay-page--alipay .alipay-intro-strip li { display: flex; justify-content: center; align-items: center; gap: .75rem; font-weight: 700; font-size: 1.1rem; color: #102d43; }
+.pay-page--alipay .alipay-intro-strip .profile-service-icon { width: 38px; height: 32px; color: #102d43; }
+.pay-page--alipay .alipay-intro-strip li > span:not(.profile-service-icon) { font-size: 1.8rem; line-height: 1; }
+.pay-page--alipay .alipay-china-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 4rem; }
+.pay-page--alipay .alipay-china-layout h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); max-width: 20ch; }
+.pay-page--alipay .alipay-china-story { border-left: 3px solid #ff5e00; padding-left: 2rem; }
+.pay-page--alipay .alipay-china-lead { font-size: 1.15rem; color: #11456c; }
+.pay-page--alipay .alipay-china-story p:last-child { margin-bottom: 0; }
+.pay-page--alipay .pay-how { grid-template-columns: .85fr 1.15fr; gap: 4rem; align-items: center; }
+.pay-page--alipay .pay-app { padding: 2rem; background: #245c84; border: 1px solid #5481a1; border-radius: 1.5rem 1.5rem 4rem 1.5rem; }
+.pay-page--alipay .pay-app img { width: 250px; }
+.pay-page--alipay .pay-app figcaption { margin-top: .5rem; }
+.pay-page--alipay .pay-how-steps { list-style: none; padding: 0; margin: 2rem 0; }
+.pay-page--alipay .pay-how-steps li { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 1rem; padding: 1.3rem 0; margin: 0; border-top: 1px solid #5481a1; }
+.pay-page--alipay .pay-how-steps p { font-size: 1rem; margin: 0; }
+.pay-page--alipay .alipay-step-number { color: #ffb08a; font-size: 1.55rem; font-weight: 700; line-height: 1.3; }
+.pay-page--alipay .pay-how-steps h3 { font-size: 1.15rem; }
+.pay-page--alipay .alipay-world .cc-heading { max-width: 780px; margin-bottom: 2.5rem; }
+.pay-page--alipay .pay-countries-layout { grid-template-columns: 1.35fr .85fr; gap: 2.5rem; }
+.pay-page--alipay .pay-map { background: #dce9f1; padding: 1.75rem; border-radius: 1.5rem; }
+.pay-page--alipay .pay-map figcaption { color: #3e586b; }
+.pay-page--alipay .alipay-country-list { border: 1px solid #b5c9d6; border-radius: 1.25rem; padding: 0 1.5rem; background: #faf8f2; }
+.pay-page--alipay .alipay-country-list summary { min-height: 64px; padding-block: 1.25rem; cursor: pointer; font-size: 1.15rem; font-weight: 700; }
+.pay-page--alipay .pay-countries { gap: .65rem 1rem; margin-block: .5rem 1.5rem; }
+.pay-page--alipay .pay-before-travel { padding: 2rem; border: 0; border-radius: 1.25rem; background: #eae5da; gap: 2rem; }
+.pay-page--alipay .pay-before-travel .cc-link { display: inline-flex; gap: .5rem; padding-block: 1rem 0; }
+.pay-page--alipay .alipay-programs { background: #dce9f1; }
+.pay-page--alipay .alipay-programs-panel { display: grid; grid-template-columns: .9fr 1.1fr; background: #fffdf8; border-radius: 1.5rem; overflow: hidden; }
+.pay-page--alipay .alipay-programs-panel > div:first-child { padding: 2.75rem; background: #ff5e00; color: #102d43; }
+.pay-page--alipay .alipay-programs-panel .eyebrow { color: #102d43; }
+.pay-page--alipay .alipay-programs-copy { padding: 2.75rem; }
+.pay-page--alipay .alipay-programs-copy > .profile-service-icon { margin-bottom: 1.5rem; }
+.pay-page--alipay .alipay-business { background: #fffdf8; }
+.pay-page--alipay .alipay-business .cc-wrap { padding-top: 2rem; border-top: 3px solid #ff5e00; }
+.pay-page--alipay .alipay-business h2 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); }
+.pay-page--alipay .alipay-next { background: #dce9f1; }
+.pay-page--alipay .alipay-help { background: #eae5da; }
+.pay-page--alipay .alipay-help .cc-actions { margin: 0; }
+@media (max-width: 1000px) {
+  .pay-page--alipay { --alipay-space: 3.5rem; }
+  .pay-page--alipay :is(.alipay-china-layout, .pay-how) { gap: 2rem; }
+  .pay-page--alipay .alipay-programs-panel > div { padding: 2rem; }
+}
+@media (max-width: 900px) {
+  .pay-page--alipay .cc-hero { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .pay-page--alipay .cc-hero > div { max-width: 700px; }
+  .pay-page--alipay .alipay-hero-mosaic { width: min(100%,520px); margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .pay-page--alipay { --alipay-space: 3rem; }
+  .pay-page--alipay .cc-hero h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
+  .pay-page--alipay .cc-hero { padding-bottom: 2.5rem; }
+  .pay-page--alipay .alipay-hero-mosaic { max-width: 420px; }
+  .pay-page--alipay .alipay-hero-person { aspect-ratio: 5/4; width: 88%; }
+  .pay-page--alipay .alipay-hero-china { width: 88%; justify-self: end; border-width: 4px; }
+  .pay-page--alipay .alipay-intro-strip ul { gap: .5rem; padding-block: 1rem; }
+  .pay-page--alipay .alipay-intro-strip li { flex-direction: column; gap: .4rem; font-size: .9rem; }
+  .pay-page--alipay .alipay-intro-strip .profile-service-icon { width: 30px; height: 28px; }
+  .pay-page--alipay .alipay-intro-strip li > span:not(.profile-service-icon) { font-size: 1.55rem; height: 28px; }
+  .pay-page--alipay :is(.alipay-china-layout, .pay-how, .pay-countries-layout, .alipay-programs-panel) { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .pay-page--alipay .alipay-china-layout h2 { max-width: none; }
+  .pay-page--alipay .alipay-china-story { padding-left: 1.25rem; }
+  .pay-page--alipay .alipay-china-lead { font-size: 1.05rem; }
+  .pay-page--alipay .pay-app { width: min(100%,340px); margin-inline: auto; padding: 1.5rem; }
+  .pay-page--alipay .pay-app img { width: 200px; }
+  .pay-page--alipay .pay-app figcaption { font-size: .85rem; }
+  .pay-page--alipay .pay-how-steps li { grid-template-columns: 34px minmax(0,1fr); gap: .75rem; }
+  .pay-page--alipay .pay-map { padding: 1.25rem; }
+  .pay-page--alipay .pay-before-travel { margin-top: 1.5rem; padding: 1.25rem; }
+  .pay-page--alipay .pay-before-travel .button { width: 100%; justify-content: center; }
+  .pay-page--alipay .alipay-programs-panel { gap: 0; }
+  .pay-page--alipay .alipay-programs-panel > div { padding: 1.5rem; }
+}

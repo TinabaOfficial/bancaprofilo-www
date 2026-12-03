@@ -1,0 +1,131 @@
+/* Testi approvati il 2 dicembre 2026. Stile limitato alla sola overview. */
+.pay-page--payments { --payment-space: 4.5rem; }
+.pay-page--payments .cc-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+}
+@media (min-width: 901px) {
+  .pay-page--payments .cc-hero { grid-template-columns: 1.4fr 1fr; gap: 2.5rem; }
+  .pay-page--payments .cc-hero h1 {
+    max-width: none;
+    font-size: clamp(2.5rem, 3.5vw, 3.125rem);
+    text-wrap: balance;
+  }
+}
+.pay-page--payments .cc-section,
+.pay-page--payments .cc-band,
+.pay-page--payments .pay-gift { padding-block: var(--payment-space); }
+.pay-page--payments .cc-heading { margin-bottom: 2.5rem; max-width: 780px; }
+.pay-page--payments .pay-payments { padding-top: var(--payment-space); }
+.pay-page--payments .pay-methods,
+.pay-page--payments .pay-transfer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.pay-page--payments .pay-methods article,
+.pay-page--payments .pay-transfer-grid article {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 1.1rem;
+  min-width: 0;
+  padding: 1.75rem;
+  border: 1px solid #c5d5df;
+  border-radius: 1.2rem;
+  background: #faf8f2;
+}
+.pay-page--payments .pay-methods article > :is(h3, p),
+.pay-page--payments .pay-transfer-grid article > h3 { margin: 0; }
+.pay-page--payments .pay-methods article > p,
+.pay-page--payments .pay-transfer-grid article p,
+.pay-page--payments .pay-wallets p { color: var(--ink-soft); font-size: 1rem; }
+.pay-page--payments .pay-card-action { align-self: end; }
+.pay-page--payments .pay-transfer-grid article p:last-child { margin-bottom: 0; }
+.pay-page--payments .pay-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--payment-space); }
+.pay-page--payments .pay-travel h3 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  margin-block: 0 1.25rem;
+}
+.pay-page--payments .pay-wallets { min-width: 0; align-self: start; }
+.pay-page--payments .pay-wallets details { border-top: 1px solid #b5c9d6; }
+.pay-page--payments .pay-wallets details:last-child { border-bottom: 1px solid #b5c9d6; }
+.pay-page--payments .pay-wallets summary {
+  min-height: 48px; padding-block: .8rem; cursor: pointer;
+  font-size: 1rem; font-weight: 600; line-height: 1.5;
+}
+.pay-page--payments .pay-wallets summary::marker { color: #a63c00; }
+.pay-page--payments .pay-wallets p { margin: 0 0 1rem; }
+.pay-page--payments .pay-travel figure { margin: 0; min-width: 0; }
+.pay-page--payments .pay-travel figure img {
+  width: 100%; height: auto; aspect-ratio: 1.25; object-fit: cover;
+  object-position: 65% center; border-radius: 1.2rem 1.2rem 3rem 1.2rem;
+}
+.pay-page--payments .pay-transfers { background: #eae5da; border-top: 6px solid #ff5e00; }
+.pay-page--payments .pay-transfer-grid article { background: #fffdf8; }
+.pay-page--payments .pay-gift-grid { gap: 4rem; }
+.pay-page--payments .pay-gift-grid h2 {
+  max-width: 18ch;
+  color: #fff;
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+}
+.pay-page--payments .pay-gift-instructions { padding: 1.75rem; border: 1px solid #a93d00; border-radius: 1.2rem; }
+.pay-page--payments .pay-gift-instructions > p { margin-bottom: 0; }
+.pay-page--payments .pay-gift-dedication { margin-block: 1.5rem .75rem; }
+.pay-page--payments .pay-gift-steps { padding-left: 1.5rem; margin-block: 1rem 1.5rem; }
+.pay-page--payments .pay-gift-steps li { padding: 1rem 0 1rem .5rem; }
+.pay-page--payments .pay-help { background: #eae5da; }
+.pay-page--payments .pay-help .cc-actions { margin-block: 0; }
+@supports (grid-template-rows: subgrid) {
+  .pay-page--payments .pay-methods article,
+  .pay-page--payments .pay-transfer-grid article {
+    grid-template-rows: subgrid; grid-row: span 4; row-gap: 1.1rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .pay-page--payments { --payment-space: 3.5rem; }
+  .pay-page--payments .pay-methods,
+  .pay-page--payments .pay-transfer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pay-page--payments .pay-transfer-grid article:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .pay-page--payments .cc-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .pay-page--payments .cc-hero h1 { max-width: 22ch; }
+  .pay-page--payments .cc-hero-photo { width: min(100%, 560px); margin-inline: auto; }
+  .pay-page--payments .cc-hero-photo > img { aspect-ratio: 4 / 3; max-height: 360px; }
+}
+@media (max-width: 760px) {
+  .pay-page--payments { --payment-space: 3rem; }
+  .pay-page--payments .cc-hero h1 { font-size: clamp(2.15rem, 7.8vw, 3.5rem); }
+  .pay-page--payments .cc-hero-photo { max-width: 480px; }
+  .pay-page--payments .cc-hero-photo > img { max-height: 320px; border-radius: 1rem 1rem 2.5rem 1rem; }
+  .pay-page--payments .cc-heading { margin-bottom: 1.75rem; }
+  .pay-page--payments .cc-split,
+  .pay-page--payments .pay-gift-grid { gap: 1.5rem; }
+  .pay-page--payments .pay-travel .cc-split > div { grid-row: 1; }
+  .pay-page--payments .pay-travel figure { width: min(100%, 480px); margin-inline: auto; }
+  .pay-page--payments .pay-travel figure img { aspect-ratio: 16/10; max-height: 280px; }
+  .pay-page--payments .pay-help { padding-block: 3rem; }
+}
+@media (max-width: 600px) {
+  .pay-page--payments .pay-methods,
+  .pay-page--payments .pay-transfer-grid,
+  .pay-page--payments .pay-wallets { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pay-page--payments .pay-methods article,
+  .pay-page--payments .pay-transfer-grid article {
+    grid-row: auto; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto auto;
+    padding: 1.25rem; gap: .9rem 1rem; align-items: center;
+  }
+  .pay-page--payments .pay-methods article > h3,
+  .pay-page--payments .pay-transfer-grid article > h3 { font-size: 1.15rem; line-height: 1.35; }
+  .pay-page--payments .pay-methods article > p,
+  .pay-page--payments .pay-transfer-grid article > div { grid-column: 1 / -1; }
+  .pay-page--payments .pay-methods .pay-card-action { grid-column: 1 / -1; }
+  .pay-page--payments .pay-card-action:empty { display: none; }
+  .pay-page--payments .pay-wallets { grid-column: 1 / -1; }
+  .pay-page--payments .pay-gift-instructions { padding: 1.25rem; }
+  .pay-page--payments .pay-gift-grid h2 { max-width: none; }
+  .pay-page--payments .pay-gift .profile-service-icon { margin-bottom: 1rem; }
+  .pay-page--payments .cc-actions > .button { width: 100%; justify-content: center; }
+}

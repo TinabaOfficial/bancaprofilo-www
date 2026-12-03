@@ -462,7 +462,7 @@
       "format": "png",
       "bytes": 1480019,
       "sha256": "74fd6cc2a22a1848530ecd3c774238b9a889e31bb92805c4322bb1213ae781a2",
-      "referenced": false,
+      "referenced": true,
       "duplicateGroup": null
     },
     {

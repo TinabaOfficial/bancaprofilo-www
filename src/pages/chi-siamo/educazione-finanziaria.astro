@@ -14,6 +14,7 @@ const section = getEditorialPage('chi-siamo/valori')!.sections.find(
   <SiteHeader />
   <main id="contenuto" class="education-page">
     <Breadcrumbs slug="chi-siamo/educazione-finanziaria" />
+    <p class="eyebrow">Il nostro impegno</p>
     <h1>Educazione finanziaria</h1>
     <p>{section.body}</p>
   </main>
@@ -35,4 +36,5 @@ const section = getEditorialPage('chi-siamo/valori')!.sections.find(
   }
 
   p { max-width: 65ch; }
+  .eyebrow { color: var(--accent-dark); }
 </style>

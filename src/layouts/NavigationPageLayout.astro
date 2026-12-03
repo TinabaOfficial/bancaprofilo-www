@@ -11,12 +11,15 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const eyebrow = page.slug.startsWith('business/') ? 'Business'
+  : page.slug.startsWith('privati/') ? 'Privati' : page.parent.label;
 ---
 
 <BaseLayout title={`${page.title} | Tinaba`} description={`${page.title} — Tinaba di Banca Profilo.`}>
   <SiteHeader />
   <main id="contenuto" class="navigation-page">
     <Breadcrumbs slug={page.slug} />
+    <p class="eyebrow">{eyebrow}</p>
     <h1>{page.title}</h1>
     {page.groups.length > 0 && (
       <nav class="navigation-index" aria-label={page.title}>
@@ -36,5 +39,6 @@ const { page } = Astro.props;
   }
 
   h1 { font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -.05em; line-height: 1.1; }
+  .eyebrow { color: var(--accent-dark); }
   .navigation-index { padding-block: 1.5rem; border-top: 1px solid var(--line); }
 </style>

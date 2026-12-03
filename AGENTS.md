@@ -275,6 +275,12 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging Pagamenti e Alipay+, richiesta del 2 dicembre 2026: trasferite le
+  revisioni approvate e gli occhielli mancanti, preservando la homepage.
+  Conto, Carta e American Express già allineati; nel Conto aggiornato il solo
+  link Bonifici. Checkout dedicato e pubblicazione limitata a GitHub Pages,
+  con noindex e prefisso preview; produzione e WordPress esclusi. Perimetro
+  e verifiche in `docs/pagamenti-staging-20261202.md`.
 - Staging Carte, 1 dicembre 2026: trasferite su richiesta esplicita tutte le
   ultime modifiche approvate di Carta prepagata e American Express. Prepagata
   con testi finali, quattro box azzurri bianchi al mouse, foto viaggio e FAQ

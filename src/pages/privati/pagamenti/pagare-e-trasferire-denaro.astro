@@ -1,91 +1,126 @@
 ---
 import PaymentsLayout from '../../../layouts/PaymentsLayout.astro';
-import AccountCardFeatures from '../../../components/AccountCardFeatures.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
-import { transfers, sharing, wallets, gift, paymentPaths } from '../../../data/payments';
+import AssetImage from '../../../components/AssetImage.astro';
+import { paymentOverview as content } from '../../../data/payment-overview';
+import { paymentPaths } from '../../../data/payments';
 import { siteConfig, sitePath } from '../../../config/site';
+import '../../../styles/payments-overview.css';
 ---
 <PaymentsLayout kind="payments"
   title="Pagare e trasferire denaro | Tinaba di Banca Profilo"
-  description="Invia denaro ai contatti, fai bonifici e paga con la carta o lo smartphone. Esplora wallet, Gift Card e pagamenti in viaggio nell’App Tinaba."
-  heading="Pagare e trasferire" accent="denaro."
-  intro="Paga più velocemente con il tuo smartphone o il tuo smartwatch, online, nelle app e nei negozi."
+  description="Scegli come pagare con carta, bonifico o smartphone. Invia denaro ai contatti, gestisci paghette e Gruppi e personalizza le Gift Card in Euro."
+  heading={content.hero.heading} accent={content.hero.accent} intro={content.hero.intro}
   image="/assets/home/hero-persone-brooke-cagle.jpg"
   alt="Due amiche guardano insieme lo smartphone al tavolo di un caffè"
-  jump="#trasferimenti" jumpLabel="Esplora le possibilità">
-  <nav class="pay-jumps" aria-label="In questa pagina">
+  jump="#pagamenti" jumpLabel="Esplora le possibilità">
+  <section id="pagamenti" class="pay-payments cc-white" aria-labelledby="payments-title">
     <div class="cc-wrap">
-      <a href="#trasferimenti">Invia denaro</a><a href="#carta">Paga con la carta</a>
-      <a href="#wallet">Usa lo smartphone</a><a href="#gift-card">Regala una Gift Card</a>
-      <a href="#in-viaggio">Paga in viaggio</a>
+      <div class="cc-heading">
+        <h2 id="payments-title">{content.payments.heading}</h2>
+        <p>{content.payments.intro}</p>
+      </div>
+      <div class="pay-methods">
+        {content.payments.methods.map(method => (
+          <article id={method.id}>
+            <ProfileServiceIcon service={method.icon} />
+            <h3>{method.title}</h3>
+            <p>{method.text}</p>
+            <div class="pay-card-action"></div>
+          </article>
+        ))}
+        <article id="wallet" class="pay-devices" aria-labelledby="devices-title">
+          <ProfileServiceIcon service="contactless" />
+          <h3 id="devices-title">{content.payments.devices.heading}</h3>
+          <p>{content.payments.devices.intro}</p>
+          <div class="pay-wallets">
+            {content.payments.devices.items.map(device => (
+              <details><summary>{device.title}</summary><p>{device.text}</p></details>
+            ))}
+          </div>
+        </article>
+      </div>
     </div>
-  </nav>
-  <section id="trasferimenti" class="cc-section cc-white" aria-labelledby="transfers-title">
-    <div class="cc-wrap">
-      <div class="cc-heading"><p class="eyebrow">Tra persone, tra conti</p><h2 id="transfers-title">Trasferisci denaro in pochi tap</h2></div>
-      <p class="cc-context">I trasferimenti istantanei tra contatti Tinaba sono distinti dai bonifici bancari. Costi e limiti dei bonifici dipendono dal profilo: <a href={sitePath('/privati/profili/confronta-i-profili/')}>confronta i profili</a>.</p>
-      <AccountCardFeatures features={transfers} columns={2} />
-    </div>
+    <section id="in-viaggio" class="cc-band pay-travel" aria-labelledby="travel-title">
+      <div class="cc-wrap cc-split">
+        <figure>
+          <AssetImage src="/assets/home/profilo-premium-viaggio.jpg"
+            alt="Una coppia con una valigia passeggia in città durante un viaggio"
+            width={1100} height={850} fit="cover" widths={[400, 700, 1100]}
+            sizes="(max-width: 760px) calc(100vw - 32px), 45vw" format="webp" loading="lazy" />
+        </figure>
+        <div>
+          <h3 id="travel-title">{content.payments.travel.heading}</h3>
+          {content.payments.travel.paragraphs.map(text => <p>{text}</p>)}
+          <a class="button" href={sitePath(paymentPaths.alipay)}>Esplora Alipay+ <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
   </section>
-  <section id="carta" class="cc-band" aria-labelledby="card-title">
-    <div class="cc-wrap cc-split">
-      <div><ProfileServiceIcon service="conto-carta" /><h2 id="card-title">Carta Mastercard virtuale: pagamenti nel mondo</h2></div>
-      <div>
-        <p>La Carta prepagata virtuale emessa da Nexi in partnership con Banca Profilo, opera su circuito Mastercard ed è accettata in tutto il mondo. Richiedila gratuitamente durante l’attivazione del Conto.</p>
-        <p>Ricaricabile in pochi tap: dal Conto Corrente, da un Salvadanaio o da uno dei tuoi Gruppi.</p>
-        <a class="button" href={sitePath('/privati/carta-prepagata/')}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
-        <p class="cc-small">La carta fisica, i costi, i limiti e le condizioni di utilizzo sono descritti nella pagina Carta prepagata e nei documenti ufficiali.</p>
+
+  <section id="trasferimenti" class="cc-section pay-transfers" aria-labelledby="transfers-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <h2 id="transfers-title">{content.transfers.heading}</h2>
+        <p>{content.transfers.intro}</p>
+      </div>
+      <div class="pay-transfer-grid">
+        {content.transfers.items.map(item => (
+          <article>
+            <ProfileServiceIcon service={item.icon} />
+            <h3>{item.title}</h3>
+            <div>{item.paragraphs.map(text => <p>{text}</p>)}</div>
+            <div class="pay-card-action">
+              {item.href && <a class="cc-link" href={sitePath(item.href)}>
+                {item.action} <span aria-hidden="true">↗</span>
+              </a>}
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
-  <section id="wallet" class="cc-section cc-light" aria-labelledby="wallet-title">
-    <div class="cc-wrap">
-      <div class="cc-heading"><p class="eyebrow">Smartphone e smartwatch</p><h2 id="wallet-title">Paga ovunque e come vuoi</h2>
-        <p>Registra la tua carta su Nexi.it e inizia a fare acquisti in totale sicurezza e nel rispetto della tua privacy.</p>
-      </div>
-      <p class="cc-context">Verifica la compatibilità del dispositivo, della carta e del wallet prima dell’attivazione. Segui le istruzioni aggiornate del servizio scelto.</p>
-      <AccountCardFeatures features={wallets} />
-      <p class="pay-wallet-note">Usi un dispositivo Fitbit? Fitbit Pay è stato sostituito da Google Wallet. <a href={siteConfig.destinations.fitbitWallet}>Verifica carte e dispositivi compatibili nella guida Google</a>.</p>
-    </div>
-  </section>
-  <section class="cc-wrap cc-section" aria-labelledby="sharing-title">
-    <div class="cc-heading"><p class="eyebrow">Le spese, insieme</p><h2 id="sharing-title">Dalla paghetta alle spese comuni.</h2></div>
-    <AccountCardFeatures features={sharing} columns={2} />
-  </section>
+
   <section id="gift-card" class="pay-gift" aria-labelledby="gift-title">
     <div class="cc-wrap pay-gift-grid">
-      <div><ProfileServiceIcon service="promozioni" /><p class="eyebrow">Un regalo in Euro</p><h2 id="gift-title">{gift.title}</h2><p>{gift.text}</p></div>
       <div>
-        <h3>Con la bustarella è impossibile sbagliare</h3>
-        <p>Compleanno? Festa di laurea? Oppure un semplice pensiero, vai sul sicuro! Crea una Gift Card in Euro, tre semplici step:</p>
-        <ol class="pay-gift-steps">{gift.steps.map(step => <li>{step}</li>)}</ol>
-        <p>{gift.closing}</p>
-        <p class="pay-gift-closing">Personalizza la tua Gift Card con una dedica unica!</p>
+        <ProfileServiceIcon service="promozioni" />
+        <h2 id="gift-title">{content.gift.heading}</h2>
+        <p>{content.gift.intro}</p>
+      </div>
+      <div class="pay-gift-instructions">
+        <h3>{content.gift.stepsTitle}</h3>
+        <p>{content.gift.instructions}</p>
+        <ol class="pay-gift-steps">{content.gift.steps.map(step => <li>{step}</li>)}</ol>
+        <p>{content.gift.closing}</p>
+        <h3 class="pay-gift-dedication">{content.gift.dedication}</h3>
       </div>
     </div>
   </section>
-  <section id="in-viaggio" class="cc-section cc-white" aria-labelledby="world-title">
-    <div class="cc-wrap cc-split">
-      <div><p class="eyebrow">Oltre i confini</p><h2 id="world-title">Paga Smart in tutto il mondo con Alipay+ dalla tua App Tinaba</h2></div>
-      <div><p>Paga in Italia e all’estero tramite QR Code in oltre 90 milioni di negozi nel mondo in real time, in Euro e in italiano.</p>
-        <p class="cc-small">Disponibilità e copertura dipendono dai Paesi e dagli esercenti aderenti. Verifica le modalità aggiornate prima di partire.</p>
-        <a class="cc-link" href={sitePath(paymentPaths.alipay)}>Esplora Alipay+ <span aria-hidden="true">↗</span></a>
-        <details><summary>Vantaggi e sicurezza con le carte American Express</summary>
-          <p>Richiedi la tua Carta American Express direttamente in App per accedere ai vantaggi esclusivi. Scegli tra le Carte disponibili e approfitta delle promozioni in corso.</p>
-          <a class="cc-link" href={sitePath('/privati/american-express/')}>Esplora American Express <span aria-hidden="true">↗</span></a>
-        </details>
+
+  <Fragment slot="next">
+    <section id="conto-carta" class="cc-section cc-light" aria-labelledby="pay-next-title">
+      <div class="cc-wrap cc-split">
+        <div><h2 id="pay-next-title">{content.next.heading}</h2><p>{content.next.text}</p></div>
+        <nav class="cc-next-links" aria-label="Conto e carta">
+          <a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a>
+          <a href={sitePath('/privati/carta-prepagata/')}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
-    </div>
-  </section>
-  <section id="documenti" class="cc-wrap cc-section cc-split" aria-labelledby="documents-title">
-    <div><p class="eyebrow">Prima di operare</p><h2 id="documents-title">Costi e condizioni, a portata di mano.</h2></div>
-    <div><p>Consulta i fogli informativi per costi, commissioni, limiti e condizioni delle operazioni e della carta.</p>
-      <ul class="cc-document-links">
-        <li><a href={siteConfig.destinations.consumerInformation}>Foglio informativo e FID — Clienti Consumer (PDF)</a></li>
-        <li><a href={siteConfig.destinations.adultCardInformation}>Foglio informativo carta per maggiorenni (PDF)</a></li>
-        <li><a href={siteConfig.destinations.bankingTransparency}>Trasparenza Bancaria</a></li>
-        <li><a href={sitePath('/assistenza/faq/')}>Consulta le FAQ</a></li>
-      </ul>
-    </div>
-  </section>
+    </section>
+    <section id="assistenza-pagamenti" class="cc-next pay-help" aria-labelledby="pay-help-title">
+      <div class="cc-wrap cc-split">
+        <div class="cc-account-help-heading">
+          <ProfileServiceIcon service="supporto" /><h2 id="pay-help-title">{content.help.heading}</h2>
+        </div>
+        <div>
+          <p>{content.help.text}</p>
+          <div class="cc-actions">
+            <a class="cc-link" href={siteConfig.destinations.paymentsFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a>
+            <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </Fragment>
 </PaymentsLayout>

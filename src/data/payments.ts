@@ -67,9 +67,9 @@ export const gift = {
 };
 
 export const alipay = {
-  intro: 'Grazie alla storica partnership tra Tinaba, Banca Profilo e la piattaforma di pagamenti globale Alipay+ puoi pagare direttamente dalla tua App in euro, in italiano e in real time nella rete di esercenti Alipay+ in giro per il mondo!',
+  intro: 'Grazie alla storica partnership con la piattaforma di pagamenti globale Alipay+ puoi pagare direttamente dalla tua App in euro, in italiano e in real time nella rete di esercenti Alipay+ in giro per il mondo.',
   china: 'La Cina è oggi la più grande cashless economy al mondo, con pagamenti quotidiani basati quasi esclusivamente su QR code e wallet digitali locali; le carte di credito internazionali risultano spesso poco accettate.',
-  chinaDetail: 'L’abilitazione dei pagamenti digitali in euro tramite wallet europeo rappresenta quindi un fattore abilitante chiave per la mobilità internazionale. Grazie all’integrazione tra Tinaba, Banca Profilo e Alipay+, i cittadini europei possono pagare con la propria App Tinaba in euro in oltre 80 milioni di esercizi distribuiti su tutta la Cina continentale, senza dover installare app locali o aprire conti bancari cinesi, e nel pieno rispetto della normativa europea GDPR.',
-  world: 'Dimenticati dei contanti, del cambio valuta e delle preoccupazioni! Paga in giro per il mondo dall’app Tinaba in pochi istanti presso gli oltre 90 milioni di negozi che espongono il logo Alipay+ e, in Giappone, negli oltre 3 milioni di negozi che espongono il logo PayPay.',
-  programs: 'La partnership con Alipay+ ha raggiunto un nuovo livello con il lancio dei Mini Program. Questi strumenti innovativi permettono ai nostri utenti di accedere a una vasta gamma di servizi direttamente in App, trasformando Tinaba in una vera e propria Super App.',
+  chinaDetail: 'L’abilitazione dei pagamenti digitali in euro tramite wallet europeo rappresenta quindi un fattore abilitante chiave per la mobilità internazionale. Grazie all’integrazione con Alipay+, i cittadini europei possono pagare con la propria App Tinaba in euro in oltre 80 milioni di esercizi distribuiti su tutta la Cina continentale, senza dover installare app locali o aprire conti bancari cinesi, e nel pieno rispetto della normativa europea GDPR.',
+  world: 'Dimenticati dei contanti, del cambio valuta e delle preoccupazioni. Paga in giro per il mondo dall’app Tinaba in pochi istanti presso gli oltre 90 milioni di negozi che espongono il logo Alipay+ e, in Giappone, negli oltre 3 milioni di negozi che espongono il logo PayPay.',
+  programs: 'La partnership con Alipay+ ha raggiunto un nuovo livello con il lancio dei Mini Program. Questi strumenti innovativi ti permettono di accedere a una vasta gamma di servizi direttamente in App.',
 };

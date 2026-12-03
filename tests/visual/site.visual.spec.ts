@@ -126,8 +126,8 @@ test.describe('visual smoke checks', () => {
     await page.goto('/privati/pagamenti/alipay-plus/');
     await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
     await expect(page.locator('.pay-page--alipay .cc-hero')).toBeVisible();
-    await expect(page.locator('#pay-title')).toHaveText('Paga smart in tutta la Cina continentale!');
-    await expect(page.locator('.cc-hero-photo img')).toBeVisible();
+    await expect(page.locator('#pay-title')).toHaveText('Paga Smart in tutto il mondo con Alipay+ dalla tua App Tinaba');
+    await expect(page.locator('.alipay-hero-mosaic img').first()).toBeVisible();
     await expect(page).toHaveScreenshot('specialized-pagamenti-alipay-plus.png', {
       animations: 'disabled', maxDiffPixelRatio: 0.02,
     });
