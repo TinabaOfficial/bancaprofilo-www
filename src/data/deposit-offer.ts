@@ -20,7 +20,7 @@ export function formatDepositRate(rate: number) {
   return `${rate.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 }
 
-/** Stima didattica: interesse semplice, mesi/12, capitale costante, nessuno svincolo. */
+/** Interesse netto della ritenuta, come nel simulatore Promo Casa; bollo separato. */
 export function estimateDeposit(amount: number, months: number, profile: DepositProfile, salary: boolean) {
   const option = depositRateOptions.find(rate => rate.months === months);
   if (!option || !['start', 'premium'].includes(profile)
@@ -32,5 +32,5 @@ export function estimateDeposit(amount: number, months: number, profile: Deposit
   const gross = amount * annualRate / 100 * years;
   const tax = gross * depositOffer.withholding;
   const stamp = amount * depositOffer.annualStamp * years;
-  return { annualRate, gross, tax, stamp, net: gross - tax - stamp, bonus: salary ? option.salaryBonus : 0 };
+  return { annualRate, gross, tax, stamp, net: gross - tax, bonus: salary ? option.salaryBonus : 0 };
 }

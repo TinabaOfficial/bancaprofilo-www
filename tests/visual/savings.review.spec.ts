@@ -53,13 +53,6 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           expect(Math.abs(facts[0][row] - facts[1][row]), `Riga ${row + 1} delle schede`).toBeLessThanOrEqual(1);
         }
       }
-      if (width >= 768 && index === 1) {
-        const rows = await page.locator('.deposit-rate-table tbody').evaluateAll(tables =>
-          tables.map(table => Array.from(table.children).map(row => row.getBoundingClientRect().top)));
-        for (let row = 0; row < 5; row++) {
-          expect(Math.abs(rows[0][row] - rows[1][row]), `Riga tassi ${row + 1}`).toBeLessThanOrEqual(1);
-        }
-      }
     }
     expect(external).toEqual([]);
     expect(errors).toEqual([]);

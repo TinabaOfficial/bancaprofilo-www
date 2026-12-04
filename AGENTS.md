@@ -504,3 +504,13 @@ nessuna Gift Card. Incluse navigazione, compatibilità legacy e note sui video
 nelle pagine Privacy/Cookie. Produzione e WordPress esclusi. Pubblicazione solo
 tramite il workflow GitHub Pages esistente; nessun originale o mockup in dist.
 Fonti e perimetro: docs/gruppi-raccolte-staging-20261203.md.
+
+## Staging Conto Deposito — 4 dicembre 2026
+
+Su richiesta esplicita, pubblicata la revisione approvata della sola pagina
+Conto Deposito: tabella unica con massimo evidenziato, simulatore con confronto
+Premium/Start e criterio interessi Promo Casa, tutela FITD e richiami grafici
+alle due iniziative con i nomi approvati. Conservate la Home di df70239 e
+tutte le altre pagine: confronto su 97 HTML invariati, salvo nomi CSS generati.
+Noindex globale e prefisso preview conservati. Produzione e WordPress esclusi.
+Perimetro e controlli: docs/conto-deposito-staging-20261204.md.

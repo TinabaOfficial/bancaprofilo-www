@@ -180,3 +180,14 @@ I cinque originali restano locali. La CI usa soltanto i nomi e le impronte
 registrati in docs/Riferimenti/source-fingerprints.json per escluderli anche
 quando rinominati. Nessuna autorizzazione alla produzione implicata.
 Esito della pubblicazione da verificare dopo il workflow GitHub Actions.
+
+### Staging della sola pagina Conto Deposito — 4 dicembre 2026
+
+- [x] Richiesta esplicita di pubblicare la versione approvata della pagina.
+- [x] Ramo dalla base remota df70239, inclusa la Home più recente.
+- [x] Trasferimento selettivo dei soli sorgenti e test Conto Deposito.
+- [x] Check, build preview, validazione di 98 HTML e A11Y strutturale superati.
+- [x] Altri 97 HTML invariati, normalizzando i soli nomi CSS generati.
+- [x] Noindex globale e prefisso GitHub Pages conservati.
+
+La verifica online segue il workflow Pages; produzione e WordPress esclusi.

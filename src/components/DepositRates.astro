@@ -1,0 +1,28 @@
+---
+import { depositRateOptions, formatDepositRate } from '../data/deposit-offer';
+---
+<div data-deposit-rates>
+  <table class="save-rates deposit-rate-table">
+    <caption>Tassi annui lordi. A 6 e 12 mesi, in evidenza il vantaggio con accredito dello stipendio.</caption>
+    <thead>
+      <tr><th scope="col">Durata</th><th scope="col">Start</th><th scope="col">Premium</th></tr>
+    </thead>
+    <tbody>
+      {depositRateOptions.map(rate => (
+        <tr>
+          <th scope="row">{rate.months} mesi</th>
+          {(['start', 'premium'] as const).map(profile => (
+            <td data-months={rate.months} data-profile={profile}
+              class:list={{ 'deposit-rate-featured': rate.months === 12 && profile === 'premium' }}>
+              <strong class="deposit-table-rate">{formatDepositRate(rate[profile] + rate.salaryBonus)}</strong>
+              {rate.salaryBonus > 0 && <>
+                <span class="deposit-table-label">con stipendio</span>
+                <span class="deposit-table-base">{formatDepositRate(rate[profile])} senza stipendio</span>
+              </>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
