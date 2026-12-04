@@ -4,7 +4,7 @@ export const homeSeo = {
   title: 'Tinaba di Banca Profilo | Privati, Business e servizi digitali',
   description: 'Il Conto per ciò che conta. Scopri Tinaba di Banca Profilo: soluzioni per privati e business, la nostra identità, le news e l’assistenza.',
 };
-export const homeLastModified = '2026-11-27';
+export const homeLastModified = '2026-12-04';
 
 /** Testi della Home ufficiale, conservati integralmente su richiesta. */
 export const homeTrust = {

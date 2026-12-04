@@ -1,0 +1,96 @@
+/* Home layout revision: editorial proportions from the supplied section mockups.
+   Scoped to the Home so the Privati overview keeps its approved composition. */
+.home.overview-page.home-restructured { --home-section-gap: clamp(3rem, 6vw, 5.5rem); }
+.home.overview-page.home-restructured .home-section { padding-block: var(--home-section-gap); }
+.home.overview-page.home-restructured .overview-hero {
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(2rem, 3vw, 3rem);
+  padding-block: 3rem 4rem;
+}
+.home.overview-page.home-restructured .hero-copy { padding-block: 1.5rem; }
+.home.overview-page.home-restructured .hero-people { width: 100%; max-width: none; }
+.home.overview-page.home-restructured .hero-people img {
+  aspect-ratio: 1.16;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6rem 1.25rem 1.25rem 1.25rem;
+}
+
+/* Alternate a wide photo on the left with the preceding hero photo on the right. */
+.home.overview-page.home-restructured .brand-value { padding-block: var(--home-section-gap); }
+.home.overview-page.home-restructured .brand-value-grid {
+  grid-template-columns: 1.18fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.home.overview-page.home-restructured .value-story { grid-column: 2; grid-row: 1; }
+.home.overview-page.home-restructured .value-visual { grid-column: 1; grid-row: 1; }
+.home.overview-page.home-restructured .value-visual img { border-radius: 1.25rem; }
+.home.overview-page.home-restructured .value-statement { max-width: 35ch; }
+
+/* Preserve the approved trust layout and its original section spacing. */
+.home.overview-page.home-restructured .home-trust-story {
+  padding-block: 5rem 2.5rem;
+}
+
+/* Product choices sit beside their introduction on wide screens. */
+@media (min-width: 1180px) {
+  .home.overview-page.home-restructured .home-profiles {
+    display: grid;
+    grid-template-columns: .85fr 3fr;
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+  .home.overview-page.home-restructured .home-profiles .home-heading { display: block; margin: 0; }
+  .home.overview-page.home-restructured .home-profiles .home-heading h2 { font-size: clamp(2rem, 2.7vw, 2.5rem); }
+  .home.overview-page.home-restructured .home-profiles .home-heading > div + div { margin-top: 1.5rem; }
+  .home.overview-page.home-restructured .profile-note { grid-column: 1 / -1; margin: 0; }
+}
+.home.overview-page.home-restructured .profiles-grid { gap: 1rem; }
+.home.overview-page.home-restructured .profile-card:last-child { background: var(--home-sand); }
+.home.overview-page.home-restructured .profile-image { aspect-ratio: 4 / 3; }
+.home.overview-page.home-restructured .profile-copy { padding: 1.35rem; }
+.home.overview-page.home-restructured .profile-copy h3 { font-size: 1.8rem; }
+
+/* Alternate the image direction for the business feature. */
+.home.overview-page.home-restructured .overview-business { padding-block: var(--home-section-gap); }
+.home.overview-page.home-restructured .business-overview-grid { grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); }
+.home.overview-page.home-restructured .business-copy { grid-column: 2; grid-row: 1; }
+.home.overview-page.home-restructured .business-photo { grid-column: 1; grid-row: 1; }
+.home.overview-page.home-restructured .business-photo img { border-radius: 1.25rem 1.25rem 1.25rem 4rem; }
+
+.home.overview-page.home-restructured .home-news { padding-block: 5rem; }
+
+.home.overview-page.home-restructured .assistance-card { grid-template-columns: .8fr 1.2fr; align-items: center; }
+.home.overview-page.home-restructured .next-step-inner { flex-direction: column; align-items: center; gap: 1.8rem; text-align: center; }
+.home.overview-page.home-restructured .next-step .button { min-height: 50px; border-radius: 2rem; }
+
+@media (max-width: 760px) {
+  .home.overview-page.home-restructured { --home-section-gap: 2.75rem; }
+  .home.overview-page.home-restructured .overview-hero { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.75rem 2.5rem; }
+  .home.overview-page.home-restructured .hero-copy { padding-block: .5rem 0; }
+  .home.overview-page.home-restructured .hero-people { max-width: 30rem; }
+  .home.overview-page.home-restructured .hero-people img { aspect-ratio: 4 / 3; max-height: 22.5rem; border-radius: 3rem 1rem 1rem 1rem; }
+  .home.overview-page.home-restructured .brand-value-grid,
+  .home.overview-page.home-restructured .business-overview-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .home.overview-page.home-restructured .value-story,
+  .home.overview-page.home-restructured .business-copy { grid-column: 1; grid-row: 1; }
+  .home.overview-page.home-restructured .value-visual,
+  .home.overview-page.home-restructured .business-photo { grid-column: 1; grid-row: 2; }
+  .home.overview-page.home-restructured .home-trust-story { padding-block: 2.75rem 2rem; }
+  .home.overview-page.home-restructured .home-profiles .home-heading { margin-bottom: 1.75rem; }
+  .home.overview-page.home-restructured .profile-card {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    padding: 1.25rem;
+  }
+  .home.overview-page.home-restructured .profile-image { grid-column: 1; grid-row: 1 / 3; aspect-ratio: 1; border-radius: .75rem; align-self: center; }
+  .home.overview-page.home-restructured .profile-copy { display: contents; }
+  .home.overview-page.home-restructured .profile-copy .eyebrow { grid-column: 2; grid-row: 1; margin: 0; min-height: 0; align-self: end; }
+  .home.overview-page.home-restructured .profile-copy h3 { grid-column: 2; grid-row: 2; margin: 0; font-size: 1.6rem; align-self: start; }
+  .home.overview-page.home-restructured .profile-copy > p:not(.eyebrow) { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+  .home.overview-page.home-restructured .profile-copy .home-link { grid-column: 1 / -1; grid-row: 4; margin: 0; padding-top: .75rem; }
+  .home.overview-page.home-restructured .home-news { padding-block: 2.75rem; }
+  .home.overview-page.home-restructured .assistance-card { grid-template-columns: 1fr; gap: 1.25rem; }
+  .home.overview-page.home-restructured .next-step-inner { text-align: left; align-items: flex-start; }
+}

@@ -37,6 +37,7 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await expect(page.locator('.value-story a')).toHaveAttribute('href', /\/privati\/promozioni\/$/);
   await expect(page.locator('.value-statement')).toContainText('ciò che conta davvero.');
   await expect(page.locator('.hero-people figcaption, #about-title')).toHaveCount(0);
+  await expect(page.locator('#business a')).toHaveCount(1);
   await expect(page.locator('#business a.button')).toHaveAttribute('href', /\/business\/$/);
   await expect(page.locator('.home-information article')).toHaveCount(1);
   await expect(page.locator('.next-step h2')).toHaveText('Parti da ciò che conta.');

@@ -275,6 +275,12 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Home, staging richiesto il 4 dicembre 2026: nuova struttura locale approvata
+  con foto alternate, Profili compatti, Minorenni sabbia, Fiducia originale e
+  News affiancate. Nel blocco Business resta soltanto «Tutto per il tuo business».
+  Conservati gli aggiornamenti Risparmi e gli altri già online. Nessuna modifica
+  a produzione o WordPress. Perimetro ed esiti: `docs/home-staging-20261204.md`.
+
 - Staging vetrina Risparmi, richiesta del 4 dicembre 2026: trasferita solo
   l’ultima panoramica commerciale, con richiami Valore, Educazione finanziaria
   e Investimenti. Base remota `30f3232`; gli altri 97 HTML sono conservati,

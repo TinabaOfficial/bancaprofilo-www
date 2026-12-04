@@ -19,7 +19,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
 <LandingPageLayout {...homeSeo} path="/" {socialImage}
   socialImageAlt="Due genitori abbracciano la figlia nella luce calda del tramonto"
   robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
-  <main id="contenuto" class="home overview-page">
+  <main id="contenuto" class="home overview-page home-restructured">
     <section class="home-hero home-wrap overview-hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <h1 id="home-title">Il Conto per <br /><em>ciò che conta.</em></h1>
@@ -162,9 +162,6 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
             <a class="button" href={sitePath('/business/')}>
               Tutto per il tuo business <span aria-hidden="true">↗</span>
             </a>
-            <a class="home-link" href={sitePath('/community/')}>
-              Servizi per Community <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </div>
@@ -245,4 +242,5 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
   @import '../styles/home.css';
   @import '../styles/home-overview.css';
   @import '../styles/home-refinements.css';
+  @import '../styles/home-structure.css';
 </style>
