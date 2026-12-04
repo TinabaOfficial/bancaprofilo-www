@@ -53,11 +53,26 @@ const groups = [
   <section id="confronto" class="cc-section cc-white" aria-labelledby="comparison-title">
     <div class="cc-wrap">
       <div class="cc-heading"><p class="eyebrow">Costi, servizi e documenti</p><h2 id="comparison-title">Le Carte in breve: principali differenze</h2></div>
-      {groups.map((group, index) => <section class="cc-comparison-group" aria-labelledby={`compare-group-${index}`}><h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3><AccountCardComparison rows={group.rows} {names} headingLevel={4} /></section>)}
+      {groups.map((group, index) => index === 0 ? (
+        <section class="cc-comparison-group" aria-labelledby={`compare-group-${index}`}>
+          <h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3>
+          <AccountCardComparison rows={group.rows} {names} headingLevel={4} />
+        </section>
+      ) : (
+        <details class="cc-comparison-group cc-amex-comparison-disclosure">
+          <summary>
+            <h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3>
+            <span aria-hidden="true">+</span>
+          </summary>
+          <div class="cc-amex-comparison-content">
+            <AccountCardComparison rows={group.rows} {names} headingLevel={4} />
+          </div>
+        </details>
+      ))}
     </div>
   </section>
   <section id="richiedi" class="cc-band" aria-labelledby="request-title">
-    <div class="cc-wrap cc-split"><div><p class="eyebrow">Per iniziare</p><h2 id="request-title">Come richiedere la tua Carta</h2></div><div><p>{amex.request}</p><p>Prima di procedere alla richiesta della Carta, ricordati di scaricare e conservare una copia della documentazione pre-contrattuale e contrattuale relativa alla Carta da te richiesta. L’emissione della Carta è a discrezione di American Express.</p><a class="button" href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a></div></div>
+    <div class="cc-wrap cc-split"><div><p class="eyebrow">Per iniziare</p><h2 id="request-title">Come richiedere la tua Carta</h2></div><div><p>{amex.request}</p><p>Prima di procedere alla richiesta della Carta, ricordati di scaricare e conservare una copia della documentazione precontrattuale e contrattuale relativa alla Carta da te richiesta. L’emissione della Carta è a discrezione di American Express.</p><a class="button" href={siteConfig.destinations.onboarding}>Apri il conto e richiedi la carta <span aria-hidden="true">↗</span></a></div></div>
   </section>
   <section id="condizioni" class="cc-wrap cc-section cc-legal" aria-labelledby="terms-title">
     <div class="cc-heading"><p class="eyebrow">Prima della richiesta</p><h2 id="terms-title">Termini e Condizioni</h2></div>
@@ -75,7 +90,7 @@ const groups = [
   <Fragment slot="next">
     <section class="cc-section cc-light" aria-labelledby="amex-next-title">
       <div class="cc-wrap cc-split">
-        <div><p class="eyebrow">Conto e carta</p><h2 id="amex-next-title">Continua a esplorare.</h2></div>
+        <div><h2 id="amex-next-title">Continua a esplorare.</h2></div>
         <nav class="cc-next-links" aria-label="Conto e carta prepagata">
           <a href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a>
           <a href={sitePath(accountCardPaths.carta)}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>

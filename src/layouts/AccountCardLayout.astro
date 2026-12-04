@@ -36,9 +36,9 @@ const slug = path.slice(1, -1);
         <p class="cc-lead">{intro}</p>
         <div class="cc-actions">
           <a class="button" href={kind === 'amex' ? '#richiedi' : siteConfig.destinations.onboarding}>
-            {kind === 'amex' ? 'Come richiedere la carta' : 'Apri il conto'} <span aria-hidden="true">↗</span>
+            {kind === 'amex' ? 'Come richiedere la carta' : 'Apri il conto'} <span aria-hidden="true">{kind === 'amex' ? '↓' : '↗'}</span>
           </a>
-          <a class="cc-link" href={jump}>{jumpLabel} <span aria-hidden="true">↓</span></a>
+          <a class={kind === 'amex' ? 'button cc-amex-secondary' : 'cc-link'} href={jump}>{jumpLabel} <span aria-hidden="true">↓</span></a>
         </div>
         <slot name="hero-note" />
       </div>

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 interface Row { label: string; cells: { value: string; notes: string[]; links: string[] }[] }
 const prepaidComparison: Row[] = JSON.parse(readFileSync('src/data/conto-carta/prepagata-comparison.json', 'utf8'));
@@ -7,6 +7,15 @@ const amexComparison: Row[] = JSON.parse(readFileSync('src/data/conto-carta/amex
 const routes = ['conto', 'carta-prepagata', 'american-express'];
 const evidence = process.env.TINABA_QA_OUTPUT ?? 'outputs/conto-carta-20261127';
 mkdirSync(evidence, { recursive: true });
+
+async function openComparisonGroups(page: Page) {
+  for (const group of await page.locator('.cc-amex-comparison-disclosure').all()) {
+    if (await group.getAttribute('open') === null) {
+      await group.locator(':scope > summary').press('Enter');
+      await expect(group).toHaveAttribute('open', '');
+    }
+  }
+}
 
 for (const route of routes) {
   test(`${route}: responsive, keyboard, metadata, links and local requests`, async ({ page, request }) => {
@@ -42,7 +51,8 @@ for (const route of routes) {
       const sizes = await page.locator('.cc-lead, .cc-features article > p, .cc-service-intro, .cc-comparison-row dd > span')
         .evaluateAll(elements => elements.map(el => parseFloat(getComputedStyle(el).fontSize)));
       expect(sizes.every(size => size >= 16)).toBe(true);
-      for (const summary of await page.locator('main details summary:visible').all()) {
+      if (route === 'american-express') await openComparisonGroups(page);
+      for (const summary of await page.locator('main details:not(.cc-amex-comparison-disclosure) > summary:visible').all()) {
         const disclosure = summary.locator('..');
         const initiallyOpen = await disclosure.evaluate(element => (element as HTMLDetailsElement).open);
         await summary.focus();
@@ -137,6 +147,7 @@ test('American Express condition controls align across each desktop row', async 
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/privati/american-express/');
     await page.evaluate(() => document.fonts.ready);
+    await openComparisonGroups(page);
     const rows = page.locator('.cc-comparison-row').filter({ has: page.locator('summary') });
     let checked = 0;
     for (const row of await rows.all()) {
@@ -157,11 +168,30 @@ test('American Express condition controls align across each desktop row', async 
   }
 });
 
+test('American Express keeps general information visible and opens other groups with the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/privati/american-express/');
+  await expect(page.locator('#confronto > .cc-wrap > section .cc-comparison-row:visible')).toHaveCount(3);
+  const groups = page.locator('.cc-amex-comparison-disclosure');
+  await expect(groups).toHaveCount(3);
+  await expect(groups.locator('.cc-comparison-row:visible')).toHaveCount(0);
+  for (const group of await groups.all()) {
+    const control = group.locator(':scope > summary');
+    await control.press('Enter');
+    await expect(group).toHaveAttribute('open', '');
+    expect(await group.locator('.cc-comparison-row:visible').count()).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    await control.press('Enter');
+    await expect(group).not.toHaveAttribute('open');
+  }
+});
+
 test('financial comparisons and all disclosures survive without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const [route, rows] of [['carta-prepagata', prepaidComparison], ['american-express', amexComparison]] as const) {
     await page.goto(`/privati/${route}/`);
+    if (route === 'american-express') await openComparisonGroups(page);
     for (const row of rows) {
       const article = page.locator('.cc-comparison-row').filter({ has: page.getByRole('heading', { name: row.label, exact: true }) });
       await expect(article).toHaveCount(1);

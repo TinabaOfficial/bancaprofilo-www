@@ -275,6 +275,13 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging American Express, 4 dicembre 2026: su richiesta esplicita incluse
+  tutte le ultime modifiche approvate. CTA hero con freccia in giù e secondo
+  pulsante blu/bianco; In generale visibile e tre gruppi espandibili con righe
+  semplici senza fondi azzurri né spazio tra loro. Precontrattuale, CTA onboarding
+  e occhiello finale aggiornati. Varianti limitate ad American Express;
+  altre pagine preservate. Nessuna modifica a produzione o WordPress.
+  Perimetro ed evidenze: `docs/amex-staging-20261204.md`. Nuovi invii solo su richiesta.
 - Staging Risparmi, richiesta del 4 dicembre 2026: trasferite le ultime
   versioni approvate di Soluzioni di risparmio, Conto Deposito e Salvadanaio,
   con simulatore, asset e collegamenti necessari. Base remota `05c4274`,

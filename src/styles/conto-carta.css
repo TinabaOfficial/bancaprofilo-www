@@ -24,6 +24,8 @@
 .cc-product-overlay img { width: 100%; height: auto; }
 .cc-actions { display: flex; gap: 1rem 1.5rem; flex-wrap: wrap; align-items: center; margin-block: 1.8rem; }
 .cc-page .button { color: #102d43; min-height: 52px; gap: .8rem; text-align: center; }
+.cc-page .cc-amex-secondary { background: #11456c; color: #fff; }
+.cc-page .cc-amex-secondary:hover { background: #0d3655; color: #fff; }
 .cc-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: inherit; font-weight: 700; text-decoration: none; line-height: 1.5; }
 .cc-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 .cc-page .cc-small { font-size: .85rem; color: var(--ink-soft); }
@@ -117,6 +119,25 @@
 }
 .cc-comparison-group { margin-top: 3rem; }
 .cc-page .cc-group-title { font-size: 1.3rem; padding-block: .5rem; }
+.cc-page .cc-amex-comparison-disclosure { margin-top: 0; border-bottom: 1px solid var(--line); }
+.cc-page .cc-amex-comparison-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #11456c;
+  list-style: none;
+}
+.cc-amex-comparison-disclosure > summary::-webkit-details-marker { display: none; }
+.cc-page .cc-amex-comparison-disclosure > summary h3 { margin: 0; padding: 0; line-height: 1.35; }
+.cc-amex-comparison-disclosure > summary > span { font-size: 1.5rem; line-height: 1; }
+.cc-amex-comparison-disclosure[open] > summary > span { transform: rotate(45deg); }
+.cc-amex-comparison-content { padding-block: .5rem 1.25rem; }
 .cc-partnership figure { margin: 0; }
 .cc-partnership img { max-width: 100%; height: auto; }
 .cc-partnership .cc-partnership-cards {

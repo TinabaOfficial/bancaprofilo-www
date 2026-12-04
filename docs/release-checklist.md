@@ -46,6 +46,15 @@ completato solo quando esiste un’evidenza verificabile o un’approvazione esp
       verificati.
 
 ## Build e pubblicazione
+### Staging American Express — 4 dicembre 2026
+
+- [x] Richiesta esplicita per tutte le ultime modifiche approvate di American Express.
+- [x] Trasferimento selettivo su ultimo main, senza includere i lavori Investimenti locali.
+- [x] Check Astro, build preview, output, A11Y e audit asset superati.
+- [x] Nove test del gruppo superati, compresi gruppi espandibili, tastiera e no-JS.
+- [x] Noindex, canonical e controllo di esclusione degli originali conservati.
+
+Destinazione ed esiti: `docs/amex-staging-20261204.md`. Solo preview GitHub Pages.
 
 ### Staging Gruppi e raccolte — 3 dicembre 2026
 
