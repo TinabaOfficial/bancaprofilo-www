@@ -275,6 +275,12 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging vetrina Risparmi, richiesta del 4 dicembre 2026: trasferita solo
+  l’ultima panoramica commerciale, con richiami Valore, Educazione finanziaria
+  e Investimenti. Base remota `30f3232`; gli altri 97 HTML sono conservati,
+  normalizzando solo i nomi CSS generati. Pagine prodotto, American Express,
+  confronto profili e altre pagine restano nelle versioni già pubblicate.
+  Dettagli in `docs/vetrina-risparmi-staging-20261204.md`.
 - Staging American Express, 4 dicembre 2026: su richiesta esplicita incluse
   tutte le ultime modifiche approvate. CTA hero con freccia in giù e secondo
   pulsante blu/bianco; In generale visibile e tre gruppi espandibili con righe

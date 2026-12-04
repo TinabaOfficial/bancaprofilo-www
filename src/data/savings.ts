@@ -8,15 +8,15 @@ export const savingsPaths = {
 export const savingsPages = {
   overview: {
     title: 'Soluzioni di risparmio | Tinaba di Banca Profilo',
-    description: 'Confronta Salvadanaio e Conto Deposito di Banca Profilo: obiettivi, modalità di risparmio e condizioni, con accesso dall’App Tinaba.',
+    description: 'Dai spazio ai tuoi progetti con Salvadanaio e Conto Deposito di Banca Profilo. Scopri il risparmio automatico e le soluzioni per valorizzare i tuoi risparmi.',
     eyebrow: 'Soluzioni di risparmio',
     heading: 'I tuoi progetti.',
     accent: 'Il risparmio per realizzarli.',
-    intro: 'Metti da parte un po’ alla volta con il Salvadanaio oppure scegli il Conto Deposito di Banca Profilo, a partire da 1.000 €. Nell’App Tinaba trovi soluzioni per obiettivi vicini e progetti più lontani.',
+    intro: 'Dal prossimo viaggio a un progetto importante: trova il tuo modo di risparmiare, un po’ alla volta o partendo da una somma già disponibile.',
     image: '/assets/home/profilo-premium-viaggio.jpg',
     alt: 'Una coppia con una valigia passeggia insieme durante un viaggio',
     jump: '#soluzioni',
-    jumpLabel: 'Confronta le soluzioni',
+    jumpLabel: 'Scopri le soluzioni',
   },
   deposit: {
     title: 'Conto Deposito: tassi e simulatore | Tinaba di Banca Profilo',
@@ -47,41 +47,23 @@ export const savingsPages = {
 export const savingsChoices = [
   {
     name: 'Salvadanaio', icon: 'risparmi',
-    need: 'Per costruire i tuoi risparmi',
-    text: 'Un viaggio, un corso, una spesa importante: tieni separati i risparmi per ogni progetto e scegli come accantonarli, anche in automatico.',
+    need: 'Per i desideri che prendono forma',
+    text: 'Dai un obiettivo ai tuoi risparmi. Con la ricarica Smart scegli una ricorrenza e metti da parte in automatico, un passo alla volta.',
     facts: [
-      [
-        'Un obiettivo tutto tuo',
-        'Scegli un nome, una copertina e una somma da raggiungere per ogni progetto che ti sta a cuore.',
-      ],
-      [
-        'Ricarica Smart',
-        'Scegli importo e frequenza della ricarica programmata: a ogni scadenza, la somma viene accantonata dal Wallet.',
-      ],
-      [
-        'Creazione gratuita',
-        'Apri il tuo Salvadanaio gratuitamente. Se preferisci, puoi alimentarlo con ricariche manuali quando vuoi.',
-      ],
+      'Un obiettivo scelto da te',
+      'Ricariche automatiche o manuali',
+      'I tuoi progressi sempre visibili',
     ],
     href: savingsPaths.goals, action: 'Esplora il Salvadanaio',
   },
   {
     name: 'Conto Deposito', icon: 'banca',
     need: 'Per valorizzare i tuoi risparmi',
-    text: 'Parti da 1.000 € e scegli la durata del vincolo. Con il Conto Deposito puoi dare valore ai tuoi risparmi anche per un progetto a breve termine.',
+    text: 'Hai già una somma da parte? Scegli una durata e valorizza i tuoi risparmi con gli interessi, anche per un progetto a breve termine.',
     facts: [
-      [
-        'A partire da 1.000 €',
-        'Puoi iniziare con una somma contenuta, senza costi di apertura e gestione del Conto Deposito.',
-      ],
-      [
-        'Da 3 a 24 mesi',
-        'Scegli tra 3, 6, 12, 18 o 24 mesi: trovi durate diverse anche per i tuoi progetti a breve termine.',
-      ],
-      [
-        'Fino al 4% annuo lordo',
-        'Con Premium, vincolo a 12 mesi e accredito dello stipendio. Trovi qui sotto i requisiti dell’offerta.',
-      ],
+      'Fino al 4% annuo lordo',
+      'A partire da 1.000 €',
+      'Durate da 3 a 24 mesi',
     ],
     href: savingsPaths.deposit, action: 'Esplora il Conto Deposito',
   },

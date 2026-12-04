@@ -41,13 +41,13 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         await page.screenshot({ path: `test-results/savings-review/${index}-${width}.png`, fullPage: true });
       }
       if (width >= 768 && index === 0) {
-        const actions = await page.locator('.save-choices article > .cc-link').evaluateAll(elements =>
+        const actions = await page.locator('.save-choices article > .button').evaluateAll(elements =>
           elements.map(element => element.getBoundingClientRect().top));
         expect(Math.abs(actions[0] - actions[1])).toBeLessThanOrEqual(1);
         const titles = await page.locator('.save-choices article > h3').evaluateAll(elements =>
           elements.map(element => element.getBoundingClientRect().top));
         expect(Math.abs(titles[0] - titles[1])).toBeLessThanOrEqual(1);
-        const facts = await page.locator('.save-choices article dl').evaluateAll(lists =>
+        const facts = await page.locator('.save-choice-benefits').evaluateAll(lists =>
           lists.map(list => Array.from(list.children).map(item => item.getBoundingClientRect().top)));
         for (let row = 0; row < 3; row++) {
           expect(Math.abs(facts[0][row] - facts[1][row]), `Riga ${row + 1} delle schede`).toBeLessThanOrEqual(1);

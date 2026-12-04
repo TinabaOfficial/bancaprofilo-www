@@ -2,98 +2,63 @@
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import { savingsChoices } from '../../../data/savings';
-import { siteConfig, sitePath } from '../../../config/site';
+import { sitePath } from '../../../config/site';
 ---
 <SavingsLayout kind="overview">
   <section id="soluzioni" class="cc-section save-choice-section" aria-labelledby="choice-title">
     <div class="cc-wrap">
       <div class="cc-heading">
         <p class="eyebrow">Due modi di risparmiare</p>
-        <h2 id="choice-title">Di cosa hai bisogno oggi?</h2>
-        <p>Con il Salvadanaio costruisci il tuo risparmio nel tempo. Con il Conto
-          Deposito scegli una durata e ottieni interessi alle condizioni previste.</p>
+        <h2 id="choice-title">Come vuoi iniziare?</h2>
       </div>
       <div class="save-choices">
         {savingsChoices.map(choice => (
-        <article>
-          <ProfileServiceIcon service={choice.icon} />
-          <p class="save-choice-need">{choice.need}</p>
-          <h3>
-            <a href={sitePath(choice.href)}>{choice.name}</a>
-          </h3>
-          <p>{choice.text}</p>
-          <dl>
-            {choice.facts.map(([label, text]) => (
-              <div><dt>{label}</dt><dd>{text}</dd></div>
-            ))}
-          </dl>
-          <a class="cc-link" href={sitePath(choice.href)}>
-            {choice.action} <span aria-hidden="true">↗</span>
-          </a>
-        </article>
+          <article>
+            <ProfileServiceIcon service={choice.icon} />
+            <p class="save-choice-need">{choice.need}</p>
+            <h3>{choice.name}</h3>
+            <p>{choice.text}</p>
+            <ul class="save-choice-benefits">
+              {choice.facts.map(fact => <li>{fact}</li>)}
+            </ul>
+            <a class="button" href={sitePath(choice.href)}>
+              {choice.action} <span aria-hidden="true">↗</span>
+            </a>
+          </article>
         ))}
       </div>
-      <aside class="save-offer-note" aria-label="Condizioni dell’offerta Conto Deposito">
-        <p><strong>Offerta Conto Deposito.</strong> Il 4% annuo lordo richiede Premium,
-          vincolo a 12 mesi e accredito dello stipendio secondo i requisiti previsti.
-          Per vincoli entro il 9 dicembre 2026, salvo esaurimento del plafond.
-          Imposta di bollo a carico del cliente.
-          <a href={sitePath('/privati/risparmi/conto-deposito/#tassi')}>
-            Consulta tutti i requisiti dell’offerta.
-          </a>
-        </p>
-      </aside>
-    </div>
-  </section>
-  <section class="cc-band" aria-labelledby="questions-title">
-    <div class="cc-wrap save-editorial">
-      <div>
-        <p class="eyebrow">Prima di scegliere</p>
-        <h2 id="questions-title">Parti dalle tue esigenze.</h2>
-      </div>
-      <ol class="save-questions">
-        <li>
-          <h3>Per cosa stai mettendo da parte?</h3>
-          <p>Una vacanza, un corso o un nuovo elettrodomestico: dare un nome all’obiettivo
-            aiuta a distinguere i risparmi dalle spese di ogni giorno.</p>
-        </li>
-        <li>
-          <h3>Quando pensi di usare i tuoi risparmi?</h3>
-          <p>Se valuti un Conto Deposito, confronta la durata con il momento in cui pensi di
-            usare le somme. Leggi anche cosa succede se chiedi uno svincolo.</p>
-        </li>
-        <li>
-          <h3>Le informazioni per scegliere.</h3>
-          <p>Nel foglio informativo del Conto Deposito trovi tutte le condizioni:
-            tassi, costi, imposte, requisiti e modalità di svincolo.
-            Puoi consultarle in ogni momento, per valutare la soluzione più adatta
-            al tuo progetto.</p>
-          <a class="cc-link" href={siteConfig.destinations.depositoNovembre}>
-            Leggi il foglio informativo del Conto Deposito (PDF)
-            <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ol>
-    </div>
-  </section>
-  <section class="cc-section" aria-labelledby="learn-title">
-    <div class="cc-wrap save-learn">
-      <div>
-        <p class="eyebrow">Educazione finanziaria</p>
-        <h2 id="learn-title">Capire meglio, scegliere con più consapevolezza.</h2>
-        <p>Capire meglio le proprie scelte è il primo passo per dare una direzione ai propri risparmi.</p>
-        <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>
-          Esplora l’educazione finanziaria <span aria-hidden="true">↗</span>
+      <aside class="save-value-teaser" aria-labelledby="value-teaser-title">
+        <div>
+          <p class="eyebrow">Il mondo Valore</p>
+          <h3 id="value-teaser-title">Più valore alle spese di ogni giorno.</h3>
+          <p>Ai tuoi progetti di risparmio puoi affiancare le iniziative Valore:
+            scopri i vantaggi e i cashback dedicati alla tua quotidianità.</p>
+        </div>
+        <a class="cc-link" href={sitePath('/privati/promozioni/')}>
+          Scopri le iniziative Valore <span aria-hidden="true">↗</span>
         </a>
-      </div>
-      <aside>
-        <ProfileServiceIcon service="banca" />
-        <h3>Stai pensando di investire?</h3>
-        <p>Il RoboAdvisor, il Conto Titoli e il servizio criptovalute hanno
-          caratteristiche e rischi diversi dalle soluzioni di risparmio.
-          Trovi i relativi approfondimenti nell’area Investimenti.</p>
-        <a class="cc-link" href={sitePath('/investimenti/')}>Esplora gli investimenti <span aria-hidden="true">↗</span></a>
       </aside>
+    </div>
+  </section>
+  <section class="cc-section" aria-label="Altre possibilità per i tuoi risparmi">
+    <div class="cc-wrap save-discover">
+      <article aria-labelledby="learn-title">
+        <p class="eyebrow">Educazione finanziaria</p>
+        <h2 id="learn-title">Più consapevolezza, nelle tue scelte.</h2>
+        <p>Capire come gestire i risparmi ti aiuta a costruire i tuoi progetti con più autonomia.</p>
+        <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>
+          Scopri l’educazione finanziaria <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+      <article aria-labelledby="invest-title">
+        <p class="eyebrow">Investimenti</p>
+        <h2 id="invest-title">Vuoi esplorare altre possibilità?</h2>
+        <p>Dai spazio anche ai tuoi progetti di investimento: scopri RoboAdvisor,
+          Conto Titoli e servizio criptovalute.</p>
+        <a class="cc-link" href={sitePath('/investimenti/')}>
+          Esplora le soluzioni di investimento <span aria-hidden="true">↗</span>
+        </a>
+      </article>
     </div>
   </section>
 </SavingsLayout>
