@@ -20,8 +20,8 @@
 - [Profili Start, Premium e Minori](https://tinaba.bancaprofilo.it/privati/profili/confronta-i-profili/): confronto dei profili disponibili; Premium aggiunge servizi al profilo base.
 - [Pagamenti e trasferimenti](https://tinaba.bancaprofilo.it/privati/pagamenti/pagare-e-trasferire-denaro/): invio di denaro e bonifici dall’App.
 - [Gruppi e raccolte](https://tinaba.bancaprofilo.it/privati/spese-condivise/gruppi-e-raccolte/): strumenti per il denaro condiviso.
-- [Risparmio e Salvadanaio](https://tinaba.bancaprofilo.it/risparmio/): obiettivi di risparmio e strumenti collegati.
-- [Conto Deposito di Banca Profilo](https://tinaba.bancaprofilo.it/risparmio/conto-deposito/): informazioni sul prodotto e documentazione applicabile.
+- [Risparmio e Salvadanaio](https://tinaba.bancaprofilo.it/privati/risparmi/): obiettivi di risparmio e strumenti collegati.
+- [Conto Deposito di Banca Profilo](https://tinaba.bancaprofilo.it/privati/risparmi/conto-deposito/): informazioni sul prodotto e documentazione applicabile.
 - [Valore Scuola](https://tinaba.bancaprofilo.it/privati/promozioni/valore-scuola/): iniziativa sulle spese scolastiche, percorsi di adesione e regolamento ufficiale; benefici soggetti alle condizioni previste.
 - [Valore per te](https://tinaba.bancaprofilo.it/privati/promozioni/): il conto di Banca Profilo in App Tinaba e il valore restituito sulle spese quotidiane attraverso le iniziative, con accesso a Valore Scuola e Valore Mese e ai rispettivi requisiti.
 - [Valore Mese](https://tinaba.bancaprofilo.it/privati/promozioni/valore-mese/): iniziativa su stipendio, domiciliazioni e Conto Deposito; consultare requisiti e regolamento ufficiale.

@@ -16,7 +16,7 @@ export const privateSolutions = [
     text: 'Gruppi e raccolte per dividere le spese senza complicazioni.',
   },
   {
-    number: '03', title: 'Risparmiare', href: '/risparmio/',
+    number: '03', title: 'Risparmiare', href: '/privati/risparmi/',
     text: 'Obiettivi e strumenti per dare una direzione ai tuoi soldi.',
   },
   {

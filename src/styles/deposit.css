@@ -1,0 +1,113 @@
+.save-page--deposit .cc-hero { padding-top: 2rem; }
+.save-page--deposit h1 { max-width: none; margin-block: .8rem 1rem; }
+.deposit-hero-heading { display: block; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.deposit-rate-prefix { display: block; font-size: 1rem; margin-top: 1rem; letter-spacing: 0; }
+.deposit-hero-rate {
+  display: block;
+  font-size: clamp(7rem, 12vw, 10.5rem);
+  line-height: .96;
+  color: var(--accent);
+  letter-spacing: -.08em;
+}
+.deposit-hero-rate > span { font-size: .6em; letter-spacing: -.07em; }
+.deposit-rate-unit { display: block; margin-top: .5rem; font-size: 1.15rem; letter-spacing: 0; }
+.save-page--deposit .deposit-hero-terms { font-size: .85rem; line-height: 1.65; color: var(--ink-soft); }
+.deposit-rate-table { table-layout: fixed; }
+.deposit-rate-cards { display: grid; gap: 1.5rem; }
+.deposit-rate-card { border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+.deposit-rate-card > header { padding: 1.5rem; background: #e6eff6; }
+.deposit-rate-card h3 { font-size: 2rem; margin: .4rem 0 0; }
+.deposit-rate-table caption { padding: 1rem; font-size: .8rem; }
+.deposit-rate-table th:first-child { width: 24%; }
+.deposit-rate-table :is(th, td) { text-align: center; padding: 1.2rem .5rem; }
+.deposit-rate-table thead th { font-size: .85rem; vertical-align: top; }
+.deposit-rate-table thead th:last-child { background: var(--accent); color: var(--ink); }
+.deposit-table-bonus { display: block; font-size: .75rem; margin-top: .5rem; }
+.deposit-rate-table td { font-size: 1.4rem; line-height: 2.4rem; font-weight: 700; }
+.deposit-rate-table td:last-child { background: #fff3ea; }
+.deposit-rate-table td.deposit-rate-featured { background: var(--accent); color: var(--ink); font-size: 1.8rem; }
+#condizioni-offerta { scroll-margin-top: 110px; }
+.save-page--deposit .deposit-durations dd { font-size: 1.3rem; }
+.deposit-calculator-section { background: #fff3ea; }
+.deposit-calculator { display: grid; background: #fff; border: 1px solid #d5dfe6; border-radius: 1rem; overflow: clip; }
+.deposit-calculator [hidden] { display: none !important; }
+.deposit-calculator-controls { padding: 1.5rem; }
+.deposit-field { margin-bottom: 1.5rem; min-width: 0; }
+.deposit-field label { display: block; font-weight: 700; margin-bottom: .65rem; line-height: 1.5; }
+.deposit-field :is(input, select) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid #7f95a4;
+  border-radius: .45rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  padding: .8rem;
+}
+.deposit-input-unit { display: flex; align-items: center; position: relative; }
+.deposit-input-unit input { padding-right: 3rem; }
+.deposit-input-unit > span { position: absolute; right: 2rem; pointer-events: none; }
+.save-page--deposit .deposit-field > p { font-size: .85rem; margin-block: .45rem 0; color: var(--ink-soft); }
+.deposit-field-row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.deposit-salary-option { display: flex; align-items: flex-start; gap: .8rem; font-weight: 700; line-height: 1.6; min-height: 44px; cursor: pointer; }
+.deposit-salary-option input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: .15rem; accent-color: var(--ink); }
+.deposit-salary-option:has(input:disabled) { color: #596c7a; cursor: default; }
+.save-page--deposit #deposit-salary-help { margin-top: .5rem; }
+.save-page--deposit .deposit-error { color: #9c2525; font-weight: 700; margin: .5rem 0; font-size: .9rem; }
+.deposit-error:empty { display: none; }
+.deposit-calculator-result { padding: 1.5rem; background: #11456c; color: #fff; align-content: center; }
+.deposit-calculator-result .eyebrow { color: #ffb08a; }
+.deposit-calculator-result .cc-small { color: #e2edf4; }
+.deposit-result-context { font-size: .95rem; }
+.save-page--deposit .deposit-result-label { margin-bottom: .5rem; }
+.deposit-result-value { display: block; font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.deposit-result-total { display: flex; align-items: flex-start; gap: .3rem; }
+.deposit-result-total > span { font-size: 1.5rem; color: #ffb08a; }
+.save-page--deposit .deposit-result-caption { margin-top: .5rem; }
+.deposit-result-rate { padding-block: 1.2rem; border-block: 1px solid #638299; }
+.deposit-result-rate strong { display: block; margin-top: .4rem; }
+.deposit-calculator-notes { margin-top: 1.5rem; font-size: .85rem; color: var(--ink-soft); }
+.deposit-calculator-notes > p { max-width: 105ch; }
+.deposit-calculator-notes details { max-width: 105ch; }
+.deposit-calculator noscript { display: block; padding: 1.5rem; }
+.deposit-app-screen { margin: 0; text-align: center; }
+.deposit-app-image { width: min(100%, 310px); aspect-ratio: .59; overflow: hidden; margin-inline: auto; }
+.deposit-app-image img { width: 180%; max-width: none; height: auto; transform: translateX(-22.222%); }
+.deposit-app-screen figcaption { font-size: .8rem; line-height: 1.6; max-width: 42ch; margin: .7rem auto 0; color: var(--ink-soft); }
+.deposit-app-flow { list-style: none; padding: 0; margin: 1.8rem 0 0; }
+.deposit-app-flow li { display: grid; grid-template-columns: 32px 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+.deposit-app-flow li > span { display: grid; place-items: center; background: var(--accent); color: #102d43; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; }
+.deposit-app-flow h3 { margin-bottom: .4rem; }
+.deposit-app-flow p { margin: 0; }
+.deposit-value-section { background: #e6eff6; }
+.deposit-value-grid { display: grid; gap: 1.5rem; }
+.deposit-value-grid article { display: grid; gap: 1rem; background: #fff; border: 1px solid #cbd9e3; border-radius: 1rem; padding: 1.5rem; }
+.deposit-value-grid article > :is(h3, p) { margin: 0; }
+.deposit-value-grid h3 { font-size: 1.7rem; }
+.deposit-value-note { margin-top: 1.5rem !important; max-width: 100ch; }
+@media (min-width: 900px) {
+  .deposit-calculator { grid-template-columns: 1fr 1fr; }
+  .deposit-calculator-controls, .deposit-calculator-result { padding: 2rem; }
+}
+@media (min-width: 761px) {
+  .deposit-rate-cards { grid-template-columns: 1fr 1fr; }
+  .deposit-rate-card { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
+  .deposit-value-grid { grid-template-columns: 1fr 1fr; }
+  .deposit-value-grid article { grid-template-rows: subgrid; grid-row: span 5; padding: 2rem; }
+}
+@media (max-width: 760px) {
+  .deposit-hero-rate { font-size: 7rem; }
+  .deposit-hero-heading { font-size: 1.8rem; }
+  .save-page--deposit .cc-hero-photo img { max-height: 250px; }
+  .deposit-rate-table :is(th, td) { padding: 1rem .35rem; }
+  .deposit-rate-table td { font-size: 1.2rem; }
+  .deposit-rate-table td.deposit-rate-featured { font-size: 1.5rem; }
+  .save-page--deposit .save-basics dl { grid-template-columns: 1fr 1fr; }
+  .save-page--deposit .deposit-durations { grid-column: 1 / -1; order: 1; }
+  .save-page--deposit .save-basics dt { min-height: 0; }
+  .save-page--deposit .deposit-durations dd { font-size: 1.05rem; }
+  .deposit-app-image { width: min(100%, 260px); }
+  .deposit-field-row { grid-template-columns: 1fr; gap: 0; }
+}

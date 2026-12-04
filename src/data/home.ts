@@ -58,7 +58,7 @@ export const homeNews = [
     text: '4% annuo lordo a 12 mesi con Premium e accredito dello stipendio. Oppure 3% annuo lordo a 3 mesi. Scopri il Conto Deposito di Banca Profilo.',
     image: '/assets/home/deposito-novembre.png',
     alt: 'Promozione Conto Deposito: fino al 4% a 12 mesi e 3% a 3 mesi; requisiti nel testo della scheda',
-    visual: 'rates', href: '/risparmio/conto-deposito/', link: 'Scopri il Conto Deposito',
+    visual: 'rates', href: '/privati/risparmi/conto-deposito/', link: 'Scopri il Conto Deposito',
     note: 'Minimo 1.000 €. Vincoli entro il 9 dicembre 2026, salvo esaurimento del plafond. Il 4% richiede Premium e gli accrediti di stipendio previsti. Imposta di bollo a carico del cliente.',
     documentHref: siteConfig.destinations.depositoNovembre,
   },

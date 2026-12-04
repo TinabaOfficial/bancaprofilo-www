@@ -66,9 +66,9 @@ export const privateGroups: NavigationGroup[] = [
   {
     label: 'Risparmi',
     links: [
-      { label: 'Soluzioni di risparmio', href: '/risparmio/' },
-      { label: 'Conto Deposito', href: '/risparmio/conto-deposito/' },
-      { label: 'Salvadanaio', href: '/risparmio/salvadanaio/' },
+      { label: 'Soluzioni di risparmio', href: '/privati/risparmi/' },
+      { label: 'Conto Deposito', href: '/privati/risparmi/conto-deposito/' },
+      { label: 'Salvadanaio', href: '/privati/risparmi/salvadanaio/' },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const mainNavigation: NavigationSection[] = [
     overview: { label: 'Tutto per i privati', href: '/privati/' },
     activePaths: [
       '/soluzioni/', '/privati/', '/privati/profili/confronta-i-profili/', '/privati/conto/', '/privati/carta-prepagata/',
-      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/risparmio/', '/investimenti/', '/privati/spese-condivise/gruppi-e-raccolte/',
+      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/privati/risparmi/', '/investimenti/', '/privati/spese-condivise/gruppi-e-raccolte/',
       '/privati/promozioni/',
     ],
     groups: privateGroups.filter((group) => group !== initiativesGroup),

@@ -24,7 +24,7 @@ export const solutions = [
     number: '04',
     title: 'Risparmiare',
     text: 'Obiettivi, Salvadanaio e Conto Deposito per dare una direzione ai tuoi risparmi.',
-    href: '/risparmio/',
+    href: '/privati/risparmi/',
     label: 'Scopri il risparmio',
   },
   {

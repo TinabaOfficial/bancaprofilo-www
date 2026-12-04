@@ -275,6 +275,12 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+- Staging Risparmi, richiesta del 4 dicembre 2026: trasferite le ultime
+  versioni approvate di Soluzioni di risparmio, Conto Deposito e Salvadanaio,
+  con simulatore, asset e collegamenti necessari. Base remota `05c4274`,
+  conservate le revisioni già pubblicate di Gruppi e raccolte e Valore.
+  Verificato noindex e confronto degli altri 89 HTML. Dettagli e limiti in
+  `docs/risparmi-staging-20261204.md`. Produzione e WordPress esclusi.
 - Staging Valore, richiesta del 3 dicembre 2026: titoli e introduzioni di
   Valore Scuola e Valore Mese allineati ai Profili con token condivisi.
   Valore Mese passa a `/privati/promozioni/valore-mese/`, con collegamenti,

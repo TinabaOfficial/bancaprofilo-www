@@ -238,5 +238,41 @@
     "destination": "/privati/spese-condivise/gruppi-e-raccolte/#raccolte",
     "status": 301,
     "reason": "Accorpamento Gruppi e raccolte: sitemap Nuova struttura riga 20 e Piano di redirect righe 23-25; compatibilità diretta con le anteprime precedenti."
+  },
+  {
+    "source": "/risparmio/conto-deposito/",
+    "destination": "/privati/risparmi/conto-deposito/",
+    "status": 301,
+    "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/risparmio/salvadanaio/",
+    "destination": "/privati/risparmi/salvadanaio/",
+    "status": 301,
+    "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/risparmio/",
+    "destination": "/privati/risparmi/",
+    "status": 301,
+    "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/risparmi/",
+    "destination": "/privati/risparmi/",
+    "status": 301,
+    "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/conto-deposito/",
+    "destination": "/privati/risparmi/conto-deposito/",
+    "status": 301,
+    "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/salvadanaio/",
+    "destination": "/privati/risparmi/salvadanaio/",
+    "status": 301,
+    "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
   }
 ]

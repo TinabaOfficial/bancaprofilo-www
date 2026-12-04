@@ -88,7 +88,7 @@ export const account = {
       icon: 'risparmi',
       text: 'Metti da parte per i tuoi obiettivi con i Salvadanai e ottieni interessi con il Conto Deposito.',
       detail: 'Crea gratuitamente uno o più Salvadanai e metti da parte nel tempo. Con il Conto Deposito puoi invece vincolare una somma, scegliendo tra le durate disponibili e i relativi tassi.',
-      href: '/risparmio/',
+      href: '/privati/risparmi/',
       action: 'Esplora le soluzioni di risparmio',
     },
     {

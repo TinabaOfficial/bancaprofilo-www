@@ -1,0 +1,230 @@
+---
+import SavingsLayout from '../../../layouts/SavingsLayout.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import DepositCalculator from '../../../components/DepositCalculator.astro';
+import { depositRateOptions, formatDepositRate } from '../../../data/deposit-offer';
+import { siteConfig, sitePath } from '../../../config/site';
+import '../../../styles/deposit.css';
+---
+<SavingsLayout kind="deposit">
+  <div slot="hero-copy" class="deposit-hero-copy">
+    <p class="eyebrow">Conto Deposito di Banca Profilo</p>
+    <h1 id="save-title">
+      <span class="deposit-hero-heading">Il tuo Conto Deposito.</span>
+      <span class="deposit-rate-prefix">Fino al</span>
+      <strong class="deposit-hero-rate">4<span>%</span></strong>
+      <span class="deposit-rate-unit">annuo lordo*</span>
+    </h1>
+    <p class="cc-lead">Parti da <strong>1.000 €</strong>, con durate da
+      <strong>3 mesi</strong>. Apri il Conto Deposito in pochi minuti nell’App Tinaba,
+      tutto in digitale, senza costi di apertura e gestione.</p>
+    <p class="deposit-hero-terms">*Scopri <a href="#condizioni-offerta">condizioni e requisiti dell’offerta</a>.</p>
+    <div class="cc-actions">
+      <a class="button" href="#simulatore">Simula il rendimento <span aria-hidden="true">↓</span></a>
+      <a class="cc-link" href="#tassi">Confronta tutti i tassi <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <section class="save-basics cc-light" aria-label="Il Conto Deposito in breve">
+    <dl class="cc-wrap">
+      <div><dt>Importo minimo</dt><dd>1.000 €</dd></div>
+      <div class="deposit-durations"><dt>Scegli la tua durata</dt><dd>3, 6, 12, 18 o 24 mesi</dd></div>
+      <div><dt>Apertura e gestione</dt><dd>0 €</dd></div>
+    </dl>
+  </section>
+  <section id="tassi" class="cc-section" aria-labelledby="rates-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <p class="eyebrow">Più valore con il tuo stipendio</p>
+        <h2 id="rates-title">Il tuo stipendio può far crescere il tasso.</h2>
+        <p>Accredita lo stipendio e aggiungi <strong>0,50 punti percentuali</strong>
+          al tasso dei vincoli a 6 e 12 mesi. Scegli la durata per i tuoi progetti
+          e scopri quanto puoi ottenere con Start o Premium.</p>
+      </div>
+      <div class="deposit-rate-cards">
+        {(['start', 'premium'] as const).map(profile => (
+          <article class="deposit-rate-card">
+            <header>
+              <p class="eyebrow">{profile === 'premium' ? 'Il vantaggio della membership' : 'Il tuo punto di partenza'}</p>
+              <h3>{profile === 'premium' ? 'Premium' : 'Start'}</h3>
+            </header>
+            <table class="save-rates deposit-rate-table">
+              <caption>Tassi annui lordi · {profile === 'premium' ? 'Premium' : 'Start'}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Durata</th>
+                  <th scope="col">Senza stipendio</th>
+                  <th scope="col">Con stipendio <span class="deposit-table-bonus">+0,50 punti a 6 e 12 mesi</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {depositRateOptions.map(rate => (
+                  <tr>
+                    <th scope="row">{rate.months} mesi</th>
+                    <td>{formatDepositRate(rate[profile])}</td>
+                    <td class:list={{ 'deposit-rate-featured': profile === 'premium' && rate.months === 12 }}>
+                      {formatDepositRate(rate[profile] + rate.salaryBonus)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </article>
+        ))}
+      </div>
+      <p id="condizioni-offerta" class="cc-small save-rate-note">*Il 4% annuo lordo
+        richiede Membership Premium, vincolo a 12 mesi e requisiti stipendio rispettati.
+        Tassi per vincoli entro il 9 dicembre 2026, salvo esaurimento del plafond della
+        promozione stipendio. A 3, 18 e 24 mesi il tasso non cambia con lo stipendio.
+        Imposta di bollo a carico del cliente. Premium deve restare attiva fino alla
+        scadenza; i costi della membership sono separati da quelli del Conto Deposito.</p>
+      <a class="cc-link" href={sitePath('/privati/profili/premium/')}>Consulta la Membership Premium <span aria-hidden="true">↗</span></a>
+      <aside id="requisiti-stipendio" class="save-promotion" aria-labelledby="promo-title">
+        <div>
+          <p class="eyebrow">Promozione con accredito stipendio</p>
+          <h3 id="promo-title">Porta il tuo stipendio, ottieni di più.</h3>
+        </div>
+        <div>
+          <p>Per vincoli a 6 o 12 mesi costituiti dall’11 novembre al 9 dicembre 2026, salvo esaurimento del plafond. Fino al <strong>4% annuo lordo</strong> con Premium, vincolo a 12 mesi e requisiti stipendio rispettati.</p>
+          <ul>
+            <li>Almeno un accredito mensile di stipendio sul Conto di Banca Profilo entro il 9 febbraio 2027.</li>
+            <li>Accrediti mensili durante il periodo, per almeno quattro accrediti complessivi, anche non consecutivi.</li>
+            <li>Stipendio con causale ABI27 o da sistema Tinaba; nessuna estinzione o svincolo totale prima della scadenza.</li>
+          </ul>
+          <p class="cc-small">Se i requisiti non sono rispettati, si applica il tasso fisso corrispondente, ove ne ricorrano le condizioni. Leggi i requisiti completi nel foglio informativo, pagine 4–5.</p>
+          <a class="cc-link" href={siteConfig.destinations.depositoNovembre}>Leggi il foglio informativo di novembre (PDF) <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <DepositCalculator />
+  <section class="cc-section cc-light deposit-app-experience" aria-labelledby="app-experience-title">
+    <div class="cc-wrap cc-split">
+      <div>
+        <p class="eyebrow">Semplice, direttamente in App</p>
+        <h2 id="app-experience-title">Scegli, simula, attiva.</h2>
+        <p>Apri l’App Tinaba e vai in “I tuoi soldi – Conto Deposito”. Scegli
+          l’importo e la durata: il simulatore ti mostra un’ipotesi degli interessi
+          prima di confermare. Per iniziare serve un Wallet di Banca Profilo attivo.</p>
+        <ol class="deposit-app-flow">
+          <li><span>1</span><div><h3>Imposta importo e durata</h3><p>Parti da 1.000 € e scegli tra 3, 6, 12, 18 o 24 mesi.</p></div></li>
+          <li><span>2</span><div><h3>Guarda la simulazione</h3><p>Ritrovi il tasso e una stima degli interessi per la soluzione selezionata.</p></div></li>
+          <li><span>3</span><div><h3>Conferma in digitale</h3><p>Consulta i documenti e le condizioni, poi attiva il Conto Deposito dall’App Tinaba.</p></div></li>
+        </ol>
+      </div>
+      <figure class="deposit-app-screen">
+        <div class="deposit-app-image">
+        <AssetImage src="/assets/savings/conto-deposito-simulazione-app.png"
+          alt="Simulatore ufficiale nell’App Tinaba: importo, durata, tasso Premium e stima degli interessi, con indicazione della maggiorazione stipendio"
+          width={813} height={769} widths={[440, 700, 813]}
+          sizes="560px" format="webp" loading="lazy" />
+        </div>
+        <figcaption>Schermata ufficiale dell’App Tinaba. Importi dimostrativi dell’immagine originale.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="come-funziona" class="cc-band" aria-labelledby="deposit-how-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <p class="eyebrow">Un percorso tutto digitale</p>
+        <h2 id="deposit-how-title">Non sei ancora cliente?</h2>
+        <p>Inizia dall’apertura del conto di Banca Profilo. Poi trovi il Conto
+          Deposito nell’App Tinaba, senza passare in filiale.</p>
+      </div>
+      <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="costi" class="cc-section" aria-labelledby="costs-title">
+    <div class="cc-wrap save-editorial save-costs">
+      <div>
+        <p class="eyebrow">Costi e disponibilità</p>
+        <h2 id="costs-title">Costi chiari, risparmi sotto controllo.</h2>
+        <p>Le spese del Wallet sono descritte nella sua informativa separata.
+          Il rendimento effettivo dipende anche dalle imposte e dall’eventuale svincolo.</p>
+      </div>
+      <div class="save-facts">
+        <section aria-labelledby="charges-title">
+          <h3 id="charges-title">Spese e imposte</h3>
+          <dl>
+          <div><dt>Apertura, gestione e chiusura</dt><dd>0 €</dd></div>
+          <div><dt>Svincolo anticipato</dt><dd>0 € di spese; effetti sugli interessi come indicato sotto.</dd></div>
+          <div><dt>Imposta di bollo</dt><dd>0,20% annuo a carico del cliente, nella misura prevista dalla legge.</dd></div>
+          <div><dt>Interessi</dt><dd>Ritenuta fiscale del 26%, secondo la normativa vigente.</dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="release-title">
+          <h3 id="release-title">Se hai bisogno delle somme prima</h3>
+          <p>In caso di svincolo parziale, gli interessi sono ricalcolati sulle somme
+            residue dall’inizio del vincolo o dalla precedente capitalizzazione,
+            con tasso e scadenza invariati. L’importo minimo di svincolo è 50 €.</p>
+          <p>In caso di svincolo totale, Banca Profilo non riconosce interessi.</p>
+          <p>Alla scadenza, capitale e interessi maturati sono accreditati sul Wallet,
+            al netto delle imposte previste.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section class="cc-section cc-light" aria-labelledby="protection-title">
+    <div class="cc-wrap save-editorial">
+      <div>
+        <ProfileServiceIcon service="controllo" />
+        <p class="eyebrow">Tutele e rischi</p>
+        <h2 id="protection-title">Le tutele per il tuo Conto Deposito.</h2>
+      </div>
+      <div>
+        <h3>La tutela dei depositi</h3>
+        <p>Banca Profilo aderisce al Fondo Interbancario di Tutela dei Depositi. La copertura è fino a 100.000 € per depositante e per banca, considerando complessivamente i depositi ammissibili presso la stessa banca.</p>
+        <h3>I rischi da conoscere</h3>
+        <p>Il deposito comporta il rischio di controparte. Oltre il limite di tutela, le somme possono essere coinvolte nel bail-in. Un tasso fisso può risultare meno favorevole dei tassi di mercato futuri e lo svincolo anticipato può ridurre o azzerare gli interessi.</p>
+        <a class="cc-link" href={siteConfig.destinations.depositProtection}>Leggi le informazioni ai depositanti (PDF) <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="documenti" class="cc-section" aria-labelledby="documents-title">
+    <div class="cc-wrap save-centered">
+      <p class="eyebrow">Prima di aderire</p>
+        <h2 id="documents-title">Consulta i documenti del Conto Deposito.</h2>
+      <p>Messaggio pubblicitario con finalità promozionale. Per le condizioni contrattuali ed economiche consulta i fogli informativi disponibili nella Trasparenza Bancaria.</p>
+      <ul class="cc-document-links">
+        <li><a href={siteConfig.destinations.depositoNovembre}>Foglio informativo e documento di sintesi · novembre 2026 (PDF) <span aria-hidden="true">↗</span></a></li>
+        <li><a href={siteConfig.destinations.bankingTransparency}>Tutta la documentazione di Trasparenza Bancaria <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="cc-section deposit-value-section" aria-labelledby="deposit-value-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <p class="eyebrow">Più valore per le spese di ogni giorno</p>
+        <h2 id="deposit-value-title">Il Conto Deposito incontra le promozioni Valore.</h2>
+        <p>Un Conto Deposito a 12 mesi è tra i requisiti per accedere al cashback
+          aggiuntivo delle iniziative. Scopri come partecipare: l’apertura da sola
+          non attiva le promozioni.</p>
+      </div>
+      <div class="deposit-value-grid">
+        <article>
+          <ProfileServiceIcon service="domiciliazioni" />
+          <h3>Valore Mese</h3>
+          <p>Con stipendio, domiciliazioni valide e un nuovo Conto Deposito a 12 mesi,
+            puoi ottenere il 5% di cashback sulle domiciliazioni previste dall’iniziativa.</p>
+          <p class="cc-small">Adesione entro il 28 dicembre 2026, salvo esaurimento
+            plafond. Requisiti, tempi di attivazione e limiti nel regolamento.</p>
+          <a class="cc-link" href={sitePath('/privati/promozioni/valore-mese/')}>Esplora Valore Mese <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <ProfileServiceIcon service="promozioni" />
+          <h3>Valore Scuola</h3>
+          <p>Con una spesa scolastica idonea e un Conto Deposito a 12 mesi,
+            puoi ottenere il 5% di cashback aggiuntivo sui successivi pagamenti validi.</p>
+          <p class="cc-small">Adesione entro il 28 dicembre 2026, salvo esaurimento
+            plafond. Richiesto il diritto al cashback iniziale; limiti nel regolamento.</p>
+          <a class="cc-link" href={sitePath('/privati/promozioni/valore-scuola/')}>
+            Esplora Valore Scuola <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+      <p class="cc-small deposit-value-note">I cashback sono benefici promozionali distinti
+        dagli interessi del Conto Deposito e non sono inclusi nel simulatore di questa pagina.
+        Consulta i regolamenti nelle pagine delle iniziative.</p>
+    </div>
+  </section>
+</SavingsLayout>

@@ -112,7 +112,7 @@ export const profiles: Profile[] = [
                     "detail": "Con i Salvadanai puoi separare le somme da destinare ai tuoi progetti, impostare un obiettivo e mettere da parte nel tempo. Con il Conto Deposito scegli tra le durate disponibili e vincoli i tuoi risparmi per ottenere interessi.\nPer investire puoi scegliere il RoboAdvisor e affiancare all’investimento un Piano di Accumulo del Capitale (PAC) con versamenti periodici. Se preferisci scegliere in autonomia, con il Conto Titoli accedi a una selezione curata di strumenti finanziari. Nella sezione Cripto puoi invece acquistare, vendere e custodire criptovalute attraverso il servizio fornito da CheckSig.",
                     "link": {
                               "label": "Esplora le soluzioni di risparmio",
-                              "href": "/risparmio/"
+                              "href": "/privati/risparmi/"
                     }
           },
           {
@@ -202,7 +202,7 @@ export const profiles: Profile[] = [
                 "detail": "Con Premium puoi beneficiare di tassi dedicati sul Conto Deposito, in base alla durata scelta e alle condizioni dell’offerta disponibile.",
                 "link": {
                     "label": "Esplora il Conto Deposito",
-                    "href": "/risparmio/conto-deposito/"
+                    "href": "/privati/risparmi/conto-deposito/"
                 }
             },
             {

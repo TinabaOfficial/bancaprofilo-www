@@ -1,0 +1,133 @@
+---
+import { depositRateOptions } from '../data/deposit-offer';
+---
+<section id="simulatore" class="cc-section deposit-calculator-section" aria-labelledby="calculator-title">
+  <div class="cc-wrap">
+    <div class="cc-heading">
+      <p class="eyebrow">Prova prima di scegliere</p>
+      <h2 id="calculator-title">Quanto possono rendere i tuoi risparmi?</h2>
+      <p>Scegli importo, durata e profilo. Confronta la stima con e senza la
+        maggiorazione stipendio, prima di continuare nell’App Tinaba.</p>
+    </div>
+    <div class="deposit-calculator" data-deposit-calculator>
+      <div class="deposit-calculator-controls" data-controls hidden>
+        <div class="deposit-field">
+          <label for="deposit-amount">Quanto vuoi destinare al Conto Deposito?</label>
+          <div class="deposit-input-unit">
+            <input id="deposit-amount" type="number" min="1000" max="10000000"
+              step="0.01" value="1000" inputmode="decimal" aria-describedby="deposit-amount-help deposit-error" />
+            <span aria-hidden="true">€</span>
+          </div>
+          <p id="deposit-amount-help">A partire da 1.000 €.</p>
+        </div>
+        <div class="deposit-field-row">
+          <div class="deposit-field">
+            <label for="deposit-duration">Per quanto tempo?</label>
+            <select id="deposit-duration">
+              {depositRateOptions.map(rate => <option value={rate.months} selected={rate.months === 12}>{rate.months} mesi</option>)}
+            </select>
+          </div>
+          <div class="deposit-field">
+            <label for="deposit-profile">Il tuo profilo</label>
+            <select id="deposit-profile">
+              <option value="start">Start</option><option value="premium">Premium</option>
+            </select>
+          </div>
+        </div>
+        <label class="deposit-salary-option" for="deposit-salary">
+          <input id="deposit-salary" type="checkbox" aria-describedby="deposit-salary-help" />
+          <span>Includi la maggiorazione con accredito dello stipendio</span>
+        </label>
+        <p id="deposit-salary-help" class="cc-small">
+          Disponibile sui vincoli a 6 e 12 mesi, se rispetti i requisiti della promozione.
+          La selezione serve solo alla simulazione.
+        </p>
+        <p id="deposit-error" class="deposit-error" aria-live="polite"></p>
+        <p class="cc-small">Nessun dato viene inviato o salvato. Il calcolo avviene nel tuo browser.</p>
+      </div>
+      <div class="deposit-calculator-result" data-result hidden role="status" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow">La tua simulazione indicativa</p>
+        <p class="deposit-result-context" data-context></p>
+        <p class="deposit-result-label">Alla scadenza puoi ottenere</p>
+        <div class="deposit-result-total">
+          <output class="deposit-result-value" data-net aria-describedby="deposit-result-note">—</output>
+          <span aria-hidden="true">*</span>
+        </div>
+        <p class="deposit-result-caption">di interessi netti stimati</p>
+        <p class="deposit-result-rate">Tasso annuo lordo <strong data-rate>—</strong></p>
+        <p id="deposit-result-note" class="cc-small">*La cifra è già al netto della
+          ritenuta del 26% sugli interessi e del bollo stimato allo 0,20% annuo.
+          Esclusi i costi della Membership Premium e del Wallet e i cashback Valore.</p>
+      </div>
+      <noscript>
+        <p>Per usare il simulatore qui sul sito è necessario JavaScript. Puoi
+          comunque confrontare tutti i tassi nella tabella e fare una simulazione
+          direttamente nell’App Tinaba.</p>
+      </noscript>
+    </div>
+    <div class="deposit-calculator-notes">
+      <p>Stima indicativa basata sulle offerte per vincoli entro il 9 dicembre 2026,
+        salvo esaurimento del plafond della promozione stipendio. Non costituisce
+        un’offerta contrattuale né una promessa di rendimento.</p>
+      <details>
+        <summary>Come viene calcolata la stima</summary>
+        <p>Interesse semplice: importo × tasso annuo lordo × mesi ÷ 12. Il calcolo
+          ipotizza capitale costante fino alla scadenza, nessuno svincolo e tutti
+          i requisiti dell’offerta selezionata rispettati. Dal lordo sono sottratti
+          una ritenuta del 26% e una stima del bollo pari allo 0,20% annuo del capitale,
+          proporzionata ai mesi. L’arrotondamento avviene solo nella visualizzazione.</p>
+        <p>Non è il conteggio contrattuale della Banca: calendario effettivo, modalità
+          di liquidazione, fiscalità applicabile e condizioni personali possono
+          produrre importi diversi. I costi della Membership Premium e del Wallet
+          non sono sottratti. Prima di attivare il Conto Deposito consulta il foglio
+          informativo e la simulazione nell’App Tinaba.</p>
+      </details>
+      <a class="cc-link" href="#requisiti-stipendio">Leggi i requisiti della maggiorazione stipendio <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { depositOffer, estimateDeposit, formatDepositRate, type DepositProfile } from '../data/deposit-offer';
+
+  const calculator = document.querySelector<HTMLElement>('[data-deposit-calculator]');
+  if (calculator) {
+    const amount = calculator.querySelector<HTMLInputElement>('#deposit-amount')!;
+    const duration = calculator.querySelector<HTMLSelectElement>('#deposit-duration')!;
+    const profile = calculator.querySelector<HTMLSelectElement>('#deposit-profile')!;
+    const salary = calculator.querySelector<HTMLInputElement>('#deposit-salary')!;
+    const error = calculator.querySelector<HTMLElement>('#deposit-error')!;
+    const result = calculator.querySelector<HTMLElement>('[data-result]')!;
+    const currency = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    const set = (key: string, value: string) => {
+      calculator.querySelector<HTMLElement>(`[data-${key}]`)!.textContent = value;
+    };
+
+    const update = () => {
+      const selectedProfile = profile.value as DepositProfile;
+      const max = depositOffer.maximum[selectedProfile];
+      amount.max = String(max);
+      const months = Number(duration.value);
+      const eligibleSalary = months === 6 || months === 12;
+      salary.disabled = !eligibleSalary;
+      if (!eligibleSalary) salary.checked = false;
+      const estimate = amount.value.trim() ? estimateDeposit(Number(amount.value), months, selectedProfile, salary.checked) : null;
+      amount.setAttribute('aria-invalid', String(!estimate));
+      if (!estimate) {
+        error.textContent = `Inserisci un importo tra 1.000 € e ${currency.format(max)}.`;
+        result.hidden = true;
+        return;
+      }
+      error.textContent = '';
+      result.hidden = false;
+      set('context', `${currency.format(Number(amount.value))} · ${months} mesi · ${profile.selectedOptions[0].text}`);
+      set('rate', `${formatDepositRate(estimate.annualRate)}${estimate.bonus ? ' · con maggiorazione stipendio' : ''}`);
+      set('net', currency.format(estimate.net));
+    };
+
+    calculator.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+    calculator.addEventListener('input', update);
+    calculator.addEventListener('change', update);
+    update();
+  }
+</script>

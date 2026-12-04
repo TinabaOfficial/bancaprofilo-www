@@ -6,6 +6,7 @@ export type { EditorialAsset, EditorialLink, EditorialPage, EditorialSection } f
 
 export const editorialPages = [
   ...productsPages.filter(page => ![
+    'risparmio', 'risparmio/conto-deposito', 'risparmio/salvadanaio',
     'piani', 'piani/start', 'piani/premium', 'piani/under18',
     'wallet', 'carta', 'pagamenti/american-express',
     'pagamenti', 'pagamenti/trasferimenti', 'pagamenti/alipay-plus',

@@ -3,6 +3,9 @@ export const siteConfig = {
   previewUrl: 'https://tinabaofficial.github.io/bancaprofilo-www',
   productionHostname: 'tinaba.bancaprofilo.it',
   destinations: {
+    depositFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/conto-deposito',
+    savingsFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/funzionalita',
+    depositProtection: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2023/09/T4_Modulo-informazioni-ai-depositanti-1.pdf',
     sharingVideoGroups: 'https://www.youtube.com/watch?v=-yThE3jbxKI',
     sharingVideoFlash: 'https://www.youtube.com/watch?v=IR_vsCHk-I4',
     sharingVideoFunds: 'https://www.youtube.com/watch?v=zD9yvBqSP54',

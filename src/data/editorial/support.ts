@@ -118,6 +118,6 @@ export const supportPages = defineEditorialPages('support', [
       { title: 'Scuola e community', body: 'Le iniziative rivolte a studenti, famiglie e community sono soggette a requisiti e periodi specifici.' },
       { title: 'Archivio e aggiornamento', body: 'Le promozioni non confermate o scadute non devono essere presentate come disponibili.' },
     ],
-    links: [{ label: 'Documenti legali', href: '/documenti/' }, { label: 'Conto Deposito', href: '/risparmio/conto-deposito/' }],
+    links: [{ label: 'Documenti legali', href: '/documenti/' }, { label: 'Conto Deposito', href: '/privati/risparmi/conto-deposito/' }],
   },
 ]);

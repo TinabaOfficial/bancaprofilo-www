@@ -7,6 +7,7 @@ import { privateLastModified } from '../data/privati';
 import { profiles, profileBase, comparePath, profileLastModified } from '../data/profiles';
 import { accountCardPaths } from '../data/conto-carta';
 import { paymentPaths } from '../data/payments';
+import { savingsPaths } from '../data/savings';
 import { sharingPath } from '../data/sharing';
 
 export const GET: APIRoute = () => {
@@ -16,11 +17,13 @@ export const GET: APIRoute = () => {
     ...Object.values(accountCardPaths),
     ...Object.values(paymentPaths),
     sharingPath,
+    ...Object.values(savingsPaths),
     ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
   const urls = [...new Set(paths)].map((path) => {
     const modified = path === '/'
       ? homeLastModified
+      : Object.values(savingsPaths).includes(path) ? '2026-12-04'
       : Object.values(accountCardPaths).includes(path) ? '2026-11-27'
       : Object.values(paymentPaths).includes(path) ? '2026-11-27'
       : path === sharingPath ? '2026-12-03'
