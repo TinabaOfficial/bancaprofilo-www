@@ -24,7 +24,7 @@ const context: Record<string, string> = {
           <span class="comparison-profile-name">{profile.id === 'minorenni' ? 'Minorenni' : profile.name}</span>
           {summary && <>
             <span class="comparison-price"><strong>{comparisonCostDisplay[index].amount}</strong> <span>{comparisonCostDisplay[index].period}</span></span>
-            {comparisonCostDisplay[index].alternative && <span class="comparison-cost-regular">{comparisonCostDisplay[index].alternative}</span>}
+            <span class="comparison-cost-regular" aria-hidden={comparisonCostDisplay[index].alternative ? undefined : 'true'}>{comparisonCostDisplay[index].alternative}</span>
             <a href={sitePath(`${profileBase}${profile.id}/`)} class="comparison-profile-link">Esplora {profile.id === 'minorenni' ? 'Minorenni' : profile.name} <span aria-hidden="true">↗</span></a>
           </>}
         </th>)}
