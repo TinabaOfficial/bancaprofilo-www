@@ -27,3 +27,15 @@ Il richiamo Valore Mese usa la destinazione definitiva già nello staging.
 
 L’offerta Conto Deposito riporta scadenza 9 dicembre 2026; non autorizzata
 alcuna pubblicazione sul dominio di produzione.
+
+## Esito online e aggiornamento test
+
+Prima pubblicazione riuscita nel workflow `47311698056`, commit `9fcf4d5`.
+Le tre URL rispondono 200, noindex/follow attivo, nessun overflow a 390 e
+1440 px, immagini caricate. Simulatore verificato online con Premium,
+12 mesi e stipendio: 10.000 € producono una stima netta di 276 €.
+
+La suite generale conteneva ancora un’aspettativa sul vecchio breadcrumb
+`/risparmio/conto-deposito/` con etichetta “Risparmi”. Test aggiornato alla
+route definitiva e all’etichetta “Soluzioni di risparmio”; entrambe le
+prove breadcrumb superate localmente. Nessuna modifica runtime aggiuntiva.

@@ -51,12 +51,12 @@ test('every published inner page has a complete breadcrumb with valid parent lin
 test('breadcrumb hierarchy, keyboard and reflow work on desktop and mobile', async ({ page }) => {
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/risparmio/conto-deposito/', '/community/charity/']) {
+    for (const route of ['/privati/risparmi/conto-deposito/', '/community/charity/']) {
       await page.goto(route);
       const breadcrumb = page.getByRole('navigation', { name: 'Percorso di navigazione' });
       await expect(breadcrumb).toBeVisible();
-      await expect(breadcrumb.getByRole('link')).toHaveText(route.startsWith('/risparmio')
-        ? ['Home', 'Privati', 'Risparmi']
+      await expect(breadcrumb.getByRole('link')).toHaveText(route.startsWith('/privati/risparmi')
+        ? ['Home', 'Privati', 'Soluzioni di risparmio']
         : ['Home', 'Chi Siamo', 'Il nostro impegno']);
       const bounds = await breadcrumb.evaluate((element) => ({
         width: element.clientWidth,
