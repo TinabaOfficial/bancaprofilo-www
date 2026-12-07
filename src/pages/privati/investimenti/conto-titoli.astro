@@ -1,0 +1,69 @@
+---
+import InvestmentLayout from '../../../layouts/InvestmentLayout.astro';
+import InvestmentCosts from '../../../components/InvestmentCosts.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import { titlesCosts, titlesBenefits, themes } from '../../../data/investments';
+import { siteConfig } from '../../../config/site';
+---
+<InvestmentLayout kind="titles">
+  <section id="vantaggi" class="cc-section cc-light inv-titles-benefits" aria-labelledby="autonomy-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Perché scegliere il Conto Titoli</p><h2 id="autonomy-title">Tu scegli gli strumenti.<br />Banca Profilo cura la selezione.</h2>
+        <p>Accedi a una selezione di prodotti e temi di investimento scelti dal team Wealth Management di Banca Profilo, anche sulla base del tuo profilo di rischio.</p></div>
+      <div class="inv-titles-benefit-grid">
+        {titlesBenefits.map(benefit => <article>
+          <ProfileServiceIcon service={benefit.icon} />
+          <h3>{benefit.title}</h3><p>{benefit.text}</p>
+        </article>)}
+      </div>
+    </div>
+  </section>
+  <section id="temi" class="cc-band inv-titles-themes" aria-labelledby="themes-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">La vetrina degli investimenti</p><h2 id="themes-title">Scopri la selezione per temi di investimento</h2>
+        <p>Puoi selezionare i diversi ISIN presenti nella vetrina anche per temi di investimento, per orientarti nella scelta.</p></div>
+      <ul class="inv-themes" role="list">{themes.map(([title, text, image]) => <li>
+        <AssetImage src={image} alt="" width={600} widths={[360, 600]} sizes="(max-width: 600px) 92vw, (max-width: 1000px) 44vw, 22vw" format="webp" loading="lazy" />
+        <h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <p class="cc-small">I temi e gli strumenti disponibili possono cambiare. L’accesso tiene conto del tuo profilo di rischio; la presenza in vetrina non è una garanzia di rendimento o di protezione del capitale.</p>
+    </div>
+  </section>
+  <section class="cc-section inv-titles-information" aria-labelledby="information-title">
+    <div class="cc-wrap inv-information-layout">
+      <div class="inv-information-copy">
+      <p class="eyebrow">Informazioni a portata di App</p><h2 id="information-title">Conosci ciò in cui investi.</h2>
+      <p>Nell’<strong>App Tinaba</strong>, la sezione <strong>Mercati</strong> raccoglie approfondimenti, notizie e analisi di mercato, per aiutarti a seguire le novità e conoscere il contesto in cui investi.</p>
+      <p>Nel Conto Titoli trovi inoltre una vetrina di strumenti finanziari quotati su Borsa Italiana, aggiornata dal team Wealth Management di Banca Profilo. Per ogni titolo puoi consultare costi, performance e caratteristiche prima di operare.</p>
+      </div>
+      <figure class="inv-app">
+        <AssetImage src="/assets/investments/conto-titoli-mercati.png" alt="Il portafoglio del Conto Titoli e gli approfondimenti della sezione Mercati nell’App Tinaba"
+          width={812} widths={[440, 650, 812]} sizes="(max-width: 760px) 92vw, 520px" format="webp" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+  <section id="come-iniziare" class="cc-section inv-titles-start" aria-labelledby="start-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Attivazione</p><h2 id="start-title">Come attivare il Conto Titoli</h2>
+        <p>Se hai già il conto di Banca Profilo, vai nell’App Tinaba nella sezione “I tuoi soldi”, seleziona Conto Titoli e segui il percorso di attivazione. Se sei un nuovo utente, scarica l’App Tinaba e inizia dall’apertura del conto.</p></div>
+      <ol class="cc-steps" role="list">
+        <li><span aria-hidden="true">1</span><h3>Completa le informazioni</h3><p>Compila il questionario MiFID e le verifiche di conoscenza del cliente (KYC) richieste per l’attivazione.</p></li>
+        <li><span aria-hidden="true">2</span><h3>Leggi i documenti</h3><p>Consulta e sottoscrivi la documentazione del Conto Titoli e dei servizi di investimento collegati.</p></li>
+        <li><span aria-hidden="true">3</span><h3>Esplora e investi</h3><p>A conto attivo, esplora i Titoli selezionati dai nostri esperti. Poi scegli e investi nei prodotti che preferisci.</p></li>
+      </ol>
+      <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="costi" class="cc-section" aria-labelledby="costs-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Costi e condizioni</p><h2 id="costs-title">Quali sono i costi del Conto Titoli?</h2></div>
+      <InvestmentCosts rows={titlesCosts} caption="Apertura, gestione e negoziazione per profilo" captionVisible={false} />
+      <p>Le condizioni economiche sono al netto di IVA e altri oneri fiscali, ove dovuti. Si aggiungono gli eventuali costi degli strumenti e le commissioni di sottoscrizione o collocamento previste dalla relativa documentazione di offerta.</p>
+      <p class="cc-small">L’assenza di costi di apertura e gestione del Conto Titoli non esclude imposte, costi degli strumenti o altre spese previste dal contratto. Consulta il dettaglio nell’informativa precontrattuale e in App prima di operare.</p>
+      <ul class="inv-documents">
+        <li><a href={siteConfig.destinations.titlesInformation}>Consulta fogli informativi, contratto e condizioni economiche del Conto Titoli (PDF) ↗</a></li>
+        <li><a href={siteConfig.destinations.bankingTransparency}>Consulta la Trasparenza bancaria e gli altri documenti informativi ↗</a></li>
+      </ul>
+    </div>
+  </section>
+</InvestmentLayout>

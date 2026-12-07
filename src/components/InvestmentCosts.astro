@@ -1,0 +1,11 @@
+---
+interface Props { rows: string[][]; caption: string; captionVisible?: boolean }
+const { rows, caption, captionVisible = true } = Astro.props;
+---
+<div class="inv-cost-comparison" role="region" aria-label={caption}>
+  <table>
+    <caption class:list={{ 'visually-hidden': !captionVisible }}>{caption}</caption>
+    <thead><tr><th scope="col">Voce</th><th scope="col">Start</th><th scope="col">Premium</th></tr></thead>
+    <tbody>{rows.map(row => <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody>
+  </table>
+</div>

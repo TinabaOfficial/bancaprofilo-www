@@ -213,7 +213,7 @@ export const profiles: Profile[] = [
                 "detail": "Per investire con il Conto Titoli hai commissioni a partire dallo 0,17%, con un minimo di 5,90€ e un massimo di 14,99€ per operazione. Per acquistare e vendere criptovalute tramite CheckSig, la commissione è dell’1,99% del controvalore e comprende tutti i costi dell’operazione.",
                 "link": {
                     "label": "Esplora le soluzioni di investimento",
-                    "href": "/investimenti/"
+                    "href": "/privati/investimenti/"
                 }
             },
             {

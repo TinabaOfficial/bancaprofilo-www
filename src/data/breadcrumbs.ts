@@ -11,6 +11,10 @@ export interface BreadcrumbItem {
 // La gerarchia segue il menu approvato, anche quando differisce dal percorso URL.
 const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   privati: { label: 'Privati' },
+  'privati/investimenti': { label: 'Soluzioni di investimento', parent: 'privati' },
+  'privati/investimenti/roboadvisor': { label: 'RoboAdvisor', parent: 'privati/investimenti' },
+  'privati/investimenti/conto-titoli': { label: 'Conto Titoli', parent: 'privati/investimenti' },
+  'privati/investimenti/cripto': { label: 'Cripto', parent: 'privati/investimenti' },
   'privati/risparmi': { label: 'Soluzioni di risparmio', parent: 'privati' },
   'privati/risparmi/conto-deposito': { label: 'Conto Deposito', parent: 'privati/risparmi' },
   'privati/risparmi/salvadanaio': { label: 'Salvadanaio', parent: 'privati/risparmi' },

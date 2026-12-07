@@ -31,7 +31,7 @@ export const solutions = [
     number: '05',
     title: 'Investire',
     text: 'Strumenti e informazioni per orientarti tra le possibilità disponibili e decidere con consapevolezza.',
-    href: '/investimenti/',
+    href: '/privati/investimenti/',
     label: 'Scopri gli investimenti',
   },
   {

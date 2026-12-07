@@ -20,7 +20,7 @@ export const privateSolutions = [
     text: 'Obiettivi e strumenti per dare una direzione ai tuoi soldi.',
   },
   {
-    number: '04', title: 'Investire', href: '/investimenti/',
+    number: '04', title: 'Investire', href: '/privati/investimenti/',
     text: 'Informazioni chiare per scegliere con più consapevolezza.',
   },
   {

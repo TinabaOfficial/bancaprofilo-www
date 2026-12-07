@@ -8,7 +8,7 @@ export const pressItems: {
   { date: '2025', title: 'WISHOPe 2025', text: 'In occasione del Natale, la terza edizione del primo e-shop dove fare un vero regalo direttamente a chi ne ha bisogno.', href: '/community/wishope/' },
   { date: '2025', title: 'Grandi novità in Tinaba', text: 'AI, pagamenti in Cina e Voyager: innovazioni che ampliano l’esperienza dell’App Tinaba.' },
   { date: '2025', title: 'Finanza Digitale: Neobank e tecnologie fintech', text: 'Il corso ideato da ICE SDA Bocconi in collaborazione con Tinaba unisce innovazione tecnologica e formazione accademica.', href: '/documents/CS-Tinaba-x-IULM-comunicato-stampa.pdf' },
-  { date: '2025', title: 'Novità Conto Titoli', text: 'Banca Profilo porta il Conto Titoli sulla piattaforma Tinaba per investire in autonomia e semplicità direttamente in App.', href: '/investimenti/conto-titoli/' },
+  { date: '2025', title: 'Novità Conto Titoli', text: 'Banca Profilo porta il Conto Titoli sulla piattaforma Tinaba per investire in autonomia e semplicità direttamente in App.', href: '/privati/investimenti/conto-titoli/' },
   { date: '2024', title: 'Tinaba e SDA Bocconi', text: 'Un programma per esplorare le nuove frontiere del fintech, dalla blockchain alle criptovalute.' },
 ];
 
@@ -37,7 +37,7 @@ export const assistanceTopics = [
   {
     title: 'Risparmio e investimenti',
     text: 'Conto Deposito, Conto Titoli, cripto e le informazioni da leggere prima di operare.',
-    href: '/investimenti/',
+    href: '/privati/investimenti/',
     label: 'Scopri gli investimenti',
   },
   {

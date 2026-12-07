@@ -12,6 +12,7 @@ export const editorialPages = [
     'pagamenti', 'pagamenti/trasferimenti', 'pagamenti/alipay-plus',
     'pagamenti/apple-pay', 'pagamenti/google-pay', 'pagamenti/gift-card', 'pagamenti/mondiali',
     'condivisione', 'condivisione/gruppi', 'condivisione/raccolte',
+    'investimenti', 'investimenti/roboadvisor', 'investimenti/conto-titoli', 'investimenti/cripto',
   ].includes(page.slug)),
   ...institutionalPages,
   ...supportPages,

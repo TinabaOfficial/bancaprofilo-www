@@ -1,0 +1,79 @@
+---
+import InvestmentLayout from '../../../layouts/InvestmentLayout.astro';
+import InvestmentCosts from '../../../components/InvestmentCosts.astro';
+import AssetImage from '../../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import { crypto, cryptoCosts, coins } from '../../../data/investments';
+import { siteConfig } from '../../../config/site';
+---
+<InvestmentLayout kind="crypto">
+  <section class="cc-band inv-crypto-partner" aria-labelledby="partner-title">
+    <div class="cc-wrap">
+      <div class="inv-crypto-partner-heading">
+        <div class="cc-heading"><p class="eyebrow">Il fornitore del servizio</p><h2 id="partner-title">Un partner specializzato.</h2></div>
+        <div class="inv-partner-logo"><AssetImage src="/assets/investments/checksig.png" alt="CheckSig" width={329} height={71} loading="lazy" /></div>
+      </div>
+      <div class="inv-crypto-partner-body">
+      <div><p>Per offrire un’esperienza sempre più specializzata e in linea con l’evoluzione del mercato, il servizio criptovalute disponibile in App è fornito da CheckSig, realtà italiana specializzata nei servizi per asset digitali.</p>
+        <p>Grazie a questa collaborazione puoi operare sulle criptovalute direttamente dall’App Tinaba beneficiando delle competenze e dell’infrastruttura di un partner dedicato.</p></div>
+      </div>
+      <ul class="inv-crypto-benefits" role="list" aria-label="I vantaggi del servizio">
+        <li><h3>Semplicità</h3><p>Con soli 25 € gestisci, monitori e automatizzi gli acquisti delle tue cripto nell’App Tinaba.</p></li>
+        <li><h3>Velocità</h3><p>Visualizzi in tempo reale il controvalore e le commissioni prima di confermare l’operazione.</p></li>
+        <li><h3>Sicurezza</h3><p>Custodia CheckSig con Proof-of-Reserves e coperture assicurative.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section id="cosa-puoi-fare" class="cc-section inv-crypto-functions" aria-labelledby="coins-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Cosa puoi fare</p><h2 id="coins-title">Le tue cripto, in App.</h2><p>Scegli tra nove criptovalute e gestisci acquisti, vendite e monitoraggio direttamente dall’App Tinaba.</p></div>
+      <ul class="inv-coins" role="list" aria-label="Criptovalute disponibili">{coins.map(coin => <li>{coin}</li>)}</ul>
+      <div class="inv-crypto-actions">
+        <article><ProfileServiceIcon service="trasferimenti" /><h3>Acquista e vendi</h3><p>Scegli la criptovaluta e l’importo, a partire da 25 €. Prima di confermare, controlla il riepilogo dell’operazione e le commissioni applicate da CheckSig.</p></article>
+        <article><ProfileServiceIcon service="investimenti" /><h3>Segui il tuo portafoglio</h3><p>Monitora l’andamento delle tue criptovalute e consulta commissioni, movimenti e controvalore in euro delle tue posizioni direttamente nell’App Tinaba.</p></article>
+        <article><ProfileServiceIcon service="acquisti-ricorrenti" /><h3>Automatizza i tuoi acquisti</h3><p>Scegli la criptovaluta, l’importo e la frequenza: gli acquisti vengono eseguiti alle scadenze impostate nell’App Tinaba. L’acquisto ricorrente non elimina i rischi e non garantisce un prezzo favorevole.</p></article>
+        <article><ProfileServiceIcon service="alert-prezzo" /><h3>Imposta un alert sul prezzo</h3><p>Decidi quale valore monitorare: quando la criptovaluta raggiunge la soglia impostata, ricevi una notifica in App. L’alert ti informa e non esegue un ordine di acquisto o vendita.</p></article>
+      </div>
+      <p class="inv-crypto-transfer-note">Non puoi trasferire cripto verso altri account o wallet esterni, né riceverle da questi.</p>
+      <a class="cc-link" href={siteConfig.destinations.cryptoGuide}>Leggi la guida alla compravendita <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="cc-section inv-fiscal" aria-labelledby="fiscal-title">
+    <div class="cc-wrap inv-narrow">
+      <p class="eyebrow">Fiscalità delle cripto-attività</p><h2 id="fiscal-title">Come gestire la fiscalità delle tue cripto.</h2>
+      <p>Per l’operatività relativa all’anno fiscale <strong>2025</strong>, nell’App Tinaba trovi:</p>
+      <ul class="inv-fiscal-reports">
+        <li>Un <strong>resoconto della tua operatività</strong> relativa all’anno fiscale 2025.</li>
+        <li>Un <strong>Report Fiscale Evoluto</strong> con una guida passo-passo alla compilazione della dichiarazione dei redditi, sulla base della tua posizione fiscale.</li>
+      </ul>
+      <p>Il Report Fiscale Evoluto 2025 costa 29,99 € per Start e 19,99 € per Premium.</p>
+      <a class="cc-link" href={siteConfig.destinations.cryptoGuide}>Approfondisci la fiscalità nella guida Cripto <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="come-iniziare" class="cc-section" aria-labelledby="start-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Per iniziare</p><h2 id="start-title">Come attivare il servizio Cripto</h2><p>Se hai già il conto di Banca Profilo, vai nell’App Tinaba nella sezione “I tuoi soldi”, seleziona Cripto e segui il percorso di attivazione. Se sei un nuovo utente, scarica l’App Tinaba e inizia dall’apertura del conto. Il servizio è riservato ai maggiorenni. Prima di operare devi accettare i Termini e Condizioni di CheckSig.</p></div>
+      <ol class="cc-steps" role="list">
+        <li><span aria-hidden="true">1</span><h3>Accedi all’App Tinaba</h3><p>Se non sei ancora cliente, inizia dall’apertura del conto di Banca Profilo. Poi entra nella sezione Cripto.</p></li>
+        <li><span aria-hidden="true">2</span><h3>Leggi le condizioni di CheckSig</h3><p>Completa le informazioni richieste e consulta il contratto, i rischi, i costi e le modalità di custodia prima di attivare il servizio.</p></li>
+        <li><span aria-hidden="true">3</span><h3>Valuta la tua operazione</h3><p>Scegli tra le cripto disponibili e controlla importo, prezzo, commissioni e limiti nel riepilogo prima della conferma.</p></li>
+      </ol>
+      <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="costi" class="cc-section" aria-labelledby="costs-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Commissioni e limiti</p><h2 id="costs-title">Quanto costa operare in cripto?</h2>
+        <p>Le commissioni applicate alle operazioni di acquisto e vendita sono <strong>definite da CheckSig</strong> e vengono sempre mostrate prima della conferma dell’operazione. Le commissioni sono omnicomprensive e includono tutti i costi applicati all’operazione (incluso il costo del broker).</p></div>
+      <InvestmentCosts rows={cryptoCosts} caption="Commissioni, limiti e report fiscali: Start e Premium" />
+      <p>Se il valore complessivo del tuo portafoglio è inferiore a 25 €, puoi comunque venderlo interamente.</p>
+      <p>Il limite annuo degli acquisti netti è calcolato sottraendo le vendite totali dagli acquisti totali. Raggiunta la soglia di 50.000 €, gli acquisti vengono inibiti.</p>
+      <p>Verifica i limiti applicabili al tuo rapporto e le condizioni aggiornate di CheckSig in App. Le commissioni sono mostrate prima della conferma. Eventuali imposte restano distinte dai costi di compravendita.</p>
+      <a class="cc-link" href={siteConfig.destinations.cryptoFaq}>Consulta le FAQ su commissioni e limiti <span aria-hidden="true">↗</span></a>
+      <p>Il servizio in cripto-attività è offerto da CheckSig, partner autorizzato ai sensi della normativa MiCAR. L’accesso è possibile direttamente dall’App Tinaba, previa accettazione dei Termini e Condizioni previsti da CheckSig.</p>
+      <p>{crypto.sections[2].body}</p>
+      <p>Prima di aderire, leggi in App i Termini e Condizioni di CheckSig e le informazioni sui rischi e sulla custodia. Valuta il servizio rispetto alle tue conoscenze, alla tua situazione economica e alla perdita che puoi sostenere.</p>
+      <ul class="inv-documents"><li><a href={siteConfig.destinations.cryptoRiskWarning}>Leggi l’avviso delle autorità europee sui rischi delle cripto-attività (PDF) ↗</a></li><li><a href={siteConfig.destinations.cryptoGuide}>Consulta la guida ufficiale al servizio Cripto ↗</a></li></ul>
+    </div>
+  </section>
+</InvestmentLayout>

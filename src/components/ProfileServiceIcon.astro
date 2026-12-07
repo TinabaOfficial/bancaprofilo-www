@@ -80,6 +80,12 @@ const { service } = Astro.props;
     {service === 'trasferimenti' && <>
       <path d="M10 16h42m-9-9 9 9-9 9M54 33H12m9-9-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
     </>}
+    {service === 'acquisti-ricorrenti' && <>
+      <path d="M13 21A20 20 0 0 1 49 12m-1-8 3 10-10-1M51 27A20 20 0 0 1 15 36m1 8-3-10 10 1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </>}
+    {service === 'alert-prezzo' && <>
+      <path d="M18 31V21a14 14 0 0 1 28 0v10l6 6H12Zm8 11a7 7 0 0 0 12 0M32 4v3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </>}
     {service === 'risparmi' && <>
       <ellipse cx="30" cy="27" rx="19" ry="12" fill="currentColor" />
       <rect x="45" y="22" width="10" height="10" rx="4" fill="currentColor" />

@@ -1,0 +1,299 @@
+.inv-page { background: #fffdf8; }
+.inv-page #costi { background: #fff; }
+.inv-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; padding-block: 2.5rem 4rem; }
+.inv-page h1 { font-size: var(--page-title-size); max-width: 18ch; }
+.inv-page h2 { font-size: var(--page-section-title-size); }
+.inv-hero-media { margin: 0; min-width: 0; background: #cfe0ee; border-radius: 1.4rem 1.4rem 4rem 1.4rem; padding: 1.25rem; }
+.inv-hero-media img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; }
+.inv-hero-media figcaption { text-align: center; font-size: .75rem; line-height: 1.6; padding: 0 1rem .5rem; }
+.inv-page .inv-hero-risk {
+  max-width: 60ch;
+  font-size: .9rem;
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  margin-bottom: 0;
+}
+.inv-page--titles .inv-hero-media { background: #11456c; color: #fffdf8; }
+.inv-page--crypto .inv-hero-media { background: #ffd9c2; }
+.inv-page .inv-narrow { max-width: 900px; margin-inline: auto; }
+.inv-centered { text-align: center; }
+.inv-centered .cc-lead { margin-inline: auto; }
+.inv-process { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; }
+.inv-process li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #6689a1;
+}
+.inv-number { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+.cc-band .inv-number { color: #ffb08a; }
+.inv-process h3 { margin-bottom: .5rem; font-size: 1.3rem; }
+.inv-process p { margin: 0; }
+.inv-photo { margin: 0; }
+.inv-photo img { width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; border-radius: 1rem 1rem 3rem 1rem; }
+.inv-photo figcaption { font-size: .8rem; margin-top: .7rem; }
+.inv-page .inv-stat {
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -.06em;
+  line-height: 1.1;
+  color: var(--accent-dark);
+}
+.inv-stat small { font-size: 1rem; letter-spacing: 0; display: block; margin-top: .6rem; }
+.inv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 2.5rem; }
+.inv-pair > article { border-top: 2px solid var(--accent); padding-top: 1.5rem; }
+.inv-pair h3 { font-size: 1.4rem; }
+.inv-fees { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.inv-page dl { margin: 0; }
+.inv-fees h3 { font-size: 1.3rem; }
+.inv-fees dl > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-top: 1px solid #c0c9cd;
+}
+.inv-fees dt { max-width: 65%; line-height: 1.7; }
+.inv-fees dd { margin: 0; text-align: right; font-weight: 700; }
+.inv-fees .inv-other-fees > div { display: block; }
+.inv-fees .inv-other-fees dt { max-width: none; }
+.inv-fees .inv-other-fees dd { text-align: left; font-weight: 400; }
+.inv-cost-comparison { margin-block: 2rem; }
+.inv-cost-comparison table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.inv-cost-comparison caption { text-align: left; font-weight: 700; font-size: 1.2rem; margin-bottom: 1.2rem; }
+.inv-cost-comparison th, .inv-cost-comparison td {
+  text-align: left;
+  padding: 1.2rem;
+  line-height: 1.6;
+  border-bottom: 1px solid #b5c5ce;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.inv-cost-comparison thead { background: #11456c; color: #fffdf8; }
+.inv-cost-comparison th:first-child { width: 48%; }
+.inv-cost-comparison tbody tr:nth-child(even) { background: #e7eff4; }
+.inv-cost-comparison tbody th { font-weight: 400; }
+.inv-themes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 3rem 0 0;
+}
+.inv-themes li { border-top: 1px solid #6689a1; padding-top: 1.5rem; }
+.inv-themes h3 { font-size: 1.3rem; margin-block: 1rem .75rem; }
+.inv-themes p { font-size: .95rem; }
+.inv-app { margin: 0; text-align: center; }
+.inv-app img { width: min(100%, 520px); height: auto; max-height: 450px; object-fit: contain; }
+.inv-app figcaption { font-size: .8rem; line-height: 1.6; }
+.inv-risk { background: #dce9f1; }
+.inv-risk .inv-pair { margin-block: 2rem; }
+.inv-risk .inv-pair article { border-top-color: #11456c; }
+.inv-page .inv-documents { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.inv-documents a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-underline-offset: .25em;
+  line-height: 1.6;
+  padding-block: .5rem;
+}
+.inv-explore { background: #dce9f1; }
+.inv-help { background: #eae5da; }
+.inv-coins { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 2rem; }
+.inv-coins li { border: 1px solid #7894a7; padding: .6rem 1rem; border-radius: 2rem; font-size: .95rem; }
+.inv-crypto-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+.inv-crypto-tools article {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  padding: 2rem;
+  background: #dce9f1;
+  border-radius: 1rem;
+}
+.inv-crypto-tools h3 { font-size: 1.5rem; }
+.inv-crypto-tools .inv-app { align-self: end; }
+.inv-crypto-tools .inv-app img { max-height: 340px; }
+.inv-partner-logo { display: inline-block; padding: 1rem 1.5rem; border-radius: .5rem; background: white; margin-bottom: 1.5rem; }
+.inv-partner-logo img { width: 220px; max-width: 100%; height: auto; display: block; }
+.inv-fiscal { background: #ffd9c2; }
+.inv-fiscal details { border-top: 1px solid #ad8e7c; margin-top: 2rem; }
+.inv-crypto-partner > .cc-wrap { max-width: 900px; text-align: center; }
+.inv-crypto-partner-heading { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+.inv-crypto-partner-heading .cc-heading { flex: 1; margin: 0; text-align: left; }
+.inv-crypto-partner-heading .inv-partner-logo { flex: none; margin: 0; padding: .75rem 1rem; }
+.inv-crypto-partner-heading .inv-partner-logo img { width: 180px; }
+.inv-crypto-partner-body { display: block; }
+.inv-crypto-partner-body > div:first-child > p:last-child { margin-bottom: 0; }
+@media (min-width: 1001px) {
+  .inv-crypto-partner > .cc-wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 3rem; }
+  .inv-crypto-partner-heading { display: contents; }
+  .inv-crypto-partner-heading .cc-heading { grid-column: 1 / -1; margin-bottom: 2rem; text-align: center; }
+  .inv-crypto-partner-heading .inv-partner-logo { grid-column: 1; grid-row: 2; align-self: center; justify-self: center; }
+  .inv-crypto-partner-body { grid-column: 2; grid-row: 2; text-align: left; }
+  .inv-crypto-partner .inv-crypto-benefits { grid-column: 1 / -1; }
+}
+.inv-crypto-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 2rem; list-style: none; padding: 2rem 0 0; margin: 2.5rem 0 0; border-top: 1px solid #6689a1; }
+.inv-crypto-benefits li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.inv-crypto-benefits h3 { font-size: 1.2rem; color: #ffb08a; margin: 0; }
+.inv-crypto-benefits p { font-size: .95rem; margin: 0; }
+@media (max-width: 760px) {
+  .inv-crypto-partner-heading { flex-direction: column; gap: 1.25rem; }
+  .inv-crypto-partner-heading .cc-heading { text-align: center; }
+  .inv-crypto-benefits { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; text-align: left; }
+  .inv-crypto-benefits li { grid-template-columns: 8rem minmax(0, 1fr); grid-template-rows: auto; grid-row: auto; gap: 1rem; padding-block: 1.25rem; }
+  .inv-crypto-benefits li + li { border-top: 1px solid #6689a1; }
+}
+@media (max-width: 420px) {
+  .inv-crypto-benefits li { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}
+.inv-crypto-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; margin-block: 3rem 2rem; }
+.inv-crypto-actions article { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 1rem; border-top: 1px solid #9db5c5; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.inv-crypto-actions .profile-service-icon { width: 48px; height: 38px; color: #11456c; }
+.inv-crypto-actions h3 { font-size: 1.4rem; margin: 0; }
+.inv-crypto-actions p { margin: 0; }
+.inv-page--crypto #costi { background: #fff; }
+.inv-page--crypto #costi > .cc-wrap > .cc-link { margin-bottom: 2rem; }
+.inv-fiscal-reports { padding-left: 1.25rem; }
+.inv-fiscal-reports li + li { margin-top: .75rem; }
+@media (max-width: 760px) {
+  .inv-crypto-actions { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .inv-crypto-actions article { grid-row: auto; grid-template-rows: auto; }
+}
+.inv-overview-hero { padding-block: 3rem; }
+.inv-overview-hero h1 { max-width: 22ch; margin-inline: auto; }
+.inv-overview-hero .cc-lead { max-width: 67ch; }
+.inv-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.inv-option {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  gap: 1.25rem;
+  padding: 1.8rem;
+  background: #cfe0ee;
+  border-radius: 1rem;
+}
+.inv-option:nth-child(2) { background: #11456c; color: #fffdf8; }
+.inv-option:nth-child(3) { background: #ffd9c2; }
+.inv-option h2 { font-size: 1.8rem; margin: 0; }
+.inv-option p { margin: 0; }
+.inv-option .inv-app img { height: 260px; }
+.inv-option .cc-link { align-self: stretch; align-items: flex-start; padding-block: .5rem; }
+.inv-option .cc-link > span { margin-left: auto; }
+.inv-option .eyebrow { margin: 0; }
+.inv-option:nth-child(2) .eyebrow { color: #ffb08a; }
+.inv-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.inv-compare article { border-top: 2px solid var(--accent); padding-top: 1.5rem; }
+.inv-compare h3 { font-size: 1.4rem; }
+.inv-sphere-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 3rem;
+}
+.inv-sphere .inv-process { margin-top: 0; }
+.inv-sphere-app img { max-height: 520px; }
+.inv-page .inv-sphere-detail { margin-top: 1.5rem; font-size: .94rem; }
+.inv-page--roboadvisor .inv-robo-costs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inv-robo-costs article { align-self: start; }
+.inv-blog { background: #ffd9c2; }
+@media (max-width: 900px) {
+  .inv-page--roboadvisor .inv-robo-costs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .inv-sphere-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .inv-sphere-app img { max-height: 370px; }
+  .inv-sphere-app { order: 1; }
+  .inv-robo-benefits .cc-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .inv-robo-benefits .inv-photo { width: min(100%, 480px); margin-inline: auto; }
+  .inv-hero { gap: 1.5rem; }
+  .inv-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inv-options { gap: 1rem; }
+  .inv-option { padding: 1.3rem; }
+}
+@media (max-width: 760px) {
+  .inv-page--roboadvisor .inv-blog .cc-split { row-gap: 0; }
+  .inv-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 1.5rem 3rem; }
+  .inv-page h1 { font-size: clamp(2.15rem, 7.8vw, 3.5rem); }
+  .inv-hero-media { width: min(100%, 480px); margin-inline: auto; padding: 1rem; }
+  .inv-hero-media img { max-height: 330px; }
+  .inv-fees, .inv-pair, .inv-crypto-tools, .inv-compare { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .inv-crypto-tools article { padding: 1.5rem; }
+  .inv-cost-comparison th, .inv-cost-comparison td { padding: .9rem .6rem; font-size: .9rem; }
+  .inv-cost-comparison th:first-child { width: 43%; }
+  .inv-options { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .inv-option { grid-template-rows: auto; grid-row: auto; gap: 1rem; padding: 1.5rem; }
+  .inv-option .inv-app img { height: 240px; }
+  .inv-overview-hero { padding-block: 2rem; }
+  .inv-photo img { max-height: 400px; }
+  .inv-process li { grid-template-columns: 2rem minmax(0, 1fr); gap: .75rem; }
+}
+@media (max-width: 380px) {
+  .inv-themes { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+}
+.inv-robo-features { background: #fff; }
+.inv-robo-features .cc-heading { margin-inline: auto; }
+.inv-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 3rem; }
+.inv-feature-grid article { display: grid; grid-template-rows: subgrid; grid-row: span 3; text-align: center; padding-block: 1.5rem; }
+.inv-feature-icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #dce9f1; margin-inline: auto; }
+.inv-feature-grid article:nth-child(even) .inv-feature-icon { background: #ffd9c2; }
+.inv-feature-grid .profile-service-icon { display: block; width: 48px; height: 38px; color: #11456c; }
+.inv-feature-grid h3 { margin: 0; font-size: 1.35rem; }
+.inv-feature-grid p { margin: 0; font-size: .95rem; }
+@media (max-width: 1000px) {
+  .inv-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .inv-feature-grid article:nth-child(4n + 3) .inv-feature-icon { background: #ffd9c2; }
+  .inv-feature-grid article:nth-child(4n + 4) .inv-feature-icon { background: #dce9f1; }
+}
+@media (max-width: 600px) {
+  .inv-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .inv-feature-grid article { grid-row: auto; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; gap: .6rem 1rem; text-align: left; border-top: 1px solid #dce9f1; }
+  .inv-feature-icon { grid-row: span 2; width: 64px; height: 64px; }
+  .inv-feature-grid h3, .inv-feature-grid p { grid-column: 2; }
+  .inv-feature-grid .profile-service-icon { width: 38px; height: 30px; }
+}
+.inv-robo-features .cc-heading p:last-child { max-width: 70ch; margin-inline: auto; }
+.inv-feature-guide { border-top: 1px solid #dce9f1; padding-top: 2rem; margin-top: 2rem; }
+.inv-feature-guide p { font-size: .95rem; }
+.inv-benefit-list { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.inv-benefit-list article { border-top: 1px solid #b5c5ce; padding-top: 1.5rem; }
+.inv-benefit-list h3 { font-size: 1.35rem; margin-bottom: .6rem; }
+.inv-benefit-list p { margin: 0; }
+.inv-robo-benefits .inv-photo img { aspect-ratio: 1; }
+/* RoboAdvisor: funzionamento e vantaggi. */
+.inv-titles-benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; }
+.inv-titles-benefit-grid article { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 2; column-gap: 1rem; border-top: 1px solid #9db5c5; padding-block: 1.5rem; }
+.inv-titles-benefit-grid .profile-service-icon { grid-row: span 2; width: 48px; height: 38px; color: #11456c; }
+.inv-titles-benefit-grid h3 { margin: 0; font-size: 1.35rem; }
+.inv-titles-benefit-grid p { grid-column: 2; margin: 0; }
+.inv-titles-themes .inv-themes { row-gap: 1rem; }
+.inv-titles-themes .inv-themes li { display: grid; grid-template-rows: subgrid; grid-row: span 3; border: 0; padding: 0 0 2rem; }
+.inv-titles-themes .inv-themes img { display: block; width: 100%; height: auto; aspect-ratio: 1546 / 745; object-fit: cover; border-radius: .6rem; }
+.inv-titles-themes .inv-themes h3, .inv-titles-themes .inv-themes p { margin: 0; }
+.inv-titles-start { background: #ffd9c2; }
+.inv-page--titles #costi .cc-heading { margin-bottom: 1.25rem; }
+.inv-page--titles #costi .inv-cost-comparison { margin-top: 0; }
+@media (min-width: 1001px) {
+  :is(.inv-page--roboadvisor, .inv-page--titles) #costi .cc-heading { max-width: none; }
+}
+.inv-page--titles section[aria-labelledby="information-title"] .inv-app img { margin-inline: auto; }
+.inv-titles-information .inv-information-layout { max-width: 900px; text-align: center; }
+@media (min-width: 1001px) {
+  .inv-titles-information .inv-information-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 4rem; max-width: 1200px; text-align: left; }
+  .inv-titles-information .inv-app { order: -1; }
+  .inv-titles-information .inv-information-copy > p:last-child { margin-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .inv-titles-benefit-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .inv-titles-benefit-grid article { grid-row: auto; grid-template-rows: auto auto; row-gap: .75rem; }
+}
+@media (max-width: 600px) {
+  .inv-titles-themes .inv-themes { grid-template-columns: minmax(0, 1fr); }
+  .inv-titles-themes .inv-themes li { grid-template-rows: auto auto auto; grid-row: auto; row-gap: .75rem; padding-bottom: 1.5rem; }
+}

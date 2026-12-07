@@ -98,7 +98,7 @@ test.describe('visual smoke checks', () => {
   test('specialized editorial sections retain their visual system', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    for (const route of ['/investimenti/', '/community/']) {
+    for (const route of ['/community/']) {
       await page.goto(route);
       await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
       await expect(page.locator('.page-hero')).toHaveCSS('background-color', 'rgb(16, 45, 67)');

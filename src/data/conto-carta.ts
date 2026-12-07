@@ -96,7 +96,7 @@ export const account = {
       icon: 'investimenti',
       text: 'Accedi al RoboAdvisor, al Conto Titoli e a Cripto.',
       detail: 'Con il RoboAdvisor investi con una strategia adatta al tuo profilo. Con il Conto Titoli costruisci in autonomia il tuo portafoglio. Con Cripto scopri il mondo degli asset digitali grazie al servizio offerto da CheckSig.',
-      href: '/investimenti/',
+      href: '/privati/investimenti/',
       action: 'Esplora le soluzioni di investimento',
     },
   ] satisfies AccountCardFeature[],

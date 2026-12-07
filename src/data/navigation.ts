@@ -74,10 +74,10 @@ export const privateGroups: NavigationGroup[] = [
   {
     label: 'Investimenti',
     links: [
-      { label: 'Soluzioni di investimento', href: '/investimenti/' },
-      { label: 'RoboAdvisor', href: '/investimenti/roboadvisor/' },
-      { label: 'Conto Titoli', href: '/investimenti/conto-titoli/' },
-      { label: 'Cripto', href: '/investimenti/cripto/' },
+      { label: 'Soluzioni di investimento', href: '/privati/investimenti/' },
+      { label: 'RoboAdvisor', href: '/privati/investimenti/roboadvisor/' },
+      { label: 'Conto Titoli', href: '/privati/investimenti/conto-titoli/' },
+      { label: 'Cripto', href: '/privati/investimenti/cripto/' },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const mainNavigation: NavigationSection[] = [
     overview: { label: 'Tutto per i privati', href: '/privati/' },
     activePaths: [
       '/soluzioni/', '/privati/', '/privati/profili/confronta-i-profili/', '/privati/conto/', '/privati/carta-prepagata/',
-      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/privati/risparmi/', '/investimenti/', '/privati/spese-condivise/gruppi-e-raccolte/',
+      '/privati/pagamenti/pagare-e-trasferire-denaro/', '/privati/risparmi/', '/privati/investimenti/', '/privati/spese-condivise/gruppi-e-raccolte/',
       '/privati/promozioni/',
     ],
     groups: privateGroups.filter((group) => group !== initiativesGroup),

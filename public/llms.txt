@@ -25,8 +25,10 @@
 - [Valore Scuola](https://tinaba.bancaprofilo.it/privati/promozioni/valore-scuola/): iniziativa sulle spese scolastiche, percorsi di adesione e regolamento ufficiale; benefici soggetti alle condizioni previste.
 - [Valore per te](https://tinaba.bancaprofilo.it/privati/promozioni/): il conto di Banca Profilo in App Tinaba e il valore restituito sulle spese quotidiane attraverso le iniziative, con accesso a Valore Scuola e Valore Mese e ai rispettivi requisiti.
 - [Valore Mese](https://tinaba.bancaprofilo.it/privati/promozioni/valore-mese/): iniziativa su stipendio, domiciliazioni e Conto Deposito; consultare requisiti e regolamento ufficiale.
-- [Investimenti, roboadvisor e Conto Titoli](https://tinaba.bancaprofilo.it/investimenti/): panoramica dei servizi di investimento.
-- [Criptovalute](https://tinaba.bancaprofilo.it/investimenti/cripto/): acquisto, vendita e custodia, con i relativi rischi.
+- [Soluzioni di investimento](https://tinaba.bancaprofilo.it/privati/investimenti/): panoramica di RoboAdvisor, Conto Titoli e Cripto.
+- [RoboAdvisor](https://tinaba.bancaprofilo.it/privati/investimenti/roboadvisor/): gestione di portafogli in ETF di Banca Profilo.
+- [Conto Titoli](https://tinaba.bancaprofilo.it/privati/investimenti/conto-titoli/): acquisto e vendita di strumenti in autonomia.
+- [Criptovalute](https://tinaba.bancaprofilo.it/privati/investimenti/cripto/): acquisto, vendita e custodia, con i relativi rischi.
 - [Pagamenti internazionali e Alipay+](https://tinaba.bancaprofilo.it/privati/pagamenti/alipay-plus/): pagamenti e utilizzo in viaggio.
 - [Pagamenti smart e Gift Card](https://tinaba.bancaprofilo.it/privati/pagamenti/pagare-e-trasferire-denaro/): Apple Pay, Google Pay, Gift Card e servizi collegati.
 - [Soluzioni per attività e aziende](https://tinaba.bancaprofilo.it/business/): strumenti digitali per il business.

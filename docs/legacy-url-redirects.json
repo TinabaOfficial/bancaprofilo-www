@@ -274,5 +274,41 @@
     "destination": "/privati/risparmi/salvadanaio/",
     "status": 301,
     "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/investimenti/",
+    "destination": "/privati/investimenti/roboadvisor/",
+    "status": 301,
+    "reason": "Gruppo Investimenti, 4 dicembre 2026: sitemap Nuova struttura righe 16–19 e Piano di redirect righe 20–22. Alias locale diretto; 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/conto-titoli/",
+    "destination": "/privati/investimenti/conto-titoli/",
+    "status": 301,
+    "reason": "Gruppo Investimenti, 4 dicembre 2026: sitemap Nuova struttura righe 16–19 e Piano di redirect righe 20–22. Alias locale diretto; 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/cripto/",
+    "destination": "/privati/investimenti/cripto/",
+    "status": 301,
+    "reason": "Gruppo Investimenti, 4 dicembre 2026: sitemap Nuova struttura righe 16–19 e Piano di redirect righe 20–22. Alias locale diretto; 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/investimenti/roboadvisor/",
+    "destination": "/privati/investimenti/roboadvisor/",
+    "status": 301,
+    "reason": "Gruppo Investimenti, 4 dicembre 2026: sitemap Nuova struttura righe 16–19 e Piano di redirect righe 20–22. Alias locale diretto; 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/investimenti/conto-titoli/",
+    "destination": "/privati/investimenti/conto-titoli/",
+    "status": 301,
+    "reason": "Gruppo Investimenti, 4 dicembre 2026: sitemap Nuova struttura righe 16–19 e Piano di redirect righe 20–22. Alias locale diretto; 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/investimenti/cripto/",
+    "destination": "/privati/investimenti/cripto/",
+    "status": 301,
+    "reason": "Gruppo Investimenti, 4 dicembre 2026: sitemap Nuova struttura righe 16–19 e Piano di redirect righe 20–22. Alias locale diretto; 301 HTTP da configurare sull’hosting di produzione."
   }
 ]
