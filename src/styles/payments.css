@@ -1,6 +1,6 @@
 /* Il gruppo Pagamenti prosegue il sistema Conto e carta senza modificarlo. */
 .pay-page h1 { max-width: 19ch; }
-.pay-page--alipay h1 { font-size: clamp(2.3rem, 4vw, 3.7rem); }
+.pay-page--alipay h1 { font-size: var(--page-title-size); }
 .pay-page .cc-hero-photo > img { aspect-ratio: 1.1; }
 .pay-photo-label { margin-top: 1rem; font-size: .9rem; }
 .pay-page .cc-features--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -43,8 +43,8 @@
   .pay-gift-grid { gap: 2rem; }
 }
 @media (max-width: 760px) {
-  .pay-page h1 { font-size: clamp(2.2rem, 8.5vw, 3.1rem); }
-  .pay-page--alipay h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
+  .pay-page h1 { font-size: var(--page-title-size); }
+  .pay-page--alipay h1 { font-size: var(--page-title-size); }
   .pay-page .cc-hero-photo { max-width: 500px; width: 100%; margin-inline: auto; }
   .pay-page .cc-hero-photo > img { aspect-ratio: 4 / 3; max-height: 320px; }
   .pay-jumps > div { gap: .25rem 1.2rem; }

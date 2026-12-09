@@ -76,7 +76,7 @@ for (const suffix of routes) {
       await expect(page.locator('.io-jump-nav')).toHaveCount(0);
       await expect(page.locator('.io-orient a')).toHaveCount(1);
       await expect(page.locator('.io-orient a')).toHaveAttribute('href', '/chi-siamo/educazione-finanziaria/');
-      await expect(page.locator('main h1')).toHaveText('Tre soluzioni per investire.Una sola App.');
+      await expect(page.locator('main h1')).toHaveText('Tre soluzioni per investireUna sola App');
     }
     if (suffix === 'cripto/') {
       await expect(page.locator('.inv-fiscal a')).toHaveAttribute('href', 'https://investiamo.bancaprofilo.it/guida-cripto');
@@ -153,5 +153,5 @@ test('investments: direct legacy aliases and only definitive URLs in sitemap', a
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const suffix of routes) expect(sitemap).toContain(`https://tinaba.bancaprofilo.it${base}${suffix}</loc>`);
   expect(sitemap).not.toContain('https://tinaba.bancaprofilo.it/investimenti/');
-  expect(sitemap).toContain('<lastmod>2026-12-07</lastmod>');
+  expect(sitemap).toContain('<lastmod>2026-12-04</lastmod>');
 });

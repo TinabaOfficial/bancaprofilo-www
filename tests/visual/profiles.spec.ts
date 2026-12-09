@@ -64,14 +64,14 @@ test('Start introduces Power visually and links its local detail page', async ({
   await expect(button).toHaveAttribute('href', '/power/');
   await button.click();
   await expect(page).toHaveURL(/\/power\/$/);
-  await expect(page.locator('main h1')).toHaveText('Più valore alle tue operazioni.');
+  await expect(page.locator('main h1')).toHaveText('Più valore alle tue operazioni');
   await expect(page.getByRole('link', { name: 'Consulta il regolamento Power' })).toHaveAttribute('href', /promozioni-e-regolamenti-power$/);
 });
 
 test('Start feedback keeps services compact, restores operations and simplifies the page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${root}start/`);
-  await expect(page.locator('#profile-title em')).toHaveText('Il tuo punto di partenza.');
+  await expect(page.locator('#profile-title em')).toHaveText('Il tuo punto di partenza');
   await expect(page.locator('.profile-lead')).toHaveText('Conto e carta per gestire il tuo denaro nell’App Tinaba.');
   await expect(page.locator('.profile-summary li')).toHaveText([
     'Conto con IBAN italiano', 'Carta prepagata Mastercard, virtuale e fisica',
@@ -94,7 +94,7 @@ test('Start feedback keeps services compact, restores operations and simplifies 
   await expect(page.locator('#carta details')).toHaveAttribute('open', '');
   await expect(page.locator('#carta details')).toContainText('Nexi');
   await expect(page.locator('#come-iniziare .eyebrow')).toHaveText('Il prossimo passo è tuo');
-  await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta.');
+  await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta');
   await expect(page.locator('#come-iniziare .profile-steps')).toHaveCount(0);
   await expect(page.locator('main > section').nth(-2)).toHaveAttribute('id', 'costi');
   await expect(page.locator('#come-iniziare .button')).toHaveAttribute('href', /\S/);
@@ -123,7 +123,7 @@ test('old profile addresses resolve directly to approved canonical destinations'
 
 test('Premium follows Start layout and separates referrals from promotions', async ({ page }) => {
   await page.goto(root + 'premium/');
-  await expect(page.locator('#profile-title em')).toHaveText('Più valore al tuo profilo.');
+  await expect(page.locator('#profile-title em')).toHaveText('Più valore al tuo profilo');
   await expect(page.locator('.profile-lead')).not.toContainText('sul tuo rapporto esistente');
   await expect(page.locator('.profile-summary li')).toHaveText([
     'Servizi aggiuntivi a Start', 'Commissioni agevolate sulle operazioni', 'Sconti presso i brand convenzionati',
@@ -144,15 +144,15 @@ test('Premium follows Start layout and separates referrals from promotions', asy
   await expect(page.locator('#power ul, #power .profile-small')).toHaveCount(0);
   await expect(page.locator('#power .power-teaser-copy > p')).toHaveText('Con la membership Premium ricevi anche un super regalo: una ricarica Power fino a 100€ da spendere in App per le commissioni.');
   await expect(page.locator('main>section').nth(-2)).toHaveAttribute('id', 'costi');
-  await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta.');
+  await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta');
   await expect(page.locator('#costi .profile-documentation a')).toHaveCount(1);
 });
 
 test('Minorenni follows the profile layout and preserves guardian authorization', async ({ page }) => {
   await page.goto(root + 'minorenni/');
   await expect(page.locator('.profile-hero .eyebrow')).toHaveText('Il profilo per i più giovani');
-  await expect(page.locator('main h1')).toHaveText('Under 18. La loro autonomia comincia qui.');
-  await expect(page.locator('main h1 em')).toHaveText('La loro autonomia comincia qui.');
+  await expect(page.locator('main h1')).toHaveText('Under 18 La loro autonomia comincia qui');
+  await expect(page.locator('main h1 em')).toHaveText('La loro autonomia comincia qui');
   await expect(page.locator('.profile-summary')).toContainText('Dai 12 ai 17 anni');
   await expect(page.locator('.profile-jumps, .profile-related, #power')).toHaveCount(0);
   await expect(page.locator('#servizi article')).toHaveCount(4);
@@ -187,7 +187,7 @@ test('all three profiles share structure, card behavior and visual tokens', asyn
     await expect(page.locator('#servizi > .profile-heading > .eyebrow')).toHaveText('Il profilo, nel concreto');
     await expect(page.locator('#profile-title em')).toBeVisible();
     await expect(page.locator('#come-iniziare .eyebrow')).toHaveText('Il prossimo passo è tuo');
-    await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta.');
+    await expect(page.locator('#come-iniziare h2')).toHaveText('Parti da ciò che conta');
     await expect(page.locator('#come-iniziare .button')).toHaveAttribute('href', await page.locator('.profile-hero .button').getAttribute('href') ?? '');
     const sections = await page.locator('main > section').evaluateAll(elements => elements.map(x => x.id).filter(Boolean));
     expect(sections).toEqual(id === 'minorenni' ? ['servizi', 'costi', 'come-iniziare'] : ['servizi', 'power', 'costi', 'come-iniziare']);

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('Home introduces the offer and keeps product detail in Privati', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.locator('main h1')).toHaveText('Il Conto per ciò che conta.');
+  await expect(page.locator('main h1')).toHaveText('Il Conto per ciò che conta');
   await expect(page.locator('.hero-copy .lead')).toHaveText('Paga, condividi le spese, risparmia e investi. Con il conto di Banca Profilo e l’App Tinaba.');
   await expect(page.locator('.hero-copy .lead br')).toHaveCount(1);
   await expect(page.locator('.hero-phone, #quotidiano, #risparmi, .value-card')).toHaveCount(0);
@@ -21,7 +21,7 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await expect(page.locator('.profile-card').first()).toContainText('Il profilo base');
   await expect(page.locator('.profile-card').first()).not.toContainText('prepagata');
   await expect(page.locator('.value-contexts')).toHaveCount(0);
-  await expect(page.locator('#value-title')).toHaveText('Più valore alle tue spese.');
+  await expect(page.locator('#value-title')).toHaveText('Più valore alle tue spese');
   await expect(page.locator('.value-story .home-link')).toHaveText('Scopri le iniziative ↗');
   await expect(page.locator('#news-title')).toHaveText('Cosa c’è di nuovo?');
   await expect(page.locator('#news .home-heading a')).toHaveCount(0);
@@ -31,7 +31,7 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await expect(page.locator('.news-disclosure, .news-note, .business-photo figcaption')).toHaveCount(0);
   await expect(page.locator('.profile-card').first()).toContainText('Conto e carta per gestire il tuo denaro nella tua App Tinaba.');
   await expect(page.locator('.profile-card').last()).toContainText('Conto e carta dedicati e il supporto di un genitore.');
-  await expect(page.locator('#help-title')).toHaveText('Domande? Siamo qui per te.');
+  await expect(page.locator('#help-title')).toHaveText('Domande? Siamo qui per te');
   await expect(page.locator('.news-card')).toHaveCount(3);
   await expect(page.locator('.news-image img')).toHaveCount(3);
   await expect(page.locator('.value-story a')).toHaveAttribute('href', /\/privati\/promozioni\/$/);
@@ -40,13 +40,13 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await expect(page.locator('#business a')).toHaveCount(1);
   await expect(page.locator('#business a.button')).toHaveAttribute('href', /\/business\/$/);
   await expect(page.locator('.home-information article')).toHaveCount(1);
-  await expect(page.locator('.next-step h2')).toHaveText('Parti da ciò che conta.');
+  await expect(page.locator('.next-step h2')).toHaveText('Parti da ciò che conta');
   await page.locator('.hero-copy a[href$="/privati/"]').click();
   await expect(page.locator('.hero-phone')).toBeVisible();
   await expect(page.locator('.solution-card')).toHaveCount(5);
   await expect(page.locator('.value-card')).toHaveCount(2);
   await expect(page.locator('#quotidiano, #risparmi')).toHaveCount(2);
-  await expect(page.locator('main h1')).toHaveText('Il Conto per ciò che conta.');
+  await expect(page.locator('main h1')).toHaveText('Il Conto per ciò che conta');
   await expect(page.locator('.breadcrumbs')).toContainText('Privati');
 });
 

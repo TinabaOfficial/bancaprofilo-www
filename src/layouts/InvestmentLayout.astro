@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import LandingPageLayout from './LandingPageLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
@@ -23,7 +24,7 @@ const slug = page.path.slice(1, -1);
     <section class="cc-wrap inv-hero" aria-labelledby="investment-title">
       <div class="inv-hero-copy">
         <p class="eyebrow">{page.name}</p>
-        <h1 id="investment-title">{page.heading} <em>{page.accent}</em></h1>
+        <h1 id="investment-title">{page.heading.replaceAll('.', '')} <em>{page.accent.replaceAll('.', '')}</em></h1>
         <p class="cc-lead">{page.intro}</p>
         <div class="cc-actions">
           <a class="button" href="#come-iniziare">Come attivare {kind === 'crypto' ? 'il servizio Cripto' : kind === 'titles' ? 'il Conto Titoli' : 'il RoboAdvisor'} <span aria-hidden="true">↓</span></a>
@@ -38,7 +39,7 @@ const slug = page.path.slice(1, -1);
     <slot />
     <section class="cc-section inv-explore" aria-labelledby="explore-title">
       <div class="cc-wrap cc-split">
-        <div><p class="eyebrow">Continua a esplorare</p><h2 id="explore-title">Modi diversi di investire.</h2>
+        <div><p class="eyebrow">Continua a esplorare</p><h2 id="explore-title">Modi diversi di investire</h2>
           <p>{kind === 'roboadvisor'
             ? 'Scopri anche il Conto Titoli e il servizio Cripto, le altre soluzioni di investimento disponibili nell’App Tinaba.'
             : 'Confronta il livello di autonomia, il funzionamento e i rischi delle altre soluzioni.'}</p></div>
@@ -51,8 +52,8 @@ const slug = page.path.slice(1, -1);
     <section class="cc-section inv-help" aria-labelledby="investment-help-title">
       <div class="cc-wrap cc-split">
         <div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" />
-          <h2 id="investment-help-title">Domande {kind === 'crypto' ? 'sulle cripto' : kind === 'titles' ? 'sul Conto Titoli' : 'sul RoboAdvisor'}?</h2></div>
-        <div><p>Consulta le risposte alle domande frequenti {kind === 'crypto' ? 'sul servizio Cripto offerto da CheckSig' : `sul ${page.name}`}.</p>
+          <h2 id="investment-help-title">Domande {withoutHeadingPeriods(kind === 'crypto' ? 'sulle cripto' : kind === 'titles' ? 'sul Conto Titoli' : 'sul RoboAdvisor')}?</h2></div>
+        <div><p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p>
           <div class="cc-actions"><a class="cc-link" href={page.faq}>Vai alle FAQ <span aria-hidden="true">↗</span></a>
             <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a></div></div>
       </div>

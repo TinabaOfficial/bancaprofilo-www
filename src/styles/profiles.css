@@ -1,7 +1,7 @@
 .profile-page { --ink: #11456c; --ink-soft: #3e586b; --accent: #ff5e00; --accent-dark: #a83900; --accent-light: #ffb08a; --line: #d7d4ca; --white: #fffdf8; --paper-strong: #eee9df; color: var(--ink); background: #faf8f2; }
 .profile-wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
 .profile-page h1, .profile-page h2, .profile-page h3 { letter-spacing: -.045em; line-height: 1.13; }
-.profile-page h1 { font-size: clamp(2.6rem, 5vw, 4.75rem); margin: 1rem 0 1.5rem; max-width: 20ch; }
+.profile-page h1 { font-size: var(--page-title-size); margin: 1rem 0 1.5rem; max-width: 20ch; }
 .profile-page h1 em { color: var(--accent-dark); font-style: normal; }
 .profile-page h2 { font-size: var(--page-section-title-size); margin: .7rem 0 1.5rem; }
 .profile-page h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin: 0 0 1rem; }

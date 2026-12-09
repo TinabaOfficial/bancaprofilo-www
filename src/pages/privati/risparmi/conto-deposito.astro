@@ -9,9 +9,9 @@ import '../../../styles/deposit.css';
 ---
 <SavingsLayout kind="deposit">
   <div slot="hero-copy" class="deposit-hero-copy">
-    <p class="eyebrow">Conto Deposito di Banca Profilo</p>
+    <p class="eyebrow">Conto Deposito</p>
     <h1 id="save-title">
-      <span class="deposit-hero-heading">Il tuo Conto Deposito.</span>
+      <span class="deposit-hero-heading">Il tuo Conto Deposito</span>
       <span class="deposit-rate-prefix">Fino al</span>
       <strong class="deposit-hero-rate">4<span>%</span></strong>
       <span class="deposit-rate-unit">annuo lordo*</span>
@@ -24,23 +24,20 @@ import '../../../styles/deposit.css';
       <a class="button" href="#simulatore">Simula il rendimento <span aria-hidden="true">↓</span></a>
       <a class="cc-link" href="#tassi">Confronta tutti i tassi <span aria-hidden="true">↓</span></a>
     </div>
-    <p class="deposit-trust-line">
-      <ProfileServiceIcon service="controllo" />
-      <span>Tutela FITD fino a 100.000 € per depositante e per banca.</span>
-    </p>
   </div>
   <section class="save-basics cc-light" aria-label="Il Conto Deposito in breve">
     <dl class="cc-wrap">
       <div><dt>Importo minimo</dt><dd>1.000 €</dd></div>
       <div class="deposit-durations"><dt>Scegli la tua durata</dt><dd>3, 6, 12, 18 o 24 mesi</dd></div>
       <div><dt>Apertura e gestione</dt><dd>0 €</dd></div>
+      <div class="deposit-protection-fact"><dt>Tutela FITD</dt><dd>Fino a 100.000 €<span>per depositante e per banca</span></dd></div>
     </dl>
   </section>
   <section id="tassi" class="cc-section" aria-labelledby="rates-title">
     <div class="cc-wrap">
       <div class="cc-heading">
         <p class="eyebrow">Scegli il tuo rendimento</p>
-        <h2 id="rates-title">Una durata per ogni progetto.</h2>
+        <h2 id="rates-title">Una durata per ogni progetto</h2>
         <p>Con Premium e l’accredito dello stipendio, il tuo Conto Deposito
           a 12 mesi arriva al <strong>4% annuo lordo</strong>. Scopri tutte le durate.</p>
       </div>
@@ -64,17 +61,17 @@ import '../../../styles/deposit.css';
     <div class="cc-wrap cc-split">
       <div>
         <p class="eyebrow">Semplice, direttamente in App</p>
-        <h2 id="app-experience-title">Scegli, simula, attiva.</h2>
-        <p>Vai in “I tuoi soldi – Conto Deposito”, scegli importo e durata e
-          guarda la simulazione prima di confermare. Per iniziare serve un
-          Wallet di Banca Profilo attivo.</p>
+        <h2 id="app-experience-title">Scegli, simula, attiva</h2>
+        <p>Vai in App nella sezione “I tuoi soldi”, poi su “Conto Deposito”, scegli importo e durata e
+          guarda la simulazione prima di confermare. Per iniziare serve un conto attivo.</p>
         <ol class="deposit-app-flow deposit-app-flow-compact">
-          <li><span>1</span><strong>Scegli importo e durata.</strong></li>
-          <li><span>2</span><strong>Simula quanto puoi ottenere.</strong></li>
-          <li><span>3</span><strong>Consulta i documenti e conferma.</strong></li>
+          <li><span>1</span><strong>Scegli importo e durata</strong></li>
+          <li><span>2</span><strong>Simula quanto puoi ottenere</strong></li>
+          <li><span>3</span><strong>Consulta i documenti e conferma</strong></li>
         </ol>
-        <a class="cc-link" href={siteConfig.destinations.onboarding}>
-          Non sei ancora cliente? Apri il conto <span aria-hidden="true">↗</span>
+        <p>Non sei ancora cliente?</p>
+        <a class="button" href={siteConfig.destinations.onboarding}>
+          Apri il conto <span aria-hidden="true">↗</span>
         </a>
       </div>
       <figure class="deposit-app-screen">
@@ -90,11 +87,11 @@ import '../../../styles/deposit.css';
   <section id="documenti" class="cc-section" aria-labelledby="documents-title">
     <div class="cc-wrap deposit-information">
       <p class="eyebrow">Le informazioni a portata di mano</p>
-      <h2 id="documents-title">Condizioni chiare, quando ti servono.</h2>
+      <h2 id="documents-title">Condizioni chiare, quando ti servono</h2>
       <aside class="deposit-protection-callout" aria-labelledby="deposit-protection-title">
         <ProfileServiceIcon service="controllo" />
         <div>
-          <h3 id="deposit-protection-title">La tutela che accompagna i tuoi risparmi.</h3>
+          <h3 id="deposit-protection-title">La tutela che accompagna i tuoi risparmi</h3>
           <p>Banca Profilo aderisce al Fondo Interbancario di Tutela dei Depositi.
             La copertura arriva a <strong>100.000 € per depositante e per banca</strong>,
             considerando insieme tutti i depositi ammissibili presso la stessa banca.</p>
@@ -162,7 +159,7 @@ import '../../../styles/deposit.css';
   <section class="cc-section deposit-value-section" aria-labelledby="deposit-value-title">
     <div class="cc-wrap">
       <p class="eyebrow">Il mondo Valore</p>
-      <h2 id="deposit-value-title">Più valore, anche nelle spese di ogni giorno.</h2>
+      <h2 id="deposit-value-title">Più valore, anche nelle spese di ogni giorno</h2>
       <p>Con il Conto Deposito a 12 mesi puoi dare più valore anche alle tue spese.
         Scopri le iniziative dedicate alla casa e alla scuola.</p>
       <div class="deposit-value-grid">

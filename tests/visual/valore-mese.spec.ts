@@ -3,6 +3,14 @@ import { readFileSync } from 'node:fs';
 
 const original: string[] = JSON.parse(readFileSync(new URL('../fixtures/valore-mese-source.json', import.meta.url), 'utf8'));
 
+// Approved title punctuation; the remaining source copy stays verbatim.
+const approvedTitles: Record<string, string> = {
+  "Le tue abitudini valgono. E da oggi, ancora di più.": "Le tue abitudini valgono E da oggi, ancora di più",
+  "Hai già stipendio e domiciliazioni? La promozione è anche per te.": "Hai già stipendio e domiciliazioni? La promozione è anche per te",
+  "Casa è anche tutto quello che costruiamo, un giorno alla volta.": "Casa è anche tutto quello che costruiamo, un giorno alla volta",
+  "Più valore alle tue spese. E anche ai tuoi risparmi.": "Più valore alle tue spese E anche ai tuoi risparmi"
+};
+
 test('Valore Mese retains the source copy, local media and official actions', async ({ page }) => {
   const external: string[] = [];
   page.on('request', request => {
@@ -11,7 +19,7 @@ test('Valore Mese retains the source copy, local media and official actions', as
   await page.goto('/privati/promozioni/valore-mese/');
   const copy = (await page.locator('main').innerText()).replace(/\s+/g, ' ').trim();
   for (const block of original) {
-    const approved = block.replace('Dai più valore alle spese di casa', 'Attiva una domiciliazione')
+    const approved = (approvedTitles[block] ?? block).replace('Dai più valore alle spese di casa', 'Attiva una domiciliazione')
       .replace('domiciliazione, anche quelle già attive contano.', 'domiciliazione (anche quelle già attive contano).');
     expect(copy).toContain(approved);
   }

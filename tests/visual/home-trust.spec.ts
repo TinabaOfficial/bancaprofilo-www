@@ -10,7 +10,7 @@ test('Home preserves the new official trust copy and WISHOPe destination', async
     'Un’App semplice completa per il tuo denaro',
     'Soluzioni affidabili, regolamentate e sempre sotto controllo',
   ]);
-  await expect(page.locator('#trust-title')).toHaveText('La tecnologia evolve.La fiducia resta.');
+  await expect(page.locator('#trust-title')).toHaveText('La tecnologia evolveLa fiducia resta');
   await expect(page.locator('.home-trust-copy > p')).toHaveText(
     'Sin dal 2015 costruiamo un nuovo modo di fare banca che unisce semplicità digitale, innovazione e responsabilità. Con Tinaba di Banca Profilo hai a disposizione soluzioni per gestire, risparmiare e investire, con l’esperienza e le competenze di una banca italiana.');
   await expect(page.getByRole('link', { name: 'La tua sicurezza, le nostre risposte' }))

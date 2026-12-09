@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import LandingPageLayout from '../layouts/LandingPageLayout.astro';
 import AssetImage from '../components/AssetImage.astro';
 import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
@@ -22,7 +23,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
   <main id="contenuto" class="home overview-page home-restructured">
     <section class="home-hero home-wrap overview-hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <h1 id="home-title">Il Conto per <br /><em>ciò che conta.</em></h1>
+        <h1 id="home-title">Il Conto per <br /><em>ciò che conta</em></h1>
         <p class="lead">
           Paga, condividi le spese, risparmia e investi.<br />
           Con il conto di Banca Profilo e l’App Tinaba.
@@ -60,7 +61,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
         </figure>
         <div class="value-story">
           <p class="eyebrow">Valore, ogni giorno</p>
-          <h2 id="value-title">Più valore <br /><em>alle tue spese.</em></h2>
+          <h2 id="value-title">Più valore <br /><em>alle tue spese</em></h2>
           <p class="value-statement">
             Il conto di Banca Profilo in App Tinaba semplifica la gestione delle
             spese quotidiane e lascia spazio a ciò che conta davvero.
@@ -74,7 +75,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
 
     <section class="home-wrap home-section home-trust-story" aria-labelledby="trust-title">
       <div class="home-trust-copy">
-        <h2 id="trust-title">La tecnologia evolve.<br /><em>La fiducia resta.</em></h2>
+        <h2 id="trust-title">La tecnologia evolve<br /><em>La fiducia resta</em></h2>
         <p>{homeTrust.text}</p>
         <a class="button" href={siteConfig.destinations.securityFaq}>
           {homeTrust.link} <span aria-hidden="true">↗</span>
@@ -94,7 +95,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
         <article>
           <ProfileServiceIcon service={pillar.icon} />
           <div>
-            <h2>{pillar.title}</h2>
+            <h2>{withoutHeadingPeriods(pillar.title)}</h2>
             <p>{pillar.text}</p>
           </div>
         </article>
@@ -105,7 +106,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
       <div class="home-heading">
         <div>
           <p class="eyebrow">Scegli da dove partire</p>
-          <h2 id="profiles-title">Il valore ha <br /><em>il tuo profilo.</em></h2>
+          <h2 id="profiles-title">Il valore ha <br /><em>il tuo profilo</em></h2>
         </div>
         <div>
           <p>Start è il profilo base. Premium offre servizi e vantaggi aggiuntivi.
@@ -126,7 +127,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
             </div>
             <div class="profile-copy">
               <p class="eyebrow">{profile.label}</p>
-              <h3>{profile.title}</h3>
+              <h3>{withoutHeadingPeriods(profile.title)}</h3>
               <p>{profile.text}</p>
               <a class="home-link" href={sitePath(profile.href)}>
                 {profile.link} <span aria-hidden="true">↗</span>
@@ -154,7 +155,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
         </figure>
         <div class="business-copy">
           <p class="eyebrow">Business</p>
-          <h2 id="business-title">Pagamenti e servizi <br /><em>per il tuo business.</em></h2>
+          <h2 id="business-title">Pagamenti e servizi <br /><em>per il tuo business</em></h2>
           <p>Per la tua azienda, il tuo e-commerce, la tua community: scopri le soluzioni per
             gli incassi e i pagamenti della tua attività, con il conto Business
             di Banca Profilo e i servizi accessibili dall’App Tinaba.</p>
@@ -193,7 +194,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
               </div>
               <div class="news-copy">
                 <p class="eyebrow">{item.category}</p>
-                <h3>{item.title}</h3>
+                <h3>{item.title.replaceAll('.', '')}</h3>
                 <p>{item.text}</p>
                 <span class="home-link">{item.link} <span aria-hidden="true">↗</span></span>
               </div>
@@ -207,7 +208,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
       <article class="information-card assistance-card" aria-labelledby="help-title">
         <div class="assistance-intro">
           <p class="eyebrow">Assistenza</p>
-          <h2 id="help-title">Domande? <br />Siamo qui per te.</h2>
+          <h2 id="help-title">Domande? <br />Siamo qui per te</h2>
         </div>
         <div class="assistance-details">
           <p>Trova le risposte su conto, carta e App oppure scegli il canale
@@ -228,7 +229,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
       <div class="home-wrap next-step-inner">
         <div>
           <p class="eyebrow">Il prossimo passo è tuo</p>
-          <h2 id="next-step-title">Parti da ciò che conta.</h2>
+          <h2 id="next-step-title">Parti da ciò che conta</h2>
         </div>
         <a class="button" href={siteConfig.destinations.onboarding}>
           Apri il conto <span aria-hidden="true">↗</span>

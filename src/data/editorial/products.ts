@@ -55,8 +55,8 @@ export const productsPages = defineEditorialPages('product', [
       { title: 'Conto Deposito', body: 'Una soluzione di Banca Profilo per organizzare i risparmi secondo durata, disponibilità delle somme e condizioni indicate nella documentazione aggiornata.' },
     ],
     links: [
-      { label: 'Scopri i Salvadanai', href: '/risparmio/salvadanaio/' },
-      { label: 'Scopri il Conto Deposito', href: '/risparmio/conto-deposito/' },
+      { label: 'Scopri i Salvadanai', href: '/privati/risparmi/salvadanaio/' },
+      { label: 'Scopri il Conto Deposito', href: '/privati/risparmi/conto-deposito/' },
     ],
   },
   {

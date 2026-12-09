@@ -57,7 +57,7 @@ export const privateGroups: NavigationGroup[] = [
     ],
   },
   {
-    label: 'Pagamenti',
+    label: 'Pagamenti e Trasferimenti',
     links: [
       { label: 'Pagare e trasferire denaro', href: '/privati/pagamenti/pagare-e-trasferire-denaro/' },
       { label: 'Alipay+', href: '/privati/pagamenti/alipay-plus/' },

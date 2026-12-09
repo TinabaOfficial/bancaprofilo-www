@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
@@ -35,26 +36,26 @@ const destinations = siteConfig.destinations;
     </section>
     <section class="school-wrap school-section school-how" aria-labelledby="how-title">
       <div class="school-heading">
-        <h2 id="how-title">Paga come hai sempre fatto. <em>Ottieni qualcosa in più.</em></h2>
+        <h2 id="how-title">Paga come hai sempre fatto <em>Ottieni qualcosa in più</em></h2>
         <p>{scuola.intro.text}</p>
       </div>
       <div class="school-steps">
         {scuola.steps.slice(0, 3).map(step => <article class="school-step">
-          <ProfileServiceIcon service={step.icon} /><h3>{step.title}</h3><p>{step.text}</p>
+          <ProfileServiceIcon service={step.icon} /><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p>
         </article>)}
       </div>
     </section>
     <section class="school-extra" aria-labelledby="extra-title">
       <div class="school-wrap school-section">
-        <h2 id="extra-title"><span class="school-highlight">{scuola.extraTitle.replace('Conto Deposito', 'Conto\u00a0Deposito')}</span></h2>
+        <h2 id="extra-title"><span class="school-highlight">{withoutHeadingPeriods(scuola.extraTitle.replace('Conto Deposito', 'Conto\u00a0Deposito'))}</span></h2>
         <div class="school-steps">
           {scuola.steps.slice(3).map(step => <article class="school-step">
-            <ProfileServiceIcon service={step.icon} /><h3>{step.title}</h3><p>{step.text}</p>
+            <ProfileServiceIcon service={step.icon} /><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p>
           </article>)}
         </div>
         <div class="school-deposit">
           <div class="school-deposit-heading">
-            <h3 id="deposit-title">{scuola.deposit.title}</h3>
+            <h3 id="deposit-title">{withoutHeadingPeriods(scuola.deposit.title)}</h3>
           </div>
           <div>
             <p>Con il <strong>Conto Deposito di Banca Profilo</strong>, disponibile in App Tinaba, puoi valorizzare i tuoi risparmi con un <strong>rendimento fino al 4%*</strong> su un <strong>vincolo a 12 mesi.</strong></p>
@@ -79,7 +80,7 @@ const destinations = siteConfig.destinations;
                 : <><circle cx="24" cy="14" r="8" /><path d="M8 43v-5c0-9 7-14 16-14s16 5 16 14v5M18 35l4 4 9-10" /></>}
             </svg>
           </span>
-          <h3>{item.title}</h3><p>{item.text}</p>
+          <h3>{withoutHeadingPeriods(item.title)}</h3><p>{item.text}</p>
           <a class="button" href={index === 0 ? destinations.scuolaDownload : destinations.promoScuolaForm}>
             {item.button} <span aria-hidden="true">↗</span>
           </a>
@@ -94,7 +95,7 @@ const destinations = siteConfig.destinations;
             sizes="(max-width: 800px) 92vw, 40vw" format="webp" loading="lazy" />
         </figure>
         <div>
-          <h2 id="story-title">Le spese scolastiche sono inevitabili. <em>Farle rendere, invece, è una scelta.</em></h2>
+          <h2 id="story-title">Le spese scolastiche sono inevitabili <em>Farle rendere, invece, è una scelta</em></h2>
           {scuola.story.paragraphs.map(text => <p>{text}</p>)}
           <a class="school-link" href={destinations.promoScuola}>{scuola.story.button} <span aria-hidden="true">↗</span></a>
         </div>

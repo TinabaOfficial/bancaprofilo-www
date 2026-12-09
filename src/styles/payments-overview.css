@@ -2,13 +2,13 @@
 .pay-page--payments { --payment-space: 4.5rem; }
 .pay-page--payments .cc-hero h1 {
   max-width: 18ch;
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-size: var(--page-title-size);
 }
 @media (min-width: 901px) {
   .pay-page--payments .cc-hero { grid-template-columns: 1.4fr 1fr; gap: 2.5rem; }
   .pay-page--payments .cc-hero h1 {
     max-width: none;
-    font-size: clamp(2.5rem, 3.5vw, 3.125rem);
+    font-size: var(--page-title-size);
     text-wrap: balance;
   }
 }
@@ -97,7 +97,7 @@
 }
 @media (max-width: 760px) {
   .pay-page--payments { --payment-space: 3rem; }
-  .pay-page--payments .cc-hero h1 { font-size: clamp(2.15rem, 7.8vw, 3.5rem); }
+  .pay-page--payments .cc-hero h1 { font-size: var(--page-title-size); }
   .pay-page--payments .cc-hero-photo { max-width: 480px; }
   .pay-page--payments .cc-hero-photo > img { max-height: 320px; border-radius: 1rem 1rem 2.5rem 1rem; }
   .pay-page--payments .cc-heading { margin-bottom: 1.75rem; }

@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../utils/heading';
 import { communityPathways } from '../../data/editorial/sections';
 import { sitePath } from '../../config/site';
 ---
@@ -6,7 +7,7 @@ import { sitePath } from '../../config/site';
 <section class="wallet-intro page-wrap scroll-reveal" aria-labelledby="wallet-intro-title">
       <div class="wallet-intro-heading">
         <p class="eyebrow">Il quotidiano, in ordine</p>
-        <h2 id="wallet-intro-title">Tutto quello che ti serve,<br /><em>in un posto.</em></h2>
+        <h2 id="wallet-intro-title">Tutto quello che ti serve,<br /><em>in un posto</em></h2>
         <p>
           Dal saldo ai pagamenti, l’App Tinaba riunisce gli strumenti di Banca Profilo per gestire il
           denaro con una vista chiara.
@@ -35,14 +36,14 @@ import { sitePath } from '../../config/site';
         <div class="section-heading">
           <div>
             <p class="eyebrow">Scegli il tuo percorso</p>
-            <h2 id="community-pathways-title">Una community,<br /><em>molti modi per viverla.</em></h2>
+            <h2 id="community-pathways-title">Una community,<br /><em>molti modi per viverla</em></h2>
           </div>
           <p>Che tu stia costruendo un progetto o cercando un modo concreto per partecipare, qui trovi il punto da cui partire.</p>
         </div>
         <div class="community-pathway-grid">
           {communityPathways.map((pathway) => <a class:list={['community-pathway', `community-pathway--${pathway.tone}`]} href={sitePath(pathway.href)}>
             <span class="pathway-eyebrow">{pathway.eyebrow}</span>
-            <h3>{pathway.title}</h3>
+            <h3>{withoutHeadingPeriods(pathway.title)}</h3>
             <p>{pathway.text}</p>
             <span class="pathway-link">{pathway.label} <span aria-hidden="true">↗</span></span>
           </a>)}

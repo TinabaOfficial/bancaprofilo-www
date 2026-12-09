@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../utils/heading';
 import ProfileComparisonTable from '../ProfileComparisonTable.astro';
 import { comparisonHighlights, comparisonCategories } from '../../data/profile-comparison';
 import { siteConfig } from '../../config/site';
@@ -12,7 +13,7 @@ import { siteConfig } from '../../config/site';
   <section class="comparison-details" aria-labelledby="comparison-details-title">
     <div class="comparison-section-heading"><h2 id="comparison-details-title">Tutti i servizi, nel dettaglio</h2></div>
     {comparisonCategories.map(category => <details id={category.id} class="comparison-category">
-      <summary><h3>{category.title}</h3><span class="comparison-category-toggle" aria-hidden="true"></span></summary>
+      <summary><h3>{withoutHeadingPeriods(category.title)}</h3><span class="comparison-category-toggle" aria-hidden="true"></span></summary>
       <ProfileComparisonTable id={`compare-${category.id}`} caption={`Confronto dei profili: ${category.title}`} rows={category.rows} />
     </details>)}
   </section>

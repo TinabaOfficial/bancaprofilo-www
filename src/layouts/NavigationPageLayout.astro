@@ -20,7 +20,7 @@ const eyebrow = page.slug.startsWith('business/') ? 'Business'
   <main id="contenuto" class="navigation-page">
     <Breadcrumbs slug={page.slug} />
     <p class="eyebrow">{eyebrow}</p>
-    <h1>{page.title}</h1>
+    <h1>{page.title.replaceAll('.', '')}</h1>
     {page.groups.length > 0 && (
       <nav class="navigation-index" aria-label={page.title}>
         <NavigationGroups groups={page.groups} />
@@ -38,7 +38,7 @@ const eyebrow = page.slug.startsWith('business/') ? 'Business'
     padding: 3rem 0 5rem;
   }
 
-  h1 { font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -.05em; line-height: 1.1; }
+  h1 { font-size: var(--page-title-size); letter-spacing: -.05em; line-height: 1.1; }
   .eyebrow { color: var(--accent-dark); }
   .navigation-index { padding-block: 1.5rem; border-top: 1px solid var(--line); }
 </style>

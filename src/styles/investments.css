@@ -218,7 +218,7 @@
 @media (max-width: 760px) {
   .inv-page--roboadvisor .inv-blog .cc-split { row-gap: 0; }
   .inv-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 1.5rem 3rem; }
-  .inv-page h1 { font-size: clamp(2.15rem, 7.8vw, 3.5rem); }
+  .inv-page h1 { font-size: var(--page-title-size); }
   .inv-hero-media { width: min(100%, 480px); margin-inline: auto; padding: 1rem; }
   .inv-hero-media img { max-height: 330px; }
   .inv-fees, .inv-pair, .inv-crypto-tools, .inv-compare { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }

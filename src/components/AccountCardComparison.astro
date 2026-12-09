@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import { siteConfig } from '../config/site';
 interface Cell { value: string; notes: string[]; links: string[] }
 interface Row { label: string; cells: Cell[] }
@@ -12,7 +13,7 @@ const destinations: Record<string, string> = siteConfig.destinations;
     <span>Caratteristiche</span>{names.map(name => <strong>{name}</strong>)}
   </div>
   {rows.map(row => <article class="cc-comparison-row">
-    <Heading>{row.label}</Heading>
+    <Heading>{withoutHeadingPeriods(row.label)}</Heading>
     <dl>
       {row.cells.map((cell, index) => <div>
         <dt>{names[index]}</dt>

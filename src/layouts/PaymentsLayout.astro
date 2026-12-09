@@ -33,7 +33,7 @@ const socialImage = `/social/${kind === 'alipay' ? 'alipay-plus' : 'pagamenti'}.
     <section class="cc-wrap cc-hero" aria-labelledby="pay-title">
       <div>
         <p class="eyebrow">{kind === 'alipay' ? 'Alipay+' : 'Pagamenti e trasferimenti di denaro'}</p>
-        <h1 id="pay-title">{heading} <em>{accent}</em></h1>
+        <h1 id="pay-title">{heading.replaceAll('.', '')} <em>{accent.replaceAll('.', '')}</em></h1>
         <p class="cc-lead">{intro}</p>
         <div class="cc-actions">
           <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
@@ -51,7 +51,7 @@ const socialImage = `/social/${kind === 'alipay' ? 'alipay-plus' : 'pagamenti'}.
     <slot name="next">
     <section class="cc-next" aria-labelledby="pay-next-title">
       <div class="cc-wrap cc-split">
-        <div><p class="eyebrow">Il prossimo passo</p><h2 id="pay-next-title">Tutto parte dal conto.</h2></div>
+        <div><p class="eyebrow">Il prossimo passo</p><h2 id="pay-next-title">Tutto parte dal conto</h2></div>
         <nav aria-label="Continua a esplorare" class="cc-next-links">
           <a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a>
           <a href={sitePath('/privati/carta-prepagata/')}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>

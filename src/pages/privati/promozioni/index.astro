@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
@@ -30,7 +31,7 @@ const initiativesData = {
     <section class="school-wrap value-hero" aria-labelledby="value-title">
       <div class="value-hero-copy">
         <p class="eyebrow">Valore per te</p>
-        <h1 id="value-title"><span>{value.hero.firstLine}</span> <em>{value.hero.secondLine}</em></h1>
+        <h1 id="value-title"><span>{value.hero.firstLine.replaceAll('.', '')}</span> <em>{value.hero.secondLine.replaceAll('.', '')}</em></h1>
         <p class="value-lead">{value.hero.text}</p>
         <div class="value-actions">
           <a class="button" href={siteConfig.destinations.onboarding}>{value.hero.action} <span aria-hidden="true">↗</span></a>
@@ -53,20 +54,20 @@ const initiativesData = {
     <section class="value-manifesto" aria-labelledby="value-manifesto-title">
       <div class="school-wrap value-manifesto-grid">
         <div>
-          <h2 id="value-manifesto-title">{value.manifesto.firstLine}<br /> <em>{value.manifesto.secondLine}</em></h2>
+          <h2 id="value-manifesto-title">{withoutHeadingPeriods(value.manifesto.firstLine)}<br /> <em>{withoutHeadingPeriods(value.manifesto.secondLine)}</em></h2>
           <p class="value-manifesto-lead">{value.manifesto.text}</p>
         </div>
         <div class="value-principles">
           {value.manifesto.principles.map(item => <article>
             <ProfileServiceIcon service={item.icon} />
-            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            <div><h3>{withoutHeadingPeriods(item.title)}</h3><p>{item.text}</p></div>
           </article>)}
         </div>
       </div>
     </section>
     <section id="iniziative" class="school-wrap value-initiatives" aria-labelledby="value-initiatives-title">
       <div class="value-section-heading">
-        <h2 id="value-initiatives-title">{value.initiatives.firstLine} <em>{value.initiatives.secondLine}</em></h2>
+        <h2 id="value-initiatives-title">{withoutHeadingPeriods(value.initiatives.firstLine)} <em>{withoutHeadingPeriods(value.initiatives.secondLine)}</em></h2>
       </div>
       <div class="value-promo-grid">
         {value.initiatives.cards.map((card, index) => <a class="value-promo-card" href={sitePath(card.href)} aria-label={`Scopri di più su ${card.name}`}>
@@ -76,7 +77,7 @@ const initiativesData = {
           </div>
           <div class="value-promo-copy">
             <p class="eyebrow">{card.topic}</p>
-            <h3>{card.title}</h3>
+            <h3>{withoutHeadingPeriods(card.title)}</h3>
             <p>{card.text}</p>
             <span class="value-promo-action">{card.action}<span aria-hidden="true">↗</span></span>
           </div>
@@ -86,7 +87,7 @@ const initiativesData = {
     <section class="value-next" aria-labelledby="value-next-title">
       <div class="school-wrap value-next-inner">
         <SchoolTexture />
-        <div><p class="eyebrow">Il prossimo passo è tuo</p><h2 id="value-next-title">Parti da ciò che conta.</h2></div>
+        <div><p class="eyebrow">Il prossimo passo è tuo</p><h2 id="value-next-title">Parti da ciò che conta</h2></div>
         <a class="button" href={siteConfig.destinations.onboarding}>Apri il conto <span aria-hidden="true">↗</span></a>
       </div>
     </section>

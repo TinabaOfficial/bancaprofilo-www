@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../utils/heading';
 import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
 import AccountCardComparison from '../../components/AccountCardComparison.astro';
 import AssetImage from '../../components/AssetImage.astro';
@@ -18,12 +19,12 @@ import { siteConfig, sitePath } from '../../config/site';
   </div>
   <section class="cc-section cc-white" aria-labelledby="features-title">
     <div class="cc-wrap">
-      <div class="cc-heading"><p class="eyebrow">La carta, in pratica</p><h2 id="features-title">Semplice da usare, facile da gestire.</h2></div>
+      <div class="cc-heading"><p class="eyebrow">La carta, in pratica</p><h2 id="features-title">Semplice da usare, facile da gestire</h2></div>
       <div class="cc-prepaid-features">
         {prepaid.features.map(feature => (
           <article>
             <ProfileServiceIcon service={feature.icon} />
-            <h3>{feature.title}</h3>
+            <h3>{withoutHeadingPeriods(feature.title)}</h3>
             <p>{feature.text}</p>
           </article>
         ))}
@@ -36,7 +37,7 @@ import { siteConfig, sitePath } from '../../config/site';
         <AssetImage src="/assets/home/app-carta-prepagata.png" alt="Numero, saldo e comandi della carta nell’App Tinaba"
           width={812} height={769} widths={[400, 812]} sizes="(max-width: 760px) 300px, 400px" format="webp" loading="lazy" />
       </figure>
-      <div><p class="eyebrow">Con te ogni giorno</p><h2 id="mobile-title">{prepaid.mobile.title}</h2><p>{prepaid.mobile.text}</p><p>{prepaid.mobile.physical}</p></div>
+      <div><p class="eyebrow">Con te ogni giorno</p><h2 id="mobile-title">{withoutHeadingPeriods(prepaid.mobile.title)}</h2><p>{prepaid.mobile.text}</p><p>{prepaid.mobile.physical}</p></div>
     </div>
   </section>
   <section class="cc-wrap cc-section cc-split cc-prepaid-world" aria-labelledby="world-title">
@@ -45,7 +46,7 @@ import { siteConfig, sitePath } from '../../config/site';
         alt="Una coppia con una valigia passeggia in città durante un viaggio"
         width={1400} height={933} widths={[400, 700, 1000]} sizes="(max-width: 760px) calc(100vw - 32px), 45vw" format="webp" loading="lazy" />
     </figure>
-    <div><p class="eyebrow">Con te anche in viaggio</p><h2 id="world-title">{prepaid.world.title}</h2><p>{prepaid.world.text}</p><a class="cc-link" href={sitePath('/privati/pagamenti/alipay-plus/')}>Esplora Alipay+ <span aria-hidden="true">↗</span></a></div>
+    <div><p class="eyebrow">Con te anche in viaggio</p><h2 id="world-title">{withoutHeadingPeriods(prepaid.world.title)}</h2><p>{prepaid.world.text}</p><a class="cc-link" href={sitePath('/privati/pagamenti/alipay-plus/')}>Esplora Alipay+ <span aria-hidden="true">↗</span></a></div>
   </section>
   <section id="costi" class="cc-wrap cc-section" aria-labelledby="cost-title">
     <div class="cc-heading"><p class="eyebrow">Start, Premium, Minorenni</p><h2 id="cost-title">Quanto costa la carta?</h2></div>
@@ -79,8 +80,8 @@ import { siteConfig, sitePath } from '../../config/site';
           <h2 id="card-help-title">Domande sulla carta?</h2>
         </div>
         <div>
-          <p>Consulta le risposte alle domande frequenti sulla carta.</p>
-          <a class="cc-link" href={siteConfig.destinations.cardFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a>
+          <p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p>
+          <div class="cc-actions"><a class="cc-link" href={siteConfig.destinations.cardFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a> <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </section>

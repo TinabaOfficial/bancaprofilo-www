@@ -34,9 +34,9 @@ export const savingsPages = {
     title: 'Salvadanaio e ricarica Smart | Tinaba di Banca Profilo',
     description: 'Crea il tuo Salvadanaio nell’App Tinaba, fissa un obiettivo e risparmia in automatico con la ricarica Smart. Dai spazio ai tuoi progetti.',
     eyebrow: 'Salvadanaio',
-    heading: 'Un obiettivo in mente?',
-    accent: 'Inizia a risparmiare.',
-    intro: 'Crea il tuo Salvadanaio nell’App Tinaba e fissa la somma da raggiungere. Con la ricarica Smart metti da parte in automatico: scegli l’importo e la frequenza della ricarica.',
+    heading: 'Dai forma ai tuoi desideri.',
+    accent: 'un po’ alla volta.',
+    intro: 'Crea il tuo Salvadanaio nell’App Tinaba e fissa la somma da raggiungere. Con la ricarica Smart metti da parte in automatico: tu scegli solo l’importo e la frequenza della ricarica.',
     image: '/assets/home/profilo-start.jpg',
     alt: 'Un gruppo di amici guarda il panorama durante un viaggio',
     jump: '#come-funziona',
@@ -47,8 +47,8 @@ export const savingsPages = {
 export const savingsChoices = [
   {
     name: 'Salvadanaio', icon: 'risparmi',
-    need: 'Per i desideri che prendono forma',
-    text: 'Dai un obiettivo ai tuoi risparmi. Con la ricarica Smart scegli una ricorrenza e metti da parte in automatico, un passo alla volta.',
+    need: 'Per mettere da parte un po’ alla volta',
+    text: 'Dai forma ai tuoi desideri. Con la ricarica Smart scegli una ricorrenza e metti da parte in automatico, un passo alla volta.',
     facts: [
       'Un obiettivo scelto da te',
       'Ricariche automatiche o manuali',
@@ -58,7 +58,7 @@ export const savingsChoices = [
   },
   {
     name: 'Conto Deposito', icon: 'banca',
-    need: 'Per valorizzare i tuoi risparmi',
+    need: 'Per una somma già da parte',
     text: 'Hai già una somma da parte? Scegli una durata e valorizza i tuoi risparmi con gli interessi, anche per un progetto a breve termine.',
     facts: [
       'Fino al 4% annuo lordo',
@@ -78,16 +78,19 @@ export const goalSteps = [
 export const goalExamples = [
   {
     category: 'Per partire',
+    icon: 'viaggio',
     name: 'Operazione valigia',
     text: 'Il weekend fuori o il viaggio che sogni da tempo: dedica un Salvadanaio alla tua prossima partenza.',
   },
   {
     category: 'Per qualcosa di importante',
-    name: 'Una cosa grande',
-    text: 'Un corso, una casa da arredare, un progetto che rimandi: inizia a fare spazio a ciò che conta per te.',
+    icon: 'casa',
+    name: 'Il tuo prossimo traguardo',
+    text: 'Una casa da arredare, un progetto, un nuovo inizio: fai spazio a ciò che conta per te.',
   },
   {
     category: 'Per uno sfizio tutto tuo',
+    icon: 'spettacoli',
     name: 'Prima fila, arrivo!',
     text: 'Il concerto del tuo artista preferito o un’esperienza da ricordare: anche i piccoli desideri meritano un obiettivo.',
   },

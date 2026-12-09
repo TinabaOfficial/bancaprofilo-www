@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import { sharing } from '../data/sharing';
 import { siteConfig } from '../config/site';
 interface Props {
@@ -17,7 +18,7 @@ const videos = items.map(video => {
 ---
 <section id={id} class:list={['sharing-videos',{'sharing-video-single':videos.length===1}]} aria-labelledby={`${id}-title`} data-group-videos>
   <div class="sharing-videos-heading">
-    <div>{eyebrow && <p class="eyebrow">{eyebrow}</p>}<Heading id={`${id}-title`}>{title}</Heading></div>
+    <div>{eyebrow && <p class="eyebrow">{eyebrow}</p>}<Heading id={`${id}-title`}>{withoutHeadingPeriods(title)}</Heading></div>
   </div>
   <div class="sharing-video-layout">
     <div>

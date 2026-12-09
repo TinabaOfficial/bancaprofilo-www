@@ -7,9 +7,9 @@ import { privateLastModified } from '../data/privati';
 import { profiles, profileBase, comparePath, profileLastModified } from '../data/profiles';
 import { accountCardPaths } from '../data/conto-carta';
 import { paymentPaths } from '../data/payments';
-import { investmentPaths } from '../data/investments';
-import { savingsPaths } from '../data/savings';
 import { sharingPath } from '../data/sharing';
+import { savingsPaths } from '../data/savings';
+import { investmentPaths } from '../data/investments';
 
 export const GET: APIRoute = () => {
   const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/',
@@ -18,18 +18,19 @@ export const GET: APIRoute = () => {
     ...Object.values(accountCardPaths),
     ...Object.values(paymentPaths),
     sharingPath,
-    ...Object.values(savingsPaths),
     ...Object.values(investmentPaths),
+    ...Object.values(savingsPaths),
     ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
   const urls = [...new Set(paths)].map((path) => {
     const modified = path === '/'
       ? homeLastModified
-      : Object.values(investmentPaths).includes(path) ? '2026-12-07'
-      : Object.values(savingsPaths).includes(path) ? '2026-12-04'
+      : path === accountCardPaths.conto ? '2026-12-01'
       : Object.values(accountCardPaths).includes(path) ? '2026-11-27'
       : Object.values(paymentPaths).includes(path) ? '2026-11-27'
       : path === sharingPath ? '2026-12-03'
+      : Object.values(investmentPaths).includes(path) ? '2026-12-04'
+      : Object.values(savingsPaths).includes(path) ? '2026-12-04'
       : path === '/privati/' ? privateLastModified
       : path.startsWith(profileBase) ? profileLastModified
       : ['/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/'].includes(path) ? '2026-12-03'

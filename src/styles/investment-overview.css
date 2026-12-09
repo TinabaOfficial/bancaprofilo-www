@@ -40,6 +40,7 @@
   .io-hero-photo img { aspect-ratio: 1.25; border-bottom-right-radius: 3.5rem; }
   .io-product-layout, .io-product--conto-titoli .io-product-layout { grid-template-columns: 1fr; }
   .io-education { text-align: left; }
+  .io-saving .cc-split { gap: .75rem; }
   .io-product--conto-titoli .io-product-media { order: 0; }
   .io-product-media { width: 100%; max-width: 480px; min-height: 330px; margin-inline: auto; }
   .io-product-media img { height: 320px; }

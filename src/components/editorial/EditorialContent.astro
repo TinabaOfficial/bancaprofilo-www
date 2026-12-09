@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../utils/heading';
 import AssetImage from '../AssetImage.astro';
 import type { EditorialPage } from '../../data/pages';
 import type { ProductNotice } from '../../data/editorial/product-content';
@@ -53,7 +54,7 @@ const sectionAnchors: Record<string, Record<string, string>> = {
       <div class="sections">
         {page.sections.map((section) => (
           <article id={sectionAnchors[page.slug]?.[section.title]} class="scroll-reveal">
-            <h2>{section.title}</h2>
+            <h2>{withoutHeadingPeriods(section.title)}</h2>
             <p>{section.body}</p>
           </article>
         ))}

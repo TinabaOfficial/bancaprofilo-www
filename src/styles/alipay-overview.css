@@ -2,7 +2,7 @@
 .pay-page--alipay { --alipay-space: 4.5rem; }
 .pay-page--alipay :is(.cc-section, .cc-band, .pay-business, .cc-next) { padding-block: var(--alipay-space); }
 .pay-page--alipay .cc-hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; padding-bottom: 4rem; }
-.pay-page--alipay .cc-hero h1 { max-width: none; font-size: clamp(2.5rem, 3.8vw, 3.5rem); }
+.pay-page--alipay .cc-hero h1 { max-width: none; font-size: var(--page-title-size); }
 .pay-page--alipay .cc-hero .cc-lead { font-size: 1.05rem; }
 .pay-page--alipay .alipay-hero-mosaic { position: relative; margin: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 1rem; padding: 1rem 0 0 1rem; }
 .pay-page--alipay .alipay-hero-mosaic::before { content: ''; position: absolute; inset: 0 2rem 2rem 0; background: #dce9f1; border-radius: 2rem; }
@@ -62,7 +62,7 @@
 }
 @media (max-width: 760px) {
   .pay-page--alipay { --alipay-space: 3rem; }
-  .pay-page--alipay .cc-hero h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
+  .pay-page--alipay .cc-hero h1 { font-size: var(--page-title-size); }
   .pay-page--alipay .cc-hero { padding-bottom: 2.5rem; }
   .pay-page--alipay .alipay-hero-mosaic { max-width: 420px; }
   .pay-page--alipay .alipay-hero-person { aspect-ratio: 5/4; width: 88%; }

@@ -32,7 +32,7 @@ const slug = path.slice(1, -1);
     <section class="cc-wrap cc-hero" aria-labelledby="cc-title">
       <div class="cc-hero-copy">
         <p class="eyebrow">{eyebrow}</p>
-        <h1 id="cc-title">{heading}{accent && <> <em>{accent}</em></>}</h1>
+        <h1 id="cc-title">{heading.replaceAll('.', '')}{accent && <> <em>{accent.replaceAll('.', '')}</em></>}</h1>
         <p class="cc-lead">{intro}</p>
         <div class="cc-actions">
           <a class="button" href={kind === 'amex' ? '#richiedi' : siteConfig.destinations.onboarding}>
@@ -55,7 +55,7 @@ const slug = path.slice(1, -1);
         <div class="cc-wrap cc-split">
           <div>
             <p class="eyebrow">Conto e carta</p>
-            <h2 id="cc-next-title">Continua a esplorare.</h2>
+            <h2 id="cc-next-title">Continua a esplorare</h2>
           </div>
           <nav aria-label="Conto e carte" class="cc-next-links">
             {kind !== 'conto' && (

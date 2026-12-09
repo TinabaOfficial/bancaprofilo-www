@@ -155,5 +155,5 @@ test('business retains both original product sections', async ({ page }) => {
   await expect(page.locator('main h1')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'Incassa senza POS' })).toBeVisible();
   await expect(page.locator('#business-commerce-title'))
-    .toHaveText('Soluzioni per ricevere pagamenti sul tuo e-commerce.');
+    .toHaveText('Soluzioni per ricevere pagamenti sul tuo e-commerce');
 });

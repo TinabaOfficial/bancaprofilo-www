@@ -26,15 +26,19 @@ test('sharing: responsive, complete local images, navigation and metadata',async
   const fundsVideo=await page.locator('.sharing-funds-video').boundingBox();
   const fundsCopy=await page.locator('.sharing-funds-copy').boundingBox();
   const fundsScreen=await page.locator('#funds-tutorial .sharing-video-screen').boundingBox();
-  expect(fundsVideo!.y).toBeGreaterThanOrEqual(fundsCopy!.y+fundsCopy!.height-1);
-  if(width>760){
+  if(width>900){
    expect(Math.abs(fundsHeading!.x+fundsHeading!.width/2-width/2)).toBeLessThan(1);
-   expect(Math.abs(fundsCopy!.x+fundsCopy!.width/2-width/2)).toBeLessThan(1);
-   expect(Math.abs(fundsScreen!.x+fundsScreen!.width/2-width/2)).toBeLessThan(1);
+   expect(fundsScreen!.x).toBeGreaterThanOrEqual(fundsCopy!.x+fundsCopy!.width);
+   const flashScreen=await page.locator('#flash-tutorial .sharing-video-screen').boundingBox();
+   expect(Math.abs(fundsScreen!.x-flashScreen!.x)).toBeLessThan(1);
+   expect(Math.abs(fundsScreen!.width-flashScreen!.width)).toBeLessThan(1);
+  }else{
+   expect(fundsVideo!.y).toBeGreaterThanOrEqual(fundsCopy!.y+fundsCopy!.height-1);
   }
-  const related=await page.locator('.sharing-related article').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,bottom:r.bottom,width:r.width};}));
-  expect(related[1].y).toBeGreaterThanOrEqual(related[0].bottom);
-  if(width>760){expect(Math.abs(related[0].x-related[1].x)).toBeLessThan(1);expect(Math.abs(related[0].width-related[1].width)).toBeLessThan(1);}
+  await expect(page.locator('.sharing-related article')).toHaveCount(1);
+  expect(await page.locator('.sharing-funds-copy').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+  expect(await page.locator('.sharing-related article').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+  await expect(page.locator('.sharing-next .sharing-next-transfer')).toContainText('Devi restituire una somma di denaro');
   if(width>=768){const tops=await page.locator('.sharing-tools h2').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top));expect(Math.max(...tops)-Math.min(...tops)).toBeLessThan(1);
    const actions=await page.locator('.sharing-tools a').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top));expect(Math.max(...actions)-Math.min(...actions)).toBeLessThan(1);}
   if([390,503,768,1440].includes(width)){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:`${evidence}/gruppi-raccolte-${width}.png`,fullPage:true,style:'astro-dev-toolbar{display:none!important}'});}

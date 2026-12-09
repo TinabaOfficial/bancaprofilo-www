@@ -7,9 +7,8 @@
 }
 .cc-wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
 .cc-page h1, .cc-page h2, .cc-page h3 { letter-spacing: -.045em; line-height: 1.15; text-wrap: balance; }
-.cc-page h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); margin: 1rem 0 1.5rem; max-width: 17ch; }
+.cc-page h1 { font-size: var(--page-title-size); margin: 1rem 0 1.5rem; max-width: 17ch; }
 .cc-page h1 em { display: block; color: var(--accent-dark); font-style: normal; }
-.cc-page--conto h1 { font-size: clamp(2.5rem, 4vw, 3.75rem); max-width: none; }
 .cc-page h2 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); margin: .6rem 0 1.4rem; }
 .cc-page h3 { font-size: 1.2rem; margin: 0 0 1rem; }
 .cc-page p, .cc-page li, .cc-page dd { line-height: 1.7; }
@@ -181,7 +180,7 @@
   .cc-breadcrumb { padding-top: 1rem; }
   .cc-hero, .cc-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .cc-hero { padding-block: 1.5rem 3rem; }
-  .cc-page h1 { font-size: clamp(2.15rem, 7.8vw, 3.5rem); max-width: 20ch; }
+  .cc-page h1 { font-size: var(--page-title-size); max-width: 20ch; }
   .cc-hero-photo { width: min(100%, 480px); margin-inline: auto; }
   .cc-hero-photo > img { aspect-ratio: 4/3; max-height: 360px; border-radius: 1rem 1rem 2.5rem 1rem; }
   .cc-page--carta .cc-hero-photo { margin-bottom: 1.5rem; }

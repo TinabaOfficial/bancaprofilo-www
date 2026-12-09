@@ -191,3 +191,15 @@ Esito della pubblicazione da verificare dopo il workflow GitHub Actions.
 - [x] Noindex globale e prefisso GitHub Pages conservati.
 
 La verifica online segue il workflow Pages; produzione e WordPress esclusi.
+
+
+### Staging completo — richiesta del 9 dicembre 2026
+
+- [x] Richiesta esplicita per tutte le modifiche locali delle pagine realizzate.
+- [x] Tutti i 284 file runtime confrontati e trasferiti, comprese le dipendenze.
+- [x] Astro check, build con prefisso preview, output, A11Y e audit asset superati.
+- [x] Controlli browser aggiornati ai titoli approvati e ripetuti con successo.
+- [x] Originali interni e materiali di lavoro esclusi; noindex conservato.
+
+Perimetro ed evidenze: `docs/staging-completo-20261209.md`.
+La checklist di produzione rimane separata da questo rilascio di staging.

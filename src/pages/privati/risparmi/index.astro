@@ -1,22 +1,25 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import AssetImage from '../../../components/AssetImage.astro';
 import { savingsChoices } from '../../../data/savings';
 import { sitePath } from '../../../config/site';
+import '../../../styles/savings-overview.css';
 ---
 <SavingsLayout kind="overview">
   <section id="soluzioni" class="cc-section save-choice-section" aria-labelledby="choice-title">
     <div class="cc-wrap">
       <div class="cc-heading">
         <p class="eyebrow">Due modi di risparmiare</p>
-        <h2 id="choice-title">Come vuoi iniziare?</h2>
+        <h2 id="choice-title">Come vuoi risparmiare?</h2>
       </div>
       <div class="save-choices">
-        {savingsChoices.map(choice => (
+        {[...savingsChoices].reverse().map(choice => (
           <article>
             <ProfileServiceIcon service={choice.icon} />
             <p class="save-choice-need">{choice.need}</p>
-            <h3>{choice.name}</h3>
+            <h3>{withoutHeadingPeriods(choice.name)}</h3>
             <p>{choice.text}</p>
             <ul class="save-choice-benefits">
               {choice.facts.map(fact => <li>{fact}</li>)}
@@ -27,38 +30,51 @@ import { sitePath } from '../../../config/site';
           </article>
         ))}
       </div>
-      <aside class="save-value-teaser" aria-labelledby="value-teaser-title">
-        <div>
-          <p class="eyebrow">Il mondo Valore</p>
-          <h3 id="value-teaser-title">Più valore alle spese di ogni giorno.</h3>
-          <p>Ai tuoi progetti di risparmio puoi affiancare le iniziative Valore:
-            scopri i vantaggi e i cashback dedicati alla tua quotidianità.</p>
-        </div>
+    </div>
+  </section>
+  <section class="cc-section so-value" aria-labelledby="value-teaser-title">
+    <div class="cc-wrap so-value-layout">
+      <figure class="so-value-photo">
+        <AssetImage src="/assets/home/coppia-spese-di-casa.png"
+          alt="Una coppia pianifica le spese di casa"
+          width={1200} height={520} fit="cover" position="top" widths={[440, 700, 1200]}
+          sizes="(max-width: 760px) calc(100vw - 32px), 44vw"
+          format="webp" loading="lazy" />
+      </figure>
+      <div>
+        <p class="eyebrow">Il mondo Valore</p>
+        <h2 id="value-teaser-title">Più valore alle spese di ogni giorno</h2>
+        <p>Ai tuoi progetti di risparmio puoi affiancare le iniziative Valore:
+          scopri i vantaggi e i cashback dedicati alla tua quotidianità.</p>
         <a class="cc-link" href={sitePath('/privati/promozioni/')}>
           Scopri le iniziative Valore <span aria-hidden="true">↗</span>
         </a>
-      </aside>
+      </div>
     </div>
   </section>
-  <section class="cc-section" aria-label="Altre possibilità per i tuoi risparmi">
-    <div class="cc-wrap save-discover">
-      <article aria-labelledby="learn-title">
-        <p class="eyebrow">Educazione finanziaria</p>
-        <h2 id="learn-title">Più consapevolezza, nelle tue scelte.</h2>
-        <p>Capire come gestire i risparmi ti aiuta a costruire i tuoi progetti con più autonomia.</p>
-        <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>
-          Scopri l’educazione finanziaria <span aria-hidden="true">↗</span>
-        </a>
-      </article>
-      <article aria-labelledby="invest-title">
-        <p class="eyebrow">Investimenti</p>
-        <h2 id="invest-title">Vuoi esplorare altre possibilità?</h2>
-        <p>Dai spazio anche ai tuoi progetti di investimento: scopri RoboAdvisor,
-          Conto Titoli e servizio criptovalute.</p>
+  <section class="cc-section so-orient" aria-labelledby="choose-title">
+    <div class="cc-wrap so-education">
+      <p class="eyebrow">Educazione finanziaria</p>
+      <h2 id="choose-title">Conoscere per scegliere</h2>
+      <p>Comprendere gli strumenti, valutare i rischi e riconoscere le differenze tra le soluzioni è il primo passo per investire con consapevolezza.</p>
+      <p>Nella sezione Educazione finanziaria trovi guide, contenuti e analisi per orientarti nelle tue decisioni.</p>
+      <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>
+        Esplora l’educazione finanziaria <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+  <section class="cc-section so-investing" aria-labelledby="invest-title">
+    <div class="cc-wrap cc-split">
+      <div>
+        <p class="eyebrow">Soluzioni di investimento</p>
+        <h2 id="invest-title">Stai pensando anche a investire?</h2>
+      </div>
+      <div>
+        <p>Scopri le soluzioni per investire in base ai tuoi obiettivi e al livello di autonomia che cerchi.</p>
         <a class="cc-link" href={sitePath('/privati/investimenti/')}>
-          Esplora le soluzioni di investimento <span aria-hidden="true">↗</span>
+          Scopri le soluzioni di investimento <span aria-hidden="true">↗</span>
         </a>
-      </article>
+      </div>
     </div>
   </section>
 </SavingsLayout>

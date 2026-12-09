@@ -2,6 +2,12 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const sourceText: string[] = JSON.parse(readFileSync(new URL('../fixtures/valore-scuola-source.json', import.meta.url), 'utf8'));
 
+// Approved title punctuation; the remaining source copy stays verbatim.
+const approvedTitles: Record<string, string> = {
+  "Paga come hai sempre fatto. Ottieni qualcosa in più.": "Paga come hai sempre fatto Ottieni qualcosa in più",
+  "Le spese scolastiche sono inevitabili. Farle rendere, invece, è una scelta.": "Le spese scolastiche sono inevitabili Farle rendere, invece, è una scelta"
+};
+
 test('Valore Scuola preserves all source copy and real action destinations', async ({ page }) => {
   const externalRequests: string[] = [];
   page.on('request', request => {
@@ -9,7 +15,7 @@ test('Valore Scuola preserves all source copy and real action destinations', asy
   });
   await page.goto('/privati/promozioni/valore-scuola/');
   const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ').trim();
-  for (const block of sourceText) expect(text).toContain(block);
+  for (const block of sourceText) expect(text).toContain(approvedTitles[block] ?? block);
   await expect(page.locator('main h1')).toHaveCount(1);
   await expect(page.locator('.school-step')).toHaveCount(6);
   await expect(page.locator('.school-step > .profile-service-icon svg')).toHaveCount(6);

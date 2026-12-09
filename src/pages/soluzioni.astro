@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -14,7 +15,7 @@ import { solutions } from '../data/solutions';
       <div class="wrap">
         <Breadcrumbs slug="soluzioni" tone="light" />
         <p class="eyebrow">Soluzioni</p>
-        <h1>Il denaro, <em>come ti serve.</em></h1>
+        <h1>Il denaro, <em>come ti serve</em></h1>
         <p class="intro">Dal conto ai pagamenti, dal risparmio agli investimenti: trovi gli strumenti disponibili nell’esperienza digitale Tinaba di Banca Profilo.</p>
       </div>
     </section>
@@ -23,7 +24,7 @@ import { solutions } from '../data/solutions';
       <div class="section-heading">
         <div>
           <p class="eyebrow">Scegli da dove iniziare</p>
-          <h2 id="overview-title">Una soluzione<br /><em>per ogni esigenza.</em></h2>
+          <h2 id="overview-title">Una soluzione<br /><em>per ogni esigenza</em></h2>
         </div>
         <p>Ogni area ha una pagina dedicata con le informazioni utili, le funzionalità disponibili e, quando necessario, la documentazione da consultare prima di scegliere.</p>
       </div>
@@ -47,7 +48,7 @@ import { solutions } from '../data/solutions';
         <div class="solution-grid">
           {solutions.map((solution) => <a class="solution-card" href={sitePath(solution.href)}>
             <span>{solution.number}</span>
-            <h3>{solution.title}</h3>
+            <h3>{withoutHeadingPeriods(solution.title)}</h3>
             <p>{solution.text}</p>
             <b>{solution.label} <i aria-hidden="true">↗</i></b>
           </a>)}
@@ -59,7 +60,7 @@ import { solutions } from '../data/solutions';
       <div class="wrap plans-inner">
         <div>
           <p class="eyebrow">Piani</p>
-          <h2>Il conto parte da qui.<br /><em>Poi lo fai tuo.</em></h2>
+          <h2>Il conto parte da qui<br /><em>Poi lo fai tuo</em></h2>
         </div>
         <div>
           <p>Start, Premium e Under18 definiscono il modo in cui accedi ai servizi. Confronta caratteristiche, costi e condizioni prima di aderire.</p>

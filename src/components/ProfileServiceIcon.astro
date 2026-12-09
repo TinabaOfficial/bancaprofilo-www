@@ -4,6 +4,21 @@ const { service } = Astro.props;
 ---
 <span class="profile-service-icon" aria-hidden="true">
   <svg viewBox="0 0 64 48" focusable="false">
+    {service === 'viaggio' && <>
+      <rect x="14" y="12" width="36" height="30" rx="5" fill="currentColor" />
+      <path d="M25 12V6h14v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+      <path d="M24 18v18M40 18v18" stroke="var(--white)" stroke-width="2" stroke-linecap="round" />
+      <path d="M22 42v3M42 42v3" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+    </>}
+    {service === 'casa' && <>
+      <path d="m7 23 25-20 25 20-4 5-4-3v20H15V25l-4 3Z" fill="currentColor" />
+      <path d="M27 45V29h10v16" fill="var(--white)" />
+    </>}
+    {service === 'spettacoli' && <>
+      <path d="M8 11h48v10a6 6 0 0 0 0 12v10H8V33a6 6 0 0 0 0-12Z" fill="currentColor" />
+      <path d="M21 16v22" fill="none" stroke="var(--white)" stroke-width="2" stroke-dasharray="3 3" />
+      <path d="m39 18 2.5 5.5 6 .7-4.5 4 1.3 6-5.3-3-5.3 3 1.3-6-4.5-4 6-.7Z" fill="var(--white)" />
+    </>}
     {service === 'banca' && <>
       <path d="m8 14 24-11 24 11v5H8Z" fill="currentColor" />
       <path d="M13 22v17m12-17v17m14-17v17m12-17v17" stroke="currentColor" stroke-width="5" />

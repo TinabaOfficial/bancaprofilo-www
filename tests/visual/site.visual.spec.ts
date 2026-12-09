@@ -98,6 +98,7 @@ test.describe('visual smoke checks', () => {
   test('specialized editorial sections retain their visual system', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
+    // Investimenti usa ora il layout dedicato, coperto da investments.spec.ts.
     for (const route of ['/community/']) {
       await page.goto(route);
       await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
@@ -126,7 +127,7 @@ test.describe('visual smoke checks', () => {
     await page.goto('/privati/pagamenti/alipay-plus/');
     await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
     await expect(page.locator('.pay-page--alipay .cc-hero')).toBeVisible();
-    await expect(page.locator('#pay-title')).toHaveText('Paga Smart in tutto il mondo con Alipay+ dalla tua App Tinaba');
+    await expect(page.locator('#pay-title')).toHaveText('Paga smart in tutto il mondo con Alipay+');
     await expect(page.locator('.alipay-hero-mosaic img').first()).toBeVisible();
     await expect(page).toHaveScreenshot('specialized-pagamenti-alipay-plus.png', {
       animations: 'disabled', maxDiffPixelRatio: 0.02,

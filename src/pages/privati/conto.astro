@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../utils/heading';
 import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
 import AccountServices from '../../components/AccountServices.astro';
 import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
@@ -72,7 +73,7 @@ const profileTeasers = profiles.map(profile => ({
             </figure>
             <div class="cc-profile-card-copy">
               <p class="eyebrow">{profile.label}</p>
-              <h3>{profile.name}</h3>
+              <h3>{withoutHeadingPeriods(profile.name)}</h3>
               <p>{profile.text}</p>
               <strong>Esplora {profile.name} <span aria-hidden="true">↗</span></strong>
             </div>
@@ -91,7 +92,7 @@ const profileTeasers = profiles.map(profile => ({
       {account.opening.map(([title, text], index) => (
         <li>
           <span aria-hidden="true">0{index + 1}</span>
-          <h3>{title}</h3>
+          <h3>{withoutHeadingPeriods(title)}</h3>
           <p>{text}</p>
         </li>
       ))}
@@ -118,7 +119,7 @@ const profileTeasers = profiles.map(profile => ({
         </figure>
         <div>
           <p class="eyebrow">Carta prepagata Mastercard</p>
-          <h2 id="account-card-title">La tua carta, a portata di App.</h2>
+          <h2 id="account-card-title">La tua carta, a portata di App</h2>
           <p>Una carta collegata al conto per pagare dove e quando vuoi</p>
           <p>Richiedila gratuitamente durante l’attivazione del conto.</p>
           <a class="button" href={sitePath(accountCardPaths.carta)}>
@@ -135,10 +136,10 @@ const profileTeasers = profiles.map(profile => ({
           <h2 id="account-help-title">Domande sul conto?</h2>
         </div>
         <div>
-          <p>Consulta le risposte alle domande frequenti sul conto.</p>
-          <a class="cc-link" href={siteConfig.destinations.accountFaq}>
+          <p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p>
+          <div class="cc-actions"><a class="cc-link" href={siteConfig.destinations.accountFaq}>
             Vai alle FAQ <span aria-hidden="true">↗</span>
-          </a>
+          </a> <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </section>

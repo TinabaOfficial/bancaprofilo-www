@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
@@ -41,13 +42,13 @@ const stepEmphasis = [
     </section>
     <section class="school-wrap school-section school-how" aria-labelledby="mese-how-title">
       <div class="school-heading">
-        <h2 id="mese-how-title">Le tue abitudini valgono. <em>E da oggi, ancora di più.</em></h2>
+        <h2 id="mese-how-title">Le tue abitudini valgono <em>E da oggi, ancora di più</em></h2>
         <p>{mese.intro.text}</p>
       </div>
       <div class="school-steps">
         {mese.steps.map((step, stepIndex) => <article class="school-step">
           <ProfileServiceIcon service={step.icon} />
-          <h3>{step.title}</h3>
+          <h3>{withoutHeadingPeriods(step.title)}</h3>
           <p>{step.text.split(stepEmphasis[stepIndex]).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
         </article>)}
       </div>
@@ -60,14 +61,14 @@ const stepEmphasis = [
             <span class="school-path-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48" fill="none" focusable="false"><circle cx="24" cy="14" r="8" /><path d="M8 43v-5c0-9 7-14 16-14s16 5 16 14v5M18 35l4 4 9-10" /></svg>
             </span>
-            <h2 id="mese-existing-title">{mese.existing.title}</h2>
+            <h2 id="mese-existing-title">{withoutHeadingPeriods(mese.existing.title)}</h2>
           </div>
           <div class="mese-existing-copy">
             <p>{emphasize(mese.existing.text).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
             <a class="button" href={destinations.meseApp}>{mese.existing.button} <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <h2 id="mese-deposit-title"><span class="school-highlight">{mese.deposit.title}</span></h2>
+        <h2 id="mese-deposit-title"><span class="school-highlight">{withoutHeadingPeriods(mese.deposit.title)}</span></h2>
         <div class="mese-deposit-copy">
           {mese.deposit.paragraphs.map(text => <p>{emphasize(text).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>)}
           <a class="button" href={destinations.scuolaDepositDetails}>{mese.deposit.button} <span aria-hidden="true">↗</span></a>
@@ -85,7 +86,7 @@ const stepEmphasis = [
             sizes="(max-width: 800px) 92vw, 40vw" format="webp" loading="lazy" />
         </figure>
         <div>
-          <h2 id="mese-story-title">{mese.story.title}</h2>
+          <h2 id="mese-story-title">{withoutHeadingPeriods(mese.story.title)}</h2>
           {mese.story.paragraphs.map(text => <p>{text}</p>)}
           <a class="school-link" href={destinations.promoMeseLanding}>{mese.story.button} <span aria-hidden="true">↗</span></a>
         </div>

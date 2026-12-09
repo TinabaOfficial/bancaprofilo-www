@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import PaymentsLayout from '../../../layouts/PaymentsLayout.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import AssetImage from '../../../components/AssetImage.astro';
@@ -17,21 +18,21 @@ import '../../../styles/payments-overview.css';
   <section id="pagamenti" class="pay-payments cc-white" aria-labelledby="payments-title">
     <div class="cc-wrap">
       <div class="cc-heading">
-        <h2 id="payments-title">{content.payments.heading}</h2>
+        <h2 id="payments-title">{withoutHeadingPeriods(content.payments.heading)}</h2>
         <p>{content.payments.intro}</p>
       </div>
       <div class="pay-methods">
         {content.payments.methods.map(method => (
           <article id={method.id}>
             <ProfileServiceIcon service={method.icon} />
-            <h3>{method.title}</h3>
+            <h3>{withoutHeadingPeriods(method.title)}</h3>
             <p>{method.text}</p>
             <div class="pay-card-action"></div>
           </article>
         ))}
         <article id="wallet" class="pay-devices" aria-labelledby="devices-title">
           <ProfileServiceIcon service="contactless" />
-          <h3 id="devices-title">{content.payments.devices.heading}</h3>
+          <h3 id="devices-title">{withoutHeadingPeriods(content.payments.devices.heading)}</h3>
           <p>{content.payments.devices.intro}</p>
           <div class="pay-wallets">
             {content.payments.devices.items.map(device => (
@@ -50,7 +51,7 @@ import '../../../styles/payments-overview.css';
             sizes="(max-width: 760px) calc(100vw - 32px), 45vw" format="webp" loading="lazy" />
         </figure>
         <div>
-          <h3 id="travel-title">{content.payments.travel.heading}</h3>
+          <h3 id="travel-title">{withoutHeadingPeriods(content.payments.travel.heading)}</h3>
           {content.payments.travel.paragraphs.map(text => <p>{text}</p>)}
           <a class="button" href={sitePath(paymentPaths.alipay)}>Esplora Alipay+ <span aria-hidden="true">↗</span></a>
         </div>
@@ -61,14 +62,14 @@ import '../../../styles/payments-overview.css';
   <section id="trasferimenti" class="cc-section pay-transfers" aria-labelledby="transfers-title">
     <div class="cc-wrap">
       <div class="cc-heading">
-        <h2 id="transfers-title">{content.transfers.heading}</h2>
+        <h2 id="transfers-title">{withoutHeadingPeriods(content.transfers.heading)}</h2>
         <p>{content.transfers.intro}</p>
       </div>
       <div class="pay-transfer-grid">
         {content.transfers.items.map(item => (
           <article>
             <ProfileServiceIcon service={item.icon} />
-            <h3>{item.title}</h3>
+            <h3>{withoutHeadingPeriods(item.title)}</h3>
             <div>{item.paragraphs.map(text => <p>{text}</p>)}</div>
             <div class="pay-card-action">
               {item.href && <a class="cc-link" href={sitePath(item.href)}>
@@ -85,15 +86,15 @@ import '../../../styles/payments-overview.css';
     <div class="cc-wrap pay-gift-grid">
       <div>
         <ProfileServiceIcon service="promozioni" />
-        <h2 id="gift-title">{content.gift.heading}</h2>
+        <h2 id="gift-title">{withoutHeadingPeriods(content.gift.heading)}</h2>
         <p>{content.gift.intro}</p>
       </div>
       <div class="pay-gift-instructions">
-        <h3>{content.gift.stepsTitle}</h3>
+        <h3>{withoutHeadingPeriods(content.gift.stepsTitle)}</h3>
         <p>{content.gift.instructions}</p>
         <ol class="pay-gift-steps">{content.gift.steps.map(step => <li>{step}</li>)}</ol>
         <p>{content.gift.closing}</p>
-        <h3 class="pay-gift-dedication">{content.gift.dedication}</h3>
+        <h3 class="pay-gift-dedication">{withoutHeadingPeriods(content.gift.dedication)}</h3>
       </div>
     </div>
   </section>
@@ -101,7 +102,7 @@ import '../../../styles/payments-overview.css';
   <Fragment slot="next">
     <section id="conto-carta" class="cc-section cc-light" aria-labelledby="pay-next-title">
       <div class="cc-wrap cc-split">
-        <div><h2 id="pay-next-title">{content.next.heading}</h2><p>{content.next.text}</p></div>
+        <div><h2 id="pay-next-title">{withoutHeadingPeriods(content.next.heading)}</h2><p>{content.next.text}</p></div>
         <nav class="cc-next-links" aria-label="Conto e carta">
           <a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a>
           <a href={sitePath('/privati/carta-prepagata/')}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
@@ -111,10 +112,10 @@ import '../../../styles/payments-overview.css';
     <section id="assistenza-pagamenti" class="cc-next pay-help" aria-labelledby="pay-help-title">
       <div class="cc-wrap cc-split">
         <div class="cc-account-help-heading">
-          <ProfileServiceIcon service="supporto" /><h2 id="pay-help-title">{content.help.heading}</h2>
+          <ProfileServiceIcon service="supporto" /><h2 id="pay-help-title">{withoutHeadingPeriods(content.help.heading)}</h2>
         </div>
         <div>
-          <p>{content.help.text}</p>
+          <p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p>
           <div class="cc-actions">
             <a class="cc-link" href={siteConfig.destinations.paymentsFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a>
             <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>

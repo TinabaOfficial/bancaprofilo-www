@@ -1,6 +1,8 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import AssetImage from '../../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import { goalSteps, goalExamples, savingsPaths } from '../../../data/savings';
 import { siteConfig, sitePath } from '../../../config/site';
 import '../../../styles/goals.css';
@@ -15,18 +17,18 @@ import '../../../styles/goals.css';
   </section>
   <section class="cc-section cc-light" aria-labelledby="goals-ideas-title">
     <div class="cc-wrap">
-      <div class="cc-heading">
+      <div class="cc-heading goals-ideas-heading">
         <p class="eyebrow">Grandi progetti, piccoli desideri</p>
-        <h2 id="goals-ideas-title">C’è un Salvadanaio per ogni “vorrei”.</h2>
+        <h2 id="goals-ideas-title">C’è un Salvadanaio per ogni “vorrei”</h2>
         <p>Puoi dare al Salvadanaio un nome, scegliere una copertina e fissare
           la somma da raggiungere. Da dove vuoi cominciare?</p>
       </div>
       <div class="goals-examples">
-        {goalExamples.map((example, index) => (
+        {goalExamples.map(example => (
           <article>
-            <span class="goals-example-number" aria-hidden="true">0{index + 1}</span>
+            <ProfileServiceIcon service={example.icon} />
             <p class="goals-example-category">{example.category}</p>
-            <h3>{example.name}</h3>
+            <h3>{withoutHeadingPeriods(example.name)}</h3>
             <p>{example.text}</p>
           </article>
         ))}
@@ -43,19 +45,19 @@ import '../../../styles/goals.css';
       </figure>
       <div>
         <p class="eyebrow">Ricarica Smart, un’abitudine semplice</p>
-        <h2 id="goal-title">Tu scegli il progetto. Il risparmio diventa un’abitudine.</h2>
+        <h2 id="goal-title">Tu scegli il progetto <span class="goals-title-continuation">Il risparmio diventa un’abitudine</span></h2>
         <p>Imposti l’importo e la frequenza della ricarica programmata. A ogni
-          scadenza, la somma passa automaticamente dal Wallet al Salvadanaio:
+          scadenza, la somma passa automaticamente dal conto al Salvadanaio:
           un passo verso il tuo obiettivo, senza dover fare ogni ricarica a mano.</p>
         <ol class="save-goal-steps">
           {goalSteps.map(step => (
-            <li><h3>{step.title}</h3><p>{step.text}</p></li>
+            <li><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p></li>
           ))}
         </ol>
         <p class="goals-manual-note"><strong>Vuoi aggiungere qualcosa quando ti va?</strong>
           Puoi alimentare il Salvadanaio anche con una ricarica manuale,
           scegliendo di volta in volta la cifra.</p>
-        <p class="goals-transparency">Per le condizioni del Wallet e delle operazioni
+        <p class="goals-transparency">Per le condizioni del conto e delle operazioni
           collegate, consulta la <a href={siteConfig.destinations.bankingTransparency}>Trasparenza Bancaria</a>.</p>
       </div>
     </div>
@@ -64,10 +66,10 @@ import '../../../styles/goals.css';
     <div class="cc-wrap save-editorial">
       <div>
         <p class="eyebrow">Anche per i più giovani</p>
-        <h2 id="minor-title">Il risparmio si impara, un passo alla volta.</h2>
+        <h2 id="minor-title">Il risparmio si impara, un passo alla volta</h2>
       </div>
       <div>
-        <p>I Salvadanai sono disponibili anche per il Conto Minorenni. Un modo
+        <p>I Salvadanai sono disponibili anche per il profilo Minorenni. Un modo
           semplice per accompagnare i più giovani verso una maggiore autonomia.</p>
         <p>Il profilo Minorenni è disponibile dai 12 anni, con l’approvazione del
           tutore e le funzionalità di Parental Control previste.</p>
@@ -77,28 +79,14 @@ import '../../../styles/goals.css';
       </div>
     </div>
   </section>
-  <section class="cc-section cc-light" aria-labelledby="goals-education-title">
-    <div class="cc-wrap goals-education">
-      <p class="eyebrow">Missione: Educazione finanziaria</p>
-      <h2 id="goals-education-title">Risparmiare è anche imparare a scegliere.</h2>
-      <p>Capire le tue scelte ti aiuta a gestire i risparmi con più autonomia.
-        È l’obiettivo del progetto di Educazione finanziaria di Tinaba di Banca Profilo.</p>
-      <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>
-        Scopri il progetto di Educazione finanziaria <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
   <section class="cc-section" aria-labelledby="goal-next-title">
     <div class="cc-wrap save-centered">
       <p class="eyebrow">Un’altra possibilità per i tuoi progetti</p>
-      <h2 id="goal-next-title">Scopri anche il Conto Deposito.</h2>
+      <h2 id="goal-next-title">Scopri anche il Conto Deposito</h2>
       <p>Il Salvadanaio ti aiuta ad accantonare. Se vuoi valutare un vincolo con interessi, confronta durata, costi e rischi del Conto Deposito di Banca Profilo.</p>
       <div class="cc-actions">
-        <a class="button" href={sitePath(savingsPaths.deposit)}>
+        <a class="cc-link" href={sitePath(savingsPaths.deposit)}>
           Esplora il Conto Deposito <span aria-hidden="true">↗</span>
-        </a>
-        <a class="cc-link" href={sitePath('/privati/conto/')}>
-          Esplora il conto <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>

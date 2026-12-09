@@ -10,7 +10,7 @@ test('Valore per te explains the positioning and opens the two initiative pages'
   });
   await page.goto(route);
   await expect(page.locator('main h1')).toHaveCount(1);
-  await expect(page.locator('main h1')).toHaveText('Il conto che dà più valore alle spese di ogni giorno.');
+  await expect(page.locator('main h1')).toHaveText('Il conto che dà più valore alle spese di ogni giorno');
   await expect(page.locator('.value-manifesto')).toContainText('Dalla scuola alle utenze di casa: il vantaggio parte dai pagamenti che sostieni già.');
   await expect(page.locator('.value-hero')).toContainText('il conto di Banca Profilo in App Tinaba');
   await expect(page.locator('.value-hero .button')).toHaveText('Apri il conto ↗');
@@ -18,12 +18,12 @@ test('Valore per te explains the positioning and opens the two initiative pages'
   await expect(page.locator('.value-lead')).toHaveText('Dalla scuola alle bollette, ci sono spese che fanno parte della tua vita. Con il conto di Banca Profilo in App Tinaba il valore parte da quello che spendi già.');
   await expect(page.locator('.value-hero-promise')).toHaveCount(0);
   await expect(page.locator('.value-manifesto .eyebrow, .value-outlook, .value-conditions, .value-promo-claim, .value-section-heading > p')).toHaveCount(0);
-  await expect(page.locator('#value-manifesto-title')).toHaveText('Il valore di un conto si riconosce anche da quello che può restituirti.');
+  await expect(page.locator('#value-manifesto-title')).toHaveText('Il valore di un conto si riconosce anche da quello che può restituirti');
   await expect(page.locator('.value-principles article')).toHaveCount(3);
   await expect(page.locator('.value-principles .profile-service-icon svg')).toHaveCount(3);
   await expect(page.locator('.value-promo-card')).toHaveCount(2);
   await expect(page.locator('.value-principles h3')).toHaveText(['Il Conto', 'Le spese', 'Il valore']);
-  await expect(page.locator('.value-promo-card h3')).toHaveText(['Un aiuto oggi, pensando al loro domani.', 'Ogni mese può darti di più']);
+  await expect(page.locator('.value-promo-card h3')).toHaveText(['Un aiuto oggi, pensando al loro domani', 'Ogni mese può darti di più']);
   await expect(page.locator('.value-promo-action')).toHaveText([/^Scopri di più\s*↗$/, /^Scopri di più\s*↗$/]);
   await expect(page.locator('.value-promo-card').nth(0)).toHaveAttribute('href', '/privati/promozioni/valore-scuola/');
   await expect(page.locator('.value-promo-card').nth(1)).toHaveAttribute('href', '/privati/promozioni/valore-mese/');

@@ -1,15 +1,19 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import ProfileServiceIcon from './ProfileServiceIcon.astro';
 import type { AccountCardFeature } from '../data/conto-carta';
 import { sitePath } from '../config/site';
 
-interface Props { features: AccountCardFeature[] }
-const { features } = Astro.props;
+interface Props {
+  features: AccountCardFeature[];
+  idPrefix?: string;
+}
+const { features, idPrefix = 'account-service' } = Astro.props;
 ---
 <div class="cc-features cc-features--3 cc-features--profile account-services" data-account-services>
   {features.map((feature, index) => {
-    const panelId = `account-service-panel-${index}`;
-    const triggerId = `account-service-trigger-${index}`;
+    const panelId = `${idPrefix}-panel-${index}`;
+    const triggerId = `${idPrefix}-trigger-${index}`;
     const links = feature.links ?? (feature.href
       ? [{ label: feature.action, href: feature.href }]
       : []);
@@ -32,9 +36,9 @@ const { features } = Astro.props;
         <div class="cc-service-desktop-icon">
           <ProfileServiceIcon service={feature.icon} />
         </div>
-        <h3 class="cc-service-desktop-title">{feature.title}</h3>
+        <h3 class="cc-service-desktop-title">{withoutHeadingPeriods(feature.title)}</h3>
         <div class="cc-service-panel" id={panelId} data-service-panel>
-          <h3 class="cc-service-panel-title">{feature.title}</h3>
+          <h3 class="cc-service-panel-title">{withoutHeadingPeriods(feature.title)}</h3>
           <p class="cc-service-intro">{feature.text}</p>
           <div class="cc-feature-bottom">
             <details data-service-details>

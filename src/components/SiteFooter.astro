@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import tinabaLogo from '../assets/brand/tinaba.svg';
 import AssetImage from './AssetImage.astro';
 import NavigationLink from './NavigationLink.astro';
@@ -37,7 +38,7 @@ const socialLinks = [
     <div class="footer-grid">
       {footerGroups.map((group) => (
         <nav class="footer-group" aria-label={group.label}>
-          <h2>{group.label}</h2>
+          <h2>{withoutHeadingPeriods(group.label)}</h2>
           <ul>
             {group.links.map((link) => (
               <li>

@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -22,7 +23,7 @@ const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
         <div class="hero-copy">
           <Breadcrumbs slug="chi-siamo" />
           <p class="eyebrow">Il nostro mondo</p>
-          <h1>Tutto per il tuo denaro,<br /><em>in una sola App.</em></h1>
+          <h1>Tutto per il tuo denaro,<br /><em>in una sola App</em></h1>
           <p class="hero-lead">
             Dall’integrazione tra i prodotti bancari e finanziari offerti da Banca Profilo
             e le competenze tecnologiche di Tinaba nasce un’esperienza digitale semplice,
@@ -45,7 +46,7 @@ const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
       <div class="split-art"><AssetImage src="/assets/about/mockup-piramide.png" alt="L’App Tinaba riunisce conto, carta, risparmi e condivisione" loading="eager" /></div>
       <div class="split-copy">
         <p class="eyebrow">Una piattaforma aperta</p>
-        <h2 id="unique-title">Unici,<br /><em>non esclusivi.</em></h2>
+        <h2 id="unique-title">Unici,<br /><em>non esclusivi</em></h2>
         <p>
           Vogliamo consentire a chiunque di gestire ciò che riguarda il denaro da un’unica
           App, accedendo ai prodotti e ai servizi offerti da Banca Profilo.
@@ -63,7 +64,7 @@ const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
       <div class="about-wrap">
         <div class="section-heading">
           <p class="eyebrow">Il modo in cui lavoriamo</p>
-          <h2 id="principles-title">Ci distinguiamo<br /><em>per questo.</em></h2>
+          <h2 id="principles-title">Ci distinguiamo<br /><em>per questo</em></h2>
         </div>
         <div class="principle-grid">
           <article><AssetImage src="/assets/about/mondo.svg" alt="" /><h3>Interconnessione</h3><p>Un ecosistema che mette in relazione servizi bancari, investimenti, pagamenti e retail banking.</p></article>
@@ -78,7 +79,7 @@ const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
       <div class="principle-grid">
         {valuesSections.map((section) => (
           <article id={section.title === 'Educazione finanziaria' ? 'educazione-finanziaria' : undefined}>
-            <h3>{section.title}</h3>
+            <h3>{withoutHeadingPeriods(section.title)}</h3>
             <p>{section.body}</p>
           </article>
         ))}
@@ -88,7 +89,7 @@ const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
     <section class="about-wrap community-section" aria-labelledby="community-title">
       <div class="community-copy">
         <p class="eyebrow">Una community che cresce</p>
-        <h2 id="community-title">Il denaro funziona meglio<br /><em>quando crea connessioni.</em></h2>
+        <h2 id="community-title">Il denaro funziona meglio<br /><em>quando crea connessioni</em></h2>
         <p>Una community coesa e curiosa, che ogni giorno scopre nuovi modi per gestire, condividere e vivere il denaro.</p>
         <a class="button" href={sitePath('/community/')}>Scopri la community <span aria-hidden="true">↗</span></a>
       </div>
@@ -98,7 +99,7 @@ const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
     <section class="team-section" aria-labelledby="team-title">
       <div class="about-wrap team-copy">
         <p class="eyebrow">Lavora con noi</p>
-        <h2 id="team-title">Le grandi sfide richiedono<br /><em>persone ambiziose.</em></h2>
+        <h2 id="team-title">Le grandi sfide richiedono<br /><em>persone ambiziose</em></h2>
         <p>Crediamo nel motto “pochi ma buoni”: persone motivate, grintose, aperte alle nuove sfide e con il desiderio di guidare il cambiamento.</p>
         <a class="text-link" href="mailto:careers@tinaba.it">Scopri le posizioni aperte <span aria-hidden="true">↗</span></a>
       </div>

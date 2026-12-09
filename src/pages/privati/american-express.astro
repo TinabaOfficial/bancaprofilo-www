@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../utils/heading';
 import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
 import AccountCardFeatures from '../../components/AccountCardFeatures.astro';
 import AccountCardComparison from '../../components/AccountCardComparison.astro';
@@ -39,7 +40,7 @@ const groups = [
     <div class="cc-amex-cards">
       {amex.cards.map((card, index) => <article>
         <figure><AssetImage src={card.image} alt={card.name} width={480} height={310} fit="contain" widths={[260, 480]} sizes="(max-width: 760px) 240px, 26vw" format="webp" loading="lazy" /></figure>
-        <h3>{card.name}</h3><p class="cc-benefit">{card.benefit}</p>
+        <h3>{withoutHeadingPeriods(card.name)}</h3><p class="cc-benefit">{card.benefit}</p>
         <p>{comparison[0].cells[index].value}</p>
         <p class="cc-small">{comparison[2].cells[index].value}</p>
         <a class="cc-link" href={`#condizioni-${index === 0 ? 'blu' : index === 1 ? 'oro' : 'platino'}`}>Leggi le condizioni {card.short} <span aria-hidden="true">↓</span></a>
@@ -55,13 +56,13 @@ const groups = [
       <div class="cc-heading"><p class="eyebrow">Costi, servizi e documenti</p><h2 id="comparison-title">Le Carte in breve: principali differenze</h2></div>
       {groups.map((group, index) => index === 0 ? (
         <section class="cc-comparison-group" aria-labelledby={`compare-group-${index}`}>
-          <h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3>
+          <h3 id={`compare-group-${index}`} class="cc-group-title">{withoutHeadingPeriods(group.title)}</h3>
           <AccountCardComparison rows={group.rows} {names} headingLevel={4} />
         </section>
       ) : (
         <details class="cc-comparison-group cc-amex-comparison-disclosure">
           <summary>
-            <h3 id={`compare-group-${index}`} class="cc-group-title">{group.title}</h3>
+            <h3 id={`compare-group-${index}`} class="cc-group-title">{withoutHeadingPeriods(group.title)}</h3>
             <span aria-hidden="true">+</span>
           </summary>
           <div class="cc-amex-comparison-content">
@@ -76,9 +77,9 @@ const groups = [
   </section>
   <section id="condizioni" class="cc-wrap cc-section cc-legal" aria-labelledby="terms-title">
     <div class="cc-heading"><p class="eyebrow">Prima della richiesta</p><h2 id="terms-title">Termini e Condizioni</h2></div>
-    {terms.map((text, index) => index === 0 ? <h3>{text}</h3>
-      : text === 'Carta di Credito Oro American Express' ? <h3 id="condizioni-oro">{text}</h3>
-      : text === 'Carta Platino American Express' ? <h3 id="condizioni-platino">{text}</h3>
+    {terms.map((text, index) => index === 0 ? <h3>{withoutHeadingPeriods(text)}</h3>
+      : text === 'Carta di Credito Oro American Express' ? <h3 id="condizioni-oro">{withoutHeadingPeriods(text)}</h3>
+      : text === 'Carta Platino American Express' ? <h3 id="condizioni-platino">{withoutHeadingPeriods(text)}</h3>
       : <p>{text}</p>)}
     <h3 id="condizioni-blu">Blu American Express® — Cashback</h3>
     {comparison[3].cells[0].notes.map(note => <p>{note}</p>)}
@@ -90,7 +91,7 @@ const groups = [
   <Fragment slot="next">
     <section class="cc-section cc-light" aria-labelledby="amex-next-title">
       <div class="cc-wrap cc-split">
-        <div><h2 id="amex-next-title">Continua a esplorare.</h2></div>
+        <div><h2 id="amex-next-title">Continua a esplorare</h2></div>
         <nav class="cc-next-links" aria-label="Conto e carta prepagata">
           <a href={sitePath(accountCardPaths.conto)}>Esplora il conto <span aria-hidden="true">↗</span></a>
           <a href={sitePath(accountCardPaths.carta)}>Esplora la carta prepagata <span aria-hidden="true">↗</span></a>
@@ -100,7 +101,7 @@ const groups = [
     <section id="assistenza-amex" class="cc-next" aria-labelledby="amex-help-title">
       <div class="cc-wrap cc-split">
         <div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" /><h2 id="amex-help-title">Domande su American Express?</h2></div>
-        <div><p>Consulta le risposte alle domande frequenti sulle carte.</p><a class="cc-link" href={siteConfig.destinations.cardFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a></div>
+        <div><p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p><div class="cc-actions"><a class="cc-link" href={siteConfig.destinations.cardFaq}>Vai alle FAQ <span aria-hidden="true">↗</span></a> <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a></div></div>
       </div>
     </section>
   </Fragment>

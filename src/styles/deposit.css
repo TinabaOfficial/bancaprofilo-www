@@ -1,6 +1,6 @@
 .save-page--deposit .cc-hero { padding-top: 2rem; }
 .save-page--deposit h1 { max-width: none; margin-block: .8rem 1rem; }
-.deposit-hero-heading { display: block; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.deposit-hero-heading { display: block; font-size: var(--page-title-size); }
 .deposit-rate-prefix { display: block; font-size: 1rem; margin-top: 1rem; letter-spacing: 0; }
 .deposit-hero-rate {
   display: block;
@@ -14,7 +14,7 @@
 .save-page--deposit .deposit-hero-terms { font-size: .85rem; line-height: 1.65; color: var(--ink-soft); }
 .deposit-rate-table { table-layout: fixed; }
 .save-page--deposit #tassi > .cc-wrap { max-width: 900px; }
-.deposit-rate-table caption { padding-block: 1rem; font-size: .85rem; }
+.save-page--deposit .deposit-rate-table caption { padding-block: 1rem; font-size: 1rem; font-weight: 400; line-height: 1.7; }
 .deposit-rate-table th:first-child { width: 30%; }
 .deposit-rate-table :is(th, td) { text-align: center; padding: .8rem .5rem; }
 .deposit-rate-table td { font-size: 1.4rem; line-height: 2rem; font-weight: 700; }
@@ -24,8 +24,12 @@
 .deposit-table-base { display: block; font-size: .8rem; font-weight: 400; line-height: 1.6; margin-top: .5rem; }
 .deposit-rate-featured .deposit-table-rate { font-size: 2rem; }
 .deposit-rate-documents { gap: .5rem 1.5rem; }
-.save-page--deposit .deposit-trust-line { display: flex; align-items: center; gap: .6rem; font-size: .8rem; margin-top: 1.5rem; }
-.deposit-trust-line .profile-service-icon { width: 28px; height: 28px; flex: 0 0 28px; }
+.save-page--deposit .save-basics dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
+.save-page--deposit .deposit-protection-fact dd { font-size: 1.3rem; }
+.deposit-protection-fact dd span { display: block; margin-top: .35rem; font-size: .85rem; font-weight: 400; line-height: 1.6; }
+@media (min-width: 1100px) {
+  .save-page--deposit .save-basics dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 #condizioni-offerta { scroll-margin-top: 110px; }
 .save-page--deposit .deposit-durations dd { font-size: 1.3rem; }
 .deposit-calculator-section { background: #fff3ea; }
@@ -114,7 +118,7 @@
 }
 @media (max-width: 760px) {
   .deposit-hero-rate { font-size: 7rem; }
-  .deposit-hero-heading { font-size: 1.8rem; }
+  .deposit-hero-heading { font-size: var(--page-title-size); }
   .save-page--deposit .cc-hero-photo img { max-height: 250px; }
   .deposit-rate-table :is(th, td) { padding: 1rem .35rem; }
   .deposit-rate-table td { font-size: 1.2rem; }
@@ -123,9 +127,10 @@
   .deposit-protection-callout { display: block; }
   .deposit-protection-callout h3 { margin-top: .7rem; }
   .save-page--deposit .save-basics dl { grid-template-columns: 1fr 1fr; }
-  .save-page--deposit .deposit-durations { grid-column: 1 / -1; order: 1; }
+  .save-page--deposit .deposit-durations { grid-column: auto; order: 0; }
   .save-page--deposit .save-basics dt { min-height: 0; }
   .save-page--deposit .deposit-durations dd { font-size: 1.05rem; }
+  .save-page--deposit .deposit-protection-fact dd { font-size: 1.05rem; }
   .deposit-app-image { width: min(100%, 200px); }
   .deposit-field-row { grid-template-columns: 1fr; gap: 0; }
 }

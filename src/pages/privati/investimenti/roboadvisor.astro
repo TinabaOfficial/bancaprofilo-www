@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import InvestmentLayout from '../../../layouts/InvestmentLayout.astro';
 import AssetImage from '../../../components/AssetImage.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
@@ -11,14 +12,14 @@ import '../../../styles/profiles.css';
     <div class="cc-wrap">
       <div class="cc-heading inv-centered">
         <p class="eyebrow">Come funziona e cosa puoi fare</p>
-        <h2 id="management-title">Tu definisci il percorso.<br />Banca Profilo lo gestisce.</h2>
+        <h2 id="management-title">Tu definisci il percorso<br />Banca Profilo lo gestisce</h2>
         <p>Il team Wealth Management di Banca Profilo definisce la composizione degli investimenti e ne segue l’evoluzione. Tu scegli come investire e gestisci il tuo rapporto nell’App Tinaba.</p>
       </div>
       <div class="inv-feature-grid">
         {roboFeatures.map(feature => (
           <article>
             <span class="inv-feature-icon"><ProfileServiceIcon service={feature.icon} /></span>
-            <h3>{feature.title}</h3>
+            <h3>{withoutHeadingPeriods(feature.title)}</h3>
             <p>{feature.text}</p>
           </article>
         ))}
@@ -34,7 +35,7 @@ import '../../../styles/profiles.css';
     <div class="cc-wrap">
       <div class="cc-heading">
         <p class="eyebrow">Sphere, la piattaforma AI di MDOTM</p>
-        <h2 id="sphere-title">Il RoboAdvisor incontra l’AI di Sphere.</h2>
+        <h2 id="sphere-title">Il RoboAdvisor incontra l’AI di Sphere</h2>
         <p>All’esperienza di <strong>Banca Profilo</strong> nel Private e Investment Banking si affianca la tecnologia di <strong>Sphere, la piattaforma AI di MDOTM</strong>, per una gestione del portafoglio <strong>dinamica e adattiva</strong>. La piattaforma integra anche modelli di <strong>AI generativa</strong> e strumenti di personalizzazione predittiva nei processi di investimento.</p>
       </div>
       <div class="inv-sphere-layout">
@@ -72,7 +73,7 @@ import '../../../styles/profiles.css';
   <section id="vantaggi" class="cc-section inv-robo-benefits" aria-labelledby="benefits-title">
     <div class="cc-wrap cc-split">
       <div>
-        <p class="eyebrow">I vantaggi del servizio</p><h2 id="benefits-title">Una gestione su cui contare.</h2>
+        <p class="eyebrow">I vantaggi del servizio</p><h2 id="benefits-title">Una gestione su cui contare</h2>
         <div class="inv-benefit-list">
           <article><h3>La competenza di Banca Profilo</h3><p>Un team di professionisti segue i mercati e definisce gli investimenti in coerenza con il tuo profilo.</p></article>
           <article><h3>La solidità di una banca</h3><p>Affidi la gestione a Banca Profilo, banca indipendente specializzata nel Private e Investment Banking.</p></article>
@@ -88,7 +89,7 @@ import '../../../styles/profiles.css';
   <section class="cc-section cc-light" aria-labelledby="pac-title">
     <div class="cc-wrap inv-narrow">
       <p class="eyebrow">Piano di Accumulo del Capitale</p>
-      <h2 id="pac-title">Investi gradualmente.</h2>
+      <h2 id="pac-title">Investi gradualmente</h2>
       <p>Attiva un <strong>PAC</strong> con <strong>versamenti mensili a partire da 50 €</strong>. Puoi modificare l’importo e ricevere una notifica a ogni versamento.</p>
       <p>Il PAC si affianca al capitale iniziale minimo di 2.000 €. L’attivazione del piano è gratuita e i versamenti partono automaticamente ogni mese dal tuo conto.</p>
     </div>
@@ -112,7 +113,7 @@ import '../../../styles/profiles.css';
       <div class="profile-cost-grid inv-robo-costs">
         {roboCostGroups.map(group => (
           <article>
-            <h3>{group.title}</h3>
+            <h3>{withoutHeadingPeriods(group.title)}</h3>
             <dl>{group.rows.map(([label, value]) => (
               <div><dt>{label}</dt><dd>{value}</dd></div>
             ))}</dl>
@@ -130,7 +131,7 @@ import '../../../styles/profiles.css';
     <div class="cc-wrap cc-split">
       <div>
         <p class="eyebrow">Approfondimenti finanziari</p>
-        <h2 id="blog-title">Resta aggiornato sui mercati.</h2>
+        <h2 id="blog-title">Resta aggiornato sui mercati</h2>
       </div>
       <div>
         <p>Nella sezione Investimenti dell’App Tinaba trovi aggiornamenti, guide e analisi dei mercati. Sul blog Investiamo puoi approfondire i temi della finanza e conoscere meglio gli strumenti con cui investi.</p>

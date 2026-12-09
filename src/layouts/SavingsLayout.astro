@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import { getImage } from 'astro:assets';
 import LandingPageLayout from './LandingPageLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -31,11 +32,11 @@ const socialImage = cover.src.startsWith(import.meta.env.BASE_URL)
       <div>
         <slot name="hero-copy">
         <p class="eyebrow">{page.eyebrow}</p>
-        <h1 id="save-title">{page.heading} <em>{page.accent}</em></h1>
+        <h1 id="save-title">{page.heading.replaceAll('.', '')} <em>{page.accent.replaceAll('.', '')}</em></h1>
         <p class="cc-lead">{page.intro}</p>
         <div class="cc-actions">
           <a class="button" href={page.jump}>{page.jumpLabel} <span aria-hidden="true">↓</span></a>
-          {kind !== 'overview' && <a class="cc-link" href={sitePath(savingsPaths.overview)}>
+          {kind === 'deposit' && <a class="cc-link" href={sitePath(savingsPaths.overview)}>
             Tutte le soluzioni di risparmio <span aria-hidden="true">↗</span>
           </a>}
         </div>
@@ -53,17 +54,17 @@ const socialImage = cover.src.startsWith(import.meta.env.BASE_URL)
       <div class="cc-wrap cc-split">
         <div class="cc-account-help-heading">
           <ProfileServiceIcon service="supporto" />
-          <h2 id="save-help-title">{kind === 'deposit' ? 'Domande sul Conto Deposito?'
-            : kind === 'goals' ? 'Domande sui Salvadanai?' : 'Ti aiutiamo a orientarti.'}</h2>
+          <h2 id="save-help-title">{withoutHeadingPeriods(kind === 'deposit' ? 'Domande sul Conto Deposito?'
+            : kind === 'goals' ? 'Domande sul Salvadanaio?' : 'Domande sulle soluzioni di risparmio?')}</h2>
         </div>
         <div>
-          <p>Consulta le risposte alle domande frequenti o contatta l’assistenza per il supporto di cui hai bisogno.</p>
+          <p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p>
           <nav class="save-help-links" aria-label="Assistenza per i risparmi">
             {kind !== 'goals' && <a class="cc-link" href={siteConfig.destinations.depositFaq}>
-              FAQ sul Conto Deposito <span aria-hidden="true">↗</span>
+              {kind === 'overview' ? 'FAQ Conto Deposito' : 'FAQ sul Conto Deposito'} <span aria-hidden="true">↗</span>
             </a>}
             {kind !== 'deposit' && <a class="cc-link" href={siteConfig.destinations.savingsFaq}>
-              FAQ sulle funzionalità dell’App <span aria-hidden="true">↗</span>
+              {kind === 'overview' ? 'FAQ Salvadanai' : 'FAQ sui Salvadanai'} <span aria-hidden="true">↗</span>
             </a>}
             <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>
               Contatta l’assistenza <span aria-hidden="true">↗</span>

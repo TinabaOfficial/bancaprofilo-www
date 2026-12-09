@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../utils/heading';
 import LandingPageLayout from '../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AssetImage from '../components/AssetImage.astro';
@@ -12,7 +13,7 @@ import { siteConfig, sitePath } from '../config/site';
     <section class="home-hero home-wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow">Tutto per i privati</p>
-        <h1 id="home-title">Il Conto per <br /><em>ciò che conta.</em></h1>
+        <h1 id="home-title">Il Conto per <br /><em>ciò che conta</em></h1>
         <p class="lead">
           Paga, condividi le spese e metti da parte per i tuoi progetti.
           Con il conto di Banca Profilo e l’App Tinaba.
@@ -39,7 +40,7 @@ import { siteConfig, sitePath } from '../config/site';
       <div class="home-heading">
         <div>
           <p class="eyebrow">Cosa vuoi fare oggi?</p>
-          <h2 id="solutions-title">Un conto che segue<br /><em>la tua vita.</em></h2>
+          <h2 id="solutions-title">Un conto che segue<br /><em>la tua vita</em></h2>
         </div>
         <p>Dal primo caffè alla vacanza con gli amici: hai gli strumenti giusti,
           senza cambiare modo di pensare.</p>
@@ -53,7 +54,7 @@ import { siteConfig, sitePath } from '../config/site';
               </svg>
             </span>
             <span class="card-index">{solution.number}</span>
-            <h3>{solution.title}</h3>
+            <h3>{withoutHeadingPeriods(solution.title)}</h3>
             <p>{solution.text}</p>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
@@ -167,7 +168,7 @@ import { siteConfig, sitePath } from '../config/site';
         <div class="home-heading">
           <div>
             <p class="eyebrow">Più valore per te</p>
-            <h2 id="value-title">Le spese di ogni giorno.<br /><em>Un’occasione di valore.</em></h2>
+            <h2 id="value-title">Le spese di ogni giorno<br /><em>Un’occasione di valore</em></h2>
           </div>
           <p>Casa e scuola fanno parte della tua vita. Scopri le iniziative
             di Banca Profilo dedicate a queste spese e come partecipare dall’App Tinaba.</p>
@@ -235,7 +236,7 @@ import { siteConfig, sitePath } from '../config/site';
       </figure>
       <div class="daily-copy">
         <p class="eyebrow">Conto, carta e spese condivise</p>
-        <h2 id="daily-title">La tua giornata.<br /><em>Il tuo modo di gestirla.</em></h2>
+        <h2 id="daily-title">La tua giornata<br /><em>Il tuo modo di gestirla</em></h2>
         <article id="pagare">
           <h3>Dal conto alle spese di ogni giorno</h3>
           <p>Controlla il conto di Banca Profilo, gestisci la carta prepagata
@@ -262,7 +263,7 @@ import { siteConfig, sitePath } from '../config/site';
         <div class="home-heading">
           <div>
             <p class="eyebrow">Dai spazio ai tuoi progetti</p>
-            <h2 id="finance-title">Risparmi e investimenti,<br /><em>con Banca Profilo.</em></h2>
+            <h2 id="finance-title">Risparmi e investimenti,<br /><em>con Banca Profilo</em></h2>
           </div>
           <p>Mettere da parte e investire rispondono a esigenze diverse.
             Conosci gli strumenti disponibili in App e valuta caratteristiche, costi e rischi.</p>
@@ -312,7 +313,7 @@ import { siteConfig, sitePath } from '../config/site';
     <section class="private-next home-wrap">
       <div>
         <p class="eyebrow">Scegli da dove partire</p>
-        <h2>Trova la soluzione per te.</h2>
+        <h2>Trova la soluzione per te</h2>
       </div>
       <div class="inline-links">
         <a class="button" href={sitePath('/privati/profili/confronta-i-profili/')}>Confronta i profili</a>

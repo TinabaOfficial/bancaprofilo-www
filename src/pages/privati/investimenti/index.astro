@@ -1,4 +1,5 @@
 ---
+import { withoutHeadingPeriods } from '../../../utils/heading';
 import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
@@ -46,13 +47,13 @@ const options = [
   <main id="contenuto" class="cc-page inv-page io-page">
     <div class="cc-wrap cc-breadcrumb"><Breadcrumbs {slug} /></div>
     <section class="cc-wrap io-hero" aria-labelledby="overview-title">
-      <div><p class="eyebrow">Soluzioni di investimento</p><h1 id="overview-title">Tre soluzioni per investire.<em>Una sola App.</em></h1>
+      <div><p class="eyebrow">Soluzioni di investimento</p><h1 id="overview-title">Tre soluzioni per investire<em>Una sola App</em></h1>
         <p class="cc-lead">Scopri le tre soluzioni disponibili nell’App Tinaba e scegli come investire in base ai tuoi obiettivi e al livello di autonomia che cerchi.</p>
         <a class="button" href="#roboadvisor">Esplora le soluzioni <span aria-hidden="true">↓</span></a></div>
       <figure class="io-hero-photo"><AssetImage src="/assets/home/hero-persone-brooke-cagle.jpg" alt="Due persone guardano insieme uno smartphone al tavolo di un locale" width={900} widths={[440, 650, 900]} sizes="(max-width: 760px) 92vw, 46vw" format="webp" loading="eager" fetchpriority="high" /></figure>
     </section>
     {options.map(option => <section id={option.id} class={`cc-section io-product io-product--${option.id}`} aria-labelledby={`title-${option.id}`}>
-      <div class="cc-wrap io-product-layout"><div><p class="eyebrow">{option.label}</p><h2 id={`title-${option.id}`}>{option.name}</h2>
+      <div class="cc-wrap io-product-layout"><div><p class="eyebrow">{option.label}</p><h2 id={`title-${option.id}`}>{withoutHeadingPeriods(option.name)}</h2>
         <p class="io-product-heading">{option.heading}</p><p>{option.text}</p>
         <ul class="io-product-features">{option.features.map(feature => <li><span aria-hidden="true">✓</span><span>{feature}</span></li>)}</ul>
         <a class="button" href={sitePath(option.path)}>{option.action}<span aria-hidden="true">↗</span></a></div>
@@ -60,18 +61,18 @@ const options = [
       </div>
     </section>)}
     <section class="cc-section io-orient" aria-labelledby="choose-title"><div class="cc-wrap io-education">
-      <p class="eyebrow">Educazione finanziaria</p><h2 id="choose-title">Conoscere per scegliere.</h2>
+      <p class="eyebrow">Educazione finanziaria</p><h2 id="choose-title">Conoscere per scegliere</h2>
       <p>Comprendere gli strumenti, valutare i rischi e riconoscere le differenze tra le soluzioni è il primo passo per investire con consapevolezza.</p>
-      <p>Nella sezione Educazione finanziaria trovi guide, contenuti e analisi per orientarti nelle tue decisioni e seguire i mercati.</p>
+      <p>Nella sezione Educazione finanziaria trovi guide, contenuti e analisi per orientarti nelle tue decisioni.</p>
       <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>Esplora l’educazione finanziaria <span aria-hidden="true">↗</span></a>
     </div></section>
     <section class="cc-section io-saving" aria-labelledby="saving-title"><div class="cc-wrap cc-split">
-      <div><p class="eyebrow">Soluzioni di risparmio</p><h2 id="saving-title">Fai spazio ai tuoi progetti</h2></div>
+      <div><p class="eyebrow">Soluzioni per il risparmio</p><h2 id="saving-title">Fai spazio ai tuoi progetti</h2></div>
       <div><p>Scopri le soluzioni per mettere da parte i tuoi risparmi e dedicarli ai progetti che contano per te.</p><a class="cc-link" href={sitePath('/privati/risparmi/')}>Scopri le soluzioni di risparmio <span aria-hidden="true">↗</span></a></div>
     </div></section>
     <section class="cc-section inv-help" aria-labelledby="help-title"><div class="cc-wrap cc-split">
-      <div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" /><h2 id="help-title">Domande sugli investimenti?</h2></div>
-      <div><p>Consulta le FAQ oppure contatta l’assistenza per informazioni sui servizi.</p>
+      <div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" /><h2 id="help-title">Domande sulle soluzioni di investimento?</h2></div>
+      <div><p>Consulta le FAQ oppure contatta l’assistenza per il supporto di cui hai bisogno.</p>
         <div class="io-help-faqs">{options.map(option => <a class="cc-link" href={option.faq}>FAQ {option.name}<span aria-hidden="true">↗</span></a>)}</div>
         <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
       </div>
