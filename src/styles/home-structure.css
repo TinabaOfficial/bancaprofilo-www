@@ -32,19 +32,14 @@
   padding-block: 5rem 2.5rem;
 }
 
-/* Product choices sit beside their introduction on wide screens. */
-@media (min-width: 1180px) {
-  .home.overview-page.home-restructured .home-profiles {
-    display: grid;
-    grid-template-columns: .85fr 3fr;
-    gap: 2rem 3rem;
-    align-items: start;
-  }
-  .home.overview-page.home-restructured .home-profiles .home-heading { display: block; margin: 0; }
-  .home.overview-page.home-restructured .home-profiles .home-heading h2 { font-size: clamp(2rem, 2.7vw, 2.5rem); }
-  .home.overview-page.home-restructured .home-profiles .home-heading > div + div { margin-top: 1.5rem; }
-  .home.overview-page.home-restructured .profile-note { grid-column: 1 / -1; margin: 0; }
-}
+/* Shared section headings: below on desktop, to the right on compact screens. */
+.home.overview-page.home-restructured .home-profiles .home-heading,
+.home.overview-page.home-restructured .home-news .home-heading { display: block; margin-bottom: 2rem; }
+.home.overview-page.home-restructured #profiles-title br,
+.home.overview-page.home-restructured #news-title br { display: none; }
+.home.overview-page.home-restructured .home-profiles .home-heading > div + div { max-width: 48rem; margin-top: 1.25rem; }
+.home.overview-page.home-restructured .home-news .home-heading > div + div { max-width: 48rem; margin-top: 1.25rem; }
+.home.overview-page.home-restructured .home-profiles .home-heading p:not(.eyebrow) { margin-bottom: 1rem; }
 .home.overview-page.home-restructured .profiles-grid { gap: 1rem; }
 .home.overview-page.home-restructured .profile-card:last-child { background: var(--home-sand); }
 .home.overview-page.home-restructured .profile-image { aspect-ratio: 4 / 3; }
@@ -64,6 +59,31 @@
 .home.overview-page.home-restructured .next-step-inner { flex-direction: column; align-items: center; gap: 1.8rem; text-align: center; }
 .home.overview-page.home-restructured .next-step .button { min-height: 50px; border-radius: 2rem; }
 
+@media (max-width: 1024px) {
+  .home.overview-page.home-restructured .home-profiles .home-heading,
+  .home.overview-page.home-restructured .home-news .home-heading {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .9rem 1.5rem; align-items: start;
+  }
+  .home.overview-page.home-restructured .home-profiles .home-heading > div + div,
+  .home.overview-page.home-restructured .home-news .home-heading > div + div { margin-top: 0; }
+  .home.overview-page.home-restructured #profiles-title,
+  .home.overview-page.home-restructured #news-title { font-size: clamp(1.45rem, 3.2vw, 2rem); white-space: nowrap; }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .home.overview-page.home-restructured .home-profiles .home-heading > div:first-child,
+  .home.overview-page.home-restructured .home-news .home-heading > div:first-child { display: contents; }
+  .home.overview-page.home-restructured .home-profiles .home-heading .eyebrow,
+  .home.overview-page.home-restructured .home-news .home-heading .eyebrow { grid-column: 1 / -1; grid-row: 1; margin: 0; }
+  .home.overview-page.home-restructured #profiles-title,
+  .home.overview-page.home-restructured #news-title { grid-column: 1; grid-row: 2; }
+  .home.overview-page.home-restructured #profiles-title { position: relative; top: .4rem; }
+  .home.overview-page.home-restructured .home-profiles .home-heading > div + div,
+  .home.overview-page.home-restructured .home-news .home-heading > div + div { grid-column: 2; grid-row: 2; }
+  .home.overview-page.home-restructured .home-profiles .home-heading > div + div > p,
+  .home.overview-page.home-restructured .home-news .home-heading > div + div > p { margin-top: 0; }
+}
+
 @media (max-width: 760px) {
   .home.overview-page.home-restructured { --home-section-gap: 2.75rem; }
   .home.overview-page.home-restructured .overview-hero { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.75rem 2.5rem; }
@@ -78,6 +98,15 @@
   .home.overview-page.home-restructured .business-photo { grid-column: 1; grid-row: 2; }
   .home.overview-page.home-restructured .home-trust-story { padding-block: 2.75rem 2rem; }
   .home.overview-page.home-restructured .home-profiles .home-heading { margin-bottom: 1.75rem; }
+  .home.overview-page.home-restructured .home-profiles .home-heading,
+  .home.overview-page.home-restructured .home-news .home-heading { display: block; }
+  .home.overview-page.home-restructured .home-profiles .home-heading > div + div,
+  .home.overview-page.home-restructured .home-news .home-heading > div + div {
+    margin: 1.25rem 0 0 auto; max-width: 30rem; text-align: right;
+  }
+  .home.overview-page.home-restructured #profiles-title { font-size: clamp(1.45rem, 7.2vw, 3rem); white-space: nowrap; }
+  .home.overview-page.home-restructured #news-title { font-size: clamp(1.65rem, 7.2vw, 3rem); white-space: nowrap; }
+  .home.overview-page.home-restructured #profiles-title br { display: none; }
   .home.overview-page.home-restructured .profile-card {
     display: grid;
     grid-template-columns: 5rem minmax(0, 1fr);
@@ -93,4 +122,45 @@
   .home.overview-page.home-restructured .home-news { padding-block: 2.75rem; }
   .home.overview-page.home-restructured .assistance-card { grid-template-columns: 1fr; gap: 1.25rem; }
   .home.overview-page.home-restructured .next-step-inner { text-align: left; align-items: flex-start; }
+}
+
+/* Local Home product pass: only Valore and Business visuals are restyled.
+   Profiles, trust and news keep their approved markup and styles. */
+.home.overview-page.home-restructured .home-value-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.home-value-tile { position: relative; min-width: 0; overflow: hidden; border-radius: 1rem; }
+.home-value-tile.home-value-school { margin-top: 2rem; }
+.home.overview-page.home-restructured .home-value-tile img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: 0; transform: none;
+}
+.home-value-tile span {
+  display: block; padding: 1rem; background: var(--home-blue); color: white; font-weight: 700; font-size: .95rem;
+}
+.home-value-house span { background: var(--home-ivory); color: var(--home-blue); }
+.home.overview-page.home-restructured .home-value-mosaic .value-caption {
+  grid-column: 1 / -1; margin: .25rem 0 0;
+}
+.home-business-composition { position: relative; padding: 0 2rem 5.5rem 0; }
+.home-business-scene { overflow: hidden; border-radius: 1.25rem 1.25rem 1.25rem 4rem; }
+.home.overview-page.home-restructured .home-business-scene img {
+  width: 100%; aspect-ratio: 1.12; height: auto; object-fit: cover; border-radius: 0; transform: none;
+}
+.home-business-screen {
+  position: absolute; right: 0; bottom: 0; width: 73%; max-width: 360px;
+  padding: .8rem; background: var(--home-ivory); border-radius: 1rem;
+  box-shadow: 0 12px 30px #11456c1a;
+}
+.home.overview-page.home-restructured .home-business-screen img {
+  display: block; width: 100%; height: auto; border-radius: 0; transform: none;
+}
+@media(max-width: 760px) {
+  .home.overview-page.home-restructured .home-value-mosaic { gap: .65rem; }
+  .home-value-tile.home-value-school { margin-top: 1.5rem; }
+  .home-value-tile span { padding: .8rem .65rem; font-size: .8rem; }
+  .home-business-composition { max-width: 34rem; width: 100%; justify-self: center; padding: 0 1.25rem 4rem 0; }
+  .home-business-screen { width: 72%; padding: .5rem; }
 }

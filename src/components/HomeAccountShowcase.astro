@@ -1,0 +1,96 @@
+---
+import AssetImage from './AssetImage.astro';
+import ProfileServiceIcon from './ProfileServiceIcon.astro';
+import { sitePath } from '../config/site';
+import { paymentPaths } from '../data/payments';
+---
+<section id="conto-carta-app" class="home-account" aria-labelledby="home-account-title">
+  <div class="account-wrap">
+    <header class="account-heading">
+      <h2 id="home-account-title">La tua quotidianità,<br /><em>a portata di App</em></h2>
+      <p>Gestisci il tuo denaro con un conto corrente con IBAN italiano,<br />direttamente dall’App Tinaba.</p>
+    </header>
+    <div class="account-stage">
+      <article class="account-feature account-feature-bank">
+        <ProfileServiceIcon service="banca" />
+        <h3>Conto</h3>
+        <p>Conto con IBAN italiano</p>
+        <a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a>
+      </article>
+      <figure class="account-visual">
+        <div class="account-device account-phone"><AssetImage src="/assets/editorial/app-wallet-home.png"
+          alt="Schermata del conto nell’App Tinaba, con saldo, movimenti e accesso ai servizi"
+          width={600} widths={[360, 480, 600]} sizes="(max-width: 760px) 45vw, 230px"
+          format="webp" loading="lazy" /></div>
+        <div class="account-device account-card-phone"><AssetImage src="/assets/home/app-carta-prepagata.png"
+          alt="Carta prepagata Mastercard nell’App Tinaba, con saldo e pulsante di ricarica"
+          width={550} widths={[320, 440, 550]} sizes="(max-width: 760px) 40vw, 205px"
+          format="webp" loading="lazy" /></div>
+      </figure>
+      <article class="account-feature account-feature-card">
+        <ProfileServiceIcon service="conto-carta" />
+        <h3>Carta</h3>
+        <p>Carta prepagata Mastercard</p>
+        <a href={sitePath('/privati/carta-prepagata/')}>Esplora la carta <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="account-feature account-feature-payments">
+        <ProfileServiceIcon service="trasferimenti" />
+        <div>
+          <h3>Pagamenti e trasferimenti di denaro</h3>
+          <p>Paga e scambia denaro direttamente dall’App.</p>
+        </div>
+        <a href={sitePath(paymentPaths.payments)}>
+          Esplora pagamenti e trasferimenti <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .home-account { background: var(--home-blue); color: #fff; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+  .account-wrap { width: min(100% - 3rem, 1200px); margin-inline: auto; }
+  .account-heading { text-align: center; max-width: 46rem; margin-inline: auto; }
+  h2 { font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.12; letter-spacing: -.055em; font-weight: 700; margin: 0 0 1.3rem; color: #fff; }
+  em { font-style: normal; color: #ffb08a; }
+  .account-heading p { max-width: 56ch; margin: 0 auto; color: #e4edf3; font-size: 1.1rem; line-height: 1.65; }
+  .account-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; margin-top: 2rem; }
+  .account-feature { min-width: 0; }
+  .account-feature :global(.profile-service-icon) { display: flex; position: static; width: 40px; height: 40px; color: #ff8e52; margin-bottom: 1.2rem; }
+  .account-feature :global(svg) { width: 40px; height: 40px; filter: none; }
+  h3 { font-size: 1.5rem; line-height: 1.3; font-weight: 700; margin: 0 0 .65rem; color: #fff; }
+  .account-feature p { color: #e4edf3; font-size: 1rem; line-height: 1.65; margin: 0 0 1.3rem; }
+  a { display: inline-flex; gap: .6rem; align-items: center; color: white; text-decoration: underline; text-underline-offset: .3em; font-weight: 700; font-size: .95rem; padding-block: .5rem; }
+  a:hover { color: #ffb08a; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 2px; }
+  .account-feature-bank { padding-left: 1rem; }
+  .account-visual { position: relative; display: flex; align-items: center; justify-content: center; gap: 0; min-width: 0; margin: 0; padding: 1.4rem 0 2rem; }
+  .account-visual::before { content: ''; position: absolute; width: 86%; aspect-ratio: 1; border-radius: 50%; background: #ffffff0b; border: 1px solid #ffffff20; }
+  .account-device { z-index: 1; width: 50%; max-width: 220px; aspect-ratio: .56; }
+  .account-visual :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 44% center; }
+  .account-phone { transform: rotate(-4deg); }
+  .account-card-phone { width: 45%; max-width: 200px; transform: translateY(1rem) rotate(5deg); margin-left: -.75rem; }
+  .account-card-phone :global(img) { object-position: 49% center; }
+  .account-feature-payments { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .9rem; align-items: center; text-align: center; padding-top: 1rem; }
+  .account-feature-payments :global(.profile-service-icon) { margin: 0; }
+  .account-feature-payments p { max-width: 65ch; margin: 0; text-wrap: pretty; }
+  @media(max-width: 760px) {
+    .account-wrap { width: min(100% - 2rem, 1200px); }
+    .account-heading { text-align: left; }
+    .account-heading p { font-size: 1rem; }
+    .account-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 1rem; margin-top: 1rem; }
+    .account-visual { grid-column: 1 / -1; grid-row: 1; width: 100%; max-width: 24rem; justify-self: center; padding-bottom: 1.5rem; }
+    .account-phone { max-width: 170px; }
+    .account-card-phone { max-width: 150px; }
+    .account-feature-bank { padding-left: 0; }
+    .account-feature-bank, .account-feature-card { align-self: stretch; padding-top: 1.1rem; border-top: 1px solid #ffffff33; display: flex; flex-direction: column; }
+    .account-feature :global(.profile-service-icon) { width: 32px; height: 32px; margin-bottom: .8rem; }
+    .account-feature :global(svg) { width: 32px; height: 32px; }
+    h3 { font-size: 1.25rem; }
+    .account-feature p { font-size: .92rem; margin-bottom: .9rem; }
+    .account-feature-bank a, .account-feature-card a { margin-top: auto; }
+    a { font-size: .88rem; }
+    .account-feature-payments { gap: .9rem; padding-top: 1.25rem; }
+    .account-feature-payments :global(.profile-service-icon) { margin: 0; }
+    .account-feature-payments p { margin-bottom: 0; }
+  }
+</style>

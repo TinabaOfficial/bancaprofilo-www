@@ -3,6 +3,7 @@ import { withoutHeadingPeriods } from '../utils/heading';
 import LandingPageLayout from '../layouts/LandingPageLayout.astro';
 import AssetImage from '../components/AssetImage.astro';
 import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
+import HomeAccountShowcase from '../components/HomeAccountShowcase.astro';
 import { homeSeo, profiles, homeNews, homeTrust } from '../data/home';
 import { siteConfig, sitePath } from '../config/site';
 import '../styles/home-trust.css';
@@ -46,16 +47,27 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
       </figure>
     </section>
 
+    <HomeAccountShowcase />
+
     <section id="valore" class="brand-value" aria-labelledby="value-title">
       <div class="home-wrap brand-value-grid">
-        <figure class="value-visual">
-          <AssetImage
-            src="/assets/home/coppia-spese-di-casa.png"
-            alt="Due persone si dedicano insieme alle spese di casa"
-            width={1200} height={520} fit="cover" position="top"
-            widths={[500, 800, 1200]} sizes="(max-width: 760px) 92vw, 570px"
-            format="webp" loading="lazy"
-          />
+        <figure class="value-visual home-value-mosaic">
+          <div class="home-value-tile home-value-school">
+            <AssetImage src="/assets/home/famiglia-spese-scolastiche.png"
+              alt="Momenti di scuola e un genitore con un ragazzo davanti allo smartphone"
+              width={650} height={740} fit="cover" position="center"
+              widths={[330, 480, 650]} sizes="(max-width: 760px) 48vw, 300px"
+              format="webp" loading="lazy" />
+            <span>Valore Scuola</span>
+          </div>
+          <div class="home-value-tile home-value-house">
+            <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg"
+              alt="Una famiglia condivide un abbraccio a casa"
+              width={650} height={740} fit="cover" position="center"
+              widths={[330, 480, 650]} sizes="(max-width: 760px) 48vw, 300px"
+              format="webp" loading="lazy" />
+            <span>Valore Mese</span>
+          </div>
           <figcaption class="value-caption">Dalla casa alla scuola,
             le iniziative dedicate alle tue spese.</figcaption>
         </figure>
@@ -110,7 +122,7 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
         </div>
         <div>
           <p>Start è il profilo base. Premium offre servizi e vantaggi aggiuntivi.
-            Per i più giovani c’è il profilo Minori.</p>
+            Per i più giovani c’è il profilo Minorenni.</p>
           <a class="home-link" href={sitePath('/privati/profili/confronta-i-profili/')}>
             Confronta i profili <span aria-hidden="true">↗</span>
           </a>
@@ -144,14 +156,20 @@ const socialImage = socialCover.src.startsWith(import.meta.env.BASE_URL)
 
     <section id="business" class="overview-business" aria-labelledby="business-title">
       <div class="home-wrap business-overview-grid">
-        <figure class="business-photo">
-          <AssetImage
+        <figure class="business-photo home-business-composition">
+          <div class="home-business-scene"><AssetImage
             src="/assets/home/pagamento-al-bar.png"
             alt="Pagamento con smartphone al terminale di un’attività commerciale"
             width={1200} height={1050} fit="cover" position="center"
             widths={[500, 800, 1200]} sizes="(max-width: 760px) 92vw, 560px"
             format="webp" loading="lazy" itemprop="image"
-          />
+          /></div>
+          <div class="home-business-screen">
+            <AssetImage src="/assets/business/incasso-pos-tinaba.png"
+              alt="POS Tinaba: schermata per impostare importo, descrizione e validità del pagamento"
+              width={700} widths={[350, 500, 700]}
+              sizes="(max-width: 760px) 65vw, 340px" format="webp" loading="lazy" />
+          </div>
         </figure>
         <div class="business-copy">
           <p class="eyebrow">Business</p>
