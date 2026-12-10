@@ -2,6 +2,7 @@
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import AssetImage from '../../../components/AssetImage.astro';
+import ProductMotion from '../../../components/ProductMotion.astro';
 import DepositCalculator from '../../../components/DepositCalculator.astro';
 import DepositRates from '../../../components/DepositRates.astro';
 import { siteConfig, sitePath } from '../../../config/site';
@@ -69,6 +70,7 @@ import '../../../styles/deposit.css';
           <li><span>2</span><strong>Simula quanto puoi ottenere</strong></li>
           <li><span>3</span><strong>Consulta i documenti e conferma</strong></li>
         </ol>
+        <ProductMotion kind="safe" />
         <p>Non sei ancora cliente?</p>
         <a class="button" href={siteConfig.destinations.onboarding}>
           Apri il conto <span aria-hidden="true">↗</span>

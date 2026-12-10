@@ -3,6 +3,7 @@ import { withoutHeadingPeriods } from '../../../utils/heading';
 import PaymentsLayout from '../../../layouts/PaymentsLayout.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import AssetImage from '../../../components/AssetImage.astro';
+import ProductMotion from '../../../components/ProductMotion.astro';
 import { paymentOverview as content } from '../../../data/payment-overview';
 import { paymentPaths } from '../../../data/payments';
 import { siteConfig, sitePath } from '../../../config/site';
@@ -61,9 +62,12 @@ import '../../../styles/payments-overview.css';
 
   <section id="trasferimenti" class="cc-section pay-transfers" aria-labelledby="transfers-title">
     <div class="cc-wrap">
-      <div class="cc-heading">
+      <div class="cc-heading pay-motion-heading">
+        <div>
         <h2 id="transfers-title">{withoutHeadingPeriods(content.transfers.heading)}</h2>
         <p>{content.transfers.intro}</p>
+        </div>
+        <ProductMotion kind="transfer" />
       </div>
       <div class="pay-transfer-grid">
         {content.transfers.items.map(item => (

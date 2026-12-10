@@ -3,6 +3,7 @@ import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
 import EditorialPlans from '../../../components/editorial/EditorialPlans.astro';
+import ProductMotion from '../../../components/ProductMotion.astro';
 import { compareSeo, comparePath } from '../../../data/profiles';
 import '../../../styles/editorial/plans.css';
 import '../../../styles/profiles.css';
@@ -13,9 +14,11 @@ import '../../../styles/profile-comparison.css';
   <main id="contenuto" class="profile-page profile-comparison">
     <section class="profile-compare-hero profile-wrap">
       <Breadcrumbs slug="privati/profili/confronta-i-profili" />
+      <div class="profile-motion-heading"><div>
       <p class="eyebrow">Le differenze</p>
       <h1>Ad ognuno <em>il suo profilo</em></h1>
       <p class="profile-lead">Confronta servizi, costi e condizioni e scegli il profilo più adatto a te.</p>
+      </div><ProductMotion kind="profile" /></div>
     </section>
     <EditorialPlans />
   </main>

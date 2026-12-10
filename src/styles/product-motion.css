@@ -1,0 +1,56 @@
+/* Decorative details approved on 10 December 2026. No essential information depends on motion. */
+.product-motion { --motion-blue: #11456c; --motion-orange: #ff5e00; position: relative; color: var(--motion-blue); }
+.product-motion-art { position: relative; }
+.product-motion-art svg { display: block; }
+.product-motion--transfer { width: 100%; max-width: 460px; justify-self: end; }
+.product-motion--transfer .product-motion-art { height: 170px; }
+.motion-transfer-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.motion-route { stroke: var(--motion-orange); stroke-width: 1.25; stroke-dasharray: 3 5; stroke-linecap: round; opacity: .65; }
+.motion-person { position: absolute; top: 54px; width: 90px; margin-left: -45px; display: flex; align-items: center; flex-direction: column; gap: 9px; }
+.motion-person--sender { left: 14%; }.motion-person--receiver { left: 86%; }
+.motion-person>span { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #f5f0e7; }
+.motion-person svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.35; }
+.motion-person small { color: #3e586b; font-size: 11px; line-height: 1.5; white-space: nowrap; }
+.motion-euro { position: absolute; left: 50%; top: 75px; width: 24px; height: 28px; margin: -14px 0 0 -12px; display: grid; place-items: center; color: #b5430b; font-size: 22px; line-height: 1; pointer-events: none; }
+.product-motion--world { width: 100%; }
+.motion-world { width: 100%; height: auto; overflow: visible; }
+.motion-land path { fill: #c5d5df; stroke: #fff; stroke-width: .5; opacity: .7; }
+.motion-plane { fill: #fffdf8; stroke: var(--motion-orange); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.product-motion--profile { width: 120px; justify-self: end; }
+.motion-profile { width: 120px; height: 120px; stroke: var(--motion-blue); stroke-width: 1.4; stroke-linecap: round; }
+.motion-profile-head { stroke: var(--motion-orange); stroke-width: 2; }
+.motion-profile-finish { stroke: var(--motion-orange); stroke-width: 3; }
+.product-motion--saving { width: 140px; margin: .25rem 0 1.25rem; }
+.motion-jar-scene { position: relative; width: 140px; height: 155px; }
+.motion-jar { position: absolute; left: 21px; top: 72px; width: 92px; height: 73px; border: 1.3px solid var(--motion-blue); border-radius: 13px 13px 29px 29px; background: #fffdf8; }
+.motion-jar::before { content: ''; position: absolute; left: -4px; right: -4px; top: -9px; height: 14px; border: 1.3px solid var(--motion-blue); border-radius: 8px; background: #fffdf8; }
+.motion-slot { position: absolute; left: 28px; top: -3px; z-index: 2; width: 34px; height: 2px; border-radius: 4px; background: var(--motion-blue); }
+.motion-coin { position: absolute; left: 52px; top: 10px; width: 30px; height: 30px; border: 1.5px solid var(--motion-orange); border-radius: 50%; background: #fffdf8; z-index: 3; display: grid; place-items: center; box-shadow: inset 0 0 0 3px #fffdf8, inset 0 0 0 4px var(--motion-orange); color: var(--motion-orange); font-size: 17px; font-weight: 700; line-height: 1; }
+.product-motion--safe { width: 195px; margin-bottom: 1rem; }
+.motion-safe-scene { position: relative; width: 195px; height: 125px; perspective: 400px; }
+.motion-safe { position: absolute; left: 22px; top: 22px; width: 87px; height: 82px; border: 1.3px solid var(--motion-blue); border-radius: 10px; background: var(--motion-blue); transform-style: preserve-3d; }
+.motion-safe-door { position: absolute; inset: 5px; z-index: 5; border: 1.2px solid var(--motion-blue); border-radius: 5px; background: #eae5da; box-shadow: 0 0 0 5px #eae5da; transform-origin: left center; transform-style: preserve-3d; }
+.motion-safe-handle { position: absolute; left: 27px; top: 23px; width: 19px; height: 19px; border: 1.2px solid var(--motion-orange); border-radius: 50%; }
+.motion-safe-handle::before,.motion-safe-handle::after { content: ''; position: absolute; left: 7.5px; top: 1px; height: 14px; width: 1px; background: var(--motion-orange); }
+.motion-safe-handle::after { transform: rotate(90deg); }
+.motion-banknote { position: absolute; left: 16px; top: 23px; width: 46px; height: 24px; border: 1px solid var(--motion-orange); border-radius: 3px; background: #fffdf8; color: var(--motion-orange); display: grid; place-items: center; font-size: 12px; font-weight: 700; line-height: 1; z-index: 3; opacity: 0; }
+.motion-banknote::before { content: ''; position: absolute; inset: 3px; border: 1px solid #c5d5df; border-radius: 2px; }
+.product-motion--card { width: min(400px,100%); }
+.motion-card-app { position: relative; isolation: isolate; }
+.cc-page--carta .cc-app .motion-card-app>img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.motion-card-well { position: absolute; left: 37.5%; top: 17%; width: 25%; height: 17.5%; border-radius: 5px; background: #fff; }
+.motion-card-glow { position: absolute; left: 33%; top: 14%; width: 35%; height: 23%; filter: blur(16px); border-radius: 9px; background: radial-gradient(ellipse,var(--motion-orange),transparent 72%); opacity: 0; }
+.motion-card-moving { position: absolute; left: 38.26%; top: 17.69%; width: 23.52%; height: 15.74%; overflow: hidden; border-radius: 4px; transform-origin: center; box-shadow: 0 6px 12px #11456c24; }
+.cc-page--carta .cc-app .motion-card-moving img { position: absolute; max-width: none; width: 425.17%; height: auto; max-height: none; left: -162.66%; top: -112.4%; }
+/* Only the approved headings gain an adjacent detail; existing line breaks remain. */
+.pay-page--payments .pay-motion-heading { max-width: none; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; gap: 30px; }
+.profile-comparison .profile-motion-heading { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: 24px; align-items: center; }
+.product-motion [data-motion-hidden] { visibility: hidden; }
+@media(max-width:760px) {
+  .pay-page--payments .pay-motion-heading { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .product-motion--transfer { justify-self: center; }
+  .product-motion--transfer .product-motion-art { height: 150px; }
+  .product-motion--card { width: min(300px,100%); }
+  .profile-comparison .profile-motion-heading { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .product-motion--profile { margin-top: -.5rem; }
+}

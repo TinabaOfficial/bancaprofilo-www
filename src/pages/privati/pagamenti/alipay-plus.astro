@@ -1,6 +1,7 @@
 ---
 import PaymentsLayout from '../../../layouts/PaymentsLayout.astro';
 import AssetImage from '../../../components/AssetImage.astro';
+import ProductMotion from '../../../components/ProductMotion.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import '../../../styles/alipay-overview.css';
 import { alipay } from '../../../data/payments';
@@ -61,8 +62,7 @@ import { siteConfig, sitePath } from '../../../config/site';
       <div class="cc-heading"><p class="eyebrow">Pagamenti senza frontiere</p><h2 id="countries-title">Dove vuoi andare? Noi ci siamo!</h2><p>{alipay.world}</p></div>
       <div class="pay-countries-layout">
         <figure class="pay-map">
-          <AssetImage src="/assets/editorial/alipay-map.png" alt="Mappa illustrativa della rete Alipay+ nel mondo"
-            width={1100} widths={[440, 700, 1100]} sizes="(max-width: 760px) 92vw, 50vw" format="webp" loading="lazy" />
+          <ProductMotion kind="world" />
           <figcaption>Mappa indicativa: verifica il dettaglio aggiornato dei Paesi aderenti.</figcaption>
         </figure>
         <details class="alipay-country-list"><summary>I Paesi della rete</summary><ul class="pay-countries">{alipayPlusCountries.map(country => <li>{country}</li>)}</ul></details>

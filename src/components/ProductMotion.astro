@@ -1,0 +1,44 @@
+---
+import AssetImage from './AssetImage.astro';
+import world from '../data/motion-world.json';
+import '../styles/product-motion.css';
+interface Props {
+  kind: 'transfer' | 'world' | 'profile' | 'saving' | 'safe' | 'card';
+}
+const { kind } = Astro.props;
+---
+<div class:list={['product-motion', `product-motion--${kind}`]} data-product-motion={kind}>
+  <div class="product-motion-art" aria-hidden={kind === 'card' ? undefined : 'true'}>
+    {kind === 'transfer' && <>
+      <svg class="motion-transfer-route" focusable="false"><path class="motion-route" fill="none" /></svg>
+      {[['sender', 'Tu'], ['receiver', 'Un contatto']].map(([position, label]) => <div class:list={['motion-person', `motion-person--${position}`]}>
+        <span><svg viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="8" r="4" /><path d="M4 22v-2a8 8 0 0 1 16 0v2" /></svg></span><small>{label}</small>
+      </div>)}
+      <span class="motion-euro">€</span>
+    </>}
+    {kind === 'world' && <svg class="motion-world" viewBox="0 0 640 320" focusable="false">
+      <g class="motion-land">{world.land.map(d => <path d={d} />)}</g>
+      <path class="motion-route" d={world.route} fill="none" />
+      <g class="motion-plane" transform={`translate(${world.route.slice(1).split(' Q')[0].replace(',', ' ')}) rotate(90)`}><path d="m0-11 3 8 8 5-1 2-8-2v6l3 2-1 2-4-1-4 1-1-2 3-2V2l-8 2-1-2 8-5Z" /></g>
+    </svg>}
+    {kind === 'profile' && <svg class="motion-profile" viewBox="0 0 120 120" fill="none" focusable="false">
+      <circle class="motion-profile-head" cx="60" cy="39" r="18" pathLength="1" />
+      <path class="motion-profile-body" d="M26 101a34 34 0 0 1 68 0" pathLength="1" />
+      <path class="motion-profile-finish" d="M47 111h26" pathLength="1" />
+    </svg>}
+    {kind === 'saving' && <div class="motion-jar-scene"><span class="motion-coin">€</span><div class="motion-jar"><span class="motion-slot"></span></div></div>}
+    {kind === 'safe' && <div class="motion-safe-scene"><div class="motion-safe">
+      {[0, 1, 2].map(i => <span class="motion-banknote" style={`--note:${i}`}>€</span>)}
+      <div class="motion-safe-door"><span class="motion-safe-handle"></span></div>
+    </div></div>}
+    {kind === 'card' && <div class="motion-card-app">
+      <slot />
+      <span class="motion-card-well"></span><span class="motion-card-glow"></span>
+      <div class="motion-card-moving"><AssetImage src="/assets/home/app-carta-prepagata.png" alt="" width={812} height={769} widths={[400, 812]} sizes="(max-width: 760px) 300px, 400px" format="webp" loading="lazy" /></div>
+    </div>}
+  </div>
+</div>
+<script>
+  import { initProductMotion } from '../scripts/product-motion';
+  initProductMotion();
+</script>

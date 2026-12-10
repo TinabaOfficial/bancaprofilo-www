@@ -2,6 +2,7 @@
 import { withoutHeadingPeriods } from '../../../utils/heading';
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import AssetImage from '../../../components/AssetImage.astro';
+import ProductMotion from '../../../components/ProductMotion.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import { goalSteps, goalExamples, savingsPaths } from '../../../data/savings';
 import { siteConfig, sitePath } from '../../../config/site';
@@ -54,6 +55,7 @@ import '../../../styles/goals.css';
             <li><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p></li>
           ))}
         </ol>
+        <ProductMotion kind="saving" />
         <p class="goals-manual-note"><strong>Vuoi aggiungere qualcosa quando ti va?</strong>
           Puoi alimentare il Salvadanaio anche con una ricarica manuale,
           scegliendo di volta in volta la cifra.</p>

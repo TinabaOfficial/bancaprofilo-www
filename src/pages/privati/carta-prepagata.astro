@@ -3,6 +3,7 @@ import { withoutHeadingPeriods } from '../../utils/heading';
 import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
 import AccountCardComparison from '../../components/AccountCardComparison.astro';
 import AssetImage from '../../components/AssetImage.astro';
+import ProductMotion from '../../components/ProductMotion.astro';
 import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
 import { prepaid, accountCardPaths } from '../../data/conto-carta';
 import comparison from '../../data/conto-carta/prepagata-comparison.json';
@@ -34,8 +35,10 @@ import { siteConfig, sitePath } from '../../config/site';
   <section class="cc-band" aria-labelledby="mobile-title">
     <div class="cc-wrap cc-split cc-product-split">
       <figure class="cc-app">
+        <ProductMotion kind="card">
         <AssetImage src="/assets/home/app-carta-prepagata.png" alt="Numero, saldo e comandi della carta nell’App Tinaba"
           width={812} height={769} widths={[400, 812]} sizes="(max-width: 760px) 300px, 400px" format="webp" loading="lazy" />
+        </ProductMotion>
       </figure>
       <div><p class="eyebrow">Con te ogni giorno</p><h2 id="mobile-title">{withoutHeadingPeriods(prepaid.mobile.title)}</h2><p>{prepaid.mobile.text}</p><p>{prepaid.mobile.physical}</p></div>
     </div>
