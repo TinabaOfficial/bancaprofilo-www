@@ -2,7 +2,6 @@
 import AssetImage from './AssetImage.astro';
 import ProfileServiceIcon from './ProfileServiceIcon.astro';
 import { sitePath } from '../config/site';
-import { paymentPaths } from '../data/payments';
 ---
 <section id="conto-carta-app" class="home-account" aria-labelledby="home-account-title">
   <div class="account-wrap">
@@ -13,9 +12,8 @@ import { paymentPaths } from '../data/payments';
     <div class="account-stage">
       <article class="account-feature account-feature-bank">
         <ProfileServiceIcon service="banca" />
-        <h3>Conto</h3>
+        <h3>Conto corrente</h3>
         <p>Conto con IBAN italiano</p>
-        <a href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a>
       </article>
       <figure class="account-visual">
         <div class="account-device account-phone"><AssetImage src="/assets/editorial/app-wallet-home.png"
@@ -29,24 +27,38 @@ import { paymentPaths } from '../data/payments';
       </figure>
       <article class="account-feature account-feature-card">
         <ProfileServiceIcon service="conto-carta" />
-        <h3>Carta</h3>
-        <p>Carta prepagata Mastercard</p>
-        <a href={sitePath('/privati/carta-prepagata/')}>Esplora la carta <span aria-hidden="true">↗</span></a>
+        <h3>Carta prepagata</h3>
+        <p>Emessa da Nexi sul circuito Mastercard</p>
       </article>
-      <article class="account-feature account-feature-payments">
-        <ProfileServiceIcon service="trasferimenti" />
-        <div>
-          <h3>Pagamenti e trasferimenti di denaro</h3>
-          <p>Paga e scambia denaro direttamente dall’App.</p>
-        </div>
-        <a href={sitePath(paymentPaths.payments)}>
-          Esplora pagamenti e trasferimenti <span aria-hidden="true">↗</span>
-        </a>
+      <article class="account-feature account-feature-investments">
+        <ProfileServiceIcon service="investimenti" />
+        <h3>Risparmi e investimenti</h3>
+        <p>Conto Deposito, RoboAdvisor e Conto Titoli per gestire il tuo denaro</p>
       </article>
+    </div>
+    <ul class="account-mobile-services" aria-label="Conto, carta, risparmi e investimenti">
+      <li>
+        <ProfileServiceIcon service="banca" />
+        <p><strong>Conto</strong> con IBAN italiano</p>
+      </li>
+      <li>
+        <ProfileServiceIcon service="conto-carta" />
+        <p><strong>Carta</strong> prepagata Mastercard</p>
+      </li>
+      <li>
+        <ProfileServiceIcon service="investimenti" />
+        <p><strong>Risparmi e investimenti</strong> in App</p>
+      </li>
+    </ul>
+    <div class="account-actions">
+      <a class="button account-cta" href={sitePath('/privati/')}>
+        Tutto per i privati <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
 <style>
+  .account-mobile-services { display: none; }
   .home-account { background: var(--home-blue); color: #fff; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
   .account-wrap { width: min(100% - 3rem, 1200px); margin-inline: auto; }
   .account-heading { text-align: center; max-width: 46rem; margin-inline: auto; }
@@ -70,27 +82,37 @@ import { paymentPaths } from '../data/payments';
   .account-phone { transform: rotate(-4deg); }
   .account-card-phone { width: 45%; max-width: 200px; transform: translateY(1rem) rotate(5deg); margin-left: -.75rem; }
   .account-card-phone :global(img) { object-position: 49% center; }
-  .account-feature-payments { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .9rem; align-items: center; text-align: center; padding-top: 1rem; }
-  .account-feature-payments :global(.profile-service-icon) { margin: 0; }
-  .account-feature-payments p { max-width: 65ch; margin: 0; text-wrap: pretty; }
+  .account-actions { display: flex; justify-content: center; margin-top: 2rem; }
+  .account-cta { min-height: 50px; padding: .9rem 1.5rem; border-radius: 2rem; background: #ff5e00; color: var(--ink); text-decoration: none; }
+  .account-cta:hover { background: #ff8e52; color: var(--ink); }
+  @media(min-width: 761px) {
+    .account-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; align-items: start; }
+    .account-visual { grid-column: 1 / -1; grid-row: 1; width: min(100%, 27rem); justify-self: center; padding-block: 1rem 1.5rem; }
+    .account-feature { display: grid; grid-row: 2 / span 3; grid-template-rows: 40px auto auto; gap: 1rem; justify-items: center; align-items: start; text-align: center; padding: 1rem 0 0; }
+    .account-feature-bank { grid-column: 1; }
+    .account-feature-card { grid-column: 2; }
+    .account-feature-investments { grid-column: 3; }
+    .account-feature :global(.profile-service-icon) { margin: 0; }
+    .account-feature h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); margin: 0; }
+    .account-feature p { margin: 0; max-width: 30ch; }
+    @supports (grid-template-rows: subgrid) {
+      .account-feature { grid-template-rows: subgrid; }
+    }
+  }
   @media(max-width: 760px) {
     .account-wrap { width: min(100% - 2rem, 1200px); }
     .account-heading { text-align: left; }
     .account-heading p { font-size: 1rem; }
-    .account-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 1rem; margin-top: 1rem; }
+    .account-stage { grid-template-columns: minmax(0, 1fr); gap: 1.5rem 1rem; margin-top: 1rem; }
     .account-visual { grid-column: 1 / -1; grid-row: 1; width: 100%; max-width: 24rem; justify-self: center; padding-bottom: 1.5rem; }
     .account-phone { max-width: 170px; }
     .account-card-phone { max-width: 150px; }
-    .account-feature-bank { padding-left: 0; }
-    .account-feature-bank, .account-feature-card { align-self: stretch; padding-top: 1.1rem; border-top: 1px solid #ffffff33; display: flex; flex-direction: column; }
-    .account-feature :global(.profile-service-icon) { width: 32px; height: 32px; margin-bottom: .8rem; }
-    .account-feature :global(svg) { width: 32px; height: 32px; }
-    h3 { font-size: 1.25rem; }
-    .account-feature p { font-size: .92rem; margin-bottom: .9rem; }
-    .account-feature-bank a, .account-feature-card a { margin-top: auto; }
-    a { font-size: .88rem; }
-    .account-feature-payments { gap: .9rem; padding-top: 1.25rem; }
-    .account-feature-payments :global(.profile-service-icon) { margin: 0; }
-    .account-feature-payments p { margin-bottom: 0; }
+    .account-feature { display: none; }
+    .account-mobile-services { display: grid; list-style: none; gap: .9rem; margin: 1.25rem 0 0; padding: 0; }
+    .account-mobile-services li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: .75rem; align-items: baseline; }
+    .account-mobile-services :global(.profile-service-icon) { display: flex; position: relative; top: .25rem; width: 24px; height: 24px; color: #ff8e52; }
+    .account-mobile-services :global(svg) { width: 24px; height: 24px; filter: none; }
+    .account-mobile-services p { margin: 0; color: #e4edf3; font-size: .95rem; line-height: 1.65; }
+    .account-mobile-services strong { color: white; font-weight: 700; }
   }
 </style>

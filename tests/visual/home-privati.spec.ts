@@ -41,7 +41,7 @@ test('Home introduces the offer and keeps product detail in Privati', async ({ p
   await expect(page.locator('#business a.button')).toHaveAttribute('href', /\/business\/$/);
   await expect(page.locator('.home-information article')).toHaveCount(1);
   await expect(page.locator('.next-step h2')).toHaveText('Parti da ciò che conta');
-  await page.locator('.hero-copy a[href$="/privati/"]').click();
+  await page.locator('#conto-carta-app a[href$="/privati/"]').click();
   await expect(page.locator('.hero-phone')).toBeVisible();
   await expect(page.locator('.solution-card')).toHaveCount(5);
   await expect(page.locator('.value-card')).toHaveCount(2);
