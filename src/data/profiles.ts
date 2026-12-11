@@ -221,11 +221,7 @@ export const profiles: Profile[] = [
                 "icon": "sconti",
                 "title": "Sconti sui tuoi acquisti",
                 "text": "Accedi a offerte e sconti riservati su oltre 500 brand di prodotti e servizi.",
-                "detail": "Nel portale dedicato agli utenti Premium trovi sconti per le tue spese e i tuoi acquisti: dall’abbigliamento alla tecnologia, dai viaggi al tempo libero.\nLe offerte si aggiornano nel tempo. Esplora i brand e le categorie disponibili e consulta le modalità di utilizzo di ciascuna offerta.",
-                "link": {
-                    "label": "Esplora i vantaggi",
-                    "href": "/privati/vantaggi/"
-                }
+                "detail": "Nel portale dedicato agli utenti Premium trovi sconti per le tue spese e i tuoi acquisti: dall’abbigliamento alla tecnologia, dai viaggi al tempo libero.\nLe offerte si aggiornano nel tempo. Esplora i brand e le categorie disponibili e consulta le modalità di utilizzo di ciascuna offerta."
             },
             {
                 "id": "assistenza",

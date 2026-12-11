@@ -36,7 +36,7 @@ for (const width of [1440, 768, 390, 320]) {
         await expect(section.getByRole('link', { name: 'Tutto per i privati', exact: true }))
           .toHaveAttribute('href', '/privati/');
         await expect(section.getByRole('link', { name: 'Confronta i profili' })).toBeVisible();
-        await expect(section.locator('.navigation-feature')).toContainText('Più valore per te');
+        await expect(section.locator('.navigation-feature')).toContainText('Valore per ciò che conta');
         await expect(section.getByRole('link', { name: 'Valore per te', exact: true }))
           .toHaveAttribute('href', '/privati/promozioni/');
         await expect(section.getByRole('link', { name: 'Scopri le iniziative' })).toHaveCount(0);
@@ -121,10 +121,12 @@ test('the highlighted menu links directly to initiatives on desktop and mobile',
       .first().click();
     const feature = page.locator(mobile ? '#mobile-privati-panel' : '#desktop-privati-panel')
       .locator('.navigation-feature');
+    await expect(feature.locator('.feature-label')).toHaveCount(0);
+    await expect(feature.locator('.feature-title')).toHaveText('Valore per ciò che conta');
+    await expect(feature.locator('a')).toHaveText(['Valore per te', 'Valore Scuola', 'Valore Mese']);
     await expect(feature.getByRole('link', { name: 'Valore per te', exact: true }))
       .toHaveAttribute('href', '/privati/promozioni/');
-    await expect(feature.getByRole('link', { name: 'Altri vantaggi' }))
-      .toHaveAttribute('href', '/privati/vantaggi/');
+    await expect(feature.getByRole('link', { name: 'Altri vantaggi' })).toHaveCount(0);
     await expect(feature.getByRole('link', { name: 'Valore Mese', exact: true }))
       .toHaveAttribute('href', '/privati/promozioni/valore-mese/');
     await feature.getByRole('link', { name: 'Valore Scuola' }).click();

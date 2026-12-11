@@ -23,7 +23,6 @@ export interface NavigationSection {
 }
 
 export interface NavigationFeature {
-  label: string;
   title: string;
   links: NavigationLink[];
 }
@@ -34,7 +33,6 @@ export const initiativesGroup: NavigationGroup = {
     { label: 'Valore per te', href: '/privati/promozioni/' },
     { label: 'Valore Scuola', href: '/privati/promozioni/valore-scuola/' },
     { label: 'Valore Mese', href: '/privati/promozioni/valore-mese/' },
-    { label: 'Altri vantaggi', href: '/privati/vantaggi/' },
   ],
 };
 
@@ -124,8 +122,7 @@ export const mainNavigation: NavigationSection[] = [
     ],
     groups: privateGroups.filter((group) => group !== initiativesGroup),
     featured: {
-      label: 'Più valore per te',
-      title: 'Valore per ciò che conta.',
+      title: 'Valore per ciò che conta',
       links: initiativesGroup.links,
     },
   },
@@ -251,21 +248,6 @@ export const navigationPages = [
     title: 'Partner commerciali e di servizio',
     parent: { label: 'Partnership', href: '/chi-siamo/partnership/' },
     groups: [],
-  },
-  {
-    slug: 'privati/vantaggi',
-    title: 'Altri vantaggi',
-    parent: { label: 'Tutto per i privati', href: '/privati/' },
-    groups: [
-      {
-        label: 'Altri vantaggi',
-        links: [
-          { label: 'Premium', href: '/privati/profili/premium/' },
-          { label: 'Viaggi', href: '/privati/pagamenti/pagare-e-trasferire-denaro/' },
-          { label: 'Ambassador', href: '/community/ambassador/' },
-        ],
-      },
-    ],
   },
 ] satisfies {
   slug: string;
