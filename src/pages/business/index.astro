@@ -1,0 +1,39 @@
+---
+import BusinessLayout from '../../layouts/BusinessLayout.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import { businessPaths } from '../../data/business';
+import { sitePath } from '../../config/site';
+const paths = [
+  { name: 'Business', id: 'soluzioni-business',
+    intro: 'Gestisci gli incassi con il Conto Business di Banca Profilo e accetta pagamenti tramite App, senza installare dispositivi POS dedicati.',
+    features: ['Incassa da smartphone, tablet o computer', 'Invia richieste di pagamento a distanza con Link to Pay', 'Integra le tre modalità Tinaba Pay nel tuo e-commerce', 'Aggiungi vetrina, store online e servizi per i tuoi clienti'],
+    path: businessPaths.account, label: 'Esplora Business', image: '/assets/business/incasso-pos-tinaba.png',
+    alt: 'Interfaccia ufficiale POS Tinaba su tablet per creare una richiesta di pagamento' },
+  { name: 'Community', id: 'soluzioni-community',
+    intro: 'Ti aiutiamo a sviluppare iniziative per la tua Community, monetizzare la relazione e offrire servizi e contenuti personalizzati.',
+    features: ['Carta e App brandizzate', 'Visibilità in App', 'Promozioni e contenuti esclusivi', 'Raccolte fondi per progetti condivisi'],
+    path: businessPaths.community, label: 'Esplora Community', image: '/assets/editorial/app-community.png',
+    alt: 'Schermata ufficiale dell’App Tinaba brandizzata per una Community, con servizi di conto e pagamento' },
+];
+---
+<BusinessLayout kind="overview">
+  <section class="cc-wrap biz-overview-hero" aria-labelledby="business-title">
+    <div class="biz-center"><p class="eyebrow">Per aziende e organizzazioni</p>
+      <h1 id="business-title">Tutto per il tuo <em>business</em></h1>
+      <p class="cc-lead">Gestisci i pagamenti dei tuoi clienti e offri servizi dedicati alla tua Community. Scopri le soluzioni Tinaba di Banca Profilo per aziende e organizzazioni.</p>
+      <a class="button" href="#soluzioni-business">Esplora Business e Community <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="biz-panorama"><AssetImage src="/assets/home/pagamento-al-bar.png"
+      alt="Una cliente paga con lo smartphone al banco di un locale" width={1440}
+      widths={[440, 800, 1440, 2880]} sizes="(max-width: 760px) 273vw, 1200px" format="webp" itemprop="image" loading="eager" fetchpriority="high" /></figure>
+  </section>
+  {paths.map((item, index) => <section id={item.id} class:list={['cc-section', 'biz-overview-solution', {'biz-light': index === 0, 'biz-overview-solution--community': index === 1}]} aria-labelledby={`${item.id}-title`}>
+    <div class="cc-wrap cc-split">
+      <div class="biz-overview-copy"><h2 id={`${item.id}-title`}>{item.name}</h2><p>{item.intro}</p>
+        <ul class="biz-checks">{item.features.map(feature => <li>{feature}</li>)}</ul>
+        <a class="cc-link" href={sitePath(item.path)}>{item.label} <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="biz-overview-screen"><AssetImage src={item.image} alt={item.alt} width={900} widths={[440,700,900]} sizes="(max-width: 760px) 90vw, 44vw" format="webp" loading="lazy" /></figure>
+    </div>
+  </section>)}
+</BusinessLayout>

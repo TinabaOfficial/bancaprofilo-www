@@ -1,0 +1,20 @@
+---
+import { siteConfig, sitePath } from '../config/site';
+---
+<div class="biz-contact-form" role="form" aria-labelledby="project-title">
+  <p class="cc-small">I campi contrassegnati con * sono obbligatori nel modulo ufficiale.</p>
+  <fieldset><legend>Dati personali</legend><div class="biz-form-grid">
+    <div><label for="community-name">Nome *</label><input id="community-name" type="text" autocomplete="given-name" required /></div>
+    <div><label for="community-surname">Cognome *</label><input id="community-surname" type="text" autocomplete="family-name" required /></div>
+    <div><label for="community-email">Email *</label><input id="community-email" type="email" autocomplete="email" required /></div>
+    <div><label for="community-phone">Telefono *</label><input id="community-phone" type="tel" autocomplete="tel" required /></div>
+  </div></fieldset>
+  <fieldset><legend>Dicci di più</legend><div class="biz-form-grid">
+    <div><label for="community-activity">Nome attività</label><input id="community-activity" type="text" autocomplete="organization" /></div>
+    <div><label for="community-type">Tipologia *</label><select id="community-type" required><option value="">Seleziona la tipologia</option><option>Ente</option><option>Onlus</option><option>Azienda</option><option>Altro</option></select></div>
+    <div><label for="community-city">Città</label><input id="community-city" type="text" autocomplete="address-level2" /></div>
+    <div><label for="community-properties">Sito web e/o canali social</label><input id="community-properties" type="text" /></div>
+  </div></fieldset>
+  <p class="cc-small"><a class="cc-link" href={sitePath('/documents/Privacy-policy_V0926.pdf')}>Consulta l’Informativa Privacy del sito <span aria-hidden="true">↗</span></a></p>
+  <div class="cc-actions"><button class="button" type="button" disabled>Invia richiesta</button><a class="cc-link" href={siteConfig.destinations.communityContact}>Usa il modulo sul sito attuale <span aria-hidden="true">↗</span></a></div>
+</div>

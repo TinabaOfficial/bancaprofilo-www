@@ -38,7 +38,7 @@ export const solutions = [
     number: '06',
     title: 'Business',
     text: 'Strumenti digitali per attività e aziende che vogliono incassare e gestire i pagamenti.',
-    href: '/business/',
+    href: '/business/conto-business/',
     label: 'Scopri Tinaba Business',
   },
 ];

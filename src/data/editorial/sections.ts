@@ -43,7 +43,7 @@ export const assistanceTopics = [
   {
     title: 'Business',
     text: 'Incassi, e-commerce e strumenti per le attività che usano Tinaba Business.',
-    href: '/business/',
+    href: '/business/conto-business/',
     label: 'Scopri Tinaba Business',
   },
   {

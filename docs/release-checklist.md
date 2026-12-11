@@ -17,6 +17,11 @@ completato solo quando esiste un’evidenza verificabile o un’approvazione esp
 
 ## Destinazioni e funzionalità
 
+- [ ] Prima della produzione ricordare all’utente che il modulo Community ha
+      l’invio disattivato per sua scelta temporanea; definire ricezione e
+      informativa applicabile oppure concordare esplicitamente come presentarlo.
+
+
 - [ ] Le destinazioni di `Apri il conto`, `Accedi`, onboarding privati/business e
       assistenza sono confermate.
 - [ ] Link a partnership e servizi esterni, inclusi Apple Pay, Google Pay, American

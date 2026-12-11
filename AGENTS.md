@@ -275,6 +275,13 @@ considerare superato il gate finché il comando interessato non è terminato con
   operativa deve essere aggiunta lì prima dell’uso nei componenti o nei dati editoriali.
 
 ### Decisioni di design
+
+- Business e Community, staging dell’11 dicembre 2026: trasferite solo le tre
+  pagine approvate su base 7713dc2, con dipendenze e collegamenti del gruppo.
+  Ultima Home, sei animazioni e altre pagine conservate. Il modulo Community
+  resta con invio disattivato per scelta dell’utente. Prima della produzione
+  ricordarglielo esplicitamente e risolvere ricezione e informativa applicabile.
+
 - Home, staging richiesto il 4 dicembre 2026: nuova struttura locale approvata
   con foto alternate, Profili compatti, Minorenni sabbia, Fiducia originale e
   News affiancate. Nel blocco Business resta soltanto «Tutto per il tuo business».

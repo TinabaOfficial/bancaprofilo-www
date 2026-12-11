@@ -1,0 +1,48 @@
+---
+import BusinessLayout from '../../layouts/BusinessLayout.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import CommunityContact from '../../components/CommunityContact.astro';
+import { businessPaths } from '../../data/business';
+import { sitePath } from '../../config/site';
+---
+<BusinessLayout kind="community">
+  <section class="cc-wrap cc-hero biz-hero" aria-labelledby="community-title">
+    <div><p class="eyebrow">Servizi per Community</p><h1 id="community-title">Porta la tua Community <em>sull’App Tinaba</em></h1>
+      <p class="cc-lead">Offri alla tua Community carta e App personalizzate, contenuti esclusivi e servizi per sostenere progetti comuni.</p>
+      <div class="cc-actions"><a class="button" href="#progetto">Crea la tua Community <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="cc-hero-photo"><AssetImage src="/assets/home/hero-persone-brooke-cagle.jpg" alt="Due persone guardano insieme uno smartphone al tavolo di un locale" width={1000} height={1000} fit="cover" widths={[440,700,1000]} sizes="(max-width: 760px) 92vw, 44vw" format="webp" itemprop="image" loading="eager" fetchpriority="high" /></figure>
+  </section>
+  <section class="cc-section biz-audience" aria-labelledby="audience-title"><div class="cc-wrap">
+    <div class="biz-center"><p class="eyebrow">A chi si rivolge</p><h2 id="audience-title">Persone, progetti, connessioni</h2><p>Tinaba offre supporto strategico e tecnologico per sviluppare iniziative dedicate alla propria community al fine di monetizzare la relazione, creare sinergie per aumentare la base utenti e offrire servizi e strumenti a valore aggiunto.</p>
+      <p>Dai visibilità alle tue iniziative, crea occasioni di partecipazione e sostieni i progetti che contano.</p></div>
+    <ul class="biz-audience-list" aria-label="Le realtà a cui si rivolgono i servizi"><li>Aziende e organizzazioni</li><li>Editori e media</li><li>Sport e associazioni</li><li>Creator e personaggi pubblici</li></ul>
+  </div></section>
+  <section id="servizi-community" class="cc-section biz-blue" aria-labelledby="identity-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading biz-identity-heading"><p class="eyebrow">Conto, Carta e App</p><h2 id="identity-title">Un ecosistema di servizi personalizzati</h2></div>
+    <div class="biz-community-identity">
+      <figure class="biz-phone"><AssetImage src="/assets/editorial/app-community.png" alt="Schermata ufficiale dell’App Tinaba personalizzata per una community, con immagine di sfondo e servizi di pagamento" width={650} widths={[330,500,650]} sizes="(max-width: 760px) 80vw, 30vw" format="webp" loading="lazy" /></figure>
+      <div class="biz-service-list"><article><span class="biz-number" aria-hidden="true">01</span><h3>Carta e App brandizzate</h3><p>Scegli il tema della carta e inserisci elementi visivi nell’App Tinaba per rafforzare il senso di appartenenza. Il conto e i servizi bancari sono offerti da Banca Profilo; Tinaba cura gli strumenti e la personalizzazione digitale.</p></article>
+        <article><span class="biz-number" aria-hidden="true">02</span><h3>Visibilità in App</h3><p>Inserisci collegamenti e riferimenti alle tue properties per renderle accessibili dall’App Tinaba e accompagnare le persone verso i tuoi contenuti.</p></article></div>
+    </div>
+  </div></section>
+  <section class="cc-section biz-community-content" aria-labelledby="contents-title"><div class="cc-wrap cc-split">
+    <div><p class="eyebrow">Prodotti e contenuti esclusivi</p><h2 id="contents-title">Uno spazio per partecipare</h2>
+      <p>Rendi accessibili iniziative, vantaggi e informazioni in un unico spazio digitale, senza disperdere l’attenzione.</p>
+      <ul class="biz-checks"><li>Promozioni riservate alla tua community</li><li>Articoli, video e contenuti in anteprima</li><li>Uno store in App con i tuoi prodotti</li></ul>
+      <p>Definisci con noi quali servizi includere e come integrarli nel tuo progetto.</p></div>
+    <div class="biz-two-phones"><figure><AssetImage src="/assets/business/community-negozi.png" alt="Schermata ufficiale dell’App Tinaba con i negozi collegati alla community" width={500} widths={[250,500]} sizes="(max-width: 760px) 44vw, 21vw" format="webp" loading="lazy" /></figure>
+      <figure><AssetImage src="/assets/community/charity-store.png" alt="Schermata ufficiale dell’App Tinaba con uno spazio per i contenuti riservati alla community" width={500} widths={[250,500]} sizes="(max-width: 760px) 44vw, 21vw" format="webp" loading="lazy" /></figure></div>
+  </div></section>
+  <section class="cc-section biz-light" aria-labelledby="projects-title"><div class="cc-wrap cc-split biz-reverse">
+    <div><p class="eyebrow">Charity per i progetti</p><h2 id="projects-title">Il valore delle persone</h2><p>Invita la tua community ad aderire alle cause che le stanno a cuore. Puoi creare e condividere una o più raccolte fondi per sostenere progetti comuni.</p>
+      </div>
+    <figure class="biz-phone biz-phone--compact"><AssetImage src="/assets/business/community-donazioni.png" alt="Sezione Donazioni dell’App Tinaba con progetti di raccolta fondi" width={650} widths={[330,500,650]} sizes="(max-width: 760px) 80vw, 30vw" format="webp" loading="lazy" /></figure>
+  </div></section>
+  <section class="cc-section biz-community-account" aria-labelledby="members-title"><div class="cc-wrap biz-center"><p class="eyebrow">Per le persone della community</p><h2 id="members-title">Tutto quello che serve, in un’unica App</h2><p>Le persone della tua Community possono usare i prodotti di Banca Profilo e le funzionalità dell’App Tinaba per pagare, condividere il denaro, risparmiare e investire.</p><div class="cc-actions"><a class="cc-link" href={sitePath('/privati/')}>Esplora Tutto per i privati <span aria-hidden="true">↗</span></a></div></div></section>
+  <section id="progetto" class="cc-section biz-sand" aria-labelledby="project-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading"><p class="eyebrow">Il tuo progetto Community</p><h2 id="project-title">Crea la tua Community</h2><p>Lascia i tuoi recapiti e raccontaci la tua realtà per definire insieme servizi, personalizzazioni e percorso di attivazione.</p></div>
+    <CommunityContact />
+  </div></section>
+  <section class="cc-section biz-related biz-community-business" aria-labelledby="business-next-title"><div class="cc-wrap cc-split"><div><p class="eyebrow">Conto Business</p><h2 id="business-next-title">Gestisci anche gli incassi<br />della tua attività</h2></div><div><p>Accetta pagamenti in negozio, online e a distanza. Con Business hai tre modalità di incasso, i principali circuiti di pagamento e servizi aggiuntivi per la tua attività.</p><a class="cc-link" href={sitePath(businessPaths.account)}>Esplora Business <span aria-hidden="true">↗</span></a></div></div></section>
+</BusinessLayout>

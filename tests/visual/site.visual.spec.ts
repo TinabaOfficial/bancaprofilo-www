@@ -99,10 +99,10 @@ test.describe('visual smoke checks', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
     // Investimenti usa ora il layout dedicato, coperto da investments.spec.ts.
-    for (const route of ['/community/']) {
+    for (const route of ['/business/community/']) {
       await page.goto(route);
       await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
-      await expect(page.locator('.page-hero')).toHaveCSS('background-color', 'rgb(16, 45, 67)');
+      await expect(page.locator('.biz-page--community .cc-hero')).toBeVisible();
       await expect(page).toHaveScreenshot(`specialized-${route.slice(1, -1).replaceAll('/', '-')}.png`, {
         animations: 'disabled',
         maxDiffPixelRatio: 0.02,

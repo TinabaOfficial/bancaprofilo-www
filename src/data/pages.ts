@@ -6,6 +6,7 @@ export type { EditorialAsset, EditorialLink, EditorialPage, EditorialSection } f
 
 export const editorialPages = [
   ...productsPages.filter(page => ![
+    'business', 'business/e-commerce',
     'risparmio', 'risparmio/conto-deposito', 'risparmio/salvadanaio',
     'piani', 'piani/start', 'piani/premium', 'piani/under18',
     'wallet', 'carta', 'pagamenti/american-express',
@@ -14,7 +15,7 @@ export const editorialPages = [
     'condivisione', 'condivisione/gruppi', 'condivisione/raccolte',
     'investimenti', 'investimenti/roboadvisor', 'investimenti/conto-titoli', 'investimenti/cripto',
   ].includes(page.slug)),
-  ...institutionalPages,
+  ...institutionalPages.filter(page => page.slug !== 'community'),
   ...supportPages,
 ];
 

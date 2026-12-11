@@ -10,6 +10,7 @@ import { paymentPaths } from '../data/payments';
 import { sharingPath } from '../data/sharing';
 import { savingsPaths } from '../data/savings';
 import { investmentPaths } from '../data/investments';
+import { businessPaths } from '../data/business';
 
 export const GET: APIRoute = () => {
   const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/',
@@ -20,6 +21,7 @@ export const GET: APIRoute = () => {
     sharingPath,
     ...Object.values(investmentPaths),
     ...Object.values(savingsPaths),
+    ...Object.values(businessPaths),
     ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
   const urls = [...new Set(paths)].map((path) => {
@@ -28,6 +30,7 @@ export const GET: APIRoute = () => {
       : path === accountCardPaths.conto ? '2026-12-01'
       : Object.values(accountCardPaths).includes(path) ? '2026-11-27'
       : Object.values(paymentPaths).includes(path) ? '2026-11-27'
+      : Object.values(businessPaths).includes(path) ? '2026-12-11'
       : path === sharingPath ? '2026-12-03'
       : Object.values(investmentPaths).includes(path) ? '2026-12-04'
       : Object.values(savingsPaths).includes(path) ? '2026-12-04'

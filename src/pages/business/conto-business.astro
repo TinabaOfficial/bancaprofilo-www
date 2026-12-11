@@ -1,0 +1,96 @@
+---
+import BusinessLayout from '../../layouts/BusinessLayout.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import { commerceSolutions, businessServices, businessPaths, businessCostGroups } from '../../data/business';
+import { siteConfig, sitePath } from '../../config/site';
+---
+<BusinessLayout kind="account">
+  <section class="cc-wrap cc-hero biz-hero" aria-labelledby="business-title">
+    <div><p class="eyebrow">Conto Business</p><h1 id="business-title">Il digitale al servizio <em>di chi fa impresa</em></h1>
+      <p class="cc-lead">Con il conto Business di Banca Profilo gestire pagamenti online, in negozio o a distanza è semplice e a portata di smartphone.</p>
+      <div class="cc-actions"><a class="button" href={siteConfig.destinations.business}>Apri il Conto Business <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <figure class="biz-screen biz-screen--hero"><AssetImage src="/assets/business/incasso-pos-tinaba.png"
+      alt="Schermata ufficiale POS Tinaba su tablet, per inserire importo e descrizione di un pagamento" width={900} widths={[440,700,900]} sizes="(max-width: 760px) 92vw, 44vw" format="webp" itemprop="image" loading="eager" fetchpriority="high" />
+      <figcaption>POS Tinaba, da smartphone, tablet o computer</figcaption></figure>
+  </section>
+  <section id="incassi" class="cc-section" aria-labelledby="receipts-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading"><p class="eyebrow">Cosa puoi fare con Business</p><h2 id="receipts-title">La tua attività, i tuoi clienti<br />Più modi per incassare</h2>
+      <p>Agevola l’acquisto per i tuoi clienti e semplifica la gestione degli incassi senza la necessità di installare dispositivi POS e integrando tutti i principali circuiti di pagamento elettronici internazionali.</p></div>
+    <div class="biz-editorial-grid">
+      <article><ProfileServiceIcon service="pagamenti" /><h3>Incassa senza POS</h3><p>Accetta pagamenti tramite App su smartphone, tablet o computer. Per queste modalità di incasso non serve un terminale fisico dedicato.</p>
+        <details><summary>Come funziona l’incasso senza POS</summary><div class="biz-receipt-copy">
+          <p>Per accettare pagamenti tramite App non devi installare un nuovo apparato: puoi utilizzare POS Tinaba su smartphone, tablet o computer.</p>
+          <p>Scegli il dispositivo adatto alla tua attività. Tinaba consente anche l’integrazione con i principali sistemi di cassa.</p>
+          </div><figure class="biz-screen biz-detail-screen"><AssetImage src="/assets/business/incasso-pos-tinaba.png" alt="POS Tinaba: schermata per impostare importo, descrizione e validità del pagamento" width={650} widths={[330,650]} sizes="(max-width: 760px) 90vw, 29vw" format="webp" loading="lazy" /></figure>
+        </details></article>
+      <article><ProfileServiceIcon service="conto-carta" /><h3>Incassa online</h3><p>Aggiungi l’App Tinaba alle opzioni di pagamento del tuo e-commerce. Scegli tra Tinaba Pay, Tinaba Pay and Check e Tinaba Pay for Media con il nostro supporto per l’integrazione.</p>
+        <details><summary>Come funziona l’incasso online</summary><div class="biz-receipt-copy">
+          <p>Integra l’App Tinaba tra i metodi di pagamento del tuo sito. Ti accompagniamo nell’integrazione fino alla piena operatività.</p>
+          <p>Puoi scegliere fra tre modalità:</p>
+          <ul class="biz-steps"><li><strong>Tinaba Pay</strong>, se non devi verificare le giacenze prima del pagamento.</li><li><strong>Tinaba Pay and Check</strong>, se vuoi controllare il magazzino prima di autorizzare l’acquisto.</li><li><strong>Tinaba Pay for Media</strong>, per vendere articoli e altri contenuti digitali.</li></ul>
+          </div><figure class="biz-screen biz-detail-screen"><AssetImage src="/assets/business/checkout-tinaba-pay.png" alt="Pagina di pagamento online Tinaba con QR Code da inquadrare con l’App Tinaba" width={650} widths={[330,650]} sizes="(max-width: 760px) 90vw, 29vw" format="webp" loading="lazy" /></figure>
+          <a class="cc-link" href="#e-commerce">Confronta le modalità e-commerce <span aria-hidden="true">↓</span></a>
+        </details></article>
+      <article><ProfileServiceIcon service="trasferimenti" /><h3>Incassa a distanza</h3><p>Con Link to Pay condividi una richiesta di pagamento via email o social. Il cliente può pagare anche senza essere nella tua attività.</p>
+        <details><summary>Come funziona Link to Pay</summary><div class="biz-receipt-copy"><p>Il cliente può pagare anche da casa, senza essere presente nella tua attività, con Tinaba, PayPal, carta di credito o Alipay.</p><ol class="biz-steps"><li>Apri POS Tinaba e inserisci importo, descrizione e durata di validità della richiesta.</li><li>Crea il link e condividilo con il cliente via email o social.</li><li>Attendi il pagamento: il cliente apre il link e sceglie una delle modalità disponibili.</li></ol>
+          </div><figure class="biz-screen biz-detail-screen"><AssetImage src="/assets/business/link-to-pay.png" alt="Pagina ufficiale Link to Pay con il riepilogo della richiesta e la scelta della modalità di pagamento" width={650} widths={[330,650]} sizes="(max-width: 760px) 90vw, 29vw" format="webp" loading="lazy" /></figure>
+        </details></article>
+    </div>
+  </div></section>
+  <section id="pagamento-universale" class="cc-section biz-blue" aria-labelledby="universal-title"><div class="cc-wrap cc-split">
+    <div><p class="eyebrow">Pagamento universale</p><h2 id="universal-title">Più circuiti, un solo account</h2>
+      <p>Collega al conto Business di Banca Profilo i sistemi di pagamento disponibili per la tua attività. Agli incassi Tinaba e Alipay puoi affiancare PayPal e le carte Visa, Mastercard e American Express.</p>
+      <p>Configura le modalità di accettazione secondo i servizi attivati e le relative condizioni.</p></div>
+    <figure class="biz-screen"><AssetImage src="/assets/business/pagamento-universale.png" alt="Dashboard ufficiale Business con gli strumenti per integrare i sistemi di pagamento" width={900} widths={[440,700,900]} sizes="(max-width: 760px) 92vw, 44vw" format="webp" loading="lazy" /></figure>
+  </div></section>
+  <section id="e-commerce" class="cc-section biz-commerce" aria-labelledby="commerce-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading"><p class="eyebrow">Incassa online</p><h2 id="commerce-title">Tre modalità per il tuo e-commerce</h2>
+      <p>Aggiungi l’App Tinaba tra le opzioni di pagamento del tuo e-commerce, con il supporto del nostro team. Puoi scegliere tra diverse modalità, in base ai prodotti che vendi e a come gestisci gli ordini.</p></div>
+    <div class="biz-commerce-options">{commerceSolutions.map((item, index) => <article>
+      <span class="biz-number" aria-hidden="true">0{index + 1}</span><p class="eyebrow">{item.label}</p><h3>{item.name}</h3><p>{item.text}</p>
+      <details><summary>Come funziona {item.name}</summary><ol class="biz-steps">{item.steps.map(step => <li>{step}</li>)}</ol></details>
+    </article>)}</div>
+    <details class="biz-integration"><summary>Requisiti e integrazione delle soluzioni Tinaba Pay</summary>
+      <p>Queste indicazioni riguardano Tinaba Pay, Tinaba Pay and Check e Tinaba Pay for Media. Per richiedere l’attivazione dei pagamenti e-commerce devi essere registrato come esercente sulla piattaforma Tinaba e avere un conto di Banca Profilo attivo. L’integrazione prevede la configurazione del pagamento sul tuo sito, la gestione delle notifiche e una fase di test prima dell’abilitazione.</p>
+      <p>Per Tinaba Pay e Tinaba Pay and Check, l’opzione one-click consente, se abilitata, di acquistare senza registrarsi prima al tuo sito. Ti aiutiamo a scegliere la modalità più adatta e a integrare le funzioni per verificare pagamenti e rimborsi.</p>
+      <a class="cc-link" href={sitePath('/assistenza/contattaci/')}>Richiedi supporto per l’e-commerce <span aria-hidden="true">↗</span></a>
+    </details>
+  </div></section>
+  <section id="servizi" class="cc-section biz-services" aria-labelledby="services-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading"><p class="eyebrow">Servizi aggiuntivi</p><h2 id="services-title">Aggiungi nuovi servizi<br />alla tua attività</h2></div>
+      <div class="biz-service-features">{businessServices.map(item => <article>
+        <div class="biz-service-copy"><h3>{item.title}</h3><p><Fragment set:html={item.text} /></p>{item.how.map(paragraph => <p><Fragment set:html={paragraph} /></p>)}</div>
+        <figure class="biz-screen"><AssetImage src={item.image} alt={item.imageAlt} width={900} widths={[440,700,900]} sizes="(max-width: 760px) 92vw, 44vw" format="webp" loading="lazy" /></figure>
+      </article>)}</div>
+      <p class="cc-small">Servizi aggiuntivi disponibili secondo la configurazione e le condizioni concordate per la tua attività.</p>
+  </div></section>
+  <section id="agevolazioni" class="cc-section biz-tax" aria-labelledby="tax-title"><div class="cc-wrap cc-split">
+    <div><p class="eyebrow">Agevolazioni fiscali</p><h2 id="tax-title">Verifica il credito d’imposta</h2></div>
+    <div><p>Per le commissioni sui pagamenti elettronici la normativa prevede un credito d’imposta soggetto a requisiti e condizioni. Verifica se la tua attività può beneficiarne in base alle operazioni effettuate e alla disciplina applicabile.</p>
+      <a class="cc-link" href={siteConfig.destinations.businessTaxCredit}>Consulta la normativa sul credito d’imposta <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <section id="costi" class="cc-section biz-costs" aria-labelledby="costs-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading"><p class="eyebrow">I costi</p><h2 id="costs-title">Business e Business Plus</h2><p>Scopri quanto costa attivare il Conto Business di Banca Profilo e scegli quali servizi aggiungere in base alle esigenze della tua attività.</p></div>
+    <div class="biz-tariffs">{businessCostGroups.map(group => <section class="biz-tariff" aria-labelledby={`costs-${group.id}`}>
+      <h3 id={`costs-${group.id}`}>{group.name}</h3>
+      <dl>{group.rows.map(row => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+    </section>)}</div>
+    <p class="biz-review-note"><strong>Condizioni dei bonifici.</strong> La gratuità dei primi 10 bonifici mensili è prevista dal foglio informativo per le persone giuridiche. Per i clienti Business non persone giuridiche il documento distingue le condizioni Start e Premium. Prima di aderire, consulta il foglio informativo relativo alla tua attività.</p>
+    <div class="biz-document-links"><a class="cc-link" href={siteConfig.destinations.businessInformation}>Foglio informativo Clienti Business — clienti non persone giuridiche <span aria-hidden="true">↗</span></a>
+      <a class="cc-link" href={siteConfig.destinations.corporateInformation}>Documenti per persone giuridiche <span aria-hidden="true">↗</span></a></div>
+    <a class="cc-link" href={siteConfig.destinations.bankingTransparency}>Consulta la trasparenza bancaria <span aria-hidden="true">↗</span></a>
+  </div></section>
+  <section class="cc-section biz-light" aria-labelledby="security-title"><div class="cc-wrap cc-split">
+    <div><p class="eyebrow">Operare con attenzione</p><h2 id="security-title">Proteggi accessi e pagamenti</h2></div>
+    <div><p>Custodisci credenziali e dispositivi e controlla l’esito delle operazioni. Furto dei codici, utilizzi fraudolenti e interruzioni del collegamento sono tra i rischi descritti nei fogli informativi.</p>
+      <a class="cc-link" href={sitePath('/assistenza/sicurezza/')}>Leggi i consigli sulla sicurezza <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <section id="attivazione" class="cc-section" aria-labelledby="activation-title"><div class="cc-wrap">
+    <div class="biz-center biz-section-heading"><p class="eyebrow">Come iniziare</p><h2 id="activation-title">Apri il conto Business di Banca Profilo</h2></div>
+    <ol class="biz-activation"><li><span aria-hidden="true">01</span><h3>Seleziona la tua attività</h3><p>Accedi al percorso Business e indica la forma giuridica.</p></li><li><span aria-hidden="true">02</span><h3>Prepara i documenti</h3><p>Consulta l’elenco richiesto per il tuo caso e completa la procedura di apertura.</p></li><li><span aria-hidden="true">03</span><h3>Configura gli incassi</h3><p>Scegli con noi i servizi da attivare e, per l’e-commerce, completa i test con il nostro supporto.</p></li></ol>
+    <div class="biz-center"><a class="button" href={siteConfig.destinations.business}>Apri il conto Business <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <section class="cc-section biz-related biz-community-callout" aria-labelledby="community-next-title"><div class="cc-wrap cc-split"><div><p class="eyebrow">Un progetto per le tue persone</p><h2 id="community-next-title">Hai una Community?</h2></div><div><p>Scopri i servizi per organizzazioni e aziende che vogliono creare un’esperienza personalizzata nell’App Tinaba.</p><a class="cc-link" href={sitePath(businessPaths.community)}>Esplora Community <span aria-hidden="true">↗</span></a></div></div></section>
+</BusinessLayout>

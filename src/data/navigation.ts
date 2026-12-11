@@ -104,11 +104,11 @@ export const partnershipLinks: NavigationLink[] = [
 export const businessGroups: NavigationGroup[] = [
   {
     label: 'Business',
-    links: [{ label: 'Business', href: '/business/' }],
+    links: [{ label: 'Business', href: '/business/conto-business/' }],
   },
   {
     label: 'Servizi per Community',
-    links: [{ label: 'Servizi per Community', href: '/community/' }],
+    links: [{ label: 'Servizi per Community', href: '/business/community/' }],
   },
 ];
 
@@ -132,8 +132,8 @@ export const mainNavigation: NavigationSection[] = [
   {
     id: 'business',
     label: 'Business',
-    overview: { label: 'Tutto per il tuo business', href: '/business/panoramica/' },
-    activePaths: ['/business/', '/community/'],
+    overview: { label: 'Tutto per il tuo business', href: '/business/' },
+    activePaths: ['/business/'],
     groups: businessGroups,
   },
   {
@@ -217,12 +217,6 @@ export const navigationPages = [
     title: 'Tutto per i privati',
     parent: { label: 'Home', href: '/' },
     groups: privateGroups,
-  },
-  {
-    slug: 'business/panoramica',
-    title: 'Tutto per il tuo business',
-    parent: { label: 'Home', href: '/' },
-    groups: businessGroups,
   },
   {
     slug: 'chi-siamo/impegno',

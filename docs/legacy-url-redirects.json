@@ -310,5 +310,47 @@
     "destination": "/privati/risparmi/salvadanaio/",
     "status": 301,
     "reason": "Risparmi: sitemap righe 13-15, redirect righe 17-19; compatibilita locale. 301 HTTP da attivare in produzione."
+  },
+  {
+    "source": "/business/panoramica/",
+    "destination": "/business/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/community/",
+    "destination": "/business/community/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/business/e-commerce/",
+    "destination": "/business/conto-business/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/e-commerce/",
+    "destination": "/business/conto-business/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/e-commerce/tinaba-pay/",
+    "destination": "/business/conto-business/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/e-commerce/tinaba-pay-and-check/",
+    "destination": "/business/conto-business/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/e-commerce/tinaba-pay-for-media/",
+    "destination": "/business/conto-business/",
+    "status": 301,
+    "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
   }
 ]

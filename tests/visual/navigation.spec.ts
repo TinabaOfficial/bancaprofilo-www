@@ -53,9 +53,9 @@ for (const width of [1440, 768, 390, 320]) {
 
       if (label === 'Business') {
         await expect(section.getByRole('link', { name: 'Business', exact: true }))
-          .toHaveAttribute('href', '/business/');
+          .toHaveAttribute('href', '/business/conto-business/');
         await expect(section.getByRole('link', { name: 'Servizi per Community' }))
-          .toHaveAttribute('href', '/community/');
+          .toHaveAttribute('href', '/business/community/');
       }
 
       await trigger.press('Escape');
@@ -151,9 +151,9 @@ test('cookie preferences use the information page or the available consent manag
 });
 
 test('business retains both original product sections', async ({ page }) => {
-  await page.goto('/business/');
+  await page.goto('/business/conto-business/');
   await expect(page.locator('main h1')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'Incassa senza POS' })).toBeVisible();
-  await expect(page.locator('#business-commerce-title'))
-    .toHaveText('Soluzioni per ricevere pagamenti sul tuo e-commerce');
+  await expect(page.locator('#commerce-title'))
+    .toHaveText('Tre modalità per il tuo e-commerce');
 });

@@ -1,7 +1,22 @@
 [
-  { "name": "Nuova architettura Sito Tinaba di Banca Profilo.pptx", "sha256": "70eff21078b45d865708dfb6896348689edd93d2517b129f1a201e5aa1d48924" },
-  { "name": "Sitemap Nuovo Sito Tinaba di Banca Profilo.xlsx", "sha256": "1a1216d2a73f16c5deeaaa003313b21c2bab023bf05a918e0762c45aad9a3abb" },
-  { "name": "Tinaba_Design_e_Tone_of_Voice_Guidelines.pdf", "sha256": "018586114e1c4e209b8a72622959b6c40c7e1edb928f14faddd0b33650789273" },
-  { "name": "Piano_revisione_sito_Tinaba.xlsx", "sha256": "96ccab56c8231625ab22a40ae3a59b652cbd47c0eb23489dea11841da8c3893c" },
-  { "name": "Tinaba_Guidelines SEO-GEO_Ottobre 2026 (1).docx", "sha256": "5a29f7586d1912db82d9c68a8bcb45bed29a9962617b25180c0afbd4d69baf8d" }
+  {
+    "name": "Nuova architettura Sito Tinaba di Banca Profilo.pptx",
+    "sha256": "70eff21078b45d865708dfb6896348689edd93d2517b129f1a201e5aa1d48924"
+  },
+  {
+    "name": "Sitemap Nuovo Sito Tinaba di Banca Profilo.xlsx",
+    "sha256": "1a1216d2a73f16c5deeaaa003313b21c2bab023bf05a918e0762c45aad9a3abb"
+  },
+  {
+    "name": "Tinaba_Design_e_Tone_of_Voice_Guidelines.pdf",
+    "sha256": "018586114e1c4e209b8a72622959b6c40c7e1edb928f14faddd0b33650789273"
+  },
+  {
+    "name": "Piano operativo rifacimento sito Tinaba.xlsx",
+    "sha256": "185f99534df072800f54718232505500d408d621e5b7f1ddfb9df5357fd1577e"
+  },
+  {
+    "name": "Tinaba_Guidelines SEO-GEO_Ottobre 2026 (1).docx",
+    "sha256": "5a29f7586d1912db82d9c68a8bcb45bed29a9962617b25180c0afbd4d69baf8d"
+  }
 ]

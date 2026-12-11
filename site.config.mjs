@@ -3,6 +3,11 @@ export const siteConfig = {
   previewUrl: 'https://tinabaofficial.github.io/bancaprofilo-www',
   productionHostname: 'tinaba.bancaprofilo.it',
   destinations: {
+    communityContact: 'https://tinaba.bancaprofilo.it/community#wpforms-form-7089',
+    businessTaxCredit: 'https://def.finanze.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+22&codiceOrdinamento=0000000000000220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B85322C91-842E-4B46-88B2-7AE9B6DFD34C%7D',
+    businessFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/business',
+    businessInformation: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Clienti-Business-3.pdf',
+    corporateInformation: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Persone-Giuridiche-2.pdf',
     depositFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/conto-deposito',
     savingsFaq: 'https://tinaba.bancaprofilo.it/categorie-aiuto/privati/funzionalita',
     depositProtection: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2023/09/T4_Modulo-informazioni-ai-depositanti-1.pdf',
