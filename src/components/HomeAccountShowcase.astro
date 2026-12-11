@@ -33,7 +33,7 @@ import { sitePath } from '../config/site';
       <article class="account-feature account-feature-investments">
         <ProfileServiceIcon service="investimenti" />
         <h3>Risparmi e investimenti</h3>
-        <p>Conto Deposito, RoboAdvisor e Conto Titoli per gestire il tuo denaro</p>
+        <p>Per ciò che vuoi realizzare, con i tuoi tempi</p>
       </article>
     </div>
     <ul class="account-mobile-services" aria-label="Conto, carta, risparmi e investimenti">
@@ -108,7 +108,7 @@ import { sitePath } from '../config/site';
     .account-phone { max-width: 170px; }
     .account-card-phone { max-width: 150px; }
     .account-feature { display: none; }
-    .account-mobile-services { display: grid; list-style: none; gap: .9rem; margin: 1.25rem 0 0; padding: 0; }
+    .account-mobile-services { display: grid; width: max-content; max-width: 100%; list-style: none; gap: .9rem; margin: 1.25rem auto 0; padding: 0; }
     .account-mobile-services li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: .75rem; align-items: baseline; }
     .account-mobile-services :global(.profile-service-icon) { display: flex; position: relative; top: .25rem; width: 24px; height: 24px; color: #ff8e52; }
     .account-mobile-services :global(svg) { width: 24px; height: 24px; filter: none; }
