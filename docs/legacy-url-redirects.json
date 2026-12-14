@@ -352,5 +352,179 @@
     "destination": "/business/conto-business/",
     "status": 301,
     "reason": "Business: sitemap Nuova struttura righe 25-27, Piano di redirect righe 29-33; compatibilità anteprime locali. /business/ è la nuova panoramica, non viene reindirizzata. 301 HTTP da configurare sull’hosting di produzione."
+  },
+  {
+    "source": "/documenti/",
+    "destination": "/trasparenza/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/documenti/reclami/",
+    "destination": "/assistenza/reclami-e-disconoscimenti/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/assistenza/sicurezza/",
+    "destination": "/sicurezza/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/privacy/",
+    "destination": "/informativa-sulla-privacy/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/cookie/",
+    "destination": "/informativa-sui-cookie/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/manuale-d-uso/",
+    "destination": "/assistenza/manuale-d-uso/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/reclami-e-disconoscimenti/",
+    "destination": "/assistenza/reclami-e-disconoscimenti/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/reclami/",
+    "destination": "/assistenza/reclami-e-disconoscimenti/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/trasparenza-bancaria-tinaba/",
+    "destination": "/trasparenza/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/impostazioni-cookie/",
+    "destination": "/informativa-sui-cookie/",
+    "status": 301,
+    "reason": "Footer V1 locale 9 dicembre 2026: destinazione definitiva sitemap e compatibilità anteprime; regola HTTP da collegare all’hosting prima del rilascio."
+  },
+  {
+    "source": "/user-manual/pos/",
+    "destination": "/assistenza/manuale-d-uso/pos/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/user-manual/ricevere-pagamenti/",
+    "destination": "/assistenza/manuale-d-uso/ricevere-pagamenti/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-altro/",
+    "destination": "/promozioni-e-regolamenti/altro/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-scaduti-2021/",
+    "destination": "/promozioni-e-regolamenti/archivio/2021/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-scaduti-2022/",
+    "destination": "/promozioni-e-regolamenti/archivio/2022/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-scaduti-2023/",
+    "destination": "/promozioni-e-regolamenti/archivio/2023/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-scaduti-2024/",
+    "destination": "/promozioni-e-regolamenti/archivio/2024/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-scaduti-2025/",
+    "destination": "/promozioni-e-regolamenti/archivio/2025/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-scaduti-2026/",
+    "destination": "/promozioni-e-regolamenti/archivio/2026/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-cashback/",
+    "destination": "/promozioni-e-regolamenti/cashback/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-codici/",
+    "destination": "/promozioni-e-regolamenti/codici-invito/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-community/",
+    "destination": "/promozioni-e-regolamenti/community/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-conto-deposito/",
+    "destination": "/promozioni-e-regolamenti/conto-deposito/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-corso-finanza-digitale/",
+    "destination": "/promozioni-e-regolamenti/corso-finanza-digitale/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-cripto/",
+    "destination": "/promozioni-e-regolamenti/cripto/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-power/",
+    "destination": "/promozioni-e-regolamenti/power/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-premium/",
+    "destination": "/promozioni-e-regolamenti/premium/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-roboadvisor-2/",
+    "destination": "/promozioni-e-regolamenti/roboadvisor/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/promozioni-e-regolamenti-valore/",
+    "destination": "/promozioni-e-regolamenti/valore/",
+    "status": 301,
+    "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
   }
 ]

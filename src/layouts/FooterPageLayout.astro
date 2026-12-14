@@ -1,0 +1,23 @@
+---
+import LandingPageLayout from './LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import type { FooterPage } from '../data/footer-pages';
+import '../styles/footer-pages.css';
+interface Props { page: FooterPage }
+const { page } = Astro.props;
+---
+<LandingPageLayout title={`${page.kind === 'manual' ? page.heading : page.label} | Tinaba di Banca Profilo`} description={page.description} path={`/${page.slug}/`}
+  socialImage="/social/homepage-social-cover.png" socialImageAlt="Tinaba di Banca Profilo">
+  <ProfileBreadcrumbData slug={page.slug} />
+  <main id="contenuto" class:list={['ft-page', `ft-page--${page.kind}`]}>
+    <div class="ft-wrap ft-breadcrumb"><Breadcrumbs slug={page.slug} /></div>
+    <header class="ft-wrap ft-hero">
+      <div>
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.heading}</h1>
+      </div>
+    </header>
+    <slot />
+  </main>
+</LandingPageLayout>

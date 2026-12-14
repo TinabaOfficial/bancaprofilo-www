@@ -1,0 +1,59 @@
+---
+import { siteConfig, sitePath } from '../config/site';
+import type { FooterPage } from '../data/footer-pages';
+import { presentFooter } from '../data/footer-presentation';
+import { securityAccountSection } from '../data/footer-legal-sections';
+interface Props { page: FooterPage }
+const { page } = Astro.props;
+const { html, anchors, buttons } = presentFooter(page);
+const actionStart = page.kind === 'security' ? page.html.lastIndexOf('<section class="ft-source-block">') : -1;
+const actions = actionStart >= 0
+  ? [...page.html.slice(actionStart).matchAll(/<h2\b[^>]*>[\s\S]*?<\/h2>\s*<p>[\s\S]*?<\/p>/g)].map(match => match[0].replaceAll('<h2 ', '<h3 ').replaceAll('</h2>', '</h3>'))
+  : [];
+if (actionStart >= 0 && actions.length !== 3) throw new Error('Il blocco Sicurezza deve conservare le tre azioni originali.');
+const presentationHtml = page.kind === 'regulation' ? html : html
+  .replace(/<details class="ft-topic-section"([^>]*)>/g, '<section class="ft-original-section ft-topic-section"$1>')
+  .replace(/<details\b([^>]*)>/g, '<section class="ft-original-section"$1>')
+  .replaceAll('</details>', '</section>')
+  .replaceAll('<summary>', '<header class="ft-section-heading">')
+  .replaceAll('</summary>', '</header>');
+const localize = (markup: string) => markup
+  .replace(/href="footer-external:(\d+)"/g, (_, index) => `href="${siteConfig.footerOriginalLinks[Number(index)].replaceAll('&', '&amp;')}"`)
+  .replace(/\b(href|src)="(\/[^\"]*)"/g, (_, attribute, path) => `${attribute}="${sitePath(path)}"`);
+const content = localize(presentationHtml);
+---
+<div class="ft-wrap ft-body">
+  {anchors.length > 1 && <nav class:list={['ft-contents', { 'ft-index-buttons': buttons, 'ft-index-paired': buttons && anchors.length === 4 }]} aria-label="In questa pagina">
+    <p class="ft-contents-title">Indice {page.kind === 'regulation' ? 'dei regolamenti' : 'della pagina'}</p>
+    <ol>{anchors.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+  </nav>}
+  <div class="ft-original">
+    <Fragment set:html={content} />
+    {actions.length > 0 && <section class="ft-security-actions" aria-label="Azioni per tutelarti">
+      {actions.map((action, index) => <article>
+        <span class="ft-security-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            {index === 0 && <><path d="M6 18v-3a10 10 0 0 1 20 0v6c0 5-4 7-10 7"/><rect x="3" y="14" width="6" height="10" rx="3"/><rect x="23" y="14" width="6" height="10" rx="3"/><path d="M14 28h5"/></>}
+            {index === 1 && <><path d="M26 12A11 11 0 0 0 7 8L3 12m0-7v7h7M6 20a11 11 0 0 0 19 4l4-4m0 7v-7h-7"/><path d="m12 16 3 3 5-6"/></>}
+            {index === 2 && <><rect x="6" y="14" width="20" height="15" rx="3"/><path d="M10 14V9a6 6 0 0 1 12 0v5M16 20v4"/></>}
+          </svg>
+        </span>
+        <Fragment set:html={action} />
+      </article>)}
+    </section>}
+    {page.kind === 'security' && <Fragment set:html={localize(securityAccountSection)} />}
+  </div>
+</div>
+{page.kind === 'regulation' && <script>
+  const revealRegulation = (hash: string) => {
+    let id: string;
+    try { id = decodeURIComponent(hash.replace(/^#/, '')); } catch { return; }
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  window.addEventListener('hashchange', () => revealRegulation(location.hash));
+  document.querySelectorAll<HTMLAnchorElement>('.ft-contents a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => revealRegulation(link.hash));
+  });
+  revealRegulation(location.hash);
+</script>}

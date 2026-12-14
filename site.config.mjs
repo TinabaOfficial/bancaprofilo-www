@@ -1,4 +1,21 @@
 export const siteConfig = {
+  // BEGIN FOOTER ORIGINAL LINKS
+  footerOriginalLinks: [
+    "http://corsoicesdabocconi.tinaba.it/",
+    "http://www.acf.consob.it/",
+    "http://www.arbitrobancariofinanziario.it/",
+    "http://www.conciliatorebancario.it/",
+    "http://www.eprice.it/",
+    "https://backoffice.tinaba.it/#/dashboard/main",
+    "https://mediazione.giustizia.it/ROM/ALBOORGANISMIMEDIAZIONE.ASPX",
+    "https://pos.tinaba.it/",
+    "https://promo.bancaprofilo.it/tinabascuola",
+    "https://promo.tinaba.it/welfare/form",
+    "https://www.acf.consob.it/documents/20184/0/Brochure+ACF+2023/6d6e00cf-2c9b-4623-a470-ada0d5b45dac",
+    "https://www.c-way.it/portale-tinaba/",
+    "https://www.facebook.com/TinabaOfficial/"
+  ],
+  // END FOOTER ORIGINAL LINKS
   canonicalUrl: 'https://tinaba.bancaprofilo.it',
   previewUrl: 'https://tinabaofficial.github.io/bancaprofilo-www',
   productionHostname: 'tinaba.bancaprofilo.it',

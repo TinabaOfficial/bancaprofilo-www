@@ -11,6 +11,7 @@ import { sharingPath } from '../data/sharing';
 import { savingsPaths } from '../data/savings';
 import { investmentPaths } from '../data/investments';
 import { businessPaths } from '../data/business';
+import { allFooterPages as footerPages } from '../data/footer-pages';
 
 export const GET: APIRoute = () => {
   const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/',
@@ -22,10 +23,11 @@ export const GET: APIRoute = () => {
     ...Object.values(investmentPaths),
     ...Object.values(savingsPaths),
     ...Object.values(businessPaths),
+    ...footerPages.map(page => `/${page.slug}/`),
     ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
   const urls = [...new Set(paths)].map((path) => {
-    const modified = path === '/'
+    const modified = footerPages.some(page => path === `/${page.slug}/`) ? '2026-12-14' : path === '/'
       ? homeLastModified
       : path === accountCardPaths.conto ? '2026-12-01'
       : Object.values(accountCardPaths).includes(path) ? '2026-11-27'

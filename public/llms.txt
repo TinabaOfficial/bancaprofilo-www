@@ -45,10 +45,16 @@
 - [Assistenza](https://tinaba.bancaprofilo.it/assistenza/): accesso ai percorsi di supporto.
 - [FAQ](https://tinaba.bancaprofilo.it/assistenza/faq/): domande frequenti.
 - [Contattaci](https://tinaba.bancaprofilo.it/assistenza/contattaci/): telefono, email e accesso alla chat.
-- [Documenti e trasparenza](https://tinaba.bancaprofilo.it/documenti/): documenti informativi e canali formali.
+- [Trasparenza Bancaria](https://tinaba.bancaprofilo.it/trasparenza/): fogli informativi, condizioni e guide.
+- [Documenti legali](https://tinaba.bancaprofilo.it/documenti-legali/): termini del sito e condizioni d’uso dell’App Tinaba.
+- [Reclami e disconoscimenti](https://tinaba.bancaprofilo.it/assistenza/reclami-e-disconoscimenti/): canali formali e procedure.
+- [Sicurezza](https://tinaba.bancaprofilo.it/sicurezza/): prevenzione delle frodi e protezione dei dati.
+- [Manuali d’uso](https://tinaba.bancaprofilo.it/assistenza/manuale-d-uso/): guide per gli incassi Business.
+- [Promozioni e regolamenti](https://tinaba.bancaprofilo.it/promozioni-e-regolamenti/): raccolte ufficiali e archivio.
 - [Accessibilità](https://tinaba.bancaprofilo.it/accessibilita/): dichiarazioni e informazioni sull’accessibilità.
-- [Privacy](https://tinaba.bancaprofilo.it/privacy/): informativa privacy del sito.
-- [Cookie](https://tinaba.bancaprofilo.it/cookie/): informativa sui cookie del runtime.
+- [Informativa Privacy](https://tinaba.bancaprofilo.it/informativa-sulla-privacy/): trattamento dei dati per i servizi.
+- [Informativa Privacy Sito](https://tinaba.bancaprofilo.it/informativa-privacy-sito/): trattamento dei dati durante la navigazione.
+- [Cookie](https://tinaba.bancaprofilo.it/informativa-sui-cookie/): cookie e contenuti esterni.
 - Numero Verde assistenza: 800 694 950. Email: tinaba@bancaprofilo.it.
 - Contatto generale: info@tinaba.it. Non inviare dati riservati via email.
 

@@ -159,7 +159,7 @@ export const mainNavigation: NavigationSection[] = [
   {
     id: 'assistenza',
     label: 'Assistenza',
-    activePaths: ['/assistenza/', '/documenti/', '/accessibilita/', '/privacy/', '/cookie/'],
+    activePaths: ['/assistenza/', '/documenti/', '/accessibilita/', '/privacy/', '/cookie/', '/sicurezza/', '/trasparenza/', '/documenti-legali/', '/promozioni-e-regolamenti/', '/informativa-sulla-privacy/', '/informativa-privacy-sito/', '/informativa-sui-cookie/'],
     groups: [
       {
         label: 'FAQ',
@@ -179,21 +179,21 @@ export const footerGroups: NavigationGroup[] = [
     links: [
       { label: 'FAQ', href: '/assistenza/faq/' },
       { label: 'Contattaci', href: '/assistenza/contattaci/' },
-      { label: 'Manuale d’uso', href: siteConfig.destinations.userManual, external: true },
+      { label: 'Manuali d’uso', href: '/assistenza/manuale-d-uso/' },
       { label: 'Accessibilità', href: '/accessibilita/' },
-      { label: 'Reclami e disconoscimenti', href: '/documenti/reclami/' },
+      { label: 'Reclami e disconoscimenti', href: '/assistenza/reclami-e-disconoscimenti/' },
     ],
   },
   {
     label: 'Sicurezza',
-    links: [{ label: 'Sicurezza', href: '/assistenza/sicurezza/' }],
+    links: [{ label: 'Sicurezza', href: '/sicurezza/' }],
   },
   {
     label: 'Trasparenza',
     links: [
-      { label: 'Trasparenza', href: '/documenti/#trasparenza' },
-      { label: 'Documenti legali', href: '/documenti/' },
-      { label: 'Promozioni e regolamenti', href: siteConfig.destinations.promotionRegulations, external: true },
+      { label: 'Trasparenza Bancaria', href: '/trasparenza/' },
+      { label: 'Documenti legali', href: '/documenti-legali/' },
+      { label: 'Promozioni e regolamenti', href: '/promozioni-e-regolamenti/' },
       { label: 'PSD2', href: siteConfig.destinations.psd2, external: true },
       { label: 'Whistleblowing', href: siteConfig.destinations.whistleblowing, external: true },
     ],
@@ -201,9 +201,9 @@ export const footerGroups: NavigationGroup[] = [
   {
     label: 'Privacy e cookie',
     links: [
-      { label: 'Informativa Privacy', href: '/documents/Privacy-policy-Banca-Profilo-luglio-2026.pdf' },
-      { label: 'Informativa Privacy Sito', href: '/documents/Privacy-policy_V0926.pdf' },
-      { label: 'Informativa sui Cookie', href: '/cookie/' },
+      { label: 'Informativa Privacy', href: '/informativa-sulla-privacy/' },
+      { label: 'Informativa Privacy Sito', href: '/informativa-privacy-sito/' },
+      { label: 'Informativa sui Cookie', href: '/informativa-sui-cookie/' },
     ],
   },
 ];

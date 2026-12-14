@@ -84,7 +84,7 @@ test('footer links and navigation anchors resolve', async ({ page, request }) =>
     'Assistenza', 'Sicurezza', 'Trasparenza', 'Privacy e cookie',
   ]);
   await expect(footer.locator('.store-list a')).toHaveCount(3);
-  await expect(footer.getByRole('heading', { name: 'Scarica l’App' })).toBeVisible();
+  await expect(footer.getByRole('heading', { name: 'Scarica l’App Tinaba' })).toBeVisible();
   await expect(footer.locator('.footer-engagement .stores')).toHaveCount(1);
   await expect(footer.locator('.institutional-band')).toHaveCount(0);
   for (const name of ['Banca Profilo', 'Investiamo', 'Linee guida del brand', 'News']) {
@@ -137,7 +137,7 @@ test('the highlighted menu links directly to initiatives on desktop and mobile',
 test('cookie preferences use the information page or the available consent manager', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-cookie-preferences]').click();
-  await expect(page).toHaveURL(/\/cookie\/#preferenze$/);
+  await expect(page).toHaveURL(/\/informativa-sui-cookie\/#preferenze$/);
   await expect(page.locator('#preferenze')).toBeVisible();
 
   await page.goto('/');

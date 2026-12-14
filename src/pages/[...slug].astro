@@ -3,12 +3,16 @@ import EditorialPageLayout from '../layouts/EditorialPageLayout.astro';
 import { editorialPages, getEditorialPage } from '../data/pages';
 import NavigationPageLayout from '../layouts/NavigationPageLayout.astro';
 import { navigationPages } from '../data/navigation';
+import { allFooterPages } from '../data/footer-pages';
+import FooterPageLayout from '../layouts/FooterPageLayout.astro';
+import FooterPageContent from '../components/FooterPageContent.astro';
 
 export function getStaticPaths() {
   const editorialPaths = editorialPages
     .filter((page) => !['chi-siamo', 'chi-siamo/valori', 'assistenza', 'promozioni'].includes(page.slug))
     .map((page) => ({ params: { slug: page.slug } }));
   return [
+    ...allFooterPages.map(page => ({ params: { slug: page.slug } })),
     ...editorialPaths,
     ...navigationPages
       .filter((page) => page.slug !== 'privati')
@@ -19,8 +23,10 @@ export function getStaticPaths() {
 const slug = Astro.params.slug ?? '';
 const page = getEditorialPage(slug);
 const navigationPage = navigationPages.find((entry) => entry.slug === slug);
-if (!page && !navigationPage) Astro.redirect('/');
+const footerPage = allFooterPages.find(entry => entry.slug === slug);
+if (!page && !navigationPage && !footerPage) Astro.redirect('/');
 ---
 
 {page && <EditorialPageLayout page={page} />}
 {navigationPage && <NavigationPageLayout page={navigationPage} />}
+{footerPage && <FooterPageLayout page={footerPage}><FooterPageContent page={footerPage} /></FooterPageLayout>}

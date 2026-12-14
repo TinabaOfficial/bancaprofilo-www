@@ -1,0 +1,895 @@
+{
+  "retrieved": "2026-12-14",
+  "pages": [
+    {
+      "slug": "accessibilita",
+      "url": "https://tinaba.bancaprofilo.it/accessibilita",
+      "sha256": "9c4fb46ca9ce88c40cc69fb974e1e67f08c4987705907270b7477af0316df242",
+      "contentSha256": "0bfdb10ee3176ffc9dce3403ff5eff9d7a22be7bc52d18447ecd68559387a848",
+      "characters": 92,
+      "disclosures": 1
+    },
+    {
+      "slug": "assistenza/manuale-d-uso",
+      "url": "https://tinaba.bancaprofilo.it/manuale-d-uso",
+      "sha256": "4cf06bb7888de154e113e7665d1a6e8f3955c4a83b32f1bd7dca6dc62b6fd1a5",
+      "contentSha256": "e614816421d88e0efd29c8d69e039e609dbde5c91d2e30318f89baa7a58a0b27",
+      "characters": 185,
+      "disclosures": 0
+    },
+    {
+      "slug": "assistenza/manuale-d-uso/pos",
+      "url": "https://tinaba.bancaprofilo.it/user-manual/pos",
+      "sha256": "733871d902d1bb3163502c8889672c09c72859ba76e4806d6b5a8ed2ea2f24c7",
+      "contentSha256": "e689aff8fef8e208fc3d170509dfc399d6e6e2ec6e5a4df4b12fd04225d328ab",
+      "characters": 1282,
+      "disclosures": 0
+    },
+    {
+      "slug": "assistenza/manuale-d-uso/ricevere-pagamenti",
+      "url": "https://tinaba.bancaprofilo.it/user-manual/ricevere-pagamenti",
+      "sha256": "5a588f51ffd9751eb50589a625c42dd36aedb4fdd3ce98155708cefe45192e9c",
+      "contentSha256": "37174154bfeedab12d1af610817765f637c32266f36087869d471aef057d80a9",
+      "characters": 632,
+      "disclosures": 0
+    },
+    {
+      "slug": "assistenza/reclami-e-disconoscimenti",
+      "url": "https://tinaba.bancaprofilo.it/reclami-e-disconoscimenti",
+      "sha256": "b4d5dec554e565ad04cfaafa0ee5b0a5ed792655f91cdd831b206dfbe9e84b55",
+      "contentSha256": "97fb7bef155d95d923151e69842a70c80cbcd97c4475113cc1fa2d45de5e5745",
+      "characters": 5684,
+      "disclosures": 0
+    },
+    {
+      "slug": "documenti-legali",
+      "url": "https://tinaba.bancaprofilo.it/documenti-legali",
+      "sha256": "b67de8b04b905f29a6de13de716ecf483bf6a1ad217b126d394f1563e5ed8ea1",
+      "contentSha256": "d40fcd167369497b09bd1a6fe12da89960ced828904bf9514b178fa388ae5fd4",
+      "characters": 19554,
+      "disclosures": 5
+    },
+    {
+      "slug": "informativa-privacy-sito",
+      "url": "https://tinaba.bancaprofilo.it/informativa-privacy-sito",
+      "sha256": "c6ba9d96d0d6ef788bcc1473bf2a9e771ab869ff6c961ab9fd47147d7c30e9e3",
+      "contentSha256": "653012518025e51828a12c0758e9bc2cbcb2b0c0e8c83d7e2a301c6e7faed85e",
+      "characters": 53,
+      "disclosures": 0
+    },
+    {
+      "slug": "informativa-sui-cookie",
+      "url": "https://tinaba.bancaprofilo.it/impostazioni-cookie",
+      "sha256": "b4600585131ce6a722a235a26b37b7f69dc5e693eec6468926193af58cbe9a42",
+      "contentSha256": "53799afc21e528c4366d7909f3edc246a9ddd7da263e7d64f71dfbc0fcb89b15",
+      "characters": 4978,
+      "disclosures": 0
+    },
+    {
+      "slug": "informativa-sulla-privacy",
+      "url": "https://tinaba.bancaprofilo.it/informativa-sulla-privacy",
+      "sha256": "b87ed42ac042e9064889e3daa3d8008c1fb22838e2d5a416a0a576e04d1bacdb",
+      "contentSha256": "6922eb5c92afe0e913244f2cf0e43083e7dcda0e69f2654415dd1d93b2af8834",
+      "characters": 97,
+      "disclosures": 0
+    },
+    {
+      "slug": "promozioni-e-regolamenti",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti",
+      "sha256": "10cfdd8d34aada5593c3c16191e45042a9a77f14177b4d52a852ec44ce406c70",
+      "contentSha256": "5b829fdf44f9320c06fcd1d6fa5c78284e2b36fe176eb0b74291a565905e3452",
+      "characters": 1873,
+      "disclosures": 0
+    },
+    {
+      "slug": "promozioni-e-regolamenti/altro",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-altro",
+      "sha256": "10158893f3d2005c96a72609e265ca9f27d1e8e42497e043d218cda84e7ac7e0",
+      "contentSha256": "41bb2f04a884738b8f5b868ccba98e4a0ca2e2355e8d3b0065d8862f3240bee4",
+      "characters": 56427,
+      "disclosures": 6
+    },
+    {
+      "slug": "promozioni-e-regolamenti/archivio/2021",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-scaduti-2021",
+      "sha256": "3fe8ad7186c78b66d57346206faf3efcd40461dc5d563b2c7ce933c0646c0176",
+      "contentSha256": "d44ad1d1e9b911adf9600b239e7e8b45b13ff2fb5f4964608ede83dbacca0e8a",
+      "characters": 40081,
+      "disclosures": 8
+    },
+    {
+      "slug": "promozioni-e-regolamenti/archivio/2022",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-scaduti-2022",
+      "sha256": "2ebc4ca6a3351bf51c0c97a98e8c6456cb52841a71ae59485f64b13525b457e1",
+      "contentSha256": "2222b3a7def00be55bf9193c110547dc19ce4443894617cf0db969e1c0156ff2",
+      "characters": 118420,
+      "disclosures": 28
+    },
+    {
+      "slug": "promozioni-e-regolamenti/archivio/2023",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-scaduti-2023",
+      "sha256": "d536d60426a1a9a7cd77a7c2a1510a1f6875a4e5959757a3b0771ad1a51199ce",
+      "contentSha256": "abffdf9b91adeff5b228172d34678470347c61a6f1573927fc839c844f6efb53",
+      "characters": 312522,
+      "disclosures": 71
+    },
+    {
+      "slug": "promozioni-e-regolamenti/archivio/2024",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-scaduti-2024",
+      "sha256": "01f3c74f5dc854d5d1294d95c8054740817799f0fbf0716840f7bd9fadc11024",
+      "contentSha256": "ed1d911f6dbe15fcfeb81a50d106aa46c43c850cbdf3f3bf6b7edd8ab20249bf",
+      "characters": 229847,
+      "disclosures": 52
+    },
+    {
+      "slug": "promozioni-e-regolamenti/archivio/2025",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-scaduti-2025",
+      "sha256": "2d27b365bd54072d76307044e200e626bab7d3b54206ec255a92cc9d527f29c8",
+      "contentSha256": "14c81ce5966eb1f8d3ecac40661c85c224338f9a3898a8044b5c287b0dacccfe",
+      "characters": 114975,
+      "disclosures": 25
+    },
+    {
+      "slug": "promozioni-e-regolamenti/archivio/2026",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-scaduti-2026",
+      "sha256": "e08690aeafa43bb8f3c2037a2a356e946830e58ab28379c03860bb3b2ddf981e",
+      "contentSha256": "b5da4db2e089c446a45bcbc4e9f459ca91aa626bce196b7e3878d2c38b59b668",
+      "characters": 144351,
+      "disclosures": 29
+    },
+    {
+      "slug": "promozioni-e-regolamenti/cashback",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-cashback",
+      "sha256": "c528b00c80eb037ecdc49dc0512884f4435c1f2393b8c1f43ba28c92ae452cd3",
+      "contentSha256": "5cca750f7d187859dc6212c3833603d185ccf862029a6f838014627903757a80",
+      "characters": 10621,
+      "disclosures": 1
+    },
+    {
+      "slug": "promozioni-e-regolamenti/codici-invito",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-codici",
+      "sha256": "c79192e2744d5475faed70243f23b48be5260ab98626c225a59c763f53bddaf3",
+      "contentSha256": "21a158991d6e023255ba15bcd260545ab4a78488dbdd6b6e25b04e1146b7a9d3",
+      "characters": 79317,
+      "disclosures": 8
+    },
+    {
+      "slug": "promozioni-e-regolamenti/community",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-community",
+      "sha256": "083f918bc4b9fb7c30d3f87b8ed5c6d9d7b58b80757d6a39bc93f2295626e23b",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "characters": 0,
+      "disclosures": 0
+    },
+    {
+      "slug": "promozioni-e-regolamenti/conto-deposito",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-conto-deposito",
+      "sha256": "7ddb65de16f482b21cfb821163983c3b44999c2551aa45088a1d21964db270d7",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "characters": 0,
+      "disclosures": 0
+    },
+    {
+      "slug": "promozioni-e-regolamenti/corso-finanza-digitale",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-corso-finanza-digitale",
+      "sha256": "463397e17f93b9dd8eec0cda268ba81c22a2505d54c6706bb16f9829465bb151",
+      "contentSha256": "5460df6e3a4bee48cc20f59c264a030bfb7dade9f76f6ed14a92d5df4f6d2937",
+      "characters": 9192,
+      "disclosures": 1
+    },
+    {
+      "slug": "promozioni-e-regolamenti/cripto",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-cripto",
+      "sha256": "25ec8aa97bad52f15d4d42bb9cb7032ade2a101874777044c27994134fba38fd",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "characters": 0,
+      "disclosures": 0
+    },
+    {
+      "slug": "promozioni-e-regolamenti/power",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-power",
+      "sha256": "e434b65eab7f0851f2a942fc91a244b5ab5381ea5e41fd7eb15b0da1d7821a12",
+      "contentSha256": "c011233771e2905768c643addeb5a1d43650b63e609bd8f5942fcb54cf615109",
+      "characters": 19137,
+      "disclosures": 2
+    },
+    {
+      "slug": "promozioni-e-regolamenti/premium",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-premium",
+      "sha256": "6084d891420f3267a12534630dd0b23b9d6c6c0be06f299a37e3d617d836be77",
+      "contentSha256": "3e97ef1c1062b4ad98385e89a78ae67de22cf7b6ff3c0726e5b48a8f941ff4f3",
+      "characters": 49270,
+      "disclosures": 5
+    },
+    {
+      "slug": "promozioni-e-regolamenti/roboadvisor",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-roboadvisor-2",
+      "sha256": "02b6688cb98ffa44755be02513919f3f44da7332300061b01ebbf360f54e4dae",
+      "contentSha256": "416522cb97dc849d0f0ff3f80d37ccdd1aa12fefcc85f993c003dc9e0f212271",
+      "characters": 9474,
+      "disclosures": 1
+    },
+    {
+      "slug": "promozioni-e-regolamenti/valore",
+      "url": "https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-valore",
+      "sha256": "b6b3efd3a605ca857b26525bb5efc046c0b18308f4c230089c7665b6dbbadd90",
+      "contentSha256": "17c66bf8e5b34805a3d6c2f57957626228857dcb07193e889da9844872d200b9",
+      "characters": 25167,
+      "disclosures": 2
+    },
+    {
+      "slug": "sicurezza",
+      "url": "https://tinaba.bancaprofilo.it/sicurezza",
+      "sha256": "28cb7ebdcbcd8b5afd6b1c4fce71832758ce94a0fcaa6c33cdda3bb48da5f9e9",
+      "contentSha256": "1d661a95f33a7242bc619212bfa62733e40ca2bd9d4fda1ed297480581a3dea2",
+      "characters": 4873,
+      "disclosures": 0
+    },
+    {
+      "slug": "trasparenza",
+      "url": "https://tinaba.bancaprofilo.it/trasparenza-bancaria-tinaba",
+      "sha256": "15d38d101b6db7ee4403db0c0e6452a179381037353a167417cbf393c9ed7121",
+      "contentSha256": "99b4038f846347e27634c2280ebce06b0a4f83c135e6f0d04d519aa1328ac175",
+      "characters": 8612,
+      "disclosures": 1
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/06/Dichiarazione-di-accessibilita-APP-Tinaba.pdf",
+      "local": "/documents/footer/2025/06/Dichiarazione-di-accessibilita-APP-Tinaba.pdf",
+      "sha256": "2c46d3814b6cdc50070363e75c3f99511895f2e317ef9936ca71aa2a84dd4362",
+      "bytes": 121941,
+      "pages": 2
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/06/Dichiarazione-di-accessibilita-Web-Tinaba.pdf",
+      "local": "/documents/footer/2025/06/Dichiarazione-di-accessibilita-Web-Tinaba.pdf",
+      "sha256": "6ab675aec411210244f559e4884956c426b3266d5e95bade8e76199855f11935",
+      "bytes": 119226,
+      "pages": 3
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/06/Manuale-uso-business-alipay.pdf",
+      "local": "/documents/footer/2025/06/Manuale-uso-business-alipay.pdf",
+      "sha256": "56a10779420ed4a46275e02559b413dba97be994b9f45550b0d84802a634cfb6",
+      "bytes": 560942,
+      "pages": 2
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/09/Ricevere-i-pagamenti_disclaimer-1.pdf",
+      "local": "/documents/footer/2023/09/Ricevere-i-pagamenti_disclaimer-1.pdf",
+      "sha256": "09b8c09937c42c1fbf6558c101a9fc64e15826a03ad74514831c17fe6027d1cc",
+      "bytes": 2668865,
+      "pages": 1
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/07/Modulo-Disconoscimento-di-operazioni-di-pagamento-non-autorizzate-Clientela-Digital.pdf",
+      "local": "/documents/footer/2025/07/Modulo-Disconoscimento-di-operazioni-di-pagamento-non-autorizzate-Clientela-Digital.pdf",
+      "sha256": "3fe24f396bb0b98d51a897618c260a4138f2303c515d2037d29631570e30b39f",
+      "bytes": 922429,
+      "pages": 9
+    },
+    {
+      "url": "https://www.arbitrobancariofinanziario.it/presentare-ricorso/guide-e-moduli/abf-in-parole-semplici.pdf",
+      "local": "/documents/footer/presentare-ricorso/guide-e-moduli/abf-in-parole-semplici.pdf",
+      "sha256": "5429210b4cb4bd185c4d743ce39e84dc1bd35b09679f37fc0f7174611eaa77da",
+      "bytes": 1597969,
+      "pages": 16
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/T5_Informativa-precontrattuale-sui-contratti-e-i-servizi-a-distanza.pdf",
+      "local": "/documents/footer/2021/04/T5_Informativa-precontrattuale-sui-contratti-e-i-servizi-a-distanza.pdf",
+      "sha256": "8f7c42b3f9925c65e8b4cb587a05e79dcce8c71111b995c0cf4316aad8ac0164",
+      "bytes": 432789,
+      "pages": 9
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/09/T4_Modulo-informazioni-ai-depositanti-1.pdf",
+      "local": "/documents/footer/2023/09/T4_Modulo-informazioni-ai-depositanti-1.pdf",
+      "sha256": "adbbef8a0dfe204c28e2a0ccd526a756af64c7862bf1709ed83dbfcb87b87eec",
+      "bytes": 156266,
+      "pages": 1
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Clienti-Consumer-4.pdf",
+      "local": "/documents/footer/2021/04/Clienti-Consumer-4.pdf",
+      "sha256": "f558ac56f57ae06d17de48862bad3675807690a67adba705fcde60cdca0429fc",
+      "bytes": 1463785,
+      "pages": 52
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Clienti-Consumer-minorenni-1.pdf",
+      "local": "/documents/footer/2021/04/Clienti-Consumer-minorenni-1.pdf",
+      "sha256": "c43952fb3da41613d5d4d0c51f4eb56a472d7061d47f90067e190dc9108e0d4b",
+      "bytes": 1318006,
+      "pages": 48
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Clienti-Business-3.pdf",
+      "local": "/documents/footer/2021/04/Clienti-Business-3.pdf",
+      "sha256": "c8223507d97c3e4c247b52f5ed1f109606d07848d7c813f7b3488e2d5a8364c8",
+      "bytes": 696599,
+      "pages": 27
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Servizi-di-investimento.pdf",
+      "local": "/documents/footer/2021/04/Servizi-di-investimento.pdf",
+      "sha256": "b78ab94c5887319dec75b1301b7ad244818335413e95419fc7271eb882b3c8da",
+      "bytes": 560390,
+      "pages": 25
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Persone-Giuridiche-2.pdf",
+      "local": "/documents/footer/2021/04/Persone-Giuridiche-2.pdf",
+      "sha256": "16c2141b23c25e1171926b98097ce37d3a1979171aa073a347d42ade2aec98f9",
+      "bytes": 867855,
+      "pages": 25
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/05_M5_Informativa-FATCA-e-CRS.pdf",
+      "local": "/documents/footer/2021/04/05_M5_Informativa-FATCA-e-CRS.pdf",
+      "sha256": "46db270d2404542ea1112dda084d842a4bc0dd254d565ec9517b2f9ca7eb5508",
+      "bytes": 3104337,
+      "pages": 5
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/06_T1_Guida-arbitro-bancario-finanziario.pdf",
+      "local": "/documents/footer/2021/04/06_T1_Guida-arbitro-bancario-finanziario.pdf",
+      "sha256": "f18a7def24e8cd13107ed6b4d6fae47a55b3744bcb70101f4ca0dc33e4b0baa3",
+      "bytes": 2037621,
+      "pages": 48
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/07_T2_Guida-conto-corrente.pdf",
+      "local": "/documents/footer/2021/04/07_T2_Guida-conto-corrente.pdf",
+      "sha256": "98660af87eb15bbd23cb05040b4fd46583aa68ecf58914330cff62f73faeff2d",
+      "bytes": 1447646,
+      "pages": 24
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/08/guide-BI-i-pagamenti-nel-commercio-elettronico.pdf",
+      "local": "/documents/footer/2021/08/guide-BI-i-pagamenti-nel-commercio-elettronico.pdf",
+      "sha256": "077870df3da898be54539075e3cbe453af79b7bc0648656fe856ea84361cde39",
+      "bytes": 2434697,
+      "pages": 36
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/leaflet-your-rights-payments-eu_it.pdf",
+      "local": "/documents/footer/2021/04/leaflet-your-rights-payments-eu_it.pdf",
+      "sha256": "27e9371dd962b24233f1d114f404e2383ef23a815b8266216899bc0e98e5dc93",
+      "bytes": 339199,
+      "pages": 2
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/10/FI_030_2.pdf",
+      "local": "/documents/footer/2023/10/FI_030_2.pdf",
+      "sha256": "266ca6547245d78f7faf474e0a48a5e68fdfc8250a07c8b44804e410f46e539c",
+      "bytes": 78392,
+      "pages": 3
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/Carta-Prepagata-Contratt-Minorenni.pdf",
+      "local": "/documents/footer/2021/04/Carta-Prepagata-Contratt-Minorenni.pdf",
+      "sha256": "9c6259ded3763f811d32448f2851bf50ec66d0773c8a405efe5b92d2c57de250",
+      "bytes": 77805,
+      "pages": 3
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/10/Informativa-Precontrattuale-Amministrato-Tinaba_PDF-UNICO_Ott25.pdf",
+      "local": "/documents/footer/2025/10/Informativa-Precontrattuale-Amministrato-Tinaba_PDF-UNICO_Ott25.pdf",
+      "sha256": "b7f28ab6c1e45aac5ea2e10f3b1b1434e437db61479d105013d6513594b5b46f",
+      "bytes": 2068476,
+      "pages": 72
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/07/FI-e-DDS-Deposito-Vincolato_0723_CLEAN.pdf",
+      "local": "/documents/footer/2023/07/FI-e-DDS-Deposito-Vincolato_0723_CLEAN.pdf",
+      "sha256": "4e65fb8131c87cdb790fc825c256abb5c1e4755b246989a2004c22b9df9b5241",
+      "bytes": 313077,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/09/FI-e-DDS-Deposito-Vincolato_0923_CLEAN.pdf",
+      "local": "/documents/footer/2023/09/FI-e-DDS-Deposito-Vincolato_0923_CLEAN.pdf",
+      "sha256": "7c308957396df792e2d591a408cd5b60f6b0bd7ba7b0ab95e489bca7dabbbd2e",
+      "bytes": 297604,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/10/FI-e-DDS-Deposito-Vincolato_0923_CLEAN.pdf",
+      "local": "/documents/footer/2023/10/FI-e-DDS-Deposito-Vincolato_0923_CLEAN.pdf",
+      "sha256": "7c308957396df792e2d591a408cd5b60f6b0bd7ba7b0ab95e489bca7dabbbd2e",
+      "bytes": 297604,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/11/FI-e-DDS-Deposito-Vincolato_1123_CLEAN.pdf",
+      "local": "/documents/footer/2023/11/FI-e-DDS-Deposito-Vincolato_1123_CLEAN.pdf",
+      "sha256": "a9c9ddd7ee3d629032815c6424cedeb2fd20345ded377c1fc858a12d34f6ab86",
+      "bytes": 298913,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/12/FI-e-DDS-Deposito-Vincolato_1223_CLEAN.pdf",
+      "local": "/documents/footer/2023/12/FI-e-DDS-Deposito-Vincolato_1223_CLEAN.pdf",
+      "sha256": "45b78b5fbef86549dc7b1fa82388f0430fe257547f552a42b2c35185058e4bf1",
+      "bytes": 293009,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/01/FI-e-DDS-Deposito-Vincolato_0124_CLEAN.pdf",
+      "local": "/documents/footer/2024/01/FI-e-DDS-Deposito-Vincolato_0124_CLEAN.pdf",
+      "sha256": "8beb4a2d736b6a1e61722973765b122737c71bd9e57bf2eec1d1e0961d4deeaf",
+      "bytes": 298329,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/02/FI-e-DDS-Deposito-Vincolato_0224_CLEAN.pdf",
+      "local": "/documents/footer/2024/02/FI-e-DDS-Deposito-Vincolato_0224_CLEAN.pdf",
+      "sha256": "8a748a4c09566a85f10b58182a815a45495de0744ec1fedd5727c05f08f963d4",
+      "bytes": 298356,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/03/FI-e-DDS-Deposito-Vincolato_0324_CLEAN.pdf",
+      "local": "/documents/footer/2024/03/FI-e-DDS-Deposito-Vincolato_0324_CLEAN.pdf",
+      "sha256": "66878a639080611f5ade5829494f44e2bc5e8ce078ff09df4c9cd481db5d6327",
+      "bytes": 299673,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/03/FI-e-DDS-Deposito-Vincolato_0324_bis_CLEAN-V2-1.pdf",
+      "local": "/documents/footer/2024/03/FI-e-DDS-Deposito-Vincolato_0324_bis_CLEAN-V2-1.pdf",
+      "sha256": "24a27d7248a2451de7192dec350ba416555b241fd5d7d4300cff7f59714187af",
+      "bytes": 299776,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/04/FI-e-DDS-Deposito-Vincolato_0324_bis_CLEAN-V3-1.pdf",
+      "local": "/documents/footer/2024/04/FI-e-DDS-Deposito-Vincolato_0324_bis_CLEAN-V3-1.pdf",
+      "sha256": "dd036f02cf71e5950fb74ab6117784ad6b7f1a90af5ffd56c1bb8c69ba92c1af",
+      "bytes": 298310,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/04/FI-e-DDS-Deposito-Vincolato_0324_bis_CLEAN-V4.pdf",
+      "local": "/documents/footer/2024/04/FI-e-DDS-Deposito-Vincolato_0324_bis_CLEAN-V4.pdf",
+      "sha256": "a8ed82b2c47119e5fa048e4b4c2b3930a527bbd5e343547886e9554ab28c1293",
+      "bytes": 298259,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/10/Clienti-Consumer.pdf",
+      "local": "/documents/footer/2025/10/Clienti-Consumer.pdf",
+      "sha256": "5b2dc6b6b61009bcecd6f2d91e459c956ad44624bc7aa903ba399e9e3dc83554",
+      "bytes": 1387539,
+      "pages": 51
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/05/FI-e-DDS-Deposito-Vincolato_0524_bis_CLEAN-V5-1.pdf",
+      "local": "/documents/footer/2024/05/FI-e-DDS-Deposito-Vincolato_0524_bis_CLEAN-V5-1.pdf",
+      "sha256": "8c77f9e1301eeb1a439e1e63ac2593ecd30f3e021cedd8bb990e2739b633c682",
+      "bytes": 298239,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/05/FI-e-DDS-Deposito-Vincolato_0524_bis_CLEAN-V6.pdf",
+      "local": "/documents/footer/2024/05/FI-e-DDS-Deposito-Vincolato_0524_bis_CLEAN-V6.pdf",
+      "sha256": "4540cc5b368ccb6c8ea6e2ad6513a656de2b94f3693ab7fd32f630d5ce85a793",
+      "bytes": 299161,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/05/FI-e-DDS-Deposito-Vincolato_Promo_Stipendio_0524.pdf",
+      "local": "/documents/footer/2024/05/FI-e-DDS-Deposito-Vincolato_Promo_Stipendio_0524.pdf",
+      "sha256": "49a6b414df076aaf35da15f454192c6867b8c9e46ea79063388c0cdddca11335",
+      "bytes": 319010,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/07/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_luglio.pdf",
+      "local": "/documents/footer/2024/07/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_luglio.pdf",
+      "sha256": "16a4eaf83a2141721f31be406ad497a0908509a82fc7021f349f5be1084c8fe9",
+      "bytes": 317450,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/08/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_agosto.pdf",
+      "local": "/documents/footer/2024/08/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_agosto.pdf",
+      "sha256": "fd7ba545f5e982d79da22293d24bf5d76b3fe8001bc7f07da8c24573ad142f67",
+      "bytes": 317559,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/09/1809_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "local": "/documents/footer/2024/09/1809_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "sha256": "bb40af5053ded9114ec38b39b048f035f3a57c60efa95e362d04714c40cef9e5",
+      "bytes": 318049,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/09/3009_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_revAC.pdf",
+      "local": "/documents/footer/2024/09/3009_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_revAC.pdf",
+      "sha256": "776a8ff5c936679688d1ce7c719f583c5559841635d8701f89a1dd6234a26570",
+      "bytes": 319530,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/11/2910_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_revAC.pdf",
+      "local": "/documents/footer/2024/11/2910_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_revAC.pdf",
+      "sha256": "204b95c6bfa0fc66b6f4bb205c8f666613a3abb87969813be906ea1ec4eac516",
+      "bytes": 319644,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2024/11/1511_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "local": "/documents/footer/2024/11/1511_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "sha256": "fefe1e98ca57c640949c3cea4d48d07ae694344a27b641b7aa301028542e3f08",
+      "bytes": 319651,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/01/14012025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_revAC.pdf",
+      "local": "/documents/footer/2025/01/14012025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_revAC.pdf",
+      "sha256": "57ad8b3e98ac98780aa528667aaf4d1c573f640cea51a39455d31a75b76dea74",
+      "bytes": 319444,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/03/0303025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "local": "/documents/footer/2025/03/0303025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "sha256": "139f39b05348c3131558dbbdec4b4211cad00c8dc5fb84227a4dcd14722c09af",
+      "bytes": 319746,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/03/3103025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "local": "/documents/footer/2025/03/3103025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "sha256": "f87bd018715306e341a3356d16a73f3df36fca76f2b7180b86a63944ce285533",
+      "bytes": 314882,
+      "pages": 7
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/05/2305025_FI-e-DDS-Deposito-Vincolato_maggio.pdf",
+      "local": "/documents/footer/2025/05/2305025_FI-e-DDS-Deposito-Vincolato_maggio.pdf",
+      "sha256": "8ae72235ab0edeed13974cd46ac531eac099df3b2254f072dba97cae3d152c6d",
+      "bytes": 300437,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/06/24062025_FI-e-DDS-Deposito-Vincolato_giugno_2025.pdf",
+      "local": "/documents/footer/2025/06/24062025_FI-e-DDS-Deposito-Vincolato_giugno_2025.pdf",
+      "sha256": "d78853f5bc58578259445943bcf145f1993b534aae360214c71fc35eb0854ef4",
+      "bytes": 214258,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/07/04072025_FI-e-DDS-Deposito-Vincolato_Promo-Luglio-2025.pdf",
+      "local": "/documents/footer/2025/07/04072025_FI-e-DDS-Deposito-Vincolato_Promo-Luglio-2025.pdf",
+      "sha256": "491f959f96f1900141450db39b2a671df60113f2baf0e0a987469595dd0a8eaf",
+      "bytes": 341372,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/09/09092025_FI-e-DDS-Deposito-Vincolato.pdf",
+      "local": "/documents/footer/2025/09/09092025_FI-e-DDS-Deposito-Vincolato.pdf",
+      "sha256": "05854952a3eeb6fe5240fe12dad8a0706a98fc779832c89d4edd88dd08457cc5",
+      "bytes": 339983,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/09/22092025_FI-e-DDS-Deposito-Vincolato_Promo.pdf",
+      "local": "/documents/footer/2025/09/22092025_FI-e-DDS-Deposito-Vincolato_Promo.pdf",
+      "sha256": "82a83dd956f0dd6bcfc0680ff18a7a84810e1f6a28639e23ad71d09aa05900d4",
+      "bytes": 339990,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/09/26092025_FI-e-DDS-Deposito-Vincolato_Promo-Settembre_V2.pdf",
+      "local": "/documents/footer/2025/09/26092025_FI-e-DDS-Deposito-Vincolato_Promo-Settembre_V2.pdf",
+      "sha256": "46addf7f22dbb09b46ccdb3bc5f28c115cb164afaab40fc10026eeeb51f36e61",
+      "bytes": 339966,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/14102025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "local": "/documents/footer/2021/04/14102025_FI-e-DDS-Deposito-Vincolato_Promo-Stipendio.pdf",
+      "sha256": "30d445becb43a7c2b060c10eb85b912b929335cc12c67abfb54c7b3ce0a94e1f",
+      "bytes": 339724,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/11/03112025_FI-e-DDS-Deposito-Vincolato_novembre.pdf",
+      "local": "/documents/footer/2025/11/03112025_FI-e-DDS-Deposito-Vincolato_novembre.pdf",
+      "sha256": "eee6a80faf31f8ea02812b47ae12249d43910d95e8dc61bdda36487a270e43bd",
+      "bytes": 339793,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/11/24112025_FI-e-DDS-Deposito-Vincolato_Promo_novembre.pdf",
+      "local": "/documents/footer/2025/11/24112025_FI-e-DDS-Deposito-Vincolato_Promo_novembre.pdf",
+      "sha256": "9d4888e82241f6b2ad869d97a6818077dd6f4d07b2f3c57a01d825f8cbfe59b3",
+      "bytes": 337359,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/12/FI-e-DDS-Deposito-Vincolato_Promo_dicembre_2025.pdf",
+      "local": "/documents/footer/2025/12/FI-e-DDS-Deposito-Vincolato_Promo_dicembre_2025.pdf",
+      "sha256": "41d29c4c175d57a617da33688e6f07d141f5d96201be7e11a94df4351c7feeb1",
+      "bytes": 336199,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/01/FI-e-DDS-Deposito-Vincolato_gennaio_2026.pdf",
+      "local": "/documents/footer/2026/01/FI-e-DDS-Deposito-Vincolato_gennaio_2026.pdf",
+      "sha256": "a3b7f5a8ac10929d82263f9662ab7cb3d84c465ebcfa3511bdde0959f2305344",
+      "bytes": 368210,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/01/FI-e-DDS-Deposito-Vincolato_febbraio_26.pdf",
+      "local": "/documents/footer/2026/01/FI-e-DDS-Deposito-Vincolato_febbraio_26.pdf",
+      "sha256": "843b85e6c8df7646fde496f7e9299d49a75efa7d93415a42273ff6ab86f1c295",
+      "bytes": 369100,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/02/FI-e-DDS-Deposito-Vincolato-Febbraio-2026.pdf",
+      "local": "/documents/footer/2026/02/FI-e-DDS-Deposito-Vincolato-Febbraio-2026.pdf",
+      "sha256": "bf7b4ff2973670db708f1c8939374780a191fc56eab0df49e0afbe20a639a940",
+      "bytes": 370866,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/03/FI-e-DDS-Deposito-Vincolato-marzo-2026.pdf",
+      "local": "/documents/footer/2026/03/FI-e-DDS-Deposito-Vincolato-marzo-2026.pdf",
+      "sha256": "b6f00bfd9d2c00ad3395874a4ebfa5cfd81da3aae35f007e424e4754619d9310",
+      "bytes": 460109,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/05/FI-e-DDS-Deposito-Vincolato-maggio-2026.pdf",
+      "local": "/documents/footer/2026/05/FI-e-DDS-Deposito-Vincolato-maggio-2026.pdf",
+      "sha256": "9cec767d2933981263057f4ee434e31b21db382d99b72a847bed38d443aa7b5a",
+      "bytes": 461069,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/05/FI-e-DDS-Deposito-Vincolato-maggio-giugno-2026.pdf",
+      "local": "/documents/footer/2026/05/FI-e-DDS-Deposito-Vincolato-maggio-giugno-2026.pdf",
+      "sha256": "62907e309dda3ea9368b393d8825bfd4c979239a6158749d81e279dbcfd0c658",
+      "bytes": 459380,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/FI-e-DDS-Deposito-Vincolato-giugno-2026.pdf",
+      "local": "/documents/footer/2021/04/FI-e-DDS-Deposito-Vincolato-giugno-2026.pdf",
+      "sha256": "8b46e16763e0eecae81ae74505bda832c377ad1749a0415da45250e01b02a941",
+      "bytes": 459388,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/06/FI-e-DDS-Deposito-Vincolato-giugno-luglio-2026.pdf",
+      "local": "/documents/footer/2026/06/FI-e-DDS-Deposito-Vincolato-giugno-luglio-2026.pdf",
+      "sha256": "90c3ac83a5b63348edf5158dce980f81fc449622a959ebfb995cc4e46d2a6502",
+      "bytes": 459399,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/07/FI-e-DDS-Deposito-Vincolato-Luglio-2026.pdf",
+      "local": "/documents/footer/2026/07/FI-e-DDS-Deposito-Vincolato-Luglio-2026.pdf",
+      "sha256": "7c504ee67a3b1662afceba72316c9dbba0090c1aa7bc8c3c9d35531b799af68c",
+      "bytes": 477733,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/07/FI-e-DDS-Deposito-Vincolato-luglio-agosto-2026.pdf",
+      "local": "/documents/footer/2026/07/FI-e-DDS-Deposito-Vincolato-luglio-agosto-2026.pdf",
+      "sha256": "93a5e3fe7741bb6eef3b5205b56f52fc63e27ebb5b65fd3157c0e11f4bc4ba69",
+      "bytes": 461634,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-settembre.pdf",
+      "local": "/documents/footer/2026/09/FI-e-DDS-Deposito-Vincolato-settembre.pdf",
+      "sha256": "4e76628b64938628469819d707cba74175574249ba6895f0e9843e0462c29215",
+      "bytes": 462258,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-settembre-ottobre.pdf",
+      "local": "/documents/footer/2026/09/FI-e-DDS-Deposito-Vincolato-settembre-ottobre.pdf",
+      "sha256": "585daef3ecc340081684d33491af4fb11e5aad5b2608604e1bd1c7c4bdebe0e8",
+      "bytes": 460960,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+      "local": "/documents/footer/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+      "sha256": "7edda59b2ff412dda8c89c5c7f798749efe289974f84683997178aa6bc832b91",
+      "bytes": 460098,
+      "pages": 7
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/FI-e-DDS-Deposito-Vincolato-ottobre26.pdf",
+      "local": "/documents/footer/2026/10/FI-e-DDS-Deposito-Vincolato-ottobre26.pdf",
+      "sha256": "530fa3c0b8cff45de171028273b9f98c0d02855aa15098d1803a267e0a7e80e1",
+      "bytes": 473409,
+      "pages": 7
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/FI-e-DDS-Deposito-Vincolato-ott-novembre26.pdf",
+      "local": "/documents/footer/2026/10/FI-e-DDS-Deposito-Vincolato-ott-novembre26.pdf",
+      "sha256": "ff1855a0cb5445d3a3d7045e587cc1d6a991d07999001a53977ceb2c10627164",
+      "bytes": 458832,
+      "pages": 7
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/11/FI-e-DDS-Deposito-Vincolato-novembre.pdf",
+      "local": "/documents/footer/2026/11/FI-e-DDS-Deposito-Vincolato-novembre.pdf",
+      "sha256": "d89672a4d1ab6a83c97a40b83411abbd330cfe4dae976b0c4bb2e4c29a32f7d0",
+      "bytes": 457425,
+      "pages": 7
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/11/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_novembre.pdf",
+      "local": "/documents/footer/2026/11/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_novembre.pdf",
+      "sha256": "15a6ddbe556a310f40e758724b7f59ab2013b59a7b040c348f9e6085f723f407",
+      "bytes": 448092,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf",
+      "local": "/documents/footer/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf",
+      "sha256": "76326fd272faa29aedc22db1328ec8a724e3f6d42168e047aa564dd72917e8ad",
+      "bytes": 447603,
+      "pages": 8
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/Regolamento-Generale-Carte-di-Credito-ad-Opzione-Luglio-2026.pdf",
+      "local": "/documents/footer/2026/10/Regolamento-Generale-Carte-di-Credito-ad-Opzione-Luglio-2026.pdf",
+      "sha256": "ea9114db2016c64d07e4e8245cae36ab5b711483843c4af733c0bb916807ebb4",
+      "bytes": 267698,
+      "pages": 13
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/Regolamento-Generale-Carte-di-Pagamento-American-Express-Luglio-2026.pdf",
+      "local": "/documents/footer/2026/10/Regolamento-Generale-Carte-di-Pagamento-American-Express-Luglio-2026.pdf",
+      "sha256": "82c75ea3c84fd43e272a421267c911a07659d648805b69e86ba39140d06a4d3e",
+      "bytes": 372823,
+      "pages": 17
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/05/LENDING_CONS_SUPP_FI-clean.pdf",
+      "local": "/documents/footer/2026/05/LENDING_CONS_SUPP_FI-clean.pdf",
+      "sha256": "d2e37a0606c0762bec93f3b3a8547daf4135db60e4218c716468f0f99565f590",
+      "bytes": 108490,
+      "pages": 3
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/BLUFYFAV2.0.pdf",
+      "local": "/documents/footer/2026/10/BLUFYFAV2.0.pdf",
+      "sha256": "f0b7c12b2fac860d39314b9e1ad04f457654d5cbf1926be21f8971939ec39b0a",
+      "bytes": 162075,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/OROFYFMV2.0.pdf",
+      "local": "/documents/footer/2026/10/OROFYFMV2.0.pdf",
+      "sha256": "557fcadfeff0b4b12d847e8cfeac93292a86839fe56f1c149b3d4bdd799acf2d",
+      "bytes": 163620,
+      "pages": 6
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2022/11/TC_novembre2022.pdf",
+      "local": "/documents/footer/2022/11/TC_novembre2022.pdf",
+      "sha256": "7cb309ed7c27f88a93518e30893cc8949548c62bbd2ca6337718c0e3e9757df6",
+      "bytes": 355911,
+      "pages": 13
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2022/11/Servizi-aggiuntivi_novembre2022.pdf",
+      "local": "/documents/footer/2022/11/Servizi-aggiuntivi_novembre2022.pdf",
+      "sha256": "7e4957881148ecf8b5bc8d3eaedae9f558d29c825bb0a62e674c00cf063b064d",
+      "bytes": 256266,
+      "pages": 2
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/Privacy-policy_V0926.pdf",
+      "local": "/documents/footer/2026/09/Privacy-policy_V0926.pdf",
+      "sha256": "db12eb946fe8d135c524a905808280050af3cfde19cdba3c7edc36587b6d37dc",
+      "bytes": 370468,
+      "pages": 3
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/Informativa-privacy_Banca-Profilo_ottobre-2026.pdf",
+      "local": "/documents/footer/2026/10/Informativa-privacy_Banca-Profilo_ottobre-2026.pdf",
+      "sha256": "d7fbe52aecfd03b8dde0928f80ee8d0996f77fa97848f1c1bdc492ef37635920",
+      "bytes": 450960,
+      "pages": 7
+    }
+  ],
+  "images": [
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/usa_pos.png",
+      "local": "/assets/footer-originals/2021/04/usa_pos.png",
+      "sha256": "d360ca0d9782a33e27797b8e1a198c70d014c495ba9e2455c57c1750ca9aab1b"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/punto_cassa.png",
+      "local": "/assets/footer-originals/2021/04/punto_cassa.png",
+      "sha256": "84f7174a098e87d0dc75b7181e5afea70b65fc9c6a8be4c729b9e19f7bd8d92e"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/manuale-duso.png",
+      "local": "/assets/footer-originals/2021/04/manuale-duso.png",
+      "sha256": "bd07d91bab21006472d4a901919936fa9abd1ff2d9daeaf05958bf9778d7eb80"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/richiedi_pagamento.png",
+      "local": "/assets/footer-originals/2021/04/richiedi_pagamento.png",
+      "sha256": "ee35ed4d0632a53020315d15b5838a4d32407e87a119d4fb879a4ee53adfebbb"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/completa_pagamento1.png",
+      "local": "/assets/footer-originals/2021/04/completa_pagamento1.png",
+      "sha256": "3e49461f5701184b9269169f9f990fa5dffc89c6566fa1feb93ac5639a184613"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/completa_pagamento2.png",
+      "local": "/assets/footer-originals/2021/04/completa_pagamento2.png",
+      "sha256": "3132d8b918b607d6cf50b1e8101c5a8b9882c0b539abd0bdc4b2fb2e883bc2cb"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/verifica_pagamento.png",
+      "local": "/assets/footer-originals/2021/04/verifica_pagamento.png",
+      "sha256": "a4cb5e8f81fbf94de54c292e46099d314d03e98f839edcc941e5157ff22f266e"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/monitora_oprativita.png",
+      "local": "/assets/footer-originals/2021/04/monitora_oprativita.png",
+      "sha256": "562a4f649e3da16e55a114725bbba0ffe352daee36f79ee413457607cb2791f7"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/home.png",
+      "local": "/assets/footer-originals/2021/04/home.png",
+      "sha256": "22b1b7319d8f6393ecf97414e42076d6d2304e2d99a7dbb60869b46111ecd97f"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/crea_punti_cassa.png",
+      "local": "/assets/footer-originals/2021/04/crea_punti_cassa.png",
+      "sha256": "960121f755a0ad9884bbb4bdc7e414f3f1d173abbf17ef2d7bc020c7c65a8474"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2021/04/pronto_cominciare.png",
+      "local": "/assets/footer-originals/2021/04/pronto_cominciare.png",
+      "sha256": "c97890fb52859f7a58d0320711edc9f7c3867712cceb5a85b6c0caea3a64302f"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2022/09/image.png",
+      "local": "/assets/footer-originals/2022/09/image.png",
+      "sha256": "f333b55f11b2c7bbd39067ff29533526980cf5eafba54751cb713c638bcde569"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2022/07/image-1.png",
+      "local": "/assets/footer-originals/2022/07/image-1.png",
+      "sha256": "74f9948634864571c42811917475e0bd2dbc46dd9baf27c2ccfbc8862f08977d"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2023/02/tab-commissioni-crypto.png",
+      "local": "/assets/footer-originals/2023/02/tab-commissioni-crypto.png",
+      "sha256": "e86c578d7d29d0e6e81e890bd08d489f0f4bba121328919acc673571157b0457"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/06/1.png",
+      "local": "/assets/footer-originals/2025/06/1.png",
+      "sha256": "d96c0048db4ff7d6b6a8d67444c6a1a6b6cfb16d4e342b4a13f9308b8aa86534"
+    },
+    {
+      "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2025/06/2.png",
+      "local": "/assets/footer-originals/2025/06/2.png",
+      "sha256": "9a944d4cf5d779977f49948ef5d52efb531826ecf95bf53ca8e12690a386809f"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ export const assistanceTopics = [
   {
     title: 'Sicurezza',
     text: 'Indicazioni per riconoscere comunicazioni sospette e proteggere i tuoi dati.',
-    href: '/assistenza/sicurezza/',
+    href: '/sicurezza/',
     label: 'Leggi i consigli',
   },
   {

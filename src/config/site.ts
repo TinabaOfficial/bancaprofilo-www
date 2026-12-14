@@ -5,6 +5,7 @@ export interface SiteConfig {
   previewUrl: string;
   productionHostname: string;
   destinations: Record<string, string>;
+  footerOriginalLinks: string[];
   services: Record<string, string>;
   social: Record<string, string>;
   appStores: Record<string, string>;

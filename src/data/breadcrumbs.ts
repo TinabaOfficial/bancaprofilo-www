@@ -1,3 +1,5 @@
+import { footerDetailPages } from './footer-pages';
+
 interface BreadcrumbNode {
   label: string;
   parent?: string;
@@ -10,6 +12,7 @@ export interface BreadcrumbItem {
 
 // La gerarchia segue il menu approvato, anche quando differisce dal percorso URL.
 const breadcrumbNodes: Record<string, BreadcrumbNode> = {
+  ...Object.fromEntries(footerDetailPages.map(page => [page.slug, { label: page.heading, parent: page.parent ?? undefined }])),
   privati: { label: 'Privati' },
   'privati/risparmi': { label: 'Soluzioni di risparmio', parent: 'privati' },
   'privati/risparmi/conto-deposito': { label: 'Conto Deposito', parent: 'privati/risparmi' },
@@ -88,6 +91,15 @@ const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   'assistenza/faq': { label: 'FAQ', parent: 'assistenza' },
   'assistenza/sicurezza': { label: 'Sicurezza', parent: 'assistenza' },
   accessibilita: { label: 'Accessibilità', parent: 'assistenza' },
+  'assistenza/manuale-d-uso': { label: 'Manuali d’uso', parent: 'assistenza' },
+  'assistenza/reclami-e-disconoscimenti': { label: 'Reclami e disconoscimenti', parent: 'assistenza' },
+  sicurezza: { label: 'Sicurezza' },
+  trasparenza: { label: 'Trasparenza Bancaria' },
+  'documenti-legali': { label: 'Documenti legali', parent: 'trasparenza' },
+  'promozioni-e-regolamenti': { label: 'Promozioni e regolamenti', parent: 'trasparenza' },
+  'informativa-sulla-privacy': { label: 'Informativa Privacy' },
+  'informativa-privacy-sito': { label: 'Informativa Privacy Sito' },
+  'informativa-sui-cookie': { label: 'Informativa sui Cookie' },
   documenti: { label: 'Documenti legali' },
   'documenti/reclami': { label: 'Reclami e disconoscimenti', parent: 'assistenza' },
   privacy: { label: 'Informativa Privacy' },

@@ -208,3 +208,7 @@ La verifica online segue il workflow Pages; produzione e WordPress esclusi.
 
 Perimetro ed evidenze: `docs/staging-completo-20261209.md`.
 La checklist di produzione rimane separata da questo rilascio di staging.
+
+## Footer — punti aperti prima della produzione
+
+- [ ] Chiudere le verifiche di informative privacy/cookie, dichiarazione Web, istruzioni App e collegamenti esterni registrate in [footer-staging-20261214.md](footer-staging-20261214.md), eventualmente con DPO e Legal. Staging autorizzato separatamente.

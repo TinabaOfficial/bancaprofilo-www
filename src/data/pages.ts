@@ -16,7 +16,7 @@ export const editorialPages = [
     'investimenti', 'investimenti/roboadvisor', 'investimenti/conto-titoli', 'investimenti/cripto',
   ].includes(page.slug)),
   ...institutionalPages.filter(page => page.slug !== 'community'),
-  ...supportPages,
+  ...supportPages.filter(page => !['documenti', 'accessibilita', 'privacy', 'cookie', 'assistenza/sicurezza', 'documenti/reclami'].includes(page.slug)),
 ];
 
 export function getEditorialPage(slug: string): (typeof editorialPages)[number] | undefined {

@@ -62,3 +62,7 @@ tecnica della shell Astro.
 2. Verifica operativa delle destinazioni esterne e dei PDF pubblicati.
 3. Controllo finale del contenuto generato dopo la sostituzione dell’eventuale dominio
    canonico.
+
+## Footer — validazione dopo lo staging del 14 dicembre 2026
+
+Punti aperti e collegamenti da confermare: [resoconto Footer](footer-staging-20261214.md). La pubblicazione in anteprima è autorizzata; non costituisce approvazione DPO/Legal o rilascio in produzione.

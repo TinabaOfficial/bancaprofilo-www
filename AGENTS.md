@@ -521,3 +521,5 @@ alle due iniziative con i nomi approvati. Conservate la Home di df70239 e
 tutte le altre pagine: confronto su 97 HTML invariati, salvo nomi CSS generati.
 Noindex globale e prefisso preview conservati. Produzione e WordPress esclusi.
 Perimetro e controlli: docs/conto-deposito-staging-20261204.md.
+
+- Footer, staging autorizzato del 14 dicembre 2026: trasferimento selettivo dalla V1 locale sulla base d19e604. Home, menu Valore, Business e tutte le altre pagine già pubblicate conservate. Testi legali originali, PDF locali e revisioni richieste dall'utente; validazione DPO/Legal ancora aperta e separata. Produzione e WordPress esclusi. Dettagli: docs/footer-staging-20261214.md.

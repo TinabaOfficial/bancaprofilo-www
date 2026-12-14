@@ -1,0 +1,198 @@
+[
+  {
+    "before": "Se l’utente sospetta la presenza di un problema di sicurezza, dovrà attivarsi immediatamente mantenendo la calma.",
+    "after": "Se sospetti la presenza di un problema di sicurezza, attivati immediatamente mantenendo la calma."
+  },
+  {
+    "before": "Per prima cosa, è necessario valutare quale delle seguenti descrizioni si adatta meglio al problema:",
+    "after": "Per prima cosa, valuta quale delle seguenti descrizioni si adatta meglio al tuo problema:"
+  },
+  {
+    "before": "Posso accedere all’account ma sospetto che qualcuno sia a conoscenza dei miei dati di accesso e che lo stia usando e/o potrebbe farlo",
+    "after": "Puoi accedere all’account ma sospetti che qualcuno sia a conoscenza dei tuoi dati di accesso e che lo stia usando e/o possa farlo"
+  },
+  {
+    "before": "Posso accedere all’account e ritengo che i miei dati di accesso siano sicuri, ma sembra che siano state effettuate attività non autorizzate nel mio account",
+    "after": "Puoi accedere all’account e ritieni che i tuoi dati di accesso siano sicuri, ma sembra che siano state effettuate attività non autorizzate nel tuo account"
+  },
+  {
+    "before": "Non posso accedere al mio account e sospetto che qualcuno lo stia usando al posto mio",
+    "after": "Non puoi accedere al tuo account e sospetti che qualcuno lo stia usando al posto tuo"
+  },
+  {
+    "before": "Di seguito è illustrato come comportarsi:",
+    "after": "Di seguito trovi come comportarti:"
+  },
+  {
+    "before": "La cosa migliore da fare è accedere e cambiare il codice di accesso, anche se non si è sicuri che possa essere stato individuato. I truffatori spesso si servono di programmi in grado di identificare i codici di accesso, quindi è preferibile cambiarlo per evitare che venga rilevato. Se è ancora possibile accedere all’account, il codice può essere cambiato più velocemente.",
+    "after": "La cosa migliore che puoi fare è accedere e cambiare il codice di accesso, anche se non sei sicuro che possa essere stato individuato. I truffatori spesso si servono di programmi in grado di identificare i codici di accesso, quindi è preferibile che tu lo cambi per evitare che venga rilevato. Se puoi ancora accedere all’account, puoi cambiare il codice più velocemente."
+  },
+  {
+    "before": "Scegliere con attenzione il codice di accesso ed evitare di usarne uno simile già usato in precedenza.",
+    "after": "Scegli con attenzione il codice di accesso ed evita di usarne uno simile che hai già usato in precedenza."
+  },
+  {
+    "before": "Effettuato l’accesso, rivedere con attenzione l’elenco delle attività visualizzate per assicurarsi che corrispondano a quelle legittimamente effettuate.",
+    "after": "Dopo aver effettuato l’accesso, rivedi con attenzione l’elenco delle attività visualizzate per assicurarti che corrispondano a quelle che hai legittimamente effettuato."
+  },
+  {
+    "before": "C’è molta differenza tra “Non ricordo di aver effettuato il pagamento” e “Sono certo di non aver effettuato il pagamento”. Per questo è bene non segnalare un pagamento come non autorizzato se non si ha la certezza di non averlo autorizzato.",
+    "after": "C’è molta differenza tra “Non ricordi di aver effettuato il pagamento” e “Sei certo di non aver effettuato il pagamento”. Per questo è bene che tu non segnali un pagamento come non autorizzato se non hai la certezza di non averlo autorizzato."
+  },
+  {
+    "before": "Nel caso di attività non autorizzate, segnalarle a Tinaba contattando l’Assistenza clienti",
+    "after": "Nel caso di attività non autorizzate, segnalale a Tinaba contattando l’Assistenza clienti"
+  },
+  {
+    "before": "È raccomandabile segnalare un’attività non autorizzata solo dopo aver cambiato il codice di accesso perché così l’utente riprende controllo sul suo account.",
+    "after": "Ti raccomandiamo di segnalare un’attività non autorizzata solo dopo aver cambiato il codice di accesso perché così riprendi il controllo sul tuo account."
+  },
+  {
+    "before": "Se non è più possibile accedere al proprio account, seguire la procedura per ripristinare il proprio codice di accesso: Aprendo l’app basta selezionare la scritta in basso “Hai perso il Codice di accesso?” e seguire i passaggi per ottenere un codice temporaneo in modo da reimpostare il proprio codice.",
+    "after": "Se non puoi più accedere al tuo account, segui la procedura per ripristinare il tuo codice di accesso: apri l’app, seleziona la scritta in basso “Hai perso il Codice di accesso?” e segui i passaggi per ottenere un codice temporaneo in modo da reimpostare il tuo codice."
+  },
+  {
+    "before": "Se l’utente ritiene erroneamente, ad esempio, che un sito falso sia invece quello ufficiale, effettuando l’accesso divulgherebbe i propri dati al truffatore. Se l’utente si è imbattuto in una simile esperienza, veda la sezione “Come comportarsi in caso di problemi di sicurezza” che precede.",
+    "after": "Se ritieni erroneamente, ad esempio, che un sito falso sia invece quello ufficiale, effettuando l’accesso divulgheresti i tuoi dati al truffatore. Se ti sei imbattuto in una simile esperienza, vedi la sezione “Come comportarsi in caso di problemi di sicurezza” che precede."
+  },
+  {
+    "before": "Per essere certi di accedere al vero sito:",
+    "after": "Per essere certo di accedere al vero sito:"
+  },
+  {
+    "before": "Un link è sicuro solo se l’utente ne conosce la fonte, cosa che non sempre accade.",
+    "after": "Un link è sicuro solo se ne conosci la fonte, cosa che non sempre accade."
+  },
+  {
+    "before": "evitare quindi di usare i link di accesso alla App contenuti in tali email.",
+    "after": "evita quindi di usare i link di accesso alla App contenuti in tali email."
+  },
+  {
+    "before": "Il modo migliore per essere certi di accedere al vero sito è digitare",
+    "after": "Il modo migliore per essere certo di accedere al vero sito è digitare"
+  },
+  {
+    "before": "Controllare la barra degli indirizzi. Una volta effettuato l’accesso a un sito simile al nostro, visualizzare attentamente la barra degli indirizzi nella parte superiore della finestra del browser.",
+    "after": "Controlla la barra degli indirizzi. Una volta che hai effettuato l’accesso a un sito simile al nostro, visualizza attentamente la barra degli indirizzi nella parte superiore della finestra del browser."
+  },
+  {
+    "before": "o non si è connessi al nostro sito",
+    "after": "o non sei connesso al nostro sito"
+  },
+  {
+    "before": "per questo è bene stare attenti e controllare.",
+    "after": "per questo è bene che tu stia attento e controlli."
+  },
+  {
+    "before": "Per essere certo di installare la vera app Tinaba sul proprio dispositivo mobile, l’utente dovrà scaricare l’app tramite gli Store ufficiali: Google Play ed Apple Store.",
+    "after": "Per essere certo di installare la vera app Tinaba sul tuo dispositivo mobile, scarica l’app tramite gli Store ufficiali: Google Play ed Apple Store."
+  },
+  {
+    "before": "In merito all’utilizzo sicuro dell’app Tinaba visionare quanto precede in relazione a come comportarsi in caso di problemi di sicurezza.",
+    "after": "Per utilizzare in modo sicuro l’app Tinaba, consulta quanto precede su come comportarti in caso di problemi di sicurezza."
+  },
+  {
+    "before": "Il wallet rappresenta un portafoglio digitale attraverso il quale l’utente è sempre a conoscenza della sua disponibilità e dei suoi movimenti.",
+    "after": "Il wallet rappresenta un portafoglio digitale attraverso il quale sei sempre a conoscenza della tua disponibilità e dei tuoi movimenti."
+  },
+  {
+    "before": "Ottenere il giusto equilibrio tra praticità e sicurezza non è sempre semplice: Non contattiamo abitualmente l’utente laddove un controllo della sicurezza non offrirebbe alcun valore aggiunto; tuttavia, se la situazione lo richiede, gli chiediamo di collaborare e di tutelarsi, verificando di avere di fronte l’effettivo proprietario e non un impostore.",
+    "after": "Ottenere il giusto equilibrio tra praticità e sicurezza non è sempre semplice: non ti contattiamo abitualmente laddove un controllo della sicurezza non offrirebbe alcun valore aggiunto; tuttavia, se la situazione lo richiede, ti chiediamo di collaborare e di tutelarti, verificando di avere di fronte l’effettivo proprietario e non un impostore."
+  },
+  {
+    "before": "È responsabilità dell’utente seguire le raccomandazioni contenute nella presente pagina web ed assicurarsi che i dispositivi usati per l’accesso ai nostri sistemi siano dispositivi sicuri.",
+    "after": "È tua responsabilità seguire le raccomandazioni contenute nella presente pagina web ed assicurarti che i dispositivi che usi per l’accesso ai nostri sistemi siano dispositivi sicuri."
+  },
+  {
+    "before": "Consigliamo di evitare le sequenze prevedibili",
+    "after": "Ti consigliamo di evitare le sequenze prevedibili"
+  },
+  {
+    "before": "Inoltre consigliamo di non utilizzare lo stesso codice di accesso",
+    "after": "Inoltre ti consigliamo di non utilizzare lo stesso codice di accesso"
+  },
+  {
+    "before": "Modalità di riconoscimento dell’utente:",
+    "after": "Come vieni riconosciuto:"
+  },
+  {
+    "before": "Il cliente accede all’app inserendo le sue credenziali (numero di telefono e codice di accesso) e questo, in linea generale, indica che sia egli stesso a compiere operazioni.",
+    "after": "Accedi all’app inserendo le tue credenziali (numero di telefono e codice di accesso) e questo, in linea generale, indica che sei tu a compiere operazioni."
+  },
+  {
+    "before": "La sicurezza di questa modalità dipende dalla capacità ed attenzione dell’utente di mantenere segreti i dati di accesso. Divulgando il proprio codice di accesso, l’utente dà ad altri soggetti la possibilità di controllare e usare denaro tramite l’app.",
+    "after": "La sicurezza di questa modalità dipende dalla tua capacità e attenzione nel mantenere segreti i dati di accesso. Se divulghi il tuo codice di accesso, dai ad altri soggetti la possibilità di controllare e usare denaro tramite l’app."
+  },
+  {
+    "before": "Si consiglia all’utente di non divulgare mai i dati di accesso. Vedere la sezione “Come comportarsi in caso di problemi di sicurezza” che precede, se si ritiene che qualcun altro conosca i propri dati di accesso.",
+    "after": "Ti consigliamo di non divulgare mai i dati di accesso. Vedi la sezione “Come comportarsi in caso di problemi di sicurezza” che precede, se ritieni che qualcun altro conosca i tuoi dati di accesso."
+  },
+  {
+    "before": "Il nostro personale non chiede mai all’utente il codice di accesso;",
+    "after": "Il nostro personale non ti chiede mai il codice di accesso;"
+  },
+  {
+    "before": "Qualora l’utente perdesse il codice di accesso, potrà seguire la procedura per ricevere un codice temporaneo che gli permetterà di accedere all’app e resettare personalmente il proprio codice.",
+    "after": "Qualora perdessi il codice di accesso, potrai seguire la procedura per ricevere un codice temporaneo che ti permetterà di accedere all’app e resettare personalmente il tuo codice."
+  },
+  {
+    "before": "Un’altra modalità che garantisce l’autenticità dell’utente è l’accesso tramite il riconoscimento delle impronte digitali (Fingerprint o Touch ID) se supportata dal device dell’utente.",
+    "after": "Un’altra modalità che garantisce la tua autenticità è l’accesso tramite il riconoscimento delle impronte digitali (Fingerprint o Touch ID), se supportata dal tuo dispositivo."
+  },
+  {
+    "before": "È importante che l’utente compia tutte le operazioni necessarie per mantenere il controllo sul suo account.",
+    "after": "È importante che tu compia tutte le operazioni necessarie per mantenere il controllo sul tuo account."
+  },
+  {
+    "before": "Si presume che un account appartenga a una sola persona.",
+    "after": "Si presume che il tuo account appartenga a una sola persona."
+  },
+  {
+    "before": "Consigliamo all’utente di evitare di divulgare i propri dati di accesso, in particolare numero di telefono, codice di accesso e PIN. Qualora dovesse accadere, modificare immediatamente il codice di accesso : (entrare nell’app Tinaba, selezionare l’icona Impostazioni, cliccare “Sicurezza” e infine Codice di Accesso per reimpostarne uno nuovo).",
+    "after": "Ti consigliamo di evitare di divulgare i tuoi dati di accesso, in particolare numero di telefono, codice di accesso e PIN. Qualora dovesse accadere, modifica immediatamente il codice di accesso: entra nell’app Tinaba, seleziona l’icona Impostazioni, clicca “Sicurezza” e infine Codice di Accesso per reimpostarne uno nuovo."
+  },
+  {
+    "before": "Vedere la sezione “Codice di Accesso efficaci” per suggerimenti relativi alla creazione del Codice di Accesso e del PIN.",
+    "after": "Vedi la sezione “Codice di Accesso efficaci” per suggerimenti relativi alla creazione del Codice di Accesso e del PIN."
+  },
+  {
+    "before": "Comunicazioni con i propri clienti.",
+    "after": "Come comunichiamo con te"
+  },
+  {
+    "before": "Quali sono i canali di comunicazione che utilizziamo con clienti e community?",
+    "after": "Quali sono i canali di comunicazione che utilizziamo con te e con la community?"
+  },
+  {
+    "before": "Per inviare comunicazioni generiche a tutti gli utenti, richiamando l’attenzione su contenuti di diversa natura.",
+    "after": "Ti inviamo, come agli altri utenti, comunicazioni generiche, richiamando la tua attenzione su contenuti di diversa natura."
+  },
+  {
+    "before": "Non saranno mai richiesti dati riservati direttamente via mail, ma, in via straordinaria, la email potrà essere un mezzo tramite cui comunicare al cliente che sarà inviata una notifica di servizio in app in tema di gestione dei dati riservati.",
+    "after": "Non ti chiederemo mai dati riservati direttamente via mail, ma, in via straordinaria, la email potrà essere un mezzo tramite cui comunicarti che sarà inviata una notifica di servizio in app in tema di gestione dei dati riservati."
+  },
+  {
+    "before": "Sono posizionate nella sezione dedicata in app, visibile solo dopo aver effettuato l’accesso all’app Tinaba e per questo garanzia di maggiore sicurezza. Servono per comunicare contenuti specifici e riguardanti ogni attività del proprio conto. Tuttavia, poiché l’utente deve accedere all’app, questo metodo può essere meno efficace rispetto all’email per ottenere la sua attenzione.",
+    "after": "Le trovi nella sezione dedicata in app, visibile solo dopo che hai effettuato l’accesso all’app Tinaba e per questo garanzia di maggiore sicurezza. Servono per comunicarti contenuti specifici e riguardanti ogni attività del tuo conto. Tuttavia, poiché devi accedere all’app, questo metodo può essere meno efficace rispetto all’email per ottenere la tua attenzione."
+  },
+  {
+    "before": "Saranno ricevute solo se le impostazioni del dispositivo (configurate dall’utente) consentono all’app Tinaba di inviarle. Hanno lo stesso scopo delle email sopra descritte e consentono all’utente di essere informato su specifiche attività che richiedono la sua attenzione.",
+    "after": "Le riceverai solo se le impostazioni del tuo dispositivo (configurate da te) consentono all’app Tinaba di inviarle. Hanno lo stesso scopo delle email sopra descritte e ti consentono di essere informato su specifiche attività che richiedono la tua attenzione."
+  },
+  {
+    "before": "Consente di comunicare in modo diretto con l’utente qualora si verificassero anomalie. Inoltre rappresenta un mezzo sicuro da parte dell’utente per comunicare direttamente con Tinaba e ricevere il supporto necessario qualora si riscontrassero problematiche o sospetti.",
+    "after": "Ci consente di comunicare in modo diretto con te qualora si verificassero anomalie. Inoltre è un mezzo sicuro che puoi usare per comunicare direttamente con Tinaba e ricevere il supporto necessario qualora riscontrassi problematiche o sospetti."
+  },
+  {
+    "before": "Consente di comunicare direttamente con l’assistenza in real-time per ricevere supporto e informazioni specifiche.",
+    "after": "Ti consente di comunicare direttamente con l’assistenza in real-time per ricevere supporto e informazioni specifiche."
+  },
+  {
+    "before": "Il sito ufficiale permette anche di accedere inserendo le proprie credenziali ad un’area sicura e protetta in cui i profili business avranno sotto controllo tutti i movimenti.",
+    "after": "Il sito ufficiale ti permette anche di accedere, inserendo le tue credenziali, a un’area sicura e protetta in cui, se hai un profilo business, avrai sotto controllo tutti i movimenti."
+  },
+  {
+    "before": "Come comportarsi in caso di problemi di sicurezza",
+    "after": "Come comportarti in caso di problemi di sicurezza"
+  }
+]

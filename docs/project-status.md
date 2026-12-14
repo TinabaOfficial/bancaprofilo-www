@@ -128,3 +128,5 @@ Privati, Chi Siamo e Conto Deposito, inclusi menu/footer, breadcrumb e prefisso
 Le attività pre-produzione sono raccolte in `docs/release-checklist.md`. Le domande
 editoriali e legal sono raccolte in `docs/editorial-legal-questions.md`; la matrice
 delle fonti è in `docs/content-inventory.md`.
+
+- Footer, staging autorizzato del 14 dicembre 2026: trasferimento selettivo dalla V1 locale sulla base d19e604. Home, menu Valore, Business e tutte le altre pagine già pubblicate conservate. Testi legali originali, PDF locali e revisioni richieste dall'utente; validazione DPO/Legal ancora aperta e separata. Produzione e WordPress esclusi. Dettagli: docs/footer-staging-20261214.md.
