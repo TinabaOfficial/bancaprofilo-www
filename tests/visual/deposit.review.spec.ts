@@ -15,7 +15,7 @@ test('Conto Deposito: tutti i tassi e massimo subito visibili', async ({ page })
   await expect(page.locator('.deposit-rate-table')).toHaveCount(1);
   await expect(page.locator('#requisiti-stipendio')).toHaveCount(0);
   await expect(page.locator('.deposit-calculator-notes details')).toHaveCount(0);
-  await expect(page.locator('.deposit-calculator-notes a')).toHaveAttribute('href', '/documenti/#trasparenza');
+  await expect(page.locator('.deposit-calculator-notes a')).toHaveAttribute('href', '/trasparenza/');
   await expect(page.locator('.deposit-value-grid article')).toHaveCount(2);
 });
 

@@ -66,3 +66,7 @@ dall’artifact pubblico. Pubblicato soltanto `dist/` dal workflow Pages esisten
 
 Controlli pre-pubblicazione: check Astro 117 file senza errori/warning/hint; build 73 pagine, validazione output 161 HTML e struttura A11Y 73 pagine più 88 redirect. Suite browser completa 201 casi: 198 al primo passaggio; corretti due riferimenti alle vecchie destinazioni e verificato il timeout cumulativo del caso senza JavaScript, quindi tutti gli 8 controlli interessati superati. Confronto delle 43 pagine precedenti: testi, immagini e metadati conservati; aggiornate soltanto le destinazioni dei link del Footer, incluse le schede condivise con FAQ. Sei SVG identici salvo fine riga Windows/Linux. Audit: 108 asset, nessun duplicato; 14 candidati inutilizzati preesistenti, nessuna cancellazione automatica.
 
+
+## Aggiornamento del 15 dicembre 2026
+
+Su richiesta dell'utente corretto il controllo del collegamento a Trasparenza: l'aspettativa del test usa ora /trasparenza/, come il sito già pubblicato. Nessun contenuto o testo legale modificato. L'utente conferma che il collegamento all'Albo organismi di mediazione si apre correttamente: escluso dall'elenco dei link non funzionanti; il precedente errore era limitato all'ambiente di verifica. ACF e brochure disponibili da un secondo canale, benché il browser automatico incontri una protezione anti-bot. C-Way resta un collegamento 404 di un regolamento storico 2022.
