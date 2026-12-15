@@ -1,0 +1,72 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  id: string;
+  video: { title: string; href: string };
+  labelledBy: string;
+  playLabel: string;
+  playerLabel: string;
+  descriptionId: string;
+  poster?: string;
+}
+
+const { id, video, labelledBy, playLabel, playerLabel, descriptionId, poster } = Astro.props;
+const url = new URL(video.href);
+const videoId = url.searchParams.get('v') ?? url.pathname.split('/').at(-1);
+const embed = `${siteConfig.services.youtubeEmbed}${videoId}?rel=0`;
+---
+
+<section {id} class="sharing-videos sharing-video-single" aria-labelledby={labelledBy} data-education-video>
+  <div class="sharing-video-screen">
+    <div class:list={['sharing-video-placeholder', { 'sharing-video-with-poster': poster }]}>
+      {!poster && <span class="sharing-video-play" aria-hidden="true">▶</span>}
+      <a class="cc-link" href={video.href} data-group-video data-embed={embed}
+        data-player-title={`${playerLabel}: ${video.title}`} aria-describedby={descriptionId}>
+        {poster && <>
+          <img class="sharing-video-poster" src={poster} alt="" width="480" height="360" loading="lazy" />
+          <span class="sharing-video-play" aria-hidden="true">▶</span>
+        </>}
+        <span class="sharing-video-label">{playLabel}</span>
+      </a>
+    </div>
+    <div class="sharing-video-frame" hidden></div>
+  </div>
+  <div class="sharing-video-controls" hidden>
+    <button type="button" class="sharing-video-close">Chiudi il video</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-education-video]').forEach((player) => {
+    const preview = player.querySelector<HTMLElement>('.sharing-video-placeholder')!;
+    const play = player.querySelector<HTMLAnchorElement>('[data-group-video]')!;
+    const frame = player.querySelector<HTMLElement>('.sharing-video-frame')!;
+    const controls = player.querySelector<HTMLElement>('.sharing-video-controls')!;
+    const close = player.querySelector<HTMLButtonElement>('.sharing-video-close')!;
+
+    play.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = play.dataset.embed!;
+      iframe.title = play.dataset.playerTitle!;
+      iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(iframe);
+      preview.hidden = true;
+      frame.hidden = false;
+      controls.hidden = false;
+      iframe.focus();
+    });
+
+    close.addEventListener('click', () => {
+      frame.replaceChildren();
+      frame.hidden = true;
+      controls.hidden = true;
+      preview.hidden = false;
+      play.focus();
+    });
+  });
+</script>

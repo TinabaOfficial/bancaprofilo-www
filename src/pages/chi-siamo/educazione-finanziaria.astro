@@ -1,40 +1,465 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
+import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
+import AssetImage from '../../components/AssetImage.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { getEditorialPage } from '../../data/pages';
+import EducationVideo from '../../components/EducationVideo.astro';
+import ProfileBreadcrumbData from '../../components/ProfileBreadcrumbData.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import { siteConfig, sitePath } from '../../config/site';
+import investiamo from '../../data/investiamo.json';
+import { footerPaths } from '../../data/footer-pages';
 
-const section = getEditorialPage('chi-siamo/valori')!.sections.find(
-  (entry) => entry.title === 'Educazione finanziaria',
-)!;
+const slug = 'chi-siamo/educazione-finanziaria';
+const intro = 'Dalle spese di ogni giorno alle prime domande sugli investimenti, ti aiutiamo a capire meglio le tue scelte finanziarie.';
+const description = 'Scopri l’impegno di Tinaba di Banca Profilo per l’educazione finanziaria: Investiamo, guide nell’App Tinaba, formazione ed eventi.';
+const socialImageAlt = 'Due persone guardano insieme uno smartphone al tavolo di un locale';
+const { article, video } = investiamo;
+const { investments: blogUrl, investiamoYouTube, course, investiamoStartingFinance } = siteConfig.destinations;
+const latestVideoTitle = video.title.replace(/\s*#shorts\s*$/i, '') || video.title;
+const eventVideo = {
+  title: 'Intelligenza artificiale e investimenti: chi guiderà la finanza del futuro?',
+  href: investiamoStartingFinance,
+};
+const dateFormat = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'Europe/Rome' });
+const appGuides = [
+  {
+    title: 'News dai mercati',
+    text: 'Segui le videoanalisi per capire, per esempio, come un annuncio sui dazi si riflette sui mercati.',
+    image: 'app-approfondimenti.webp',
+    alt: 'Sezione Tutti gli approfondimenti dell’App Tinaba con le anteprime delle videoanalisi',
+  },
+  {
+    title: 'Guide al risparmio',
+    text: 'Parti da un obiettivo e metti da parte un po’ alla volta. Puoi provare a farlo con un Salvadanaio.',
+    image: 'app-obiettivo-risparmio.webp',
+    alt: 'Schermata dei Salvadanai con il pulsante Crea un nuovo salvadanaio',
+  },
+  {
+    title: 'Tinaba in Pillole',
+    text: 'Brevi video sulle funzioni dell’App Tinaba. Per esempio, scopri come ricaricare la carta o consultare i movimenti.',
+    image: 'app-gestione-carta.webp',
+    alt: 'Comandi per ricaricare la carta prepagata, vedere i movimenti e gestire la carta nell’App Tinaba',
+  },
+];
 ---
 
-<BaseLayout title="Educazione finanziaria | Tinaba" description={section.body}>
-  <SiteHeader />
+<LandingPageLayout title="Educazione finanziaria | Tinaba di Banca Profilo" {description}
+  path={`/${slug}/`} socialImage="/social/educazione-finanziaria.jpg" {socialImageAlt}>
+  <ProfileBreadcrumbData {slug} />
   <main id="contenuto" class="education-page">
-    <Breadcrumbs slug="chi-siamo/educazione-finanziaria" />
-    <p class="eyebrow">Il nostro impegno</p>
-    <h1>Educazione finanziaria</h1>
-    <p>{section.body}</p>
+    <header class="education-hero">
+      <div class="education-shell">
+        <Breadcrumbs {slug} />
+        <div class="education-intro">
+          <div>
+            <p class="eyebrow">Il nostro impegno per l’educazione finanziaria</p>
+            <h1>Capire la finanza, scegliere meglio</h1>
+            <p class="education-lead">{intro}</p>
+            <p class="education-intro-detail">
+              Con le competenze di Banca Profilo e la tecnologia di Tinaba, portiamo l’educazione finanziaria
+              nei video, negli articoli, nell’App Tinaba e negli incontri dal vivo.
+            </p>
+            <a class="button" href="#investiamo">Scopri i progetti <span aria-hidden="true">↓</span></a>
+          </div>
+          <AssetImage src="/assets/education/investiamo-schermate.webp"
+            alt="Gli approfondimenti nell’App Tinaba, il blog Investiamo e il canale YouTube su tre smartphone"
+            class="education-illustration" width={812} widths={[320, 480, 640, 812]}
+            sizes="(max-width: 512px) calc(100vw - 3rem), (max-width: 760px) 29rem, min(43vw, 29rem)"
+            format="webp" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+
+    <div class="education-shell education-content">
+      <section id="investiamo" class="education-split education-project" aria-labelledby="education-youtube-title">
+        <div class="education-project-copy">
+          <p class="eyebrow">Il canale YouTube</p>
+          <h2 id="education-youtube-title">Investiamo su YouTube</h2>
+          <p>
+            Dai concetti base del risparmio a come funzionano gli investimenti, il canale di Banca Profilo
+            spiega la finanza con esempi concreti, interviste e storie dai mercati.
+          </p>
+          <dl class="education-stats">
+            <div><dt>Iscritti</dt><dd>126 mila</dd></div>
+            <div><dt>Visualizzazioni</dt><dd>Oltre 9 milioni</dd></div>
+          </dl>
+          <p class="education-note">Dati del canale al <time datetime="2026-12-15">15 dicembre 2026</time>.</p>
+        </div>
+        <div class="education-player">
+          <figure class="education-video-card">
+            <EducationVideo id="investiamo-video" video={video} labelledBy="education-video-title"
+              playLabel="Guarda il video" playerLabel="Video Investiamo"
+              descriptionId="education-video-privacy" poster={video.cover ? sitePath(video.cover) : undefined} />
+            <figcaption class="education-video-caption">
+              <p class="education-meta">
+                Pubblicato il
+                <time datetime={video.published}>{dateFormat.format(new Date(video.published))}</time>
+              </p>
+              <p class="education-video-title" id="education-video-title">{latestVideoTitle}</p>
+            </figcaption>
+          </figure>
+          <p id="education-video-privacy" class="education-note">
+            Caricando il video ti colleghi a YouTube. <a href={sitePath(footerPaths.cookies)}>Informativa sui cookie</a>.
+          </p>
+          <a class="education-archive" href={investiamoYouTube}>Esplora il canale Investiamo <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="education-blog education-split education-project" aria-labelledby="education-blog-title">
+        <div class="education-project-copy">
+          <p class="eyebrow">Guide e approfondimenti</p>
+          <h2 id="education-blog-title">Il blog Investiamo</h2>
+          <p>
+            Come organizzi le spese? Che cosa muove i mercati? Sul blog trovi guide pratiche e analisi
+            dei professionisti di Banca Profilo, per iniziare dalle basi o approfondire i temi che segui.
+          </p>
+        </div>
+        <article class="education-feature" aria-labelledby="education-article-title">
+          {article.cover && <img class="education-article-cover" src={sitePath(article.cover)} alt="" loading="lazy" decoding="async" />}
+          <div class="education-feature-copy">
+            <p class="education-meta">
+              Ultimo articolo <span aria-hidden="true">·</span>
+              <time datetime={article.published}>{dateFormat.format(new Date(article.published))}</time>
+            </p>
+            <h3 id="education-article-title">{article.title}</h3>
+            {article.excerpt && <p>{article.excerpt}</p>}
+            <div class="education-links">
+              <a href={article.href}>Leggi l’articolo <span aria-hidden="true">↗</span></a>
+              <a class="education-archive" href={blogUrl}>Scopri tutti gli articoli <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="education-course education-split" aria-labelledby="education-course-title">
+        <div>
+          <p class="eyebrow">Formazione online</p>
+          <h2 id="education-course-title">Finanza Digitale: Neobank e Tecnologie FinTech</h2>
+        </div>
+        <div>
+          <p>
+            Sviluppato da ICE SDA Bocconi in collaborazione con Tinaba, il percorso ti aiuta a capire
+            come neobank, blockchain e intelligenza artificiale stanno cambiando la finanza.
+            Puoi seguire le lezioni online quando vuoi.
+          </p>
+          <p class="education-course-certificate">
+            Superando l’esame finale, ottieni il <strong>certificato di superamento rilasciato da SDA Bocconi School of Management</strong>.
+          </p>
+          <a class="education-archive" href={course}>Consulta il programma del corso <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="education-app" aria-labelledby="education-app-title">
+        <div class="education-section-heading">
+          <h2 id="education-app-title">Continua a imparare nell’App Tinaba</h2>
+          <p>Segui le notizie finanziarie e trova indicazioni pratiche da usare tutti i giorni.</p>
+        </div>
+        <ul class="education-app-grid">
+          {appGuides.map((guide) => (
+            <li>
+              <div class="education-app-visual">
+                <AssetImage src={`/assets/education/${guide.image}`} alt={guide.alt} format="webp" loading="lazy" />
+              </div>
+              <div>
+                <h3>{guide.title}</h3>
+                <p>{guide.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a class="button education-app-cta" href="#download-app-title">Scarica l’App Tinaba <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="education-event education-split education-project" aria-labelledby="education-events-title">
+        <div class="education-project-copy">
+          <h2 id="education-events-title">Incontri e interventi</h2>
+          <p class="education-meta">Milano <span aria-hidden="true">·</span> 5–6 novembre 2026</p>
+          <h3>Starting Finance Investment Meeting 2026</h3>
+          <p>
+            Antonio Gravetti, Responsabile Digital di Banca Profilo, ha raccontato come l’intelligenza
+            artificiale e le competenze dei professionisti possono lavorare insieme nel mondo degli investimenti.
+          </p>
+        </div>
+        <div class="education-player">
+          <figure class="education-video-card">
+            <EducationVideo id="education-event-video" video={eventVideo} labelledBy="education-event-video-title"
+              playLabel="Guarda l’intervento" playerLabel="Video dell’evento"
+              descriptionId="education-event-privacy" poster={sitePath('/media/investiamo/gtNvxCpqQKs.jpg')} />
+            <figcaption class="education-video-caption">
+              <p class="education-meta">Intervento video</p>
+              <p class="education-video-title" id="education-event-video-title">{eventVideo.title}</p>
+            </figcaption>
+          </figure>
+          <p id="education-event-privacy" class="education-note">
+            Caricando il video ti colleghi a YouTube. <a href={sitePath(footerPaths.cookies)}>Informativa sui cookie</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+    <section class="education-help" aria-labelledby="education-help-title">
+      <div class="education-shell education-split">
+        <div class="education-help-heading">
+          <ProfileServiceIcon service="supporto" />
+          <h2 id="education-help-title">Hai domande sull’App Tinaba?</h2>
+        </div>
+        <div>
+          <p>Per sapere dove trovare gli approfondimenti in App o per ricevere supporto, consulta le FAQ oppure contattaci.</p>
+          <div class="education-links">
+            <a class="education-archive" href={sitePath('/assistenza/faq/')}>Consulta le FAQ <span aria-hidden="true">↗</span></a>
+            <a href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <SiteFooter />
-</BaseLayout>
+</LandingPageLayout>
 
 <style>
   .education-page {
-    width: min(100% - 3rem, 72rem);
-    min-height: 50vh;
-    margin: auto;
-    padding: 3rem 0 5rem;
+    background: #fff;
+    color: #11456c;
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
   }
-
-  h1 {
-    font-size: var(--page-title-size);
-    letter-spacing: -.05em;
-    line-height: 1.1;
+  .education-shell {
+    width: min(calc(100% - 2 * var(--content-gutter)), 72rem);
+    margin-inline: auto;
   }
-
-  p { max-width: 65ch; }
+  .education-hero { background: #e8f1f7; }
+  .education-hero .education-shell { padding-block: 1rem clamp(2.5rem, 6vw, 4.5rem); }
+  .education-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .education-illustration {
+    width: min(100%, 29rem);
+    height: auto;
+    justify-self: center;
+  }
   .eyebrow { color: var(--accent-dark); }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -.04em; }
+  h1 { margin-top: .75rem; font-size: var(--page-title-size); }
+  h2 { font-size: var(--page-section-title-size); }
+  h3 { font-size: clamp(1.45rem, 3vw, 2.35rem); }
+  .education-lead { margin-top: 1rem; max-width: 40ch; font-size: var(--page-lead-size); }
+  .education-intro-detail { margin-top: .75rem; max-width: 45ch; }
+  .education-intro .button { margin-top: 1.25rem; }
+  .education-content { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .education-section-heading { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .education-section-heading p { max-width: 62ch; margin-top: .75rem; }
+  .education-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .education-project-copy h2 { margin-top: .5rem; }
+  .education-project-copy h2 + p { margin-top: .85rem; }
+  .education-project-copy h3 { margin-block: .5rem .75rem; }
+  .education-feature h3 { margin-block: .5rem .85rem; font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+  .education-meta { color: var(--ink-soft); font-size: .9rem; }
+  .education-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.75rem;
+    margin: 1.5rem 0 0;
+  }
+  .education-stats > div { display: flex; flex-direction: column-reverse; gap: .2rem; }
+  .education-stats dd { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
+  .education-stats dt { font-size: .9rem; }
+  .education-blog, .education-app, .education-event {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid #c9d8e3;
+  }
+  .education-feature {
+    overflow: hidden;
+    border: 1px solid #c9d8e3;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .education-feature-copy { padding: clamp(1.25rem, 3vw, 2rem); }
+  .education-article-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+  .education-note { margin-top: .65rem; color: var(--ink-soft); font-size: .875rem; }
+  .education-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1.1rem;
+    margin-top: 1rem;
+  }
+  .education-links a, .education-archive, .education-intro .button, .education-app-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: .2em;
+  }
+  .education-archive {
+    padding: .5rem .95rem;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+    text-decoration: none;
+  }
+  .education-archive:hover { color: var(--white); background: var(--ink); }
+  .education-player > .education-archive { margin-top: 1rem; }
+  .education-video-card {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #c9d8e3;
+    border-radius: var(--radius);
+    background: #f0f5f8;
+  }
+  .education-video-caption { padding: .8rem 1rem 1rem; }
+  .education-video-title {
+    margin-top: .2rem;
+    font-size: clamp(1rem, 1.65vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .education-player :global(.sharing-videos) { width: 100%; }
+  .education-player :global(.sharing-video-screen) {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--white);
+    min-height: 200px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: grid;
+  }
+  .education-player :global(.sharing-video-placeholder) {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: .5rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  .education-player :global(.sharing-video-play) {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .education-player :global([data-group-video]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .education-player :global(.sharing-video-with-poster [data-group-video]) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .5rem;
+    text-decoration: none;
+  }
+  .education-player :global(.sharing-video-with-poster [data-group-video]:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+  .education-player :global(.sharing-video-poster) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .education-player :global(.sharing-video-with-poster .sharing-video-play),
+  .education-player :global(.sharing-video-with-poster .sharing-video-label) { position: relative; }
+  .education-player :global(.sharing-video-with-poster .sharing-video-label) {
+    padding: .375rem .75rem;
+    border-radius: 2rem;
+    background: var(--ink);
+    font-weight: 700;
+  }
+  .education-player :global(.sharing-video-with-poster a:hover .sharing-video-label) { text-decoration: underline; }
+  .education-player :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .education-player :global([hidden]) { display: none; }
+  .education-player :global(.sharing-video-close) {
+    margin: .25rem .75rem;
+    border: 0;
+    color: var(--ink);
+    background: transparent;
+    padding: .25rem;
+    min-height: 44px;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .education-course {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: var(--radius);
+    color: var(--white);
+    background: #11456c;
+  }
+  .education-course h2 { margin-top: .5rem; }
+  .education-course .eyebrow { color: var(--accent-light); }
+  .education-course-certificate { margin-top: .85rem; }
+  .education-course .education-archive { margin-top: 1rem; }
+  .education-course .education-archive:hover { color: #11456c; background: var(--white); }
+  .education-app-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .education-app-grid li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem;
+    border: 1px solid #c9d8e3;
+    border-radius: var(--radius);
+  }
+  .education-app-grid h3 { margin-bottom: .35rem; font-size: 1.15rem; }
+  .education-app-grid p { font-size: .9rem; }
+  .education-app-visual {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: .25rem;
+    border-radius: .5rem;
+    background: #f0f5f8;
+  }
+  .education-app-visual img { width: auto; max-width: 100%; max-height: 7rem; border-radius: .3rem; }
+  .education-app-cta { min-height: 48px; }
+  .education-event .education-meta { margin-top: 1rem; }
+  :global(#download-app-title) { scroll-margin-top: 7rem; }
+  .education-help {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    background: #f0f5f8;
+  }
+  .education-help-heading { display: flex; align-items: center; gap: .875rem; }
+  .education-help-heading :global(svg) { flex-shrink: 0; width: 2rem; height: 2rem; }
+  .education-help h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+  @media (min-width: 761px) {
+    .education-intro, .education-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 5vw, 4.5rem);
+    }
+    .education-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .education-app-grid li { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1rem; }
+    .education-app-visual { min-height: 7.5rem; }
+  }
 </style>

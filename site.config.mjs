@@ -62,6 +62,8 @@ export const siteConfig = {
     business: 'https://business.tinaba.it/',
     businessDashboard: 'https://backoffice.tinaba.it/',
     investments: 'https://investiamo.bancaprofilo.it/',
+    investiamoYouTube: 'https://www.youtube.com/@investiamo',
+    investiamoStartingFinance: 'https://www.youtube.com/watch?v=gtNvxCpqQKs',
     investmentsGuide: 'https://investiamo.tinaba.it/',
     roboadvisorGuide: 'https://investiamo.bancaprofilo.it/guida-roboadvisor-banca-profilo',
     ambassador: 'https://tinaba.bancaprofilo.it/form-ambassador/',

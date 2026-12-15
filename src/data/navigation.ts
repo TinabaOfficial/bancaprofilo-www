@@ -232,7 +232,7 @@ export const navigationPages = [
         links: [
           { label: 'Alipay+', href: '/privati/pagamenti/alipay-plus/' },
           { label: 'American Express', href: '/privati/american-express/' },
-          { label: 'Corso ICE SDA Bocconi', href: siteConfig.destinations.course, external: true },
+          { label: 'Educazione finanziaria', href: '/chi-siamo/educazione-finanziaria/' },
         ],
       },
     ],

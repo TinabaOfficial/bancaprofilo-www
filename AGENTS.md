@@ -276,6 +276,12 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- Staging Educazione finanziaria, 15 dicembre 2026: revisione della sola pagina
+  e dei rimandi necessari, sulla base 2587167 che include il Footer approvato.
+  Video e articolo Investiamo usano lo snapshot locale verificato. Il player
+  si carica su richiesta e i Gruppi mantengono il proprio componente.
+  Aggiornamento automatico online, produzione e WordPress fuori perimetro.
+
 - Business e Community, staging dell’11 dicembre 2026: trasferite solo le tre
   pagine approvate su base 7713dc2, con dipendenze e collegamenti del gruppo.
   Ultima Home, sei animazioni e altre pagine conservate. Il modulo Community
