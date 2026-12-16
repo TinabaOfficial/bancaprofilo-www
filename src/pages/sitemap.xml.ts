@@ -12,10 +12,11 @@ import { savingsPaths } from '../data/savings';
 import { investmentPaths } from '../data/investments';
 import { businessPaths } from '../data/business';
 import { allFooterPages as footerPages } from '../data/footer-pages';
+import { wishopePath } from '../data/wishope';
 
 export const GET: APIRoute = () => {
   const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/',
-    '/chi-siamo/educazione-finanziaria/', '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
+    '/chi-siamo/educazione-finanziaria/', wishopePath, '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
     ...profiles.map(profile => `${profileBase}${profile.id}/`),
     ...Object.values(accountCardPaths),
     ...Object.values(paymentPaths),
@@ -29,6 +30,7 @@ export const GET: APIRoute = () => {
   const urls = [...new Set(paths)].map((path) => {
     const modified = footerPages.some(page => path === `/${page.slug}/`) ? '2026-12-14' : path === '/'
       ? homeLastModified
+      : path === wishopePath ? '2026-12-16'
       : path === accountCardPaths.conto ? '2026-12-01'
       : Object.values(accountCardPaths).includes(path) ? '2026-11-27'
       : Object.values(paymentPaths).includes(path) ? '2026-11-27'

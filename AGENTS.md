@@ -276,6 +276,13 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- WISHOPe, staging del 16 dicembre 2026: pagina approvata in
+  `/chi-siamo/wishope/` sotto Il nostro impegno, con tre passaggi espandibili,
+  un unico pannello per Natale 2026 e archivio storico. Trasferiti solo i
+  collegamenti pertinenti e i redirect dei precedenti URL. Pubblicazione
+  limitata alla preview GitHub Pages.
+
+
 - Staging Educazione finanziaria, 15 dicembre 2026: revisione della sola pagina
   e dei rimandi necessari, sulla base 2587167 che include il Footer approvato.
   Video e articolo Investiamo usano lo snapshot locale verificato. Il player

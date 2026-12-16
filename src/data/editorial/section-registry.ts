@@ -18,7 +18,6 @@ export const editorialSectionRegistry = {
   wallet: { section: 'wallet-community', renderGenericContent: true },
   community: { section: 'wallet-community', renderGenericContent: true },
   'community/charity': { section: 'charity-wishope', renderGenericContent: false },
-  'community/wishope': { section: 'charity-wishope', renderGenericContent: false },
   stampa: { section: 'press-promotions', renderGenericContent: false },
   promozioni: { section: 'press-promotions', renderGenericContent: false },
 } as const satisfies Record<string, EditorialSectionConfig>;

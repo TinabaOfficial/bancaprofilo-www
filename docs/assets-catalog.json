@@ -118,7 +118,7 @@
       "format": "png",
       "bytes": 73289,
       "sha256": "0c2e49e44482f340d2b5eb830022710ad0a09e39f218acec28694bab020a2a2e",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -126,7 +126,7 @@
       "format": "png",
       "bytes": 608403,
       "sha256": "cdc4515102d597258a64d0cd2038c6074094890c2eb23279f7e199c2e6b78d58",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -174,6 +174,38 @@
       "format": "svg",
       "bytes": 1448,
       "sha256": "9170dc529c8c9ea4acbf1dd5280b7fcb61066630ba42fde11cfd928eb5c59a81",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "community/wishope-natale-2026/city-angels.webp",
+      "format": "webp",
+      "bytes": 22748,
+      "sha256": "55b83e6f14a8c100131afb73b3f8fc28f11beb4d721de15a64ad5650d6d839c2",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "community/wishope-natale-2026/croce-rossa.webp",
+      "format": "webp",
+      "bytes": 52630,
+      "sha256": "28c752fa3056330b78ed41b832f3a28a593d4e163e48adddc75325bd08cf297e",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "community/wishope-natale-2026/pane-quotidiano.webp",
+      "format": "webp",
+      "bytes": 60216,
+      "sha256": "fe48e543428569e3673910a5626f4751a893be1130a62aa731b58d9af5eb1e57",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "community/wishope-natale-2026/portofranco.webp",
+      "format": "webp",
+      "bytes": 51354,
+      "sha256": "30bc8c2978196606edbc4e72d9a0cbe9738deef986f419d803fe75df4a8689c8",
       "referenced": true,
       "duplicateGroup": null
     },

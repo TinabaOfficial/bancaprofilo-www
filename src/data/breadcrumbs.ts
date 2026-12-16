@@ -85,7 +85,7 @@ const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   'banca-profilo': { label: 'Banca Profilo', parent: 'chi-siamo' },
   stampa: { label: 'Area stampa', parent: 'chi-siamo' },
   'community/charity': { label: 'Charity e iniziative solidali', parent: 'chi-siamo/impegno' },
-  'community/wishope': { label: 'WISHOPe', parent: 'chi-siamo/impegno' },
+  'chi-siamo/wishope': { label: 'WISHOPe', parent: 'chi-siamo/impegno' },
   assistenza: { label: 'Assistenza' },
   'assistenza/contattaci': { label: 'Contattaci', parent: 'assistenza' },
   'assistenza/faq': { label: 'FAQ', parent: 'assistenza' },

@@ -1,0 +1,195 @@
+---
+import AssetImage from '../../components/AssetImage.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../../components/ProfileBreadcrumbData.astro';
+import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
+import { siteConfig, sitePath } from '../../config/site';
+import { christmas2026, wishopePath, wishopeResults, wishopeSlug, wishopeSteps } from '../../data/wishope';
+import '../../styles/wishope.css';
+
+const description = 'Con WISHOPe scegli un regalo solidale e le associazioni lo consegnano a chi ne ha bisogno. Scopri i progetti e come partecipare.';
+const giftAlt = 'Due persone si passano un pacco regalo bianco con un fiocco arancione';
+const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date());
+const christmasOpen = date >= christmas2026.start && date <= christmas2026.end;
+const christmasEnded = date > christmas2026.end;
+const { wishopeProposal } = siteConfig.destinations;
+---
+
+<LandingPageLayout title="WISHOPe, regali solidali | Tinaba di Banca Profilo"
+  {description} path={wishopePath} socialImage="/social/wishope.png" socialImageAlt={giftAlt}>
+  <ProfileBreadcrumbData slug={wishopeSlug} />
+  <main id="contenuto" class="wishope">
+    <header class="wishope-hero">
+      <div class="page-wrap">
+        <Breadcrumbs slug={wishopeSlug} />
+        <div class="wishope-hero-layout">
+          <div>
+            <p class="eyebrow">WISHOPe · Regali solidali</p>
+            <h1>Fai un regalo e cambia il domani di qualcuno</h1>
+            <p>Con WISHOPe scegli a chi far arrivare un regalo e puoi accompagnarlo con un messaggio. I volontari delle associazioni lo consegnano di persona.</p>
+            <a class="button" href="#progetti">Esplora i progetti <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure>
+            <AssetImage src="/assets/community/wishope-header.png" alt={giftAlt}
+              widths={[360, 540, 780, 1040]} sizes="(max-width: 700px) min(88vw, 29rem), min(43vw, 34rem)"
+              format="webp" loading="eager" fetchpriority="high" />
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-wrap wishope-section" aria-labelledby="wishope-how">
+      <div class="wishope-how">
+        <div class="wishope-heading">
+          <h2 id="wishope-how">Come funziona WISHOPe</h2>
+          <p>Negli shop ufficiali puoi vedere i regali disponibili e il prezzo di ciascun prodotto.</p>
+        </div>
+        <ol class="wishope-steps" role="list">
+          {wishopeSteps.map(({ icon, title, text }, index) => (
+            <li>
+              <details name="wishope-steps" open={index === 0}>
+                <summary>
+                  <AssetImage src={icon} alt="" width={32} loading="lazy" />
+                  <span>{title}</span>
+                  <span class="wishope-step-toggle" aria-hidden="true"></span>
+                </summary>
+                <p>{text}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="progetti" class="wishope-section wishope-projects" aria-labelledby="wishope-projects-title">
+      <div class="page-wrap">
+        <article id="natale-2026" class="wishope-christmas">
+          <div class="wishope-christmas-intro">
+            <div>
+              <p class="eyebrow">{christmasOpen ? 'Progetto in corso' : 'Campagna solidale'}</p>
+              <h2 id="wishope-projects-title">WISHOPe Natale 2026</h2>
+              <p class="wishope-christmas-dates">
+                Dal <time datetime={christmas2026.start}>26 novembre 2026</time>
+                al <time datetime={christmas2026.end}>10 gennaio 2027</time>
+              </p>
+            </div>
+            <div class="wishope-christmas-summary">
+              <p class="wishope-christmas-claim">Il regalo che serve davvero</p>
+              <p>
+                {christmasEnded
+                  ? 'L’edizione è conclusa. Qui puoi scoprire che cosa hanno portato avanti le quattro associazioni.'
+                  : 'Scegli un regalo tra i quattro progetti di Natale. Puoi aggiungere un augurio: i volontari porteranno il tuo messaggio insieme al regalo.'}
+              </p>
+            </div>
+          </div>
+          <ul class="wishope-gifts" role="list">
+            {christmas2026.gifts.map(({ title, partner, text, image, alt, href, cta }) => (
+              <li>
+                <AssetImage src={image} {alt} widths={[320, 480, 640, 960]}
+                  sizes="(max-width: 570px) calc(100vw - 2.5rem), (max-width: 1059px) 46vw, min(22vw, 17rem)"
+                  format="webp" loading="lazy" />
+                <h3>{title}</h3>
+                <p class="wishope-gift-partner">{partner}</p>
+                <p>{text}</p>
+                {christmasOpen && <a class="wishope-link" {href}>{cta} <span aria-hidden="true">↗</span></a>}
+              </li>
+            ))}
+          </ul>
+          {christmasOpen && (
+            <div class="wishope-all-projects">
+              <div>
+                <h3>Un regalo per tutti e quattro i progetti</h3>
+                <p>Con la box «Tutti i progetti» sostieni le quattro associazioni con un solo acquisto. WISHOPe aggiunge il proprio contributo al tuo.</p>
+              </div>
+              <a class="button" href={christmas2026.allProjects}>Sostieni tutti i progetti <span aria-hidden="true">↗</span></a>
+            </div>
+          )}
+        </article>
+      </div>
+    </section>
+
+    <section id="partecipa" class="page-wrap wishope-section" aria-labelledby="wishope-participate">
+      <div class="wishope-participate">
+        <div>
+          <h2 id="wishope-participate">Partecipa a WISHOPe</h2>
+          <p>Se rappresenti un’associazione o un’impresa, raccontaci la tua idea e come vorresti contribuire.</p>
+          <a class="button" href={wishopeProposal}>Proponi un’iniziativa <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="wishope-roles">
+          <div><dt>Associazioni</dt><dd>Presenta il tuo progetto e coordina le consegne con la tua rete di volontari.</dd></div>
+          <div><dt>Produttori e distributori</dt><dd>Sostieni un progetto mettendo a disposizione prodotti a prezzi bloccati.</dd></div>
+          <div><dt>Privati e aziende</dt><dd>Acquista un regalo e condividi l’iniziativa con chi potrebbe voler partecipare.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="risultati" class="wishope-section wishope-archive" aria-labelledby="wishope-archive-title">
+      <div class="page-wrap">
+        <div class="wishope-heading">
+          <h2 id="wishope-archive-title">Progetti conclusi</h2>
+          <p>Le associazioni documentano le consegne con foto e video. Qui trovi i risultati delle edizioni passate.</p>
+        </div>
+        <div class="wishope-editions">
+          {wishopeResults.map(({ year, end, endLabel, gifts, donors, people, href, video, image, alt }) => (
+            <article class="wishope-edition">
+              <AssetImage class="wishope-edition-image" src={image} {alt}
+                widths={[320, 480, 640]} sizes="(max-width: 700px) min(90vw, 29rem), min(28vw, 24rem)"
+                format="webp" loading="lazy" />
+              <div class="wishope-edition-heading">
+                <h3>WISHOPe Natale {year}</h3>
+                <p>Concluso il <time datetime={end}>{endLabel}</time></p>
+              </div>
+              <dl class="wishope-results">
+                <div><dt>Raccolti in regali</dt><dd>{gifts}</dd></div>
+                <div><dt>Sostenitori</dt><dd>{donors}</dd></div>
+                <div><dt>Persone aiutate</dt><dd>{people}</dd></div>
+              </dl>
+              <a class="wishope-link" {href}>Guarda i risultati del {year} <span aria-hidden="true">↗</span></a>
+              <details class="wishope-video" data-wishope-video>
+                <summary>Video di Natale {year}</summary>
+                <video controls playsinline preload="none" hidden aria-label={`Consegna dei regali di Natale ${year}`}></video>
+                <a class="wishope-link" href={video} data-video-source>Apri il video ufficiale del {year} <span aria-hidden="true">↗</span></a>
+              </details>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page-wrap wishope-section" aria-labelledby="wishope-related">
+      <div class="wishope-heading">
+        <h2 id="wishope-related">Altre iniziative solidali</h2>
+      </div>
+      <div class="wishope-related">
+        <article>
+          <h3>Charity e iniziative solidali</h3>
+          <p>Scopri le iniziative delle associazioni e come partecipare a raccolte di donazioni e negozi solidali.</p>
+          <a class="wishope-link" href={sitePath('/community/charity/')}>Esplora le iniziative solidali <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3>Raccolte Fondi</h3>
+          <p>Se hai a cuore un progetto, puoi raccogliere contributi e condividere l’iniziativa dall’App Tinaba.</p>
+          <a class="wishope-link" href={sitePath('/privati/spese-condivise/gruppi-e-raccolte/#raccolta-fondi')}>Scopri come creare una raccolta <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-wishope-video]').forEach((details) => {
+    const video = details.querySelector('video')!;
+    const source = details.querySelector<HTMLAnchorElement>('[data-video-source]')!;
+    details.addEventListener('toggle', () => {
+      if (details.open) {
+        video.src = source.href;
+        video.hidden = false;
+      } else {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.hidden = true;
+      }
+    });
+  });
+</script>

@@ -44,15 +44,6 @@ export const institutionalPages = defineEditorialPages('institutional', [
     ],
   },
   {
-    slug: 'community/wishope', eyebrow: 'WISHOPe', title: 'Fai un regalo e cambia il domani di qualcuno.',
-    intro: 'Una piattaforma che unisce tecnologia, aziende, associazioni e persone per dare ai gesti semplici un valore straordinario.',
-    summary: 'Il primo e-shop per fare un regalo a chi ne ha bisogno.',
-    sections: [
-      { title: 'Un sorriso ai meno fortunati', body: 'Scegli un regalo solidale e contribuisci a un progetto concreto.' },
-      { title: 'Come partecipare', body: 'Aziende, associazioni e persone possono partecipare con prodotti, iniziative e donazioni.' },
-    ],
-  },
-  {
     slug: 'community/ambassador', eyebrow: 'Community', title: 'Tinaba Ambassador Program: fatti sentire!',
     intro: 'Entra nel Programma Ambassador e aiuta a far crescere la Community, con una ricompensa legata alla partecipazione.',
     summary: 'Una community dinamica per condividere idee e diffondere la cultura finanziaria.',

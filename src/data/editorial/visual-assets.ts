@@ -39,7 +39,6 @@ export const visualAssets: Record<string, EditorialAsset> = {
   'risparmio/salvadanaio': { src: '/assets/editorial/piano-start.png', alt: 'Illustrazione Tinaba dedicata al risparmio' },
   'community': { src: '/assets/community/header-community.png', alt: 'Illustrazione di persone che condividono idee e pagamenti attraverso la community Tinaba' },
   'community/charity': { src: '/assets/community/charity-header.png', alt: 'Illustrazione di tre persone che si prendono cura di un cuore, simbolo delle iniziative Charity Tinaba' },
-  'community/wishope': { src: '/assets/community/wishope-header.png', alt: 'Mani che si scambiano un regalo, con un messaggio di solidarietà WISHOPe' },
   'community/ambassador': { src: '/assets/editorial/ambassador-banner.png', alt: 'Banner del Programma Ambassador Tinaba' },
   'pagamenti/gift-card': { src: '/assets/editorial/gift-card/gift-card.png', alt: 'Gift Card digitale nell’App Tinaba' },
   'chi-siamo/valori': { src: '/assets/about/header-chi-siamo.png', alt: 'Illustrazione istituzionale Tinaba e Banca Profilo' },

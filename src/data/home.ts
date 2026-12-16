@@ -50,7 +50,7 @@ export const homeNews = [
     text: 'Su WISHOPe puoi acquistare box con alimenti, prodotti per l’infanzia, kit scuola o indumenti caldi. I volontari delle associazioni le porteranno a destinazione, insieme ai tuoi auguri.',
     image: '/assets/home/wishope-natale-2026.png',
     alt: 'Un piccolo pacco regalo con il simbolo WISHOPe passa tra due mani',
-    visual: 'banner', href: siteConfig.destinations.wishope, link: 'Scopri WISHOPe',
+    visual: 'banner', href: '/chi-siamo/wishope/#natale-2026', link: 'Scopri WISHOPe',
   },
   {
     category: 'Conto Deposito',

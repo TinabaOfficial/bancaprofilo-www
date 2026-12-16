@@ -526,5 +526,17 @@
     "destination": "/promozioni-e-regolamenti/valore/",
     "status": 301,
     "reason": "Migrazione integrale del testo originale richiesta il 14 dicembre 2026; consultazione locale indipendente da WordPress."
+  },
+  {
+    "source": "/wishope/",
+    "destination": "/chi-siamo/wishope/",
+    "status": 301,
+    "reason": "WISHOPe: destinazione prevista dal Piano di redirect, riga 39."
+  },
+  {
+    "source": "/community/wishope/",
+    "destination": "/chi-siamo/wishope/",
+    "status": 301,
+    "reason": "Compatibilità con la precedente route Astro e con i link di anteprima."
   }
 ]

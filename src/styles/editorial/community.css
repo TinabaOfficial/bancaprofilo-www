@@ -44,46 +44,5 @@
   .charity-related-card p:not(.eyebrow) { max-width: 24rem; margin: 0 0 1.25rem; color: #d7e0e4; font-size: 1.05rem; }
   .charity-related-card span:not(.eyebrow) { color: var(--accent-light); font-size: .92rem; font-weight: 800; }
   .charity-related-card img { display: block; width: 100%; max-height: 10rem; object-fit: cover; border-radius: .65rem; }
-  .wishope-how, .wishope-projects, .wishope-archive { padding-block: 6rem; }
-  .wishope-step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .wishope-step-grid article { min-height: 17rem; padding: 1.5rem; border-top: .25rem solid var(--accent); background: var(--white); box-shadow: 0 .75rem 2rem rgb(18 39 64 / 7%); }
-  .wishope-step-grid img { width: 3.25rem; height: 3.25rem; margin-bottom: 2rem; object-fit: contain; }
-  .wishope-step-grid span, .wishope-project li strong { display: block; color: var(--accent-dark); font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
-  .wishope-step-grid h3 { margin: .55rem 0 .6rem; font-size: 1.5rem; text-transform: uppercase; }
-  .wishope-step-grid p, .wishope-story p, .wishope-participate p, .wishope-project p, .wishope-archive p, .wishope-propose p { color: var(--ink-soft); line-height: 1.6; }
-  .wishope-story, .wishope-participate { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; padding-block: 5rem; }
-  .wishope-story { max-width: 76rem; }
-  .wishope-story-media { overflow: hidden; border-radius: 1rem; background: var(--accent); }
-  .wishope-story-media img { display: block; width: 100%; }
-  .wishope-story h2, .wishope-participate h2, .wishope-propose h2 { margin: 0 0 1rem; color: var(--ink); font-size: clamp(2.25rem, 4vw, 4rem); letter-spacing: -.06em; line-height: .98; }
-  .wishope-story h2 { max-width: 10ch; }
-  .wishope-participate { max-width: none; padding-inline: max(1rem, calc((100% - 76rem) / 2)); background: var(--ink); color: var(--white); }
-  .wishope-participate h2 { color: var(--white); }
-  .wishope-participate p { color: #d7e0e4; }
-  .wishope-participate .eyebrow { color: var(--accent-light); }
-  .wishope-participate ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-  .wishope-participate li { display: grid; gap: .35rem; padding: 1.25rem 0; border-bottom: 1px solid rgb(255 255 255 / 18%); }
-  .wishope-participate li strong { color: var(--accent-light); font-size: 1.15rem; }
-  .wishope-participate li span { color: #d7e0e4; }
-  .wishope-project { display: grid; grid-template-columns: minmax(18rem, .9fr) 1.1fr; gap: 3rem; align-items: center; padding: 1.5rem; border-radius: 1rem; background: var(--accent); }
-  .wishope-project > img { display: block; width: 100%; max-height: 22rem; object-fit: cover; border-radius: .65rem; }
-  .wishope-project h3 { margin: 0 0 .75rem; color: var(--ink); font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -.05em; }
-  .wishope-project p { color: var(--ink); }
-  .wishope-project ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-  .wishope-project li { color: var(--ink); font-size: .86rem; }
-  .wishope-project li strong { margin-bottom: .35rem; color: var(--ink); font-size: 1.15rem; letter-spacing: -.02em; }
-  .wishope-project .button { background: var(--ink); color: var(--white); }
-  .wishope-archive { max-width: none; background: #e9e8e2; }
-  .wishope-archive > .section-heading, .wishope-archive-grid { width: min(100%, 76rem); margin-inline: auto; }
-  .wishope-archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .wishope-archive-grid article { display: flex; flex-direction: column; padding: 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--paper); }
-  .wishope-archive-grid img { width: 100%; height: 10rem; object-fit: cover; border-radius: .55rem; }
-  .wishope-archive-grid h3 { margin: 1.25rem 0 .5rem; font-size: 1.35rem; }
-  .wishope-archive-grid p { margin: 0 0 .75rem; font-size: .92rem; }
-  .wishope-archive-grid small { color: var(--ink-soft); }
-  .wishope-archive-grid a { margin-top: auto; padding-top: 1.25rem; color: var(--ink); font-size: .9rem; font-weight: 800; text-decoration: none; }
-  .wishope-propose { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding-block: 6rem; }
-  .wishope-propose > div { max-width: 45rem; }
-  .wishope-propose h2 { max-width: 12ch; }
   .wallet-intro-heading em, .section-heading h2 em { color: var(--accent-dark); }
   .highlight-number, .topic-index { color: var(--accent-dark); }

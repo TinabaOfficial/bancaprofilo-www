@@ -88,7 +88,7 @@ export const privateGroups: NavigationGroup[] = [
 export const commitmentLinks: NavigationLink[] = [
   { label: 'Educazione finanziaria', href: '/chi-siamo/educazione-finanziaria/' },
   { label: 'Charity e iniziative solidali', href: '/community/charity/' },
-  { label: 'WISHOPe', href: '/community/wishope/' },
+  { label: 'WISHOPe', href: '/chi-siamo/wishope/' },
 ];
 
 export const partnershipLinks: NavigationLink[] = [
@@ -138,7 +138,7 @@ export const mainNavigation: NavigationSection[] = [
     label: 'Chi Siamo',
     activePaths: [
       '/chi-siamo/', '/banca-profilo/', '/stampa/',
-      '/community/charity/', '/community/wishope/',
+      '/community/charity/',
     ],
     groups: [
       {
