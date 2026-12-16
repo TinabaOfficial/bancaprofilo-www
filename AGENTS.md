@@ -536,3 +536,23 @@ Noindex globale e prefisso preview conservati. Produzione e WordPress esclusi.
 Perimetro e controlli: docs/conto-deposito-staging-20261204.md.
 
 - Footer, staging autorizzato del 14 dicembre 2026: trasferimento selettivo dalla V1 locale sulla base d19e604. Home, menu Valore, Business e tutte le altre pagine già pubblicate conservate. Testi legali originali, PDF locali e revisioni richieste dall'utente; validazione DPO/Legal ancora aperta e separata. Produzione e WordPress esclusi. Dettagli: docs/footer-staging-20261214.md.
+
+
+## Chi Siamo, Partnership e Charity — staging del 16 dicembre 2026
+
+Trasferimento selettivo su richiesta esplicita dalla versione locale approvata,
+con base staging 86ebee6. Chi Siamo include evoluzione 2026, storia animata,
+valori in ordine Accessibilità, Trasparenza, Sicurezza e Ascolto, impegno e
+collaborazioni su fondo bianco. Breadcrumb con Tinaba di Banca Profilo corrente.
+Partner è una pagina unica con due categorie, quattordici loghi originali,
+titolo blu su due righe e qualifiche dei titoli in accent-dark. Commerciali
+su grigio caldo #eeeae3 confermato dall'utente. Charity mostra Fare del bene
+è molto semplice, ultimi testi e spazi richiesti, otto raccolte, negozio solidale
+e contatto email; niente richiamo finale a WISHOPe. Vecchie URL compatibili.
+Conservate Home, Privati, Business, Educazione finanziaria, Footer e le altre
+pagine già online. Solo GitHub Pages con noindex; produzione e WordPress esclusi.
+Dettagli e verifiche: docs/chi-siamo-staging-20261216.md.
+
+Prima dell'invio integrato lo staging WISHOPe 4436b91 pubblicato nel frattempo;
+la sua pagina, asset e destinazioni restano conservati integralmente.
+

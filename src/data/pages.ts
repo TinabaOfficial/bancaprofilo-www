@@ -15,7 +15,7 @@ export const editorialPages = [
     'condivisione', 'condivisione/gruppi', 'condivisione/raccolte',
     'investimenti', 'investimenti/roboadvisor', 'investimenti/conto-titoli', 'investimenti/cripto',
   ].includes(page.slug)),
-  ...institutionalPages.filter(page => page.slug !== 'community'),
+  ...institutionalPages.filter(page => !['community', 'community/charity'].includes(page.slug)),
   ...supportPages.filter(page => !['documenti', 'accessibilita', 'privacy', 'cookie', 'assistenza/sicurezza', 'documenti/reclami'].includes(page.slug)),
 ];
 

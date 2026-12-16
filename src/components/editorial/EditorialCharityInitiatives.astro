@@ -1,0 +1,100 @@
+---
+import AssetImage from '../AssetImage.astro';
+import ProfileServiceIcon from '../ProfileServiceIcon.astro';
+import { charityCampaigns } from '../../data/charity';
+import { siteConfig } from '../../config/site';
+import '../../styles/charity-page.css';
+const features = [
+  { icon: 'condivisione', title: 'Condividi la tua causa', text: 'Diffondi l’iniziativa sui social e nei messaggi, per coinvolgere le persone vicine al tuo progetto.' },
+  { icon: 'progetti-comuni', title: 'Racconta i progressi', text: 'Pubblica foto, risultati e aggiornamenti per mantenere sempre aggiornati i partecipanti.' },
+  { icon: 'pagamenti', title: 'Invita a contribuire', text: 'Ricevi contributi tramite App Tinaba, carta o bonifico, secondo le modalità della raccolta.' },
+];
+---
+
+<div class="charity-source-page">
+  <section class="cc-section charity-start" aria-labelledby="charity-start-title">
+    <div class="cc-wrap">
+      <div class="cc-split">
+        <div>
+          <p class="eyebrow">Per enti, associazioni e aziende</p>
+          <h2 id="charity-start-title">Crea la tua<br /><em>iniziativa di Charity</em></h2>
+          <p>Definisci l’obiettivo della raccolta e presenta il tuo progetto in una pagina
+            responsive, ottimizzata per desktop, smartphone e tablet.</p>
+          <p>Puoi coinvolgere i tuoi sostenitori, ricevere contributi e condividere gli
+            aggiornamenti dell’iniziativa.</p>
+          <a class="button" href="#cosa-puoi-fare">Cosa puoi fare <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure>
+          <AssetImage src="/assets/charity/city-angels.png"
+            alt="Volontari dei City Angels aiutano una persona in strada"
+            width={900} widths={[440, 700, 900]} sizes="(max-width: 760px) 92vw, 45vw" loading="eager" />
+          <figcaption>Una delle iniziative presentate nella sezione Charity.</figcaption>
+        </figure>
+      </div>
+      <div id="cosa-puoi-fare" class="charity-feature-grid">
+        {features.map(feature => <article>
+          <ProfileServiceIcon service={feature.icon} />
+          <h3>{feature.title}</h3><p>{feature.text}</p>
+        </article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-section charity-projects" aria-labelledby="charity-projects-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <p class="eyebrow">Le iniziative solidali</p>
+        <h2 id="charity-projects-title">Le raccolte <em>solidali</em></h2>
+        <p>Scopri alcune delle raccolte create.</p>
+      </div>
+      <div class="charity-project-grid">
+        {charityCampaigns.map(campaign => <article>
+          <figure><AssetImage src={`/assets/charity/${campaign.image}`} alt={campaign.alt}
+            width={650} widths={[320, 440, 650]} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 44vw, 28vw"
+            loading="lazy" /></figure>
+          <div class="charity-project-copy">
+            <p class="eyebrow">{campaign.organization}</p>
+            <h3>{campaign.title}</h3>
+            {campaign.closed && <p class="charity-project-status">Raccolta conclusa</p>}
+            <a class="cc-link" href={campaign.href} aria-label={`Scopri di più: ${campaign.title}`}>
+              Scopri di più <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="negozi-solidali" class="cc-section charity-shop" aria-labelledby="charity-shop-title">
+    <div class="cc-wrap cc-split">
+      <div>
+        <p class="eyebrow">Non solo raccolte</p>
+        <h2 id="charity-shop-title">Apri un<br /><em>negozio solidale</em></h2>
+        <p>Anche un prodotto può raccontare una causa. Con un Negozio Solidale puoi
+          presentare i prodotti della tua organizzazione e destinare il ricavato delle
+          vendite alla tua missione benefica.</p>
+        <p>Un esempio è lo <strong>store</strong> della <strong>Fondazione Il Fatto Quotidiano</strong>, con gadget solidali
+          dedicati al sostegno delle sue iniziative.</p>
+        <a class="cc-link" href={siteConfig.destinations.charityShop}>
+          Vai allo store <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <figure><AssetImage src="/assets/charity/negozio-solidale.jpg"
+        alt="Una bambina raffigurata nell’iniziativa del negozio solidale della Fondazione Il Fatto Quotidiano"
+        width={900} widths={[440, 650, 900]} sizes="(max-width: 760px) 92vw, 45vw" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section id="proponi-iniziativa" class="cc-section charity-contact" aria-labelledby="charity-contact-title">
+    <div class="cc-wrap cc-split">
+      <div><p class="eyebrow">Il tuo prossimo progetto</p>
+        <h2 id="charity-contact-title">Vuoi creare<br /><em>una tua iniziativa?</em></h2>
+      </div>
+      <div class="charity-contact-action"><p>Contattaci per creare una raccolta o un negozio solidale.</p>
+        <div class="cc-actions">
+          <a class="button" href="mailto:info@tinaba.it?subject=Proposta%20iniziativa%20solidale">Scrivici del tuo progetto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

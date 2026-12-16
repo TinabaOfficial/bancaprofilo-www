@@ -21,13 +21,12 @@ test.describe('visual smoke checks', () => {
     });
   });
 
-  test('art-directed Chi siamo image exposes responsive sources', async ({ page }) => {
+  test('Chi siamo photograph exposes responsive sources', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/chi-siamo/');
     await page.addStyleTag({ content: 'dev-toolbar-root { display: none !important; }' });
-    const picture = page.locator('.hero-art');
+    const picture = page.locator('.about-v2-opening');
     await expect(picture).toBeVisible();
-    await expect(picture.locator('source[media="(max-width: 760px)"]')).toHaveAttribute('srcset', /\/(?:_astro|_image)\//);
     await expect(picture.locator('img')).toHaveAttribute('srcset', /\/(?:_astro|_image)\//);
     await expect(page).toHaveScreenshot('chi-siamo-mobile.png', {
       animations: 'disabled',

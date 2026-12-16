@@ -1,115 +1,211 @@
 ---
-import { withoutHeadingPeriods } from '../utils/heading';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AboutPageLayout from '../layouts/AboutPageLayout.astro';
 import AssetImage from '../components/AssetImage.astro';
-import AssetPicture from '../components/AssetPicture.astro';
+import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
 import { sitePath } from '../config/site';
-import { getEditorialPage } from '../data/pages';
+import '../styles/about-story.css';
 
-const valuesSections = getEditorialPage('chi-siamo/valori')!.sections;
+const values = [
+  { title: 'Accessibilità', icon: 'contactless', text: 'Strumenti semplici da usare, per gestire il tuo denaro con autonomia e trovare quello che ti serve.' },
+  { title: 'Trasparenza', icon: 'conto-carta', text: 'Informazioni e interfacce chiare, per capire i servizi e scegliere con più consapevolezza.' },
+  { title: 'Sicurezza', icon: 'controllo', text: 'Proteggere dati, operazioni e persone, con strumenti e comportamenti corretti.' },
+  { title: 'Ascolto', icon: 'supporto', text: 'Partire dalle tue esigenze e dalle tue abitudini, per migliorare l’esperienza di ogni giorno.' },
+];
+const milestones = [
+  { date: '2015', title: 'Nasce Tinaba', text: 'Con il supporto del fondo Sator e la collaborazione con Banca Profilo, prende forma il progetto che unisce tecnologia e servizi bancari.' },
+  { date: '2016–2022', title: 'Cresce l’esperienza digitale', text: 'Nuovi prodotti, collaborazioni e competenze ampliano le possibilità di pagamento, condivisione e gestione del denaro.' },
+  { date: '2023', title: 'Tecnologia anche per le banche', text: 'Il percorso si amplia con un modello di offerta che permette alle banche di integrare nuovi servizi digitali.' },
+  { date: '2026', title: 'Tinaba di Banca Profilo', text: 'La collaborazione evolve: Banca Profilo segue più direttamente la relazione con i clienti digitali, Tinaba mette a disposizione la piattaforma tecnologica.' },
+];
 ---
 
-<BaseLayout
-  title="Chi siamo | Tinaba"
-  description="Tinaba di Banca Profilo integra tecnologia, servizi bancari e strumenti digitali in un’unica esperienza."
+<AboutPageLayout slug="chi-siamo"
+  title="Chi siamo | Tinaba di Banca Profilo"
+  description="Da Tinaba a Tinaba di Banca Profilo: la nostra evoluzione, i valori e i progetti che mettono in relazione persone, banca e tecnologia."
+  socialImage="social/chi-siamo.png"
+  socialImageAlt="Due persone condividono un momento davanti allo smartphone"
 >
-  <SiteHeader />
-  <main id="contenuto">
-    <section class="about-hero">
-      <div class="about-wrap hero-inner">
-        <div class="hero-copy">
-          <Breadcrumbs slug="chi-siamo" />
-          <p class="eyebrow">Il nostro mondo</p>
-          <h1>Tutto per il tuo denaro,<br /><em>in una sola App</em></h1>
-          <p class="hero-lead">
-            Dall’integrazione tra i prodotti bancari e finanziari offerti da Banca Profilo
-            e le competenze tecnologiche di Tinaba nasce un’esperienza digitale semplice,
-            chiara e completa.
-          </p>
-        </div>
-        <div class="hero-art">
-          <AssetPicture
-            src="/assets/about/header-chi-siamo.png"
-            mobileSrc="/assets/about/header-chi-siamo-mobile.png"
-            alt="Il mondo di servizi disponibili nell’App Tinaba"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
+  <section slot="hero" class="cc-wrap about-v2-hero">
+    <div class="about-v2-opening">
+      <div>
+        <p class="eyebrow">Tinaba di Banca Profilo</p>
+        <h1>Competenze bancarie.<br /><em>Esperienza digitale.</em></h1>
       </div>
-    </section>
+      <figure>
+        <AssetImage src="/assets/home/hero-persone-brooke-cagle.jpg"
+          alt="Due amiche al tavolo di un caffè guardano insieme uno smartphone"
+          width={1500} widths={[480, 800, 1200, 1500]} sizes="(max-width: 760px) 92vw, 1200px"
+          loading="eager" fetchpriority="high" format="webp" />
+      </figure>
+    </div>
+  </section>
 
-    <section class="about-wrap split-section" aria-labelledby="unique-title">
-      <div class="split-art"><AssetImage src="/assets/about/mockup-piramide.png" alt="L’App Tinaba riunisce conto, carta, risparmi e condivisione" loading="eager" /></div>
-      <div class="split-copy">
-        <p class="eyebrow">Una piattaforma aperta</p>
-        <h2 id="unique-title">Unici,<br /><em>non esclusivi</em></h2>
-        <p>
-          Vogliamo consentire a chiunque di gestire ciò che riguarda il denaro da un’unica
-          App, accedendo ai prodotti e ai servizi offerti da Banca Profilo.
-        </p>
-        <p>
-          Il nostro ecosistema è aperto, trasparente, in continua evoluzione e interconnesso.
-          Tinaba porta tecnologia e servizi a valore aggiunto nell’esperienza bancaria,
-          mantenendo chiari i ruoli: Banca Profilo è il soggetto bancario; Tinaba abilita
-          la piattaforma e l’esperienza digitale.
-        </p>
-      </div>
-    </section>
-
-    <section class="principles" aria-labelledby="principles-title">
-      <div class="about-wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Il modo in cui lavoriamo</p>
-          <h2 id="principles-title">Ci distinguiamo<br /><em>per questo</em></h2>
+  <section id="evoluzione" class="about-evolution cc-section" aria-labelledby="evolution-title">
+    <div class="cc-wrap">
+      <div class="about-evolution-intro">
+        <div><p class="eyebrow">Un percorso iniziato nel 2015</p>
+          <h2 id="evolution-title">Da Tinaba a<br /><em>Tinaba di Banca Profilo</em></h2>
         </div>
-        <div class="principle-grid">
-          <article><AssetImage src="/assets/about/mondo.svg" alt="" /><h3>Interconnessione</h3><p>Un ecosistema che mette in relazione servizi bancari, investimenti, pagamenti e retail banking.</p></article>
-          <article><AssetImage src="/assets/about/accordo.svg" alt="" /><h3>Collaborazione</h3><p>La gestione condivisa, in tempo reale e collaborativa del denaro tra persone.</p></article>
-          <article><AssetImage src="/assets/about/pagamenti-misti.svg" alt="" /><h3>Omnicanalità</h3><p>Esperienze online e offline sinergiche, con la persona al centro e non il metodo di pagamento.</p></article>
+        <div>
+          <p>Dal primo progetto fintech del 2015, la collaborazione tra Banca Profilo e
+            Tinaba ha ampliato l’offerta digitale e avvicinato nuove persone ai servizi della banca.</p>
+          <p>Nel 2026 questo percorso compie un ulteriore passo: Banca Profilo assume un ruolo
+            più diretto nella gestione della relazione con la clientela digitale, mentre Tinaba
+            mette a disposizione la propria piattaforma tecnologica.</p>
+          <p class="about-evolution-note">È il modello <strong>Fintech as a Service</strong>:
+            competenze bancarie e tecnologia lavorano insieme per la tua esperienza in App.</p>
         </div>
       </div>
-    </section>
-
-    <section class="about-wrap values-section" id="identita-e-valori" aria-labelledby="values-title">
-      <h2 id="values-title">Identità e valori</h2>
-      <div class="principle-grid">
-        {valuesSections.map((section) => (
-          <article id={section.title === 'Educazione finanziaria' ? 'educazione-finanziaria' : undefined}>
-            <h3>{withoutHeadingPeriods(section.title)}</h3>
-            <p>{section.body}</p>
-          </article>
-        ))}
+      <div class="about-role-pair">
+        <article><span class="about-role-label">La relazione bancaria</span><h3>Banca Profilo</h3>
+          <p>È la banca che offre i prodotti e i servizi bancari e finanziari e segue la
+            relazione con la clientela digitale. Le sue competenze nella gestione del patrimonio
+            accompagnano le esigenze di privati e imprenditori.</p>
+        </article>
+        <article><span class="about-role-label">L’esperienza tecnologica</span><h3>Tinaba</h3>
+          <p>Mette a disposizione la piattaforma e la tecnologia attraverso cui accedi ai
+            servizi. Un punto di incontro tra conto, pagamenti, risparmi e investimenti.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="about-wrap community-section" aria-labelledby="community-title">
-      <div class="community-copy">
-        <p class="eyebrow">Una community che cresce</p>
-        <h2 id="community-title">Il denaro funziona meglio<br /><em>quando crea connessioni</em></h2>
-        <p>Una community coesa e curiosa, che ogni giorno scopre nuovi modi per gestire, condividere e vivere il denaro.</p>
-        <a class="button" href={sitePath('/community/')}>Scopri la community <span aria-hidden="true">↗</span></a>
+  <section id="storia" class="about-timeline-section cc-section" aria-labelledby="timeline-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">La nostra storia</p>
+        <h2 id="timeline-title">Un’idea che cresce.<br /><em>Un’esperienza che evolve.</em></h2>
       </div>
-      <div class="community-art"><AssetImage src="/assets/about/team.png" alt="Persone della community Tinaba riunite intorno al logo" loading="lazy" /></div>
-    </section>
+      <ol class="about-timeline" data-about-timeline>
+        {milestones.map((step, index) => <li style={`--step-delay: ${index * 750}ms`}>
+          <span class="about-timeline-node" aria-hidden="true"></span>
+          <p class="about-timeline-date">{step.date}</p>
+          <h3>{step.title}</h3><p>{step.text}</p>
+        </li>)}
+      </ol>
+    </div>
+  </section>
 
-    <section class="team-section" aria-labelledby="team-title">
-      <div class="about-wrap team-copy">
-        <p class="eyebrow">Lavora con noi</p>
-        <h2 id="team-title">Le grandi sfide richiedono<br /><em>persone ambiziose</em></h2>
-        <p>Crediamo nel motto “pochi ma buoni”: persone motivate, grintose, aperte alle nuove sfide e con il desiderio di guidare il cambiamento.</p>
-        <a class="text-link" href="mailto:careers@tinaba.it">Scopri le posizioni aperte <span aria-hidden="true">↗</span></a>
+  <section id="identita-e-valori" class="about-human-values cc-section" aria-labelledby="human-values-title">
+    <div class="cc-wrap about-human-grid">
+      <div class="about-human-heading">
+        <p class="eyebrow">Identità e valori</p>
+        <h2 id="human-values-title">I valori che guidano<br /><em>il nostro lavoro</em></h2>
+        <p>Vogliamo rendere più semplice il rapporto
+          quotidiano con il denaro, lasciando spazio alle scelte, alle relazioni e ai progetti che contano.</p>
       </div>
-    </section>
-  </main>
-  <SiteFooter />
-</BaseLayout>
+      <div class="about-human-cards">
+        {values.map(value => <article>
+          <div class="about-value-icon"><ProfileServiceIcon service={value.icon} /></div>
+          <h3>{value.title}</h3><p>{value.text}</p>
+        </article>)}
+      </div>
+    </div>
+  </section>
 
-<style>
-  @import "../styles/extracted/pages_chi-siamo.css";
-  .values-section { padding-block: 4rem; }
-  .values-section h2 { margin-bottom: 2rem; }
-</style>
+  <section id="impegno" class="about-commitment-section cc-section" aria-labelledby="our-commitment-title">
+    <div class="cc-wrap">
+      <div class="cc-heading"><p class="eyebrow">Il nostro impegno</p>
+        <h2 id="our-commitment-title">Conoscere per scegliere.<br /><em>Condividere per aiutare.</em></h2>
+        <p>Promuovere la consapevolezza finanziaria e sostenere la solidarietà:
+          due modi di mettere le persone al centro.</p>
+      </div>
+      <div class="about-commitment-cards">
+        <article>
+          <div class="about-commitment-mark"><ProfileServiceIcon service="investimenti" /></div>
+          <p class="eyebrow">Educazione finanziaria</p><h3>Più strumenti<br />per orientarti</h3>
+          <p>Articoli, video e percorsi di formazione per capire meglio risparmio,
+            investimenti e innovazione digitale.</p>
+          <ul><li>Blog Investiamo</li><li>Canale YouTube</li><li>Corso ICE-SDA Bocconi</li></ul>
+          <a class="cc-link" href={sitePath('/chi-siamo/educazione-finanziaria/')}>
+            Esplora l’educazione finanziaria <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <article>
+          <div class="about-commitment-mark"><ProfileServiceIcon service="progetti-comuni" /></div>
+          <p class="eyebrow">Solidarietà</p><h3>Strumenti concreti<br />per aiutare</h3>
+          <p>Progetti che collegano associazioni, aziende e persone per dare forma
+            a un aiuto concreto e condividere un obiettivo.</p>
+          <ul><li>Raccolte solidali</li><li>Negozi solidali</li><li>Il progetto WISHOPe</li></ul>
+          <a class="cc-link" href={sitePath('/chi-siamo/charity-e-iniziative-solidali/')}>
+            Esplora le iniziative solidali <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="persone-e-progetti" class="about-collaborations cc-section" aria-labelledby="connections-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <p class="eyebrow">Le nostre collaborazioni</p>
+        <h2 id="connections-title">Insieme, per offrirti<br /><em>più possibilità</em></h2>
+        <p>Partner con competenze diverse contribuiscono alla piattaforma digitale,
+          ai servizi e alle iniziative di Tinaba di Banca Profilo.</p>
+      </div>
+      <nav class="about-collaboration-links" aria-label="Esplora le nostre collaborazioni">
+        <a href={sitePath('/chi-siamo/partnership/#partner-tecnologici')}>
+          <span class="about-collaboration-icon"><ProfileServiceIcon service="pagamenti" /></span>
+          <span>
+            <strong>Partner tecnologici</strong>
+            <span>Le competenze che contribuiscono alla piattaforma e ai servizi digitali.</span>
+            <span class="about-collaboration-action">Esplora i partner tecnologici <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+        <a href={sitePath('/chi-siamo/partnership/#partner-commerciali-e-di-servizio')}>
+          <span class="about-collaboration-icon"><ProfileServiceIcon service="condivisione" /></span>
+          <span>
+            <strong>Partner commerciali e di servizio</strong>
+            <span>Collaborazioni per i servizi, la formazione e le esperienze dedicate ai clienti.</span>
+            <span class="about-collaboration-action">Esplora le collaborazioni <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</AboutPageLayout>
+
+<script>
+  const timeline = document.querySelector<HTMLOListElement>('[data-about-timeline]');
+  if (timeline) {
+    const steps = timeline.querySelectorAll('li');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrowScreen = window.matchMedia('(max-width: 760px)');
+    let observer: IntersectionObserver | undefined;
+
+    const configureTimeline = () => {
+      observer?.disconnect();
+      steps.forEach((step, index) => {
+        step.classList.remove('is-visible');
+        step.style.setProperty('--step-delay', narrowScreen.matches ? '0ms' : `${index * 750}ms`);
+      });
+      if (motionPreference.matches || !('IntersectionObserver' in window)) {
+        timeline.removeAttribute('data-animated');
+        steps.forEach(step => step.classList.add('is-visible'));
+        return;
+      }
+
+      timeline.setAttribute('data-animated', '');
+      const vertical = narrowScreen.matches;
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (vertical) {
+            // Sul telefono ogni tappa si anima quando entra nel campo visivo.
+            entry.target.classList.toggle('is-visible', entry.isIntersecting);
+          } else {
+            // Sul desktop linea e pallini procedono da una data alla successiva.
+            steps.forEach(step => step.classList.toggle('is-visible', entry.isIntersecting));
+          }
+        });
+      }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+      if (vertical) {
+        steps.forEach(step => observer!.observe(step));
+      } else {
+        observer.observe(timeline);
+      }
+    };
+
+    configureTimeline();
+    motionPreference.addEventListener('change', configureTimeline);
+    narrowScreen.addEventListener('change', configureTimeline);
+  }
+</script>

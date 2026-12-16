@@ -212,3 +212,19 @@ La checklist di produzione rimane separata da questo rilascio di staging.
 ## Footer — punti aperti prima della produzione
 
 - [ ] Chiudere le verifiche di informative privacy/cookie, dichiarazione Web, istruzioni App e collegamenti esterni registrate in [footer-staging-20261214.md](footer-staging-20261214.md), eventualmente con DPO e Legal. Staging autorizzato separatamente.
+
+
+## Staging Chi Siamo, Partnership e Charity — 16 dicembre 2026
+
+- [x] Richiesta esplicita e base remota 86ebee6, inclusa Educazione finanziaria.
+- [x] Trasferimento selettivo delle tre pagine e dipendenze; altri contenuti conservati.
+- [x] Check Astro, build Pages, output e struttura A11Y superati.
+- [x] Noindex verificato su tutti i 164 HTML e prefisso preview conservato.
+- [x] Link e asset delle tre pagine verificati; 156 HTML preesistenti invariati nei contenuti.
+
+Esiti browser e verifica online registrati in docs/chi-siamo-staging-20261216.md
+e nella consegna. Pubblicazione limitata allo staging, produzione esclusa.
+
+- [x] Suite browser: tutti i 201 casi verificati, con ripetizioni mirate dei timeout
+  e verifica del collegamento Charity corretto. Nessun aggiornamento dello snapshot
+  delle altre pagine.

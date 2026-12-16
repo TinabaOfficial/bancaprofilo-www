@@ -1,0 +1,39 @@
+---
+import LandingPageLayout from './LandingPageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
+import '../styles/conto-carta.css';
+import '../styles/about-page.css';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
+}
+const {
+  slug, title, description, eyebrow, heading, intro, socialImage, socialImageAlt,
+} = Astro.props;
+const path = `/${slug}/`;
+---
+
+<LandingPageLayout {title} {description} {path} {socialImage} {socialImageAlt}>
+  <ProfileBreadcrumbData {slug} />
+  <main id="contenuto" class:list={['cc-page', 'about-page', { 'about-v2': slug === 'chi-siamo' }]}>
+    <div class="cc-wrap cc-breadcrumb"><Breadcrumbs {slug} /></div>
+    {Astro.slots.has('hero') ? <slot name="hero" /> : (
+      <section class="cc-wrap about-editorial-hero" aria-labelledby="about-title">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 id="about-title">
+          {Astro.slots.has('heading') ? <slot name="heading" /> : heading?.replaceAll('.', '')}
+        </h1>
+        <p class="cc-lead">{intro}</p>
+      </section>
+    )}
+    <slot />
+  </main>
+</LandingPageLayout>

@@ -87,16 +87,12 @@ export const privateGroups: NavigationGroup[] = [
 
 export const commitmentLinks: NavigationLink[] = [
   { label: 'Educazione finanziaria', href: '/chi-siamo/educazione-finanziaria/' },
-  { label: 'Charity e iniziative solidali', href: '/community/charity/' },
+  { label: 'Charity e iniziative solidali', href: '/chi-siamo/charity-e-iniziative-solidali/' },
   { label: 'WISHOPe', href: '/chi-siamo/wishope/' },
 ];
 
 export const partnershipLinks: NavigationLink[] = [
-  { label: 'Partner tecnologici', href: '/chi-siamo/partnership/partner-tecnologici/' },
-  {
-    label: 'Partner commerciali e di servizio',
-    href: '/chi-siamo/partnership/partner-commerciali-e-di-servizio/',
-  },
+  { label: 'Tutti i partner', href: '/chi-siamo/partnership/' },
 ];
 
 export const businessGroups: NavigationGroup[] = [
@@ -236,18 +232,6 @@ export const navigationPages = [
         ],
       },
     ],
-  },
-  {
-    slug: 'chi-siamo/partnership/partner-tecnologici',
-    title: 'Partner tecnologici',
-    parent: { label: 'Partnership', href: '/chi-siamo/partnership/' },
-    groups: [],
-  },
-  {
-    slug: 'chi-siamo/partnership/partner-commerciali-e-di-servizio',
-    title: 'Partner commerciali e di servizio',
-    parent: { label: 'Partnership', href: '/chi-siamo/partnership/' },
-    groups: [],
   },
 ] satisfies {
   slug: string;

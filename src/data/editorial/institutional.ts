@@ -55,6 +55,15 @@ export const institutionalPages = defineEditorialPages('institutional', [
     cta: { label: 'Compila il form Ambassador', href: siteConfig.destinations.ambassador },
   },
   {
+    slug: 'chi-siamo/charity-e-iniziative-solidali',
+    eyebrow: 'Il nostro impegno',
+    title: 'Fare del bene è molto semplice',
+    intro: 'Una raccolta per il tuo progetto o un Negozio Solidale per la tua missione: coinvolgi le persone che vogliono sostenere la tua causa.',
+    summary: 'Raccolte, negozi solidali e iniziative di enti, associazioni e aziende.',
+    sections: [],
+    cta: { label: 'Cosa puoi fare', href: '#cosa-puoi-fare' },
+  },
+  {
     slug: 'chi-siamo/valori', eyebrow: 'I nostri valori', title: 'Evolvere gli strumenti, conservare entusiasmo e dedizione.',
     intro: 'Un’esperienza di gestione del denaro accessibile a chiunque, con tecnologia e entusiasmo per la nostra missione.',
     summary: 'Sharing money, educazione finanziaria, sicurezza e progetti di valore.',

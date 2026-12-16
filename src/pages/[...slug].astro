@@ -9,13 +9,13 @@ import FooterPageContent from '../components/FooterPageContent.astro';
 
 export function getStaticPaths() {
   const editorialPaths = editorialPages
-    .filter((page) => !['chi-siamo', 'chi-siamo/valori', 'assistenza', 'promozioni'].includes(page.slug))
+    .filter((page) => !['chi-siamo', 'chi-siamo/valori', 'chi-siamo/charity-e-iniziative-solidali', 'assistenza', 'promozioni'].includes(page.slug))
     .map((page) => ({ params: { slug: page.slug } }));
   return [
     ...allFooterPages.map(page => ({ params: { slug: page.slug } })),
     ...editorialPaths,
     ...navigationPages
-      .filter((page) => page.slug !== 'privati')
+      .filter((page) => !['privati', 'chi-siamo/partnership'].includes(page.slug))
       .map((page) => ({ params: { slug: page.slug } })),
   ];
 }

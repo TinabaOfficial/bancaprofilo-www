@@ -143,7 +143,7 @@ export const communityPathways = [
     eyebrow: 'Per una causa che conta',
     title: 'Charity per i progetti',
     text: 'Crea una raccolta o un Negozio Solidale per sostenere un’iniziativa attraverso l’App Tinaba.',
-    href: '/community/charity/',
+    href: '/chi-siamo/charity-e-iniziative-solidali/',
     label: 'Scopri Charity',
     tone: 'light',
   },

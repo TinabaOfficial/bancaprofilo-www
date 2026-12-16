@@ -6,7 +6,7 @@
       "format": "svg",
       "bytes": 2762,
       "sha256": "edaaa46ef4f0145cd6632e848d3fc761afa6ec0bdca5d52470db48ff585c61a0",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -14,7 +14,7 @@
       "format": "png",
       "bytes": 68709,
       "sha256": "7efae9430ed044fd6b11d0817a6b9ef9bbf037458eeb9b74dbc695799b9efad9",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -30,7 +30,7 @@
       "format": "png",
       "bytes": 193862,
       "sha256": "3e9d4c84a71e77acd2e98bd889f02fdb32a7039a7969ce3a196cf960ef8c2247",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -38,7 +38,7 @@
       "format": "svg",
       "bytes": 2469,
       "sha256": "f8dd57c6de29973390a6f95aaca29e9c032175bfe3cf2801aea1644138a29207",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -46,7 +46,7 @@
       "format": "svg",
       "bytes": 7602,
       "sha256": "522783eca073b28b1a64461d53f65ff9f22505887b73e34f03707e6b03d3ab3e",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -54,7 +54,7 @@
       "format": "png",
       "bytes": 162530,
       "sha256": "2ef98c1cdaaed08a590c28dc54dbd5f2cd9f060c406d50021080756125ba18a0",
-      "referenced": true,
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -71,6 +71,150 @@
       "bytes": 12873,
       "sha256": "1bf2e2be5e54ed879cc39d59bbc3158bc9f907a8adf97406a1f0ebeeda0a9fbc",
       "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/checkout-tinaba-pay.png",
+      "format": "png",
+      "bytes": 257450,
+      "sha256": "73b3374f4eca30cf30b49242ef3e657943bdf593fa94a54cc46654e9ce4e0a35",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/community-donazioni.png",
+      "format": "png",
+      "bytes": 173094,
+      "sha256": "b07b98e6722eaf35bb7fdabb2c55e3ec6d7e15ea48476943320000e657cf9ecd",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/community-negozi.png",
+      "format": "png",
+      "bytes": 89204,
+      "sha256": "2f9b1179ecf02b407c9d0af02f40d1defee283982b0b3361aebcb353cba0ed98",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/fidelizzazione-servizi.png",
+      "format": "png",
+      "bytes": 208642,
+      "sha256": "42d01383aca69c7251bdbf044ee0919edf8ec1500255394f86438b21f6831408",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/incasso-pos-tinaba.png",
+      "format": "png",
+      "bytes": 188040,
+      "sha256": "0499471c43b1c4f6827beac03b0c8669c6c648b116d2cccaeddf80472c03dc93",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/link-to-pay.png",
+      "format": "png",
+      "bytes": 243055,
+      "sha256": "f6cae98b3733e2e26ccc09493c21a93cb79983c8133eeb5c6ddf397044b51d84",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/pagamento-universale.png",
+      "format": "png",
+      "bytes": 277250,
+      "sha256": "5cdb4a8c269b495dda8b96cc8e8107c6fff19232efc1c503e51b20d1e6f86a1a",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/store-online.png",
+      "format": "png",
+      "bytes": 422158,
+      "sha256": "3fac6181697574fdbf790b816302b4df7ff14598d4e69ce5ff2db39e0b6e5ba1",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "business/vetrina-punti-vendita.png",
+      "format": "png",
+      "bytes": 309007,
+      "sha256": "0b5a36adeff3de7c2fd955d94f9c268464fabb4c8a60a53019f882b8679ff72b",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/city-angels.png",
+      "format": "png",
+      "bytes": 2774416,
+      "sha256": "5235b1dd6d47869754322ef31943eeb23f3627bed0bc79cdc1527f470359b5a2",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/fatto-city-angels.png",
+      "format": "png",
+      "bytes": 1318663,
+      "sha256": "9724b28355d99c8b6c1f5151e2719d4d90ab223650cafb9ceef2309fcdea677f",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/gaza.png",
+      "format": "png",
+      "bytes": 1341264,
+      "sha256": "e08bfbe40449778db544077d1cb5813f576fa1127ab1b03c7b91eb3ee1b9574d",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/kore.png",
+      "format": "png",
+      "bytes": 1198796,
+      "sha256": "af8cbfdd1c9d195f291d0822c0433c867c4047004095525fbb90739b7ababa57",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/mucera.png",
+      "format": "png",
+      "bytes": 2969888,
+      "sha256": "9c6589d23d2721dfb541d1f0363c6bdfb8db32c7471189f9402e385980c85fd1",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/negozio-solidale.jpg",
+      "format": "jpg",
+      "bytes": 23380,
+      "sha256": "1f9c2463e43987d38df7ee75b04bf382d3a4492b23cc1b39ed44e1283d2ce90c",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/pane-quotidiano.jpg",
+      "format": "jpg",
+      "bytes": 90494,
+      "sha256": "67f1571e6b359be6b1ef2dc7571e5f37c8f0443d1245fa6fb3173b1142bbdde0",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/portofranco.png",
+      "format": "png",
+      "bytes": 1888103,
+      "sha256": "6bcd533678949c74f405f80fe775f676f933a72b800e8279d44be7bb07c5b7c9",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "charity/un-caffe.png",
+      "format": "png",
+      "bytes": 653705,
+      "sha256": "f6f9b09537268e3ff318b3cd04d0a81a28cd92a2e8c56b17afd0bb213e9658b0",
+      "referenced": false,
       "duplicateGroup": null
     },
     {
@@ -418,6 +562,38 @@
       "duplicateGroup": null
     },
     {
+      "path": "education/app-approfondimenti.webp",
+      "format": "webp",
+      "bytes": 6896,
+      "sha256": "353a573fe4b292a4f8261df1c986040fd9f8950732ca4a9550ba395b9aca084b",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "education/app-gestione-carta.webp",
+      "format": "webp",
+      "bytes": 5332,
+      "sha256": "a167a36070737db8b8c358c78c96df8c07c8d748bc2453bc21d95536f6704e1c",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "education/app-obiettivo-risparmio.webp",
+      "format": "webp",
+      "bytes": 6364,
+      "sha256": "f36d86e5316017c83c1c5e9a21804746cc525c5df75683067e743579d8d6e09f",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "education/investiamo-schermate.webp",
+      "format": "webp",
+      "bytes": 240640,
+      "sha256": "f6fe34806f1c4d87fcdfb73be767ce02e43206555d471be8caf0ad4b8ba51321",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
       "path": "home/app-carta-prepagata.png",
       "format": "png",
       "bytes": 123762,
@@ -526,7 +702,7 @@
       "format": "jpg",
       "bytes": 151239,
       "sha256": "e50acb801ea24a810099b918222859ef78a13332fe4625e8c7198de554f952aa",
-      "referenced": false,
+      "referenced": true,
       "duplicateGroup": null
     },
     {
@@ -566,6 +742,110 @@
       "format": "png",
       "bytes": 1137269,
       "sha256": "c3fa62e096708fc2a701055fc61badb6952365814d45a89570c270588929261e",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/checksig.png",
+      "format": "png",
+      "bytes": 3822,
+      "sha256": "1d5d18505ee803c5d3877eec6ab3dbcf19d5ccc1c353a22c58337c8b345711c4",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/conto-titoli-mercati.png",
+      "format": "png",
+      "bytes": 295506,
+      "sha256": "97f5c0e5f391bac750ec4bd6c116fad80254c483f2744ebac827747339b82f36",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/cripto-acquisti-ricorrenti.png",
+      "format": "png",
+      "bytes": 95860,
+      "sha256": "4ba081cadb1784f6dca7d4cfcf7eb308569d19e6a79858bee672e625c6376c80",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/cripto-alert.png",
+      "format": "png",
+      "bytes": 130838,
+      "sha256": "0696faba74776d94efe4489f0a537137ff0e6408be108d72fb90ae8b63462145",
+      "referenced": false,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/roboadvisor-report-sphere.png",
+      "format": "png",
+      "bytes": 195326,
+      "sha256": "ecc60f4f2b175af71a82ae15aab4396e5ef0e67ccb64c9dce7b00d67003ad7cf",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-altro.png",
+      "format": "png",
+      "bytes": 2216905,
+      "sha256": "2b66fe3f3da4cd6ab6160f868ef7fad06e7148603fe587929c085c7062a6bc39",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-banche.png",
+      "format": "png",
+      "bytes": 1459583,
+      "sha256": "d96ee1e0ccb466529c5f47d715141bcb0dbdd76b05290648843adb0aaf261f57",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-difesa.png",
+      "format": "png",
+      "bytes": 1562551,
+      "sha256": "abc9e7c62544543d808c71df8fb9275728675a3b369042d98c3a637adaec0630",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-esg.png",
+      "format": "png",
+      "bytes": 1830654,
+      "sha256": "4344a6c83c994fb33b4cf7967056aa98bc253295c4a5fc92b73279e6f1b76c7d",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-geografia.png",
+      "format": "png",
+      "bytes": 2063884,
+      "sha256": "1b68d78c4c5b3f9337a74b35829d9c9193d8941b0edc9a29ed1468618b2a44e7",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-infrastrutture.png",
+      "format": "png",
+      "bytes": 2454926,
+      "sha256": "f2e9efdb0c23e09454275130960015759b7073beb439e74510f21bbcf38d0d35",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-salute.png",
+      "format": "png",
+      "bytes": 1705134,
+      "sha256": "330b76659d84a655a5a892a95b1ec956aeb6c6171333eeec7a246a27ff60d6d7",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "investments/tema-tecnologia.png",
+      "format": "png",
+      "bytes": 2259293,
+      "sha256": "69c785f6e2cdb8cddbe4ff9d3d1c4db5c3adf353f1afddb6d3d2edf965e7fa5d",
       "referenced": true,
       "duplicateGroup": null
     },
@@ -638,6 +918,22 @@
       "format": "png",
       "bytes": 127381,
       "sha256": "02b88ab54b4ba0a8662913ef5bb952dd56ace92b9c9151722e57362e17711f45",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "savings/conto-deposito-simulazione-app.png",
+      "format": "png",
+      "bytes": 70747,
+      "sha256": "48466da604a6ee441174b4c032c544eae1fca0421b93dd42f23773583fbad39d",
+      "referenced": true,
+      "duplicateGroup": null
+    },
+    {
+      "path": "savings/salvadanai-app.png",
+      "format": "png",
+      "bytes": 103325,
+      "sha256": "2667356f21a8e45516a5fc95d81055de01932577c0dfdf991cb8cd3de23e363e",
       "referenced": true,
       "duplicateGroup": null
     },

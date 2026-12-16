@@ -1,0 +1,39 @@
+---
+import { partnerCategories } from '../../data/about-partners';
+import { sitePath } from '../../config/site';
+import '../../styles/partner-directory.css';
+
+interface Props { pageSlug?: string }
+---
+
+{partnerCategories.map(category => <section
+  id={category.id} class="cc-section unified-partner-section" aria-labelledby={`${category.id}-title`}
+>
+  <div class="cc-wrap">
+    <div class="cc-heading">
+      <h2 id={`${category.id}-title`}>
+        Partner <em>{category.title.replace(/^Partner /, '')}</em>
+      </h2>
+      <p>{category.intro}</p>
+    </div>
+    <div class="unified-partner-grid">
+      {category.partners.map(partner => <article class="unified-partner-card">
+        <div class:list={['unified-partner-logo', { 'unified-partner-logo--dark': partner.logo.dark }]}>
+          {partner.logo.viewBox ? (
+            <svg viewBox={partner.logo.viewBox} role="img" aria-label={`Logo ${partner.name}`}>
+              <image href={sitePath('/assets/partners/partner-originals.png')} width="1366" height="433" />
+            </svg>
+          ) : (
+            <img src={sitePath(partner.logo.src!)} alt={`Logo ${partner.name}`}
+              width="220" height="90" loading="lazy" />
+          )}
+        </div>
+        <h3>{partner.name}</h3>
+        <p>{partner.description}</p>
+        {partner.href && <a class="cc-link" href={sitePath(partner.href)}>
+          {partner.label} <span aria-hidden="true">↗</span>
+        </a>}
+      </article>)}
+    </div>
+  </div>
+</section>)}

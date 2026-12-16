@@ -1,0 +1,301 @@
+/* Il gruppo Chi siamo riusa font, titoli, griglia e azioni di Privati/Business. */
+.about-page {
+  background: #fff;
+}
+.about-page .cc-wrap, .about-page .page-wrap {
+  width: min(1200px, calc(100% - 3rem));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.about-editorial-hero {
+  padding-block: 2rem 3.5rem;
+}
+.about-page .about-editorial-hero h1 {
+  max-width: 20ch;
+}
+.about-page .about-editorial-hero .cc-lead {
+  max-width: 58ch;
+}
+.about-v2-hero {
+  padding-block: 2rem 3rem;
+}
+.about-v2-opening {
+  display: grid;
+  gap: 2.5rem;
+}
+.about-v2-opening > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 4rem;
+  align-items: start;
+}
+.about-page .about-v2-opening .eyebrow {
+  grid-column: 1;
+}
+.about-page .about-v2-opening h1 {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  margin: .5rem 0 0;
+  max-width: 20ch;
+}
+.about-page .about-v2-opening h1 em {
+  display: inline;
+}
+.about-v2-lead {
+  grid-column: 2;
+  grid-row: 2;
+  max-width: 54ch;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+.about-v2-button {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: start;
+}
+.about-v2-opening figure {
+  margin: 0;
+}
+.about-v2-opening img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  aspect-ratio: 2.6;
+  border-radius: 1.4rem;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.about-v2-section {
+  padding-block: 4.5rem;
+}
+.about-v2-heading {
+  max-width: 800px;
+  margin-bottom: 2.5rem;
+}
+.about-v2-heading > p:not(.eyebrow) {
+  color: var(--ink-soft);
+}
+.about-page em {
+  color: var(--accent-dark);
+  font-style: normal;
+}
+.about-v2-roles, .about-v2-value-grid, .about-v2-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.about-v2-roles article {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #dce9f1;
+}
+.about-v2-roles .about-v2-link {
+  margin-top: auto;
+}
+.about-v2-principles {
+  margin-top: 3rem;
+}
+.about-v2-principles dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.about-v2-principles dt {
+  margin-bottom: .6rem;
+  font-weight: 700;
+}
+.about-v2-principles dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.about-v2-link, .about-v2-crosslinks a, .about-v2-paths a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: .25em;
+}
+.about-v2 a:hover, .about-v2 a:focus-visible {
+  text-decoration: underline;
+}
+.about-v2-values {
+  background: #faf8f2;
+}
+.about-v2-value-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.about-v2-value-grid article {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.about-v2-value-grid article > span {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.about-v2-history {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 4rem;
+}
+.about-v2-history ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-v2-history li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.about-v2-history li > span {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.about-v2-history li p {
+  margin: 0;
+}
+.about-v2-commitment {
+  background: #dce9f1;
+}
+.about-v2-paths article {
+  display: flex;
+  flex-direction: column;
+  padding-block: 1.5rem;
+  border-top: 1px solid #b5c5d0;
+}
+.about-v2-paths a {
+  margin-top: auto;
+}
+.about-v2-crosslinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.about-v2-crosslinks a {
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.about-v2-careers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3rem;
+  align-items: center;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.about-page .partner-directory-v2, .about-page .charity-v2 {
+  background: transparent;
+}
+.about-page .partner-jump-links {
+  padding-block: 0 1.5rem;
+}
+.about-page .partner-category, .about-page .charity-purpose {
+  padding-block: 3.5rem;
+}
+.about-page .partner-category-heading {
+  max-width: 800px;
+  margin-bottom: 2.5rem;
+}
+.about-page .partner-category-heading h2, .about-page .charity-purpose h2,
+.about-page .charity-story h2 {
+  color: var(--ink);
+  font-size: clamp(1.9rem, 3.3vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+.about-page .partner-directory-v2 .partner-card {
+  border-color: var(--line);
+  background: #dce9f1;
+  box-shadow: none;
+}
+.about-page .partner-card h3, .about-page .charity-options h3,
+.about-page .charity-initiative-grid h3 {
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+.about-page .partner-service-list .partner-card {
+  background: transparent;
+}
+.about-page .partner-type, .about-page .partner-jump-links a,
+.about-page .partner-category-heading .eyebrow {
+  color: var(--accent-dark);
+}
+.about-page .partner-description p, .about-page .partner-context p,
+.about-page .charity-purpose-copy > p:not(.eyebrow),
+.about-page .charity-options p, .about-page .charity-initiative-grid p:not(.eyebrow),
+.about-page .charity-story-copy > p:not(.eyebrow) {
+  color: var(--ink-soft);
+}
+.about-page .partner-card .text-link, .about-page .partner-context .text-link,
+.about-page .charity-story .text-link, .about-page .charity-initiatives .text-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+.about-page .text-link:hover, .about-page .text-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.about-page .charity-options article, .about-page .charity-options article:nth-child(2) {
+  background: #dce9f1;
+}
+.about-page .charity-initiatives {
+  background: #faf8f2;
+}
+.about-page .charity-story {
+  background: #dce9f1;
+  color: var(--ink);
+}
+.about-page .charity-story .eyebrow {
+  color: var(--accent-dark);
+}
+.about-page .charity-purpose .button {
+  min-height: 52px;
+  color: #102d43;
+}
+.about-help {
+  background: #eae5da;
+}
+.about-help .cc-actions {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .about-page .cc-wrap, .about-page .page-wrap {
+    width: calc(100% - 2rem);
+  }
+  .about-v2-opening > div, .about-v2-roles, .about-v2-value-grid,
+  .about-v2-paths, .about-v2-history, .about-v2-principles dl,
+  .about-v2-crosslinks, .about-v2-careers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .about-v2-opening > div > * {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .about-v2-opening img {
+    aspect-ratio: 1.35;
+  }
+  .about-v2-section, .about-page .partner-category,
+  .about-page .charity-purpose {
+    padding-block: 3rem;
+  }
+  .about-v2-history li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-v2-roles article {
+    padding: 1.5rem;
+  }
+}

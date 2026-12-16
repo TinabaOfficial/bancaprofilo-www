@@ -538,5 +538,30 @@
     "destination": "/chi-siamo/wishope/",
     "status": 301,
     "reason": "Compatibilità con la precedente route Astro e con i link di anteprima."
+  },
+  {
+    "source": "/community/charity/",
+    "destination": "/chi-siamo/charity-e-iniziative-solidali/",
+    "status": 301
+  },
+  {
+    "source": "/charity/",
+    "destination": "/chi-siamo/charity-e-iniziative-solidali/",
+    "status": 301
+  },
+  {
+    "source": "/partnership/",
+    "destination": "/chi-siamo/partnership/",
+    "status": 301
+  },
+  {
+    "source": "/chi-siamo/partnership/partner-tecnologici/",
+    "destination": "/chi-siamo/partnership/#partner-tecnologici",
+    "status": 301
+  },
+  {
+    "source": "/chi-siamo/partnership/partner-commerciali-e-di-servizio/",
+    "destination": "/chi-siamo/partnership/#partner-commerciali-e-di-servizio",
+    "status": 301
   }
 ]

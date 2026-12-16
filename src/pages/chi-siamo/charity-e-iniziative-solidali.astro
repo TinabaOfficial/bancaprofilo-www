@@ -1,0 +1,20 @@
+---
+import AboutPageLayout from '../../layouts/AboutPageLayout.astro';
+import EditorialCharityInitiatives from '../../components/editorial/EditorialCharityInitiatives.astro';
+import { getEditorialPage } from '../../data/pages';
+
+const slug = 'chi-siamo/charity-e-iniziative-solidali';
+const page = getEditorialPage(slug)!;
+---
+
+<AboutPageLayout
+  {slug}
+  title={`${page.title} | Tinaba di Banca Profilo`}
+  description={page.intro}
+  eyebrow={page.eyebrow}
+  heading={page.title}
+  intro={page.intro}
+>
+  <Fragment slot="heading">Fare del bene <em>è molto semplice</em></Fragment>
+  <EditorialCharityInitiatives />
+</AboutPageLayout>

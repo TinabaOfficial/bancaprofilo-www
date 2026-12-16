@@ -84,6 +84,9 @@ const breadcrumbNodes: Record<string, BreadcrumbNode> = {
   },
   'banca-profilo': { label: 'Banca Profilo', parent: 'chi-siamo' },
   stampa: { label: 'Area stampa', parent: 'chi-siamo' },
+  'chi-siamo/charity-e-iniziative-solidali': {
+    label: 'Charity e iniziative solidali', parent: 'chi-siamo/impegno',
+  },
   'community/charity': { label: 'Charity e iniziative solidali', parent: 'chi-siamo/impegno' },
   'chi-siamo/wishope': { label: 'WISHOPe', parent: 'chi-siamo/impegno' },
   assistenza: { label: 'Assistenza' },
@@ -124,6 +127,10 @@ export function getBreadcrumbs(slug: string): BreadcrumbItem[] {
       href: current === '404' ? '/404.html' : `/${current}/`,
     });
     current = node.parent;
+  }
+
+  if (slug === 'chi-siamo') {
+    items.push({ label: 'Tinaba di Banca Profilo', href: '/chi-siamo/' });
   }
 
   return [{ label: 'Home', href: '/' }, ...items];

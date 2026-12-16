@@ -1,0 +1,120 @@
+.about-page:has(.charity-source-page) .about-editorial-hero {
+  padding-bottom: 1.5rem;
+}
+.about-page .charity-start {
+  padding-top: 1.5rem;
+}
+#cosa-puoi-fare {
+  scroll-margin-top: 7rem;
+}
+.charity-source-page {
+  background: #fff;
+}
+.charity-source-page figure {
+  margin: 0;
+}
+.charity-start .cc-split img, .charity-shop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.4rem;
+}
+.charity-start figcaption {
+  margin-top: .75rem;
+  color: var(--ink-soft);
+  font-size: .8rem;
+}
+.charity-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.charity-feature-grid article {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #dce9f1;
+}
+.charity-feature-grid .profile-service-icon {
+  margin-bottom: 1.25rem;
+}
+.charity-feature-grid p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.charity-projects {
+  background: #faf8f2;
+}
+.charity-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.charity-project-grid article {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+.charity-project-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+.charity-project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+.about-page .charity-project-copy h3 {
+  font-size: 1.2rem;
+}
+.about-page .charity-project-status {
+  color: var(--ink-soft);
+  font-size: .8rem;
+}
+.charity-project-copy .cc-link {
+  margin-top: auto;
+}
+.charity-shop img {
+  max-height: 500px;
+  object-fit: cover;
+}
+.charity-contact {
+  background: #dce9f1;
+}
+@media (max-width: 1000px) {
+  .charity-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .charity-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .charity-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.charity-contact-action {
+  display: flex;
+  width: min(100%, 28ch);
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  text-align: center;
+}
+.charity-contact-action .cc-actions {
+  justify-content: center;
+  margin-block: 1rem 0;
+}

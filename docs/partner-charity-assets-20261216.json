@@ -1,0 +1,100 @@
+[
+  {
+    "file": "american-express.svg",
+    "source": "https://www.aexp-static.com/cdaas/one/statics/axp-static-assets/1.8.0/package/dist/img/logos/dls-logo-bluebox-solid.svg",
+    "sha256": "028f643755987211bf2f3add6c62ae1870a888cf2f4fe3040a4fac7dce2543ab",
+    "bytes": 2402
+  },
+  {
+    "file": "nexi.svg",
+    "source": "https://www.nexigroup.com/content/dam/corp/img/map/icons/Nexi_colorato.svg",
+    "sha256": "6876b54300faf930b1f42b6eb10a42195a6ae43dd188865428bcc2c1236e60d2",
+    "bytes": 1235
+  },
+  {
+    "file": "engineering.png",
+    "source": "https://www.eng.it/content/dam/eng-portal/site/logos/corporate/logo-eng.png",
+    "sha256": "d87affce563b835faadd4234e8baf5611a06564b24769d27b5b353c2086864cc",
+    "bytes": 3192
+  },
+  {
+    "file": "mi3b.png",
+    "source": "https://i0.wp.com/www.milano3basket.com/new/wp-content/uploads/2020/07/Logo-Milano3_trasp_bianco_corretto.png",
+    "sha256": "02e4d32badab7e479cfac4908d0cbe14a6a7cb20e0a8eca1cf42ccdcf7578b4e",
+    "bytes": 141775
+  },
+  {
+    "file": "il-fatto.svg",
+    "source": "https://st.ilfattoquotidiano.it/wp-content/themes/ifq-2025/assets/img/fq-www/logo-ifq-it.svg",
+    "sha256": "6dc44692abfcb75bde534a237f4f2340635ae0e865903bd535d61f68602b4799",
+    "bytes": 37045
+  },
+  {
+    "file": "sivola.svg",
+    "source": "https://www.sivola.it/img/si-vola-logo-white.svg",
+    "sha256": "42a86c7bf586fada866206b74f2e9fe5e5b2842f517d33f4913c29764f9c9107",
+    "bytes": 3898
+  },
+  {
+    "file": "iulm.png",
+    "source": "https://www.iulm.it/wps/wcm/connect/iulm/376be6cb-9abc-402b-8735-c16945bbaeb2/IULM-Bollo-Grande-con-NOME.png?MOD=AJPERES&CACHEID=ROOTWORKSPACE.Z18_N19GHC41OO5PD0QACD0HKQ38C6-376be6cb-9abc-402b-8735-c16945bbaeb2-pYb6dw6",
+    "sha256": "6892f52bb9dff71d8e5d9e9a3689d3bc38d26c076e2294769cc4d8076e0c3b51",
+    "bytes": 5764
+  },
+  {
+    "file": "websim.png",
+    "source": "https://www.websim.it/includes/v26/img/websim_logo.png",
+    "sha256": "52c278dcc4716467448723163fe02d5f95c0a33c079a973cc312f9aaa4ccb033"
+  },
+  {
+    "file": "partner-originals.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2026\\02\\Banner-collaboratori-en-orizzontale.png",
+    "sha256": "4c5c3b1af582a0b9d9dae77a0225ef0ceaec747167dc4f9602cd7dd925629381",
+    "use": "SVG viewBox shows each original logo separately; original image unchanged."
+  },
+  {
+    "file": "charity/mucera.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2025\\10\\Fondazione-Roberta-Mucera.png",
+    "sha256": "9c6589d23d2721dfb541d1f0363c6bdfb8db32c7471189f9402e385980c85fd1"
+  },
+  {
+    "file": "charity/city-angels.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2025\\10\\Cityangels-1.png",
+    "sha256": "5235b1dd6d47869754322ef31943eeb23f3627bed0bc79cdc1527f470359b5a2"
+  },
+  {
+    "file": "charity/fatto-city-angels.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2025\\10\\FQ-x-Cityangels.png",
+    "sha256": "9724b28355d99c8b6c1f5151e2719d4d90ab223650cafb9ceef2309fcdea677f"
+  },
+  {
+    "file": "charity/portofranco.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2025\\10\\Porto-franco.png",
+    "sha256": "6bcd533678949c74f405f80fe775f676f933a72b800e8279d44be7bb07c5b7c9"
+  },
+  {
+    "file": "charity/negozio-solidale.jpg",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2023\\02\\copertina-2-e1676912698937.jpg",
+    "sha256": "1f9c2463e43987d38df7ee75b04bf382d3a4492b23cc1b39ed44e1283d2ce90c"
+  },
+  {
+    "file": "charity/gaza.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2025\\10\\FQ-Gaza.png",
+    "sha256": "e08bfbe40449778db544077d1cb5813f576fa1127ab1b03c7b91eb3ee1b9574d"
+  },
+  {
+    "file": "charity/kore.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2025\\10\\carosello-charity-sito_20251016_171859_0000.png",
+    "sha256": "af8cbfdd1c9d195f291d0822c0433c867c4047004095525fbb90739b7ababa57"
+  },
+  {
+    "file": "charity/pane-quotidiano.jpg",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2024\\04\\trio-e1713185006822.jpg",
+    "sha256": "67f1571e6b359be6b1ef2dc7571e5f37c8f0443d1245fa6fb3173b1142bbdde0"
+  },
+  {
+    "file": "charity/un-caffe.png",
+    "source": "C:\\Users\\Maggiorem\\OneDrive - Banca Profilo S.p.A\\Desktop\\Tinaba di Banca Profilo\\httrack\\bancaprofilo-www\\tinaba.bancaprofilo.it\\wp-content\\uploads\\2022\\02\\Progetto-senza-titolo-11.png",
+    "sha256": "f6f9b09537268e3ff318b3cd04d0a81a28cd92a2e8c56b17afd0bb213e9658b0"
+  }
+]
