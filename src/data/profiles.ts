@@ -76,6 +76,7 @@ export const profiles: Profile[] = [
           {
                     "id": "conto",
                     "icon": "pagamenti",
+                    "iconImage": "/assets/profiles/start/B1.svg",
                     "title": "Conto",
                     "text": "Gestisci il tuo denaro con un conto corrente con IBAN italiano, direttamente dall’App Tinaba.",
                     "detail": "Accredita lo stipendio, effettua bonifici e consulta saldo e movimenti direttamente dall’App. Ricarica il tuo conto come preferisci: con bonifico bancario, carta di credito, debito e prepagata, ricevendo denaro dai tuoi contatti o in un tap con Apple Pay e Google Pay",
@@ -87,6 +88,7 @@ export const profiles: Profile[] = [
           {
                     "id": "carta",
                     "icon": "conto-carta",
+                    "iconImage": "/assets/profiles/start/B2-carta.svg",
                     "title": "Carta",
                     "text": "Paga online e nei negozi con la tua carta prepagata Mastercard, anche dal tuo smartphone.",
                     "detail": "La carta prepagata è emessa da Nexi e opera sul circuito Mastercard. La ricarichi dall’App e la utilizzi per i tuoi acquisti in Italia e all’estero. Puoi collegarla ad Apple Pay, Google Pay e agli altri wallet compatibili per pagare anche con smartphone e dispositivi indossabili.",
@@ -98,6 +100,7 @@ export const profiles: Profile[] = [
           {
                     "id": "pagamenti",
                     "icon": "trasferimenti",
+                    "iconImage": "/assets/profiles/start/B3.svg",
                     "title": "Pagamenti e trasferimenti",
                     "text": "Invia bonifici, scambia denaro con i tuoi contatti e gestisci bollettini, domiciliazioni e ricariche dall’App.",
                     "detail": "Paga bollettini, PagoPA, MAV, RAV e bollo auto. Attiva la domiciliazione di utenze e abbonamenti, ricarica il telefono e acquista buoni regalo.\nPuoi inoltre inviare bonifici oppure trasferire e richiedere denaro in tempo reale ai tuoi contatti Tinaba, senza commissioni. Presso gli esercenti convenzionati puoi pagare direttamente dall’App; all’estero puoi farlo presso gli esercenti della rete Alipay+.",
@@ -108,6 +111,7 @@ export const profiles: Profile[] = [
           },
           {
                     "id": "risparmi",
+                    "iconImage": "/assets/profiles/start/B4.svg",
                     "title": "Risparmio e investimenti",
                     "text": "Metti da parte i tuoi risparmi con il Conto Deposito e i Salvadanai. Investi con il RoboAdvisor e il Conto Titoli oppure acquista e vendi criptovalute.",
                     "detail": "Con i Salvadanai puoi separare le somme da destinare ai tuoi progetti, impostare un obiettivo e mettere da parte nel tempo. Con il Conto Deposito scegli tra le durate disponibili e vincoli i tuoi risparmi per ottenere interessi.\nPer investire puoi scegliere il RoboAdvisor e affiancare all’investimento un Piano di Accumulo del Capitale (PAC) con versamenti periodici. Se preferisci scegliere in autonomia, con il Conto Titoli accedi a una selezione curata di strumenti finanziari. Nella sezione Cripto puoi invece acquistare, vendere e custodire criptovalute attraverso il servizio fornito da CheckSig.",
@@ -118,6 +122,7 @@ export const profiles: Profile[] = [
           },
           {
                     "id": "condivisione",
+                    "iconImage": "/assets/profiles/start/B5.svg",
                     "title": "Spese condivise",
                     "text": "Gestisci le spese condivise con amici e familiari, da un conto da dividere al volo alle spese di tutti i giorni.",
                     "detail": "Per una cena, un regalo o una singola spesa condivisa, avvia una Raccolta Flash e invita i partecipanti a versare la propria quota.\nSe condividi le spese con familiari, amici o coinquilini, crea un Gruppo. Puoi tenere traccia dei contributi e delle uscite e usare la chat per organizzarti con gli altri partecipanti e aggiornarli sulle spese comuni.",
@@ -128,6 +133,7 @@ export const profiles: Profile[] = [
           },
           {
                     "id": "progetti-comuni",
+                    "iconImage": "/assets/profiles/start/B6.svg",
                     "title": "Raccolte fondi e donazioni",
                     "text": "Crea una Raccolta Fondi per i tuoi progetti e invita amici e familiari a contribuire. Oppure sostieni una causa che ti sta a cuore.",
                     "detail": "Avvia una Raccolta Fondi per un progetto personale o un obiettivo comune e condividi il link sui social o su WhatsApp. Chi desidera partecipare può contribuire tramite Tinaba, PayPal o carta di pagamento.\nSe vuoi sostenere un’iniziativa benefica, nella sezione Donazioni dell’App trovi le raccolte delle organizzazioni presenti e puoi scegliere a quale destinare il tuo contributo.",

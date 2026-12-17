@@ -12,6 +12,70 @@
 .profile-hero figure { margin: 0; }
 .profile-hero img { width: 100%; height: auto; border-radius: 1.5rem 1.5rem 4rem 1.5rem; }
 .profile-hero figcaption { color: var(--ink-soft); font-size: .7rem; margin-top: .6rem; }
+@media (width > 760px) {
+  .profile-start .profile-hero {
+    grid-template-rows: auto auto;
+    row-gap: 0;
+    align-items: start;
+  }
+  .profile-start .profile-hero-intro {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .profile-start .profile-hero > figure {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+.profile-hero-composition {
+  position: relative;
+  isolation: isolate;
+  padding-block-end: 8%;
+}
+.profile-hero .profile-hero-composition img {
+  display: block;
+  max-height: none;
+  border-radius: 0;
+}
+.profile-hero-composition .profile-hero-photo {
+  width: 83%;
+  margin-inline-start: auto;
+}
+.profile-hero-composition .profile-hero-phone {
+  position: absolute;
+  top: 16%;
+  left: -2%;
+  z-index: 1;
+  width: 57%;
+  transform: rotate(8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (width > 760px) and (hover: hover) {
+    .profile-hero-composition .profile-hero-photo { --profile-hero-slide-start: 15px; }
+    .profile-hero-composition .profile-hero-phone { --profile-hero-slide-start: -26px; }
+    .profile-hero-composition img {
+      translate: var(--profile-hero-slide-start) 0;
+      transition: translate .4s ease;
+    }
+    .profile-start .profile-hero:hover .profile-hero-composition img { translate: 0 0; }
+  }
+  @media (width <= 760px), (hover: none) {
+    @supports (animation-timeline: view()) and (animation-range: cover) {
+      .profile-hero-composition { view-timeline: --profile-hero-visual block; }
+      .profile-hero-composition .profile-hero-photo { --profile-hero-slide-start: 8px; }
+      .profile-hero-composition .profile-hero-phone { --profile-hero-slide-start: -11px; }
+      .profile-hero-composition img {
+        animation: profile-hero-slide 1ms linear both;
+        animation-timeline: --profile-hero-visual;
+        animation-range: cover 22% cover 60%;
+      }
+    }
+  }
+}
+@keyframes profile-hero-slide {
+  from { translate: var(--profile-hero-slide-start) 0; }
+  to { translate: 0 0; }
+}
 .profile-lead { font-size: var(--page-lead-size); max-width: 55ch; color: var(--ink-soft); }
 .profile-summary { list-style: none; margin: 1.7rem 0; padding: 0; display: grid; gap: .45rem; }
 .profile-summary li::before { content: '✓'; color: var(--accent-dark); margin-right: .7rem; font-weight: 700; }
@@ -34,7 +98,7 @@
 .profile-services--cards article { position: relative; display: flex; flex-direction: column; gap: .75rem; padding: 2.4rem 1.4rem 1.4rem; border: 1px solid var(--line); border-radius: 1rem; background: #fffdf8; transition: border-color .2s, box-shadow .2s; }
 .profile-service-icon { position: absolute; top: -1.9rem; left: 50%; width: 4.75rem; height: 3.6rem; color: var(--accent); transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 7px 6px rgb(16 45 67 / 10%)); transition: transform .25s ease; }
 .profile-service-icon svg { width: 100%; height: 100%; }
-.profile-premium .profile-service-icon-image {
+:is(.profile-start, .profile-premium) .profile-service-icon-image {
   display: block;
   width: 100%;
   height: 100%;
@@ -174,7 +238,10 @@
   .power-teaser-layer--back { left: 67%; --power-scroll-offset: -30px; }
   .power-teaser-layer--front { left: 36%; --power-scroll-offset: 40px; }
   .profile-hero { padding-top: 1.2rem; }
+  .profile-start .profile-hero { row-gap: 0; }
+  .profile-start .profile-hero > figure { margin-block-start: 1.5rem; }
   .profile-hero img { max-height: 430px; object-fit: cover; }
+  .profile-hero-composition { width: min(100%, 520px); margin-inline: auto; }
   .profile-section { padding-block: 3rem; }
   .profile-jumps { gap: .3rem 1.3rem; }
   .profile-services article { gap: .5rem; }

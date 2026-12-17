@@ -276,6 +276,13 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- Start, staging del 18 dicembre 2026: il hero usa la foto e il telefono
+  WebP forniti, sovrapposti, con avvicinamento orizzontale al passaggio sul
+  blocco desktop e allo scroll su mobile. Le sei icone dei servizi
+  conservano ombra e movimento. La fascia Power usa telefono e fulmine
+  con alone e apertura orizzontale allo scroll. Il movimento ridotto
+  conserva le composizioni statiche. Perimetro limitato a Start.
+
 - Area stampa, aggiornamento staging del 18 dicembre 2026: nuova route
   `/chi-siamo/area-stampa/` nel menu Chi Siamo. Quattro comunicati del 2026 e
   rassegna per anno con un collegamento diretto per voce. La homepage resta

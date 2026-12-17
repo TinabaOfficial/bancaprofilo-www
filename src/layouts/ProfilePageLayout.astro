@@ -22,8 +22,9 @@ const usesCards = isStart || isPremium || isMinor;
   <ProfileBreadcrumbData slug={path.slice(1, -1)} />
   <main id="contenuto" class:list={['profile-page', { 'profile-start': isStart, 'profile-premium': isPremium, 'profile-minorenni': isMinor }]}>
     <section class="profile-hero profile-wrap" aria-labelledby="profile-title">
-      <div>
-        <Breadcrumbs slug={path.slice(1, -1)} />
+      {isStart && <Breadcrumbs slug={path.slice(1, -1)} />}
+      <div class:list={{ 'profile-hero-intro': isStart }}>
+        {!isStart && <Breadcrumbs slug={path.slice(1, -1)} />}
         <p class="eyebrow">{profile.eyebrow}</p>
         <h1 id="profile-title">{profile.headingAccent
           ? <>{(profile.headingPrefix ?? profile.name).replaceAll('.', '')}{' '}<em>{profile.headingAccent.replaceAll('.', '')}</em></>
@@ -36,14 +37,32 @@ const usesCards = isStart || isPremium || isMinor;
         </div>
       </div>
       <figure>
-        {isPremium ? (
+        {isStart ? (
+          <div class="profile-hero-composition">
+            <AssetImage
+              src="/assets/profiles/start/donna-con-smartphone.webp"
+              alt="Una donna con un maglione arancione sorride tenendo lo smartphone al tavolo di casa"
+              class="profile-hero-photo"
+              width={900} height={900} widths={[360, 540, 720, 900]}
+              sizes="(max-width: 760px) min(78vw, 432px), (max-width: 1248px) 35vw, 440px"
+              format="webp" loading="eager" fetchpriority="high"
+            />
+            <AssetImage
+              src="/assets/profiles/start/schermata-conto-app-tinaba.webp"
+              alt="Schermata iniziale dell’App Tinaba con saldo del conto e scorciatoie per i pagamenti"
+              class="profile-hero-phone" width={570} height={711} widths={[180, 330, 450, 570]}
+              sizes="(max-width: 760px) min(54vw, 297px), (max-width: 1248px) 25vw, 300px"
+              format="webp" loading="eager"
+            />
+          </div>
+        ) : isPremium ? (
           <PremiumHeroVisual />
         ) : (
           <AssetImage src={profile.image} alt={profile.alt} width={900} height={900}
             fit="cover" widths={[450, 700, 900]} sizes="(max-width: 760px) 92vw, 500px"
             format="webp" loading="eager" fetchpriority="high" />
         )}
-        {!isPremium && <figcaption>Immagine provvisoria per la revisione.</figcaption>}
+        {!isStart && !isPremium && <figcaption>Immagine provvisoria per la revisione.</figcaption>}
       </figure>
     </section>
 
@@ -82,8 +101,8 @@ const usesCards = isStart || isPremium || isMinor;
 
     {profile.power && <section id="power" class="profile-power" aria-labelledby="power-title">
       {usesCards ? <div class="profile-wrap power-teaser-grid">
-        <figure class:list={['power-teaser-visual', { 'power-teaser-visual--layered': isPremium }]}>
-          {isPremium ? (
+        <figure class:list={['power-teaser-visual', { 'power-teaser-visual--layered': isStart || isPremium }]}>
+          {isStart || isPremium ? (
             <>
               <AssetImage
                 src="/assets/profiles/start/power-fulmine.webp"
