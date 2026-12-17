@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_2" data-name="Livello 2" xmlns="http://www.w3.org/2000/svg" width="181.12" height="181.12" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 181.12 181.12">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="330.44" cy="54.29" fx="330.44" fy="54.29" r="90.69" gradientTransform="translate(-244.04 104.13) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_1-2" data-name="Livello 1">
+    <g>
+      <rect class="cls-1" x="7.38" y="7.38" width="166.37" height="166.37" rx="41.82" ry="41.82" transform="translate(19.72 -16.14) rotate(11.42)"/>
+      <g>
+        <path class="cls-2" d="M93.95,112.89l-1.23,6.09-.25,1.22c-.77,1.74-2.44,2.68-4.35,2.71h0l-50.75-10.25-.61-.12-.41-.08-.41-.08c-.81-.16-1.5-.94-1.99-1.67l-.32-.49c.04-.2-.32-.49-.44-.93,0,0,.08-.41-.08-.65.08-.41,0-1.06.12-1.66l1.23-6.09.12-.61c4.41-13.48,17.59-22.22,31.68-20.86l.61.12,4.26.86,1.62.33.41.08c3.37,1.1,6.61,2.81,9.37,4.85.36.28.93.61,1.26,1.1.41.08.73.57.89.81,1.26,1.1,2.27,2.36,3.28,3.62h0c.32.49.69.77.81,1.22s.65.98.81,1.22c.12.45.49.73.61,1.18s.49.73.61,1.18.49.73.61,1.18.28.69.61,1.18h0c1.66,4.35,2.42,8.94,2.09,13.73l-.12.61-.04.2Z"/>
+        <path class="cls-2" d="M134.94,124.34l-.61,3.04c-.53,2.64-3.22,4.42-5.86,3.89l-30.04-6.07c.08-.41.41-.97.49-1.38l1.27-6.29.08-.41h0l.16-.81.12-.61c.58-6.01-.38-11.7-2.49-16.98h0c-.44-.93-.89-1.87-1.33-2.8,11.55-5.91,25.88-2.59,33.86,8.11,3.81,5.21,5.3,11.42,4.96,17.27-.25,1.22-.25,2.27-.49,3.49l-.12-.45Z"/>
+        <circle class="cls-2" cx="117.78" cy="75.45" r="13.88"/>
+        <circle class="cls-2" cx="73.62" cy="59.77" r="16.98"/>
+      </g>
+    </g>
+  </g>
+</svg>

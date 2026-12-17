@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_2" data-name="Livello 2" xmlns="http://www.w3.org/2000/svg" width="190.4" height="190.4" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 190.4 190.4">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="353.65" cy="-116.55" fx="353.65" fy="-116.55" r="90.69" gradientTransform="translate(-227.62 280.78) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_1-2" data-name="Livello 1">
+    <g>
+      <rect class="cls-1" x="12.02" y="12.02" width="166.37" height="166.37" rx="41.82" ry="41.82" transform="translate(-27.63 40.08) rotate(-20.83)"/>
+      <path class="cls-2" d="M109.64,47.25c-1-2.63-2.86-4.71-5.6-6.24-2.21-1.3-4.52-1.72-7.8-1.32l-37.88,14.42-.19.07c-4.82,3.12-6.75,8.79-4.68,14.23l26.98,70.89c1.14,3,3.6,5.5,6.44,6.78,2.92,1.47,6.16,1.52,9.16.38l34.13-12.99c6-2.28,9.02-9.02,6.81-14.83l-27.33-71.83-.04.45ZM68.86,65.34l27.38-10.42c.41-.16.87.03,1.04.46s-.05.88-.46,1.04l-27.38,10.42c-.41.16-.88-.05-1.04-.46s.05-.88.46-1.04ZM116.36,127.56l-14.25,5.42c-1.56.59-3.3-.2-3.88-1.74s.19-3.29,1.74-3.88l14.25-5.42c1.54-.59,3.29.19,3.88,1.74s-.2,3.3-1.74,3.88ZM110.95,71.01c.36.94.41,2.21.02,3.43l-12.52,37.61-2.96-1.02-6.63-2.2-11.79-3.89c-2.45-.79-3.63-3.34-2.85-5.79.51-1.48,1.49-2.29,2.8-2.78s2.02-.34,3.17-.13l11.79,3.89,9.58-28.98c.9-2.71,3.64-3.96,6.28-3.25,1.48.51,2.54,1.61,3.04,2.92l.07.19Z"/>
+    </g>
+  </g>
+</svg>

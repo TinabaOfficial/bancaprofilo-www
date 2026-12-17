@@ -320,24 +320,28 @@ export const profiles: Profile[] = [
         sections: [
             {
                 id: 'conto', icon: 'pagamenti', title: 'Conto e App',
+                iconImage: '/assets/profiles/minorenni/B1.svg',
                 text: 'Un conto con IBAN italiano per la paghetta e le prime spese, da gestire nell’App Tinaba.',
                 detail: 'Il conto è dedicato a chi ha dai 12 ai 17 anni, per iniziare a gestire il denaro consultando saldo e movimenti nell’App.\nPuoi inviare la paghetta con un bonifico o con un trasferimento tra contatti in tempo reale. Il conto può essere ricaricato anche con carta di credito, debito o prepagata.',
                 link: { label: 'Esplora il conto', href: '/privati/conto/' }
             },
             {
                 id: 'carta', icon: 'conto-carta', title: 'Carta prepagata Mastercard',
+                iconImage: '/assets/profiles/minorenni/B2.svg',
                 text: 'Accompagna i primi acquisti online e nei negozi con una carta prepagata che puoi ricaricare comodamente dall’App, impostando i limiti di spesa che desideri.',
                 detail: 'La carta prepagata opera sul circuito Mastercard ed è gestita da Nexi. Si ricarica dal conto o dai Gruppi.\nCome genitore o tutore puoi impostare limiti di spesa e accompagnare i tuoi figli verso acquisti più consapevoli.',
                 link: { label: 'Esplora la carta', href: '/privati/carta-prepagata/' }
             },
             {
                 id: 'gruppi', icon: 'condivisione', title: 'Spese condivise',
+                iconImage: '/assets/profiles/minorenni/B3.svg',
                 text: 'Aiuta nell’organizzazione delle spese con amici e familiari: con i Gruppi è possibile tenere sotto controllo contributi e pagamenti.',
                 detail: 'Per una pizza con gli amici o una spesa in famiglia, la sezione Community dell’App permette di creare un Gruppo, scegliere chi invitare e indicarne la durata.\nPuoi partecipare anche tu, per contribuire e accompagnare i tuoi figli nella gestione delle spese comuni.',
                 link: { label: 'Esplora i Gruppi', href: '/privati/spese-condivise/gruppi-e-raccolte/#gruppi' }
             },
             {
                 id: 'controllo', icon: 'controllo', title: 'Parental control',
+                iconImage: '/assets/profiles/minorenni/B4.svg',
                 text: 'Più autonomia per loro, uno sguardo sulle spese per te. Controlla i movimenti e imposta limiti e notifiche.',
                 detail: 'In quanto genitore o tutore, sei tu ad autorizzare l’apertura del conto per ciascuno dei tuoi figli. Puoi impostare limiti giornalieri e mensili, consultare i movimenti e ricevere notifiche quando vengono superate le soglie previste.\nSe utilizzi già Tinaba, puoi confermare l’autorizzazione direttamente dall’App. Altrimenti ricevi un SMS con il link per registrarti e completare la procedura.',
             },

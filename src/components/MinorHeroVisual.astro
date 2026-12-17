@@ -1,0 +1,120 @@
+---
+import AssetImage from './AssetImage.astro';
+
+const directory = '/assets/profiles/minorenni/';
+const canvasSize = 1200;
+const widths = [360, 540, 720, 960, 1200];
+const sizes = '(max-width: 760px) min(calc(100vw - 2rem), 430px), (max-width: 1248px) 44vw, 528px';
+
+// Coordinates on the supplied 1200 × 1200 A1 reference.
+const tiles = [
+  { file: 'a1-conto-app.svg', x: 100, y: 104, size: 190.4, motion: 'translate(-8%, -18%) rotate(-9deg)' },
+  { file: 'a1-carta.svg', x: 376, y: 24, size: 175.95, motion: 'translate(-4%, -7%) rotate(5deg)' },
+  { file: 'a1-spese-condivise.svg', x: 637, y: 70, size: 181.12, motion: 'translate(6%, -19%) rotate(9deg)' },
+  { file: 'a1-parental-control.svg', x: 904, y: 53, size: 172.38, motion: 'translate(10%, -13%) rotate(-8deg)' },
+];
+const percent = (pixels: number) => `${pixels / canvasSize * 100}%`;
+---
+
+<div class="minor-hero-visual">
+  <AssetImage
+    src={directory + 'a1-sfondo-strada.webp'} alt="" class="minor-layer minor-background"
+    width={canvasSize} height={canvasSize} {widths} {sizes}
+    format="webp" loading="eager"
+  />
+  <AssetImage
+    src={directory + 'a1-ragazzo-smartphone.webp'}
+    alt="Un ragazzo sorride con uno smartphone in mano" class="minor-layer minor-portrait"
+    width={canvasSize} height={canvasSize} {widths} {sizes}
+    format="webp" quality={90} loading="eager" fetchpriority="high"
+  />
+  {tiles.map(({ file, x, y, size, motion }, index) => (
+    <AssetImage
+      src={directory + file} alt="" class="minor-layer minor-tile"
+      width={Math.round(size)} height={Math.round(size)} loading="eager"
+      style={{
+        '--left': percent(x),
+        '--top': percent(y),
+        '--width': percent(size),
+        '--motion': motion,
+        '--delay': `${index * 35}ms`,
+      }}
+    />
+  ))}
+</div>
+
+<style>
+  .minor-hero-visual {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 7.5%;
+  }
+
+  .minor-hero-visual :global(.minor-layer) {
+    position: absolute;
+    inset: var(--top, 0) auto auto var(--left, 0);
+    display: block;
+    width: var(--width, 100%);
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  @media (max-width: 760px) {
+    .minor-hero-visual {
+      max-width: 430px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .minor-hero-visual :global(.minor-tile) {
+      transition: transform 280ms ease-out;
+    }
+
+    :global(.profile-hero:is(:hover, :has(:focus-visible)))
+      .minor-hero-visual :global(.minor-tile) {
+      transform: var(--motion);
+      transition-delay: var(--delay);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: cover) {
+      .minor-hero-visual {
+        view-timeline: --minor-a1 block;
+      }
+
+      .minor-hero-visual :global(:is(.minor-background, .minor-portrait)) {
+        animation: minor-a1-slide 1ms ease-in-out both;
+        animation-timeline: --minor-a1;
+        animation-range: cover 0% cover 100%;
+      }
+
+      .minor-hero-visual :global(.minor-background) {
+        --scroll-x: 1.8%;
+        --scroll-scale: 1.05;
+      }
+
+      .minor-hero-visual :global(.minor-portrait) {
+        --scroll-y: 7%;
+      }
+
+      @media (width > 760px) {
+        .minor-hero-visual :global(:is(.minor-background, .minor-portrait)) {
+          animation-timeline: scroll(root block);
+          animation-range: 0px 560px;
+        }
+      }
+    }
+  }
+
+  @keyframes minor-a1-slide {
+    0%, 100% { transform: none; }
+    50% {
+      transform: translate(var(--scroll-x, 0), var(--scroll-y, 0)) scale(var(--scroll-scale, 1));
+    }
+  }
+</style>

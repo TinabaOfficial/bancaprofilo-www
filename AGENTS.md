@@ -276,6 +276,20 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- Il media A1 di Minorenni ricompone la tavola fornita con sfondo fotografico e
+  ritratto trasparente WebP responsive, più quattro SVG sopra il ritratto.
+  I box si muovono al passaggio sul blocco iniziale completo o al focus visibile
+  su dispositivi con hover. Durante lo scroll lo sfondo scorre in orizzontale
+  e il ritratto in verticale, con composizione statica quando è attivo il movimento ridotto.
+
+- Il blocco servizi di Minorenni usa gli SVG forniti `B1.svg` (Conto e App),
+  `B2.svg` (Carta prepagata Mastercard), `B3.svg` (Spese condivise) e
+  `B4.svg` (Parental control). Ombra e movimento delle icone usano gli stili
+  condivisi delle schede dei profili.
+
+- Minorenni, staging del 18 dicembre 2026: trasferiti il media A1 e le quattro
+  icone dei servizi su base 3c55cff. Pubblicazione tramite la preview GitHub Pages.
+
 - Start, staging del 18 dicembre 2026: il hero usa la foto e il telefono
   WebP forniti, sovrapposti, con avvicinamento orizzontale al passaggio sul
   blocco desktop e allo scroll su mobile. Le sei icone dei servizi
