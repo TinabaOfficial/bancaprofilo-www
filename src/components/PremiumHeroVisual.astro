@@ -1,0 +1,136 @@
+---
+import AssetImage from './AssetImage.astro';
+
+const accents = [
+  { name: 'corona', src: '/assets/profiles/premium/corona.svg', width: 414, height: 333 },
+  { name: 'sconti', src: '/assets/profiles/premium/sconti.svg', width: 168, height: 168 },
+  { name: 'power', src: '/assets/profiles/premium/power.svg', width: 163, height: 163 },
+  { name: 'assistenza', src: '/assets/profiles/premium/assistenza.svg', width: 163, height: 163 },
+];
+---
+
+<div class="premium-hero-visual">
+  <AssetImage src="/assets/profiles/premium/fondo-pesca.svg" alt=""
+    width={1200} height={1200} class="premium-layer premium-background" loading="eager" />
+  <AssetImage src="/assets/profiles/premium/arco-pesca.svg" alt=""
+    width={1094} height={950} class="premium-layer premium-arch" loading="eager" />
+  <AssetImage src="/assets/profiles/premium/persona-con-smartphone.webp"
+    alt="Un uomo con uno smartphone in mano"
+    width={1200} height={1200} widths={[360, 540, 720, 960, 1200]}
+    sizes="(max-width: 760px) min(calc(100vw - 2rem), 430px), (max-width: 1248px) 44vw, 528px"
+    class="premium-layer premium-person" format="webp" loading="eager" fetchpriority="high" />
+  {accents.map(({ src, name, width, height }) => (
+    <AssetImage {src} alt="" {width} {height}
+      class={`premium-layer premium-accent premium-${name}`} loading="eager" />
+  ))}
+</div>
+
+<style>
+  .premium-hero-visual {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 7.5%;
+  }
+
+  .premium-hero-visual :global(.premium-layer) {
+    position: absolute;
+    inset: var(--top, 0) auto auto var(--left, 0);
+    display: block;
+    width: var(--width, 100%);
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  /* Posizioni sul riferimento A1, espresso su una tavola di 1200 × 1200 px. */
+  .premium-hero-visual :global(.premium-arch) {
+    --left: 5.83%;
+    --top: 20.83%;
+    --width: 91.17%;
+    --scroll-offset: 2.1%;
+  }
+
+  .premium-hero-visual :global(.premium-person) {
+    --scroll-offset: -1.6%;
+  }
+
+  .premium-hero-visual :global(.premium-corona) {
+    --left: 54.25%;
+    --top: 1.25%;
+    --width: 34.5%;
+    --motion: translateX(2%) rotate(3deg);
+    transform-origin: 12% 10%;
+  }
+
+  .premium-hero-visual :global(.premium-sconti) {
+    --left: 66.83%;
+    --top: 37.75%;
+    --width: 14%;
+    --motion: translate(-10%, -28%) rotate(-12deg);
+    --delay: 25ms;
+  }
+
+  .premium-hero-visual :global(.premium-power) {
+    --left: 79.58%;
+    --top: 52.33%;
+    --width: 13.58%;
+    --motion: translate(14%, -34%) rotate(13deg);
+    --delay: 65ms;
+  }
+
+  .premium-hero-visual :global(.premium-assistenza) {
+    --left: 75.08%;
+    --top: 68.5%;
+    --width: 13.58%;
+    --motion: translate(-12%, -26%) rotate(-11deg);
+    --delay: 105ms;
+  }
+
+  @media (max-width: 760px) {
+    .premium-hero-visual {
+      max-width: 430px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .premium-hero-visual :global(.premium-accent) {
+      transition: transform 280ms ease-out;
+    }
+
+    :global(.profile-hero:is(:hover, :has(:focus-visible)))
+      .premium-hero-visual :global(.premium-accent) {
+      transform: var(--motion);
+      transition-delay: var(--delay, 0ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: cover) {
+      .premium-hero-visual {
+        view-timeline: --premium-a1 block;
+      }
+
+      .premium-hero-visual :global(:is(.premium-arch, .premium-person)) {
+        animation: premium-a1-slide 1ms ease-in-out both;
+        animation-timeline: --premium-a1;
+        animation-range: cover 0% cover 100%;
+      }
+
+      /* Su desktop A1 è già visibile all'apertura. Parti dall'inizio della pagina. */
+      @media (width > 760px) {
+        .premium-hero-visual :global(:is(.premium-arch, .premium-person)) {
+          animation-timeline: scroll(root block);
+          animation-range: 0px 560px;
+        }
+      }
+    }
+  }
+
+  @keyframes premium-a1-slide {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(var(--scroll-offset)); }
+  }
+</style>

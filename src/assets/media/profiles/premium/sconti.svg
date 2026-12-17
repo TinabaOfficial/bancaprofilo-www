@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_2" data-name="Livello 2" xmlns="http://www.w3.org/2000/svg" width="166.68" height="166.68" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 166.68 166.68">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #ff5e00;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 10px;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="83.34" cy="83.34" fx="83.34" fy="83.34" r="83.34" gradientTransform="translate(-15.12 18.55) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_1-2" data-name="Livello 1">
+    <g>
+      <rect class="cls-1" x="6.38" y="6.38" width="153.92" height="153.92" rx="41.82" ry="41.82" transform="translate(18.55 -15.12) rotate(11.65)"/>
+      <g>
+        <line class="cls-3" x1="41.35" y1="115.76" x2="120.95" y2="51.07"/>
+        <path class="cls-2" d="M60.95,48.55c4.64,0,8.41,3.77,8.41,8.41s-3.77,8.41-8.41,8.41-8.41-3.77-8.41-8.41,3.77-8.41,8.41-8.41h0ZM60.95,38.55c-10.17,0-18.41,8.24-18.41,18.41s8.24,18.41,18.41,18.41,18.41-8.24,18.41-18.41-8.24-18.41-18.41-18.41h0Z"/>
+        <path class="cls-2" d="M106.27,96.62c4.64,0,8.41,3.77,8.41,8.41s-3.77,8.41-8.41,8.41-8.41-3.77-8.41-8.41,3.77-8.41,8.41-8.41h0ZM106.27,86.62c-10.17,0-18.41,8.24-18.41,18.41s8.24,18.41,18.41,18.41,18.41-8.24,18.41-18.41-8.24-18.41-18.41-18.41h0Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

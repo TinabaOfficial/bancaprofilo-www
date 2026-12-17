@@ -34,6 +34,12 @@
 .profile-services--cards article { position: relative; display: flex; flex-direction: column; gap: .75rem; padding: 2.4rem 1.4rem 1.4rem; border: 1px solid var(--line); border-radius: 1rem; background: #fffdf8; transition: border-color .2s, box-shadow .2s; }
 .profile-service-icon { position: absolute; top: -1.9rem; left: 50%; width: 4.75rem; height: 3.6rem; color: var(--accent); transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 7px 6px rgb(16 45 67 / 10%)); transition: transform .25s ease; }
 .profile-service-icon svg { width: 100%; height: 100%; }
+.profile-premium .profile-service-icon-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .profile-services--cards article:focus-within { border-color: var(--accent-dark); box-shadow: 0 8px 24px rgb(17 69 108 / 7%); }
 .profile-services--cards article:focus-within .profile-service-icon { transform: translate(-50%, -.35rem) rotate(-3deg); }
 @media (hover: hover) {
@@ -68,6 +74,58 @@
 .power-teaser-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3rem; align-items: center; }
 .power-teaser-visual { margin: 0; display: grid; place-items: center; }
 .power-teaser-visual img { width: auto; height: 400px; max-width: 100%; object-fit: contain; }
+.power-teaser-visual--layered {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 460px);
+  height: 400px;
+  justify-self: center;
+}
+.power-teaser-visual--layered .power-teaser-layer {
+  position: absolute;
+  top: 50%;
+  height: var(--power-layer-height);
+  max-width: 72%;
+  transform: translate(-50%, -50%);
+}
+.power-teaser-layer--back {
+  left: 72%;
+  z-index: 0;
+  filter: drop-shadow(0 0 14px rgb(255 137 44 / 40%));
+  --power-layer-height: 84%;
+  --power-scroll-offset: -54px;
+}
+.power-teaser-layer--front {
+  left: 35%;
+  z-index: 1;
+  --power-layer-height: 106%;
+  --power-scroll-offset: 68px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    .power-teaser-visual--layered { view-timeline: --power-visual block; }
+    .power-teaser-layer {
+      animation: power-layer-scroll 1ms ease-in-out both;
+      animation-timeline: --power-visual;
+      animation-range: cover 10% cover 90%;
+    }
+  }
+}
+@media (width > 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .profile-premium .power-teaser-layer {
+    animation: none;
+    translate: var(--power-scroll-offset) 0;
+    transition: translate .35s ease-in-out;
+  }
+
+  .profile-premium .profile-power:is(:hover, :has(:focus-visible)) .power-teaser-layer {
+    translate: 0 0;
+  }
+}
+@keyframes power-layer-scroll {
+  0%, 100% { translate: var(--power-scroll-offset) 0; }
+  50% { translate: 0; }
+}
 .power-teaser-copy h2 { max-width: 19ch; }
 .power-teaser-copy > p { max-width: 50ch; margin-bottom: 1.8rem; }
 .power-teaser-copy .button { gap: .8rem; }
@@ -112,6 +170,9 @@
   .profile-hero, .profile-split, .profile-services, .profile-steps { grid-template-columns: 1fr; gap: 1.5rem; }
   .power-teaser-grid { grid-template-columns: 1fr; gap: 2rem; }
   .power-teaser-visual img { height: 330px; }
+  .power-teaser-visual--layered { height: 330px; }
+  .power-teaser-layer--back { left: 67%; --power-scroll-offset: -30px; }
+  .power-teaser-layer--front { left: 36%; --power-scroll-offset: 40px; }
   .profile-hero { padding-top: 1.2rem; }
   .profile-hero img { max-height: 430px; object-fit: cover; }
   .profile-section { padding-block: 3rem; }

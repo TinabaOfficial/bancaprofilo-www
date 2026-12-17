@@ -46,7 +46,7 @@ test('profile pages explain the offer, keep costs last and link verified documen
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tinaba.bancaprofilo.it${root}${id}/`);
     await expect(page.locator('.profile-documentation a').first()).toHaveAttribute('href',
       /\/trasparenza-bancaria-tinaba$/);
-    await expect(page.locator('.profile-hero img')).toHaveAttribute('alt', /\S/);
+    await expect(page.locator('.profile-hero').getByRole('img', { name: /\S/ }).first()).toBeVisible();
     const headings = await page.locator('main h1,main h2,main h3').evaluateAll(elements => elements.map(element => Number(element.tagName.slice(1))));
     expect(headings.every((level, index) => !index || level <= headings[index - 1] + 1)).toBe(true);
   }
@@ -132,14 +132,17 @@ test('Premium follows Start layout and separates referrals from promotions', asy
   await expect(page.locator('.profile-hero .button')).not.toHaveAttribute('href', '#come-iniziare');
   await expect(page.locator('.profile-jumps, .profile-related')).toHaveCount(0);
   await expect(page.locator('#servizi article')).toHaveCount(9);
-  await expect(page.locator('#servizi .profile-service-icon svg')).toHaveCount(9);
+  await expect(page.locator('#servizi .profile-service-icon img')).toHaveCount(9);
+  await expect(page.locator('.premium-hero-visual img')).toHaveCount(7);
+  await expect(page.locator('.profile-hero figcaption')).toHaveCount(0);
   await expect(page.locator('#servizi details')).toHaveCount(9);
   await expect(page.locator('#iniziative')).not.toContainText(/Invita un amico|inviti amici/);
   await expect(page.locator('#invita-un-amico > div > p')).toHaveText('Condividi Tinaba con amici e familiari e accedi ai bonus aggiuntivi previsti per Premium.');
   await expect(page.locator('#invita-un-amico details')).toContainText('Nell’App trovi il codice da condividere, gli importi e i passaggi necessari per ottenere il bonus.');
   await expect(page.locator('#invita-un-amico .profile-link')).toHaveText('Scopri Invita un amico ↗');
   await expect(page.locator('#invita-un-amico .profile-link')).toHaveAttribute('href', 'https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-codici');
-  await expect(page.locator('#power img')).toHaveAttribute('alt', 'Schermata della sezione Power nell’App Tinaba');
+  await expect(page.locator('#power .power-teaser-layer')).toHaveCount(2);
+  await expect(page.locator('#power .power-teaser-layer--front')).toHaveAttribute('alt', 'Schermata della sezione Power nell’App Tinaba');
   await expect(page.locator('#power .button')).toHaveAttribute('href', '/power/');
   await expect(page.locator('#power ul, #power .profile-small')).toHaveCount(0);
   await expect(page.locator('#power .power-teaser-copy > p')).toHaveText('Con la membership Premium ricevi anche un super regalo: una ricarica Power fino a 100€ da spendere in App per le commissioni.');

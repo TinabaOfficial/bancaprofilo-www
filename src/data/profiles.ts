@@ -10,6 +10,7 @@ export interface ProfileSection {
     items?: string[];
     detail?: string;
     icon?: string;
+    iconImage?: string;
     link?: {
         label: string;
         href: string;
@@ -175,6 +176,7 @@ export const profiles: Profile[] = [
             {
                 "id": "operazioni",
                 "icon": "pagamenti",
+                "iconImage": "/assets/profiles/premium/B1.svg",
                 "title": "Operazioni e pagamenti",
                 "text": "Risparmia sulle operazioni quotidiane, con bonifici inclusi, prelievi gratuiti in UE e agevolazioni sui pagamenti.",
                 "detail": "Invia bonifici senza commissioni, con limiti fino a 20.000€ per singola operazione e 40.000€ al giorno. Preleva gratuitamente agli ATM in UE e ricarica la tua carta senza commissioni per importi superiori a 20€.\nHai inoltre 5 operazioni gratuite all’anno tra pagamento di bollettini, PagoPA, MAV, RAV e bollo auto e moto.",
@@ -186,6 +188,7 @@ export const profiles: Profile[] = [
             {
                 "id": "power-servizio",
                 "icon": "power",
+                "iconImage": "/assets/profiles/premium/B2.svg",
                 "title": "Risparmia con Power",
                 "text": "Ricevi una ricarica Power inclusa con Premium, con fino a 100€ di credito per le commissioni in App.",
                 "detail": "Usa il credito Power per coprire le commissioni delle operazioni previste dal servizio. Lo trovi nelle sezioni “I tuoi soldi” e “Operazioni” dell’App, dove puoi consultare il credito disponibile e ricaricarlo quando sta per esaurirsi.\nCon Premium puoi effettuare ricariche Power fino a 200€ complessivi nell’anno, rispetto ai 100€ previsti con Start.",
@@ -197,6 +200,7 @@ export const profiles: Profile[] = [
             {
                 "id": "deposito",
                 "icon": "risparmi",
+                "iconImage": "/assets/profiles/premium/B3.svg",
                 "title": "Risparmio",
                 "text": "Accedi a tassi più alti sul Conto Deposito, con le condizioni dedicate a Premium.",
                 "detail": "Con Premium puoi beneficiare di tassi dedicati sul Conto Deposito, in base alla durata scelta e alle condizioni dell’offerta disponibile.",
@@ -208,6 +212,7 @@ export const profiles: Profile[] = [
             {
                 "id": "investimenti",
                 "icon": "investimenti",
+                "iconImage": "/assets/profiles/premium/B4.svg",
                 "title": "Investimenti",
                 "text": "Risparmia sulle commissioni del Conto Titoli e sulle operazioni in criptovalute.",
                 "detail": "Per investire con il Conto Titoli hai commissioni a partire dallo 0,17%, con un minimo di 5,90€ e un massimo di 14,99€ per operazione. Per acquistare e vendere criptovalute tramite CheckSig, la commissione è dell’1,99% del controvalore e comprende tutti i costi dell’operazione.",
@@ -219,6 +224,7 @@ export const profiles: Profile[] = [
             {
                 "id": "sconti",
                 "icon": "sconti",
+                "iconImage": "/assets/profiles/premium/B5.svg",
                 "title": "Sconti sui tuoi acquisti",
                 "text": "Accedi a offerte e sconti riservati su oltre 500 brand di prodotti e servizi.",
                 "detail": "Nel portale dedicato agli utenti Premium trovi sconti per le tue spese e i tuoi acquisti: dall’abbigliamento alla tecnologia, dai viaggi al tempo libero.\nLe offerte si aggiornano nel tempo. Esplora i brand e le categorie disponibili e consulta le modalità di utilizzo di ciascuna offerta."
@@ -226,6 +232,7 @@ export const profiles: Profile[] = [
             {
                 "id": "assistenza",
                 "icon": "supporto",
+                "iconImage": "/assets/profiles/premium/B6.svg",
                 "title": "Assistenza telefonica dedicata",
                 "text": "Prenota un appuntamento dall’App e parla al telefono con un operatore.",
                 "detail": "Quando hai bisogno di supporto, prenota un appuntamento direttamente dall’App, scegliendo tra le disponibilità proposte. Hai così un momento dedicato per parlare con un operatore e ricevere assistenza, senza attendere al centralino.",
@@ -237,6 +244,7 @@ export const profiles: Profile[] = [
             {
                 "id": "iniziative",
                 "icon": "promozioni",
+                "iconImage": "/assets/profiles/premium/B7.svg",
                 "title": "Più vantaggi con le promozioni",
                 "text": "Accedi a promozioni, cashback e bonus riservati agli utenti Premium.",
                 "detail": "Con Premium puoi beneficiare di promozioni, cashback e bonus riservati.\nLe promozioni si rinnovano nel tempo: nell’App trovi quelle attive, con gli importi dei bonus, i requisiti di partecipazione e le attività necessarie per ottenerli.",
@@ -248,6 +256,7 @@ export const profiles: Profile[] = [
             {
                 id: 'invita-un-amico',
                 icon: 'condivisione',
+                iconImage: '/assets/profiles/premium/B8.svg',
                 title: 'Invita un amico',
                 text: 'Condividi Tinaba con amici e familiari e accedi ai bonus aggiuntivi previsti per Premium.',
                 detail: 'Invita amici e familiari attraverso la funzione dedicata nell’App. Quando è attiva una promozione “Invita un amico”, con Premium puoi ricevere un bonus aggiuntivo secondo le condizioni dell’iniziativa.\nNell’App trovi il codice da condividere, gli importi e i passaggi necessari per ottenere il bonus.',
@@ -259,6 +268,7 @@ export const profiles: Profile[] = [
             {
                 "id": "raccolte",
                 "icon": "progetti-comuni",
+                "iconImage": "/assets/profiles/premium/B9.svg",
                 "title": "Raccolte Fondi senza limiti",
                 "text": "Avvia più raccolte per i tuoi progetti e invita amici e familiari a contribuire.",
                 "detail": "Con Premium puoi creare tutte le Raccolte Fondi che vuoi e gestire più iniziative contemporaneamente, senza limiti al numero di raccolte aperte.\nCondividi il link sui social o su WhatsApp per invitare altri a partecipare. Chi desidera contribuire può farlo tramite Tinaba oppure con PayPal o carta di pagamento, anche senza utilizzare l’App.",

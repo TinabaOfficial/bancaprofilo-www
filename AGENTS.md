@@ -283,6 +283,27 @@ considerare superato il gate finché il comando interessato non è terminato con
   direttamente alla nuova pagina. Contatti stampa da definire prima di un
   eventuale rilascio di produzione.
 
+- Il media A1 di Premium usa sette livelli dalla tavola quadrata fornita:
+  ritratto trasparente WebP responsive e sei SVG per fondo, arco, corona e tre
+  icone (Sconti, Power e Assistenza). Il componente `PremiumHeroVisual.astro`
+  anima corona e icone al passaggio sul blocco iniziale completo o al focus
+  visibile dei suoi controlli su dispositivi con hover. Durante lo scroll,
+  arco e ritratto scorrono in direzioni orizzontali opposte, a partire
+  dall’apertura su desktop e dall’ingresso del visual in viewport su mobile.
+  Entrambi gli effetti rispettano il movimento ridotto.
+  La foto usata nelle altre pagine resta separata.
+- Il blocco B di Premium usa i nove SVG forniti, da B1 a B9 nell'ordine
+  delle schede in `src/data/profiles.ts`. I file sono in
+  `src/assets/media/profiles/premium/` e usano ombra e movimento del
+  componente condiviso per le icone dei servizi.
+- Il media C1 di Premium riprende la composizione Power a due livelli approvata localmente per Start
+  con smartphone, fulmine e alone. Su desktop con puntatore preciso, il
+  passaggio sul blocco Power o il focus visibile apre i due livelli in
+  orizzontale. Su mobile la composizione si apre allo scorrimento. Con
+  movimento ridotto mostra la composizione statica.
+- Staging Premium richiesto il 17 dicembre 2026: trasferiti soltanto i media Premium
+  A1, B1–B9 e C1 con le relative dipendenze su GitHub Pages con noindex.
+
 - WISHOPe, staging del 16 dicembre 2026: pagina approvata in
   `/chi-siamo/wishope/` sotto Il nostro impegno, con tre passaggi espandibili,
   un unico pannello per Natale 2026 e archivio storico. Trasferiti solo i

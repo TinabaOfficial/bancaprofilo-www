@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AssetImage from '../components/AssetImage.astro';
 import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
 import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
+import PremiumHeroVisual from '../components/PremiumHeroVisual.astro';
 import { comparePath, profileBase, powerPath, profiles, type Profile } from '../data/profiles';
 import { siteConfig, sitePath } from '../config/site';
 import '../styles/profiles.css';
@@ -35,10 +36,14 @@ const usesCards = isStart || isPremium || isMinor;
         </div>
       </div>
       <figure>
-        <AssetImage src={profile.image} alt={profile.alt} width={900} height={900}
-          fit="cover" widths={[450, 700, 900]} sizes="(max-width: 760px) 92vw, 500px"
-          format="webp" loading="eager" fetchpriority="high" />
-        <figcaption>Immagine provvisoria per la revisione.</figcaption>
+        {isPremium ? (
+          <PremiumHeroVisual />
+        ) : (
+          <AssetImage src={profile.image} alt={profile.alt} width={900} height={900}
+            fit="cover" widths={[450, 700, 900]} sizes="(max-width: 760px) 92vw, 500px"
+            format="webp" loading="eager" fetchpriority="high" />
+        )}
+        {!isPremium && <figcaption>Immagine provvisoria per la revisione.</figcaption>}
       </figure>
     </section>
 
@@ -57,7 +62,7 @@ const usesCards = isStart || isPremium || isMinor;
       <div class:list={['profile-services', { 'profile-services--cards': usesCards }]}>
         {profile.sections.map((section, index) => (
           <article id={section.id}>
-            {usesCards ? <ProfileServiceIcon service={section.icon ?? section.id} /> : <span class="profile-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+            {usesCards ? <ProfileServiceIcon service={section.icon ?? section.id} image={section.iconImage} /> : <span class="profile-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
             <div>
               <h3>{withoutHeadingPeriods(section.title)}</h3>
               <p>{section.text}</p>
@@ -77,11 +82,29 @@ const usesCards = isStart || isPremium || isMinor;
 
     {profile.power && <section id="power" class="profile-power" aria-labelledby="power-title">
       {usesCards ? <div class="profile-wrap power-teaser-grid">
-        <figure class="power-teaser-visual">
-          <AssetImage src="/assets/home/power-app.png"
-            alt="Schermata della sezione Power nell’App Tinaba"
-            width={450} height={900} fit="contain" widths={[240, 450]}
-            sizes="(max-width: 760px) 220px, 250px" format="webp" loading="lazy" />
+        <figure class:list={['power-teaser-visual', { 'power-teaser-visual--layered': isPremium }]}>
+          {isPremium ? (
+            <>
+              <AssetImage
+                src="/assets/profiles/start/power-fulmine.webp"
+                class="power-teaser-layer power-teaser-layer--back"
+                alt="" width={680} height={916} widths={[260, 420, 680]}
+                sizes="(max-width: 760px) 230px, 280px" format="webp" loading="lazy"
+              />
+              <AssetImage
+                src="/assets/profiles/start/power-schermata-app.webp"
+                class="power-teaser-layer power-teaser-layer--front"
+                alt="Schermata della sezione Power nell’App Tinaba"
+                width={1000} height={1400} widths={[260, 420, 600]}
+                sizes="(max-width: 760px) 230px, 280px" format="webp" loading="lazy"
+              />
+            </>
+          ) : (
+            <AssetImage src="/assets/home/power-app.png"
+              alt="Schermata della sezione Power nell’App Tinaba"
+              width={450} height={900} fit="contain" widths={[240, 450]}
+              sizes="(max-width: 760px) 220px, 250px" format="webp" loading="lazy" />
+          )}
         </figure>
         <div class="power-teaser-copy">
           <h2 id="power-title">{withoutHeadingPeriods(profile.power.title)}</h2>
