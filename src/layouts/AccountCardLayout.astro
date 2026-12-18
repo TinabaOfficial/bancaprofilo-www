@@ -17,14 +17,18 @@ interface Props {
   image: string;
   alt: string;
   socialImage: string;
+  socialImageAlt?: string;
   jump: string;
   jumpLabel: string;
 }
-const { title, description, kind, eyebrow, heading, accent, intro, image, alt, socialImage, jump, jumpLabel } = Astro.props;
+const {
+  title, description, kind, eyebrow, heading, accent, intro, image, alt,
+  socialImage, socialImageAlt = alt, jump, jumpLabel,
+} = Astro.props;
 const path = accountCardPaths[kind];
 const slug = path.slice(1, -1);
 ---
-<LandingPageLayout {title} {description} {path} {socialImage} socialImageAlt={alt}
+<LandingPageLayout {title} {description} {path} {socialImage} {socialImageAlt}
   robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
   <ProfileBreadcrumbData {slug} />
   <main id="contenuto" class:list={['cc-page', `cc-page--${kind}`]}>

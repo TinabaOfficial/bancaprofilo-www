@@ -179,9 +179,24 @@ export const amex = {
   partnership: 'Presente in Italia dal 1901, American Express è una società globale di servizi di pagamento integrato che permette ai clienti di accedere a prodotti, benefici ed esperienze. Principale emittente di carte di credito per volume di acquisti, gestisce una vasta rete capace di elaborare milioni di transazioni commerciali in tutto il mondo ogni giorno.',
   request: 'Richiedi la tua Carta American Express in App nella sezione “I tuoi soldi” per accedere ai vantaggi esclusivi. Scegli tra le Carte disponibili e approfitta delle promozioni in corso.',
   features: [
-    { title: 'Assistenza', icon: 'supporto', text: 'Servizio Clienti disponibile ogni giorno 24H sia dall’Italia che dall’Estero.' },
-    { title: 'Sicurezza', icon: 'controllo', text: 'Protezione contro le frodi e aggiornamenti in tempo reale sulle transazioni effettuate grazie alle notifiche push.' },
-    { title: 'Lifestyle', icon: 'sconti', text: 'Nuove offerte e vantaggi dedicati, grazie alla rete di partner commerciali American Express.' },
+    {
+      title: 'Assistenza',
+      icon: 'supporto',
+      iconImage: '/assets/conto-carta/american-express/c1-assistenza-american-express.svg',
+      text: 'Servizio Clienti disponibile ogni giorno 24H sia dall’Italia che dall’Estero.',
+    },
+    {
+      title: 'Sicurezza',
+      icon: 'controllo',
+      iconImage: '/assets/conto-carta/american-express/c2-sicurezza-american-express.svg',
+      text: 'Protezione contro le frodi e aggiornamenti in tempo reale sulle transazioni effettuate grazie alle notifiche push.',
+    },
+    {
+      title: 'Lifestyle',
+      icon: 'sconti',
+      iconImage: '/assets/conto-carta/american-express/c3-lifestyle-american-express.svg',
+      text: 'Nuove offerte e vantaggi dedicati, grazie alla rete di partner commerciali American Express.',
+    },
   ] satisfies AccountCardFeature[],
   cards: [
     { name: 'Blu American Express®', short: 'Blu', image: '/assets/conto-carta/amex-blu.png', benefit: '1% di Cashback sugli acquisti con Carta!' },

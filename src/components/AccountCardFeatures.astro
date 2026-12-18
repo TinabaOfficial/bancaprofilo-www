@@ -13,7 +13,7 @@ const { features, columns = 3, linksInDetails = false, variant = 'default' } = A
 ---
 <div class:list={['cc-features', `cc-features--${columns}`, { 'cc-features--profile': variant === 'profile' }]}>
   {features.map(feature => <article>
-    <ProfileServiceIcon service={feature.icon} />
+    <ProfileServiceIcon service={feature.icon} image={feature.iconImage} />
     <h3>{withoutHeadingPeriods(feature.title)}</h3>
     <p>{feature.text}</p>
     <div class="cc-feature-bottom">

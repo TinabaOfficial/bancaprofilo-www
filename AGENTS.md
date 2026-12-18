@@ -276,6 +276,14 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- Su American Express, C1–C3 usano gli SVG forniti per Assistenza, Sicurezza e
+  Lifestyle. Le carte B1–B3 della Partnership si aprono a ventaglio al passaggio
+  sul blocco con un puntatore preciso e all’ingresso in viewport su touch
+  compatibile. Con movimento ridotto la composizione è statica. Le tre carte
+  sono immagini HTML con alt descrittivi e varianti responsive WebP.
+- Il media A1 di American Express usa il ritratto WebP quadrato fornito,
+  mantenendo l’inquadratura e gli angoli trasparenti nelle varianti responsive.
+
 - Il blocco B del Conto usa gli SVG da `B1.svg` a `B9.svg` in
   `src/assets/media/conto-carta/conto/`, nell’ordine dei servizi in
   `src/data/conto-carta.ts`. L’ombra e il movimento seguono Premium,

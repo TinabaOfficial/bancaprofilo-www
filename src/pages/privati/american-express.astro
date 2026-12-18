@@ -9,6 +9,8 @@ import { amex, accountCardPaths } from '../../data/conto-carta';
 import comparison from '../../data/conto-carta/amex-comparison.json';
 import terms from '../../data/conto-carta/amex-terms.json';
 import { siteConfig, sitePath } from '../../config/site';
+const heroImage = '/assets/conto-carta/american-express/a1-donna-con-smartphone.webp';
+const heroAlt = 'Una donna dai capelli ricci guarda lo smartphone';
 const names = amex.cards.map(card => card.short);
 const groups = [
   { title: 'In generale', rows: comparison.slice(0, 3) },
@@ -19,15 +21,42 @@ const groups = [
 ---
 <AccountCardLayout kind="amex" title={amex.title} description={amex.description}
   eyebrow="American Express" heading="American Express." accent="Molto di più di una carta."
-  intro={amex.intro} image="/assets/home/profilo-premium-viaggio.jpg"
-  alt="Una coppia con una valigia passeggia abbracciata lungo una strada cittadina"
-  socialImage="/social/american-express.png" jump="#carte" jumpLabel="Esplora Blu, Oro e Platino">
+  intro={amex.intro} image={heroImage} alt={heroAlt}
+  socialImage="/social/american-express.png"
+  socialImageAlt="Una coppia con una valigia passeggia abbracciata lungo una strada cittadina"
+  jump="#carte" jumpLabel="Esplora Blu, Oro e Platino">
+  <AssetImage
+    slot="hero-visual"
+    src={heroImage}
+    alt={heroAlt}
+    class="amex-hero-portrait"
+    width={1100}
+    height={1100}
+    widths={[360, 480, 720, 960, 1100]}
+    sizes="(max-width: 760px) min(calc(100vw - 2rem), 480px), min(45vw, 545px)"
+    format="webp"
+    quality={85}
+    loading="eager"
+    fetchpriority="high"
+  />
   <section class="cc-white cc-section" aria-labelledby="partnership-title">
     <div class="cc-wrap cc-split cc-partnership">
       <figure class="cc-partnership-cards">
-        {amex.cards.map(card => <AssetImage src={card.image} alt={card.name}
-          width={360} height={235} fit="contain" widths={[240, 360]}
-          sizes="(max-width: 760px) 180px, 250px" format="webp" loading="lazy" />)}
+        {amex.cards.map(card => (
+          <AssetImage
+            src={card.image}
+            alt={card.name}
+            width={320}
+            height={216}
+            fit="contain"
+            widths={[160, 240, 320, 480, 560]}
+            sizes="(max-width: 760px) min(179px, calc(66.67vw - 56px)), min(268px, calc(33.33vw - 82px))"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
       </figure>
       <div><p class="eyebrow">La partnership</p><h2 id="partnership-title">La nostra partnership con American Express</h2><p>{amex.partnership}</p></div>
     </div>
