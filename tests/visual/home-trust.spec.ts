@@ -18,11 +18,14 @@ test('Home preserves the new official trust copy and WISHOPe destination', async
   const wishope = page.locator('.news-card').filter({ hasText: 'A Natale regala ciò che serve davvero' });
   await expect(wishope.locator('.news-copy > p:not(.eyebrow)')).toHaveText(
     'Su WISHOPe puoi acquistare box con alimenti, prodotti per l’infanzia, kit scuola o indumenti caldi. I volontari delle associazioni le porteranno a destinazione, insieme ai tuoi auguri.');
-  await expect(wishope.locator('a')).toHaveAttribute('href', 'https://wishope.tinaba.it/');
+  await expect(wishope.locator('a')).toHaveAttribute('href', '/chi-siamo/wishope/#natale-2026');
   await expect(page.locator('.news-card').first()).toContainText('WISHOPe');
   expect(await page.locator('.home-trust-story').evaluate(section =>
     section.nextElementSibling?.classList.contains('home-trust-pillars'))).toBe(true);
   await expect(page.locator('.news-card')).toHaveCount(3);
+  await wishope.locator('a').click();
+  await expect(page).toHaveURL(/\/chi-siamo\/wishope\/#natale-2026$/);
+  await expect(page.locator('#natale-2026')).toBeVisible();
 });
 
 test('New Home sections reflow with complete local images', async ({ page }) => {

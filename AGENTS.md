@@ -618,3 +618,16 @@ Preservati i rilasci più recenti di Minorenni, Start, Premium e Area stampa: 16
 HTML invariati byte per byte e tutti gli asset precedenti identici. Solo FAQ,
 sitemap e nuove risorse dedicate cambiano nel runtime. Produzione, WordPress
 e server locale 4321 invariati. Dettagli: docs/assistenza-staging-20261218.md.
+
+
+## Test staging riallineati — 18 dicembre 2026
+
+Su richiesta aggiornati i quattro casi obsoleti di profiles.spec.ts e
+home-trust.spec.ts: immagini Start/Minorenni, Power a due livelli e link interno
+WISHOPe. Conservati e rafforzati i controlli di caricamento e navigazione;
+confronto delle icone condivise tramite contenuto delle immagini. Quattro
+casi corretti superati localmente; check/build/output/A11Y superati.
+511 file runtime e 169 HTML compilati invariati byte per byte. Nessuna
+modifica a pagine, asset, configurazioni o workflow. Rapporto e backup:
+docs/staging-tests-20261218.md e outputs/staging-tests-20261218/.
+Produzione e WordPress esclusi; verificare il risultato del workflow dopo invio.

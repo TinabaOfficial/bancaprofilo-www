@@ -59,7 +59,11 @@ test('Start introduces Power visually and links its local detail page', async ({
   await expect(power.locator('ul, .profile-small')).toHaveCount(0);
   await expect(power).not.toContainText(/facoltativa|Importi, durata|Leggi il regolamento/);
   await power.scrollIntoViewIfNeeded();
-  await expect(power.locator('img')).toHaveAttribute('alt', 'Schermata della sezione Power nell’App Tinaba');
+  await expect(power.locator('.power-teaser-layer')).toHaveCount(2);
+  await expect(power.locator('.power-teaser-layer--back')).toHaveAttribute('alt', '');
+  await expect(power.locator('.power-teaser-layer--front')).toHaveAttribute('alt', 'Schermata della sezione Power nell’App Tinaba');
+  await expect.poll(() => power.locator('img').evaluateAll(images =>
+    images.every(image => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
   const button = power.getByRole('link', { name: 'Scopri Power' });
   await expect(button).toHaveAttribute('href', '/power/');
   await button.click();
@@ -80,7 +84,13 @@ test('Start feedback keeps services compact, restores operations and simplifies 
   await expect(page.locator('#services-title')).toHaveText('Cosa puoi fare con Start');
   const cards = page.locator('.profile-services--cards article');
   await expect(cards).toHaveCount(6);
-  await expect(cards.locator('.profile-service-icon svg')).toHaveCount(6);
+  const serviceImages = cards.locator('.profile-service-icon img');
+  await expect(serviceImages).toHaveCount(6);
+  for (const image of await serviceImages.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('alt', '');
+    await expect.poll(() => image.evaluate(element => (element as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  }
   await expect(cards.locator('h3')).toHaveText(['Conto', 'Carta', 'Pagamenti e trasferimenti', 'Risparmio e investimenti', 'Spese condivise', 'Raccolte fondi e donazioni']);
   const tops = await cards.evaluateAll(elements => elements.slice(0, 3).map(element => Math.round(element.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
@@ -159,7 +169,13 @@ test('Minorenni follows the profile layout and preserves guardian authorization'
   await expect(page.locator('.profile-summary')).toContainText('Dai 12 ai 17 anni');
   await expect(page.locator('.profile-jumps, .profile-related, #power')).toHaveCount(0);
   await expect(page.locator('#servizi article')).toHaveCount(4);
-  await expect(page.locator('#servizi .profile-service-icon svg')).toHaveCount(4);
+  const serviceImages = page.locator('#servizi .profile-service-icon img');
+  await expect(serviceImages).toHaveCount(4);
+  for (const image of await serviceImages.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('alt', '');
+    await expect.poll(() => image.evaluate(element => (element as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  }
   await expect(page.locator('#servizi details')).toHaveCount(4);
   await expect(page.locator('#services-title')).toHaveText('Cosa offre il profilo Minorenni');
   await expect(page.locator('#conto > div > p')).toHaveText('Un conto con IBAN italiano per la paghetta e le prime spese, da gestire nell’App Tinaba.');
@@ -176,11 +192,18 @@ test('Minorenni follows the profile layout and preserves guardian authorization'
   await expect(page.locator('#costi')).toContainText('Primi 24 dell’anno solare gratuiti, poi 2 €');
   await expect(page.locator('main > section').nth(-2)).toHaveAttribute('id', 'costi');
   await expect(page.locator('main > section').last()).toHaveAttribute('id', 'come-iniziare');
-  const accountIcon = await page.locator('#conto .profile-service-icon svg').innerHTML();
-  const groupsIcon = await page.locator('#gruppi .profile-service-icon svg').innerHTML();
+  const iconContent = async (selector: string) => {
+    const src = await page.locator(selector).getAttribute('src');
+    expect(src).toBeTruthy();
+    const response = await page.request.get(src!);
+    expect(response.ok()).toBe(true);
+    return response.body();
+  };
+  const accountIcon = await iconContent('#conto .profile-service-icon img');
+  const groupsIcon = await iconContent('#gruppi .profile-service-icon img');
   await page.goto(root + 'start/');
-  expect(accountIcon).toBe(await page.locator('#conto .profile-service-icon svg').innerHTML());
-  expect(groupsIcon).toBe(await page.locator('#condivisione .profile-service-icon svg').innerHTML());
+  expect(await iconContent('#conto .profile-service-icon img')).toEqual(accountIcon);
+  expect(await iconContent('#condivisione .profile-service-icon img')).toEqual(groupsIcon);
 });
 
 test('all three profiles share structure, card behavior and visual tokens', async ({ page }) => {
