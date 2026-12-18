@@ -2,21 +2,40 @@
 import { withoutHeadingPeriods } from '../../utils/heading';
 import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
 import AccountCardComparison from '../../components/AccountCardComparison.astro';
+import AccountCardVisual from '../../components/AccountCardVisual.astro';
+import AmexCardStack from '../../components/AmexCardStack.astro';
 import AssetImage from '../../components/AssetImage.astro';
-import ProductMotion from '../../components/ProductMotion.astro';
 import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
 import { prepaid, accountCardPaths } from '../../data/conto-carta';
 import comparison from '../../data/conto-carta/prepagata-comparison.json';
 import { siteConfig, sitePath } from '../../config/site';
 ---
-<AccountCardLayout kind="carta" title={prepaid.title} description={prepaid.description}
-  eyebrow="La carta prepagata" heading="Una carta" accent="per pagare ovunque"
-  intro={prepaid.intro} image="/assets/home/hero-persone-brooke-cagle.jpg"
-  alt="Due amiche al tavolo di un caffè con uno smartphone"
-  socialImage="/social/carta-prepagata.png" jump="#costi" jumpLabel="Consulta costi e limiti">
+<AccountCardLayout
+  kind="carta"
+  title={prepaid.title}
+  description={prepaid.description}
+  eyebrow="La carta prepagata"
+  heading="Una carta"
+  accent="per pagare ovunque"
+  intro={prepaid.intro}
+  image="/assets/conto-carta/carta-prepagata/a1-pagamento-contactless-in-negozio.webp"
+  alt="Un cliente avvicina lo smartphone al terminale per pagare in negozio"
+  socialImage="/social/carta-prepagata.png"
+  socialImageAlt="Due amiche al tavolo di un caffè con uno smartphone"
+  jump="#costi"
+  jumpLabel="Consulta costi e limiti"
+>
   <div slot="product" class="cc-product-overlay">
-    <AssetImage src="/assets/home/app-carta-prepagata.png" alt="Carta prepagata Mastercard e saldo nell’App Tinaba"
-      width={406} height={385} widths={[250, 406]} sizes="(max-width: 760px) 150px, 240px" format="webp" loading="eager" />
+    <AssetImage
+      src="/assets/conto-carta/carta-prepagata/a2-carta-prepagata-schermata-app.webp"
+      alt="Schermata dell’App Tinaba con la carta prepagata Mastercard, il saldo e i comandi di gestione"
+      width={640}
+      height={606}
+      widths={[150, 240, 320, 480, 640]}
+      sizes="(max-width: 760px) clamp(172px, calc(52vw - 1.04rem), 228px), min(31vw, 355px)"
+      format="webp"
+      loading="eager"
+    />
   </div>
   <section class="cc-section cc-white" aria-labelledby="features-title">
     <div class="cc-wrap">
@@ -24,7 +43,7 @@ import { siteConfig, sitePath } from '../../config/site';
       <div class="cc-prepaid-features">
         {prepaid.features.map(feature => (
           <article>
-            <ProfileServiceIcon service={feature.icon} />
+            <ProfileServiceIcon service={feature.icon} image={feature.iconImage} />
             <h3>{withoutHeadingPeriods(feature.title)}</h3>
             <p>{feature.text}</p>
           </article>
@@ -32,22 +51,30 @@ import { siteConfig, sitePath } from '../../config/site';
       </div>
     </div>
   </section>
-  <section class="cc-band" aria-labelledby="mobile-title">
+  <section class="cc-band cc-account-card" aria-labelledby="mobile-title">
     <div class="cc-wrap cc-split cc-product-split">
-      <figure class="cc-app">
-        <ProductMotion kind="card">
-        <AssetImage src="/assets/home/app-carta-prepagata.png" alt="Numero, saldo e comandi della carta nell’App Tinaba"
-          width={812} height={769} widths={[400, 812]} sizes="(max-width: 760px) 300px, 400px" format="webp" loading="lazy" />
-        </ProductMotion>
-      </figure>
-      <div><p class="eyebrow">Con te ogni giorno</p><h2 id="mobile-title">{withoutHeadingPeriods(prepaid.mobile.title)}</h2><p>{prepaid.mobile.text}</p><p>{prepaid.mobile.physical}</p></div>
+      <AccountCardVisual />
+      <div>
+        <p class="eyebrow">Con te ogni giorno</p>
+        <h2 id="mobile-title">{withoutHeadingPeriods(prepaid.mobile.title)}</h2>
+        <p>{prepaid.mobile.text}</p>
+        <p>{prepaid.mobile.physical}</p>
+      </div>
     </div>
   </section>
   <section class="cc-wrap cc-section cc-split cc-prepaid-world" aria-labelledby="world-title">
     <figure>
-      <AssetImage src="/assets/home/profilo-premium-viaggio.jpg"
-        alt="Una coppia con una valigia passeggia in città durante un viaggio"
-        width={1400} height={933} widths={[400, 700, 1000]} sizes="(max-width: 760px) calc(100vw - 32px), 45vw" format="webp" loading="lazy" />
+      <AssetImage
+        src="/assets/conto-carta/carta-prepagata/d1-viaggiatore-con-smartphone.webp"
+        alt="Un viaggiatore con lo smartphone in mano davanti a una pagoda"
+        width={1400}
+        height={1000}
+        widths={[320, 480, 640, 800, 1140]}
+        sizes="(max-width: 760px) min(100vw - 2rem, 480px), min(50vw - 3.5rem, 568px)"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+      />
     </figure>
     <div><p class="eyebrow">Con te anche in viaggio</p><h2 id="world-title">{withoutHeadingPeriods(prepaid.world.title)}</h2><p>{prepaid.world.text}</p><a class="cc-link" href={sitePath('/privati/pagamenti/alipay-plus/')}>Esplora Alipay+ <span aria-hidden="true">↗</span></a></div>
   </section>
@@ -62,12 +89,9 @@ import { siteConfig, sitePath } from '../../config/site';
     </ul>
   </section>
   <Fragment slot="next">
-    <section class="cc-section cc-light" aria-labelledby="prepaid-amex-title">
-      <div class="cc-wrap cc-split cc-product-split">
-        <figure class="cc-prepaid-amex-art">
-          <AssetImage src="/assets/conto-carta/amex-oro.png" alt="Carta di Credito Oro American Express"
-            width={600} height={400} fit="contain" widths={[300, 600]} sizes="(max-width: 760px) 260px, 340px" format="webp" loading="lazy" />
-        </figure>
+    <section class="cc-section cc-white" aria-labelledby="prepaid-amex-title">
+      <div class="cc-wrap cc-split cc-partnership">
+        <AmexCardStack transparent />
         <div>
           <p class="eyebrow">American Express</p>
           <h2 id="prepaid-amex-title">Vuoi una carta di credito?</h2>

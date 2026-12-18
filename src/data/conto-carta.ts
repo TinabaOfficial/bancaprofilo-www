@@ -141,19 +141,27 @@ export const prepaid = {
   intro: 'Ottieni una carta prepagata Mastercard emessa da Nexi per i tuoi acquisti online e nei negozi di tutto il mondo. La ricarichi e controlli spese e movimenti direttamente dall’App Tinaba.',
   features: [
     {
-      title: 'Acquisti e prelievi', icon: 'conto-carta',
+      title: 'Acquisti e prelievi',
+      icon: 'conto-carta',
+      iconImage: '/assets/conto-carta/carta-prepagata/b1-acquisti-e-prelievi.svg',
       text: 'Effettua pagamenti online e nei negozi senza commissioni. Con la carta fisica puoi anche prelevare da qualsiasi ATM. Richiedila durante l’apertura del conto oppure dalla sezione “La mia carta” nella Home Page al costo di 7,99€.',
     },
     {
-      title: 'Gestione dall’App', icon: 'pagamenti',
+      title: 'Gestione dall’App',
+      icon: 'pagamenti',
+      iconImage: '/assets/conto-carta/carta-prepagata/b2-gestione-app.svg',
       text: 'La carta è sempre disponibile nella Home dell’App Tinaba. Consulta disponibilità, numero, PIN e movimenti e ricaricala dal conto corrente, da un Salvadanaio o da uno dei tuoi Gruppi.',
     },
     {
-      title: 'Sicurezza dei pagamenti', icon: 'controllo',
+      title: 'Sicurezza dei pagamenti',
+      icon: 'controllo',
+      iconImage: '/assets/conto-carta/carta-prepagata/b3-sicurezza-pagamenti.svg',
       text: 'Le transazioni sono sottoposte a controlli di sicurezza e in App trovi il riepilogo dei movimenti per verificare le tue spese. Conferma tutte le operazioni con codice o con riconoscimento facciale e verifica che sia attivo il 3D secure code che ti consente di effettuare operazioni online.',
     },
     {
-      title: 'Pagamenti contactless', icon: 'contactless',
+      title: 'Pagamenti contactless',
+      icon: 'contactless',
+      iconImage: '/assets/conto-carta/carta-prepagata/b4-pagamenti-contactless.svg',
       text: 'Paga avvicinando la carta, lo smartphone o lo smartwatch al terminale. Collega la carta ad Apple Pay, Google Pay, Samsung Pay, Swatch Pay o Garmin Pay.',
     },
   ] satisfies AccountCardFeature[],

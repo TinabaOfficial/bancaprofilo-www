@@ -298,6 +298,11 @@ considerare superato il gate finché il comando interessato non è terminato con
   relativa del formato ID-1 rispetto a iPhone 15, poi entra nel riquadro
   dell’App Tinaba. L’effetto segue hover, focus e ingresso in viewport su
   touch compatibile. Con movimento ridotto la carta è già nel riquadro.
+- Il media C1 di Carta prepagata riusa il componente `AccountCardVisual.astro`
+  del Conto nella stessa fascia a due colonne, con il testo della carta virtuale.
+- Il blocco E di Carta prepagata e il blocco B di American Express usano
+  `AmexCardStack.astro` per comporre le carte Blu, Oro e Platino. Il pannello
+  azzurro è attivo nella sola pagina American Express.
 - Il blocco C del Conto usa tre foto dedicate alle schede Start, Premium
   e Minorenni, con alt descrittivi e WebP responsive.
 

@@ -1,0 +1,28 @@
+---
+import AssetImage from './AssetImage.astro';
+import { amex } from '../data/conto-carta';
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+---
+
+<figure class:list={['cc-partnership-cards', { 'cc-partnership-cards--transparent': transparent }]}>
+  {amex.cards.map(card => (
+    <AssetImage
+      src={card.image}
+      alt={card.name}
+      width={320}
+      height={216}
+      fit="contain"
+      widths={[160, 240, 320, 480, 560]}
+      sizes="(max-width: 760px) min(179px, calc(66.67vw - 56px)), min(268px, calc(33.33vw - 82px))"
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+</figure>

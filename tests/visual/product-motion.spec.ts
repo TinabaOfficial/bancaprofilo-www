@@ -6,7 +6,6 @@ const pages = [
   ['/privati/profili/confronta-i-profili/', 'profile'],
   ['/privati/risparmi/salvadanaio/', 'saving'],
   ['/privati/risparmi/conto-deposito/', 'safe'],
-  ['/privati/carta-prepagata/', 'card'],
 ] as const;
 
 for (const [route, kind] of pages) {
@@ -38,6 +37,36 @@ for (const [route, kind] of pages) {
     expect(errors).toEqual([]);
   });
 }
+
+test('Carta prepagata reuses the Conto card visual and respects reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/privati/conto/');
+  const accountVisual = page.locator('.account-card-visual');
+  const sources = await accountVisual.locator('img').evaluateAll(images =>
+    images.map(image => image.getAttribute('src')));
+  expect(sources).toHaveLength(2);
+
+  await page.goto('/privati/carta-prepagata/');
+  const band = page.locator('.cc-account-card[aria-labelledby="mobile-title"]');
+  const visual = band.locator('.account-card-visual');
+  const card = visual.locator('.account-card-visual-front');
+  expect(await visual.locator('img').evaluateAll(images =>
+    images.map(image => image.getAttribute('src')))).toEqual(sources);
+  await expect(card).toHaveCSS('animation-name', 'none');
+  await band.getByRole('heading').hover();
+  await expect(card).toHaveCSS('animation-name', /account-card-replay/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(card).toHaveCSS('animation-name', 'none');
+  await expect(card).toHaveCSS('transform', 'none');
+
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await visual.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(visual.locator('.account-card-visual-phone')).toBeVisible();
+  }
+});
 
 test('Gruppi e raccolte remains without the new animations', async ({ page }) => {
   await page.goto('/privati/spese-condivise/gruppi-e-raccolte/');
