@@ -276,6 +276,13 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- Area stampa, aggiornamento staging del 18 dicembre 2026: nuova route
+  `/chi-siamo/area-stampa/` nel menu Chi Siamo. Quattro comunicati del 2026 e
+  rassegna per anno con un collegamento diretto per voce. La homepage resta
+  raggiungibile dal blocco Tinaba di Banca Profilo. Le URL precedenti puntano
+  direttamente alla nuova pagina. Contatti stampa da definire prima di un
+  eventuale rilascio di produzione.
+
 - WISHOPe, staging del 16 dicembre 2026: pagina approvata in
   `/chi-siamo/wishope/` sotto Il nostro impegno, con tre passaggi espandibili,
   un unico pannello per Natale 2026 e archivio storico. Trasferiti solo i

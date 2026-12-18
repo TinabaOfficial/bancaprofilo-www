@@ -13,10 +13,11 @@ import { investmentPaths } from '../data/investments';
 import { businessPaths } from '../data/business';
 import { allFooterPages as footerPages } from '../data/footer-pages';
 import { wishopePath } from '../data/wishope';
+import { pressLastModified, pressPath } from '../data/press';
 
 export const GET: APIRoute = () => {
   const paths = ['/', '/soluzioni/', '/brand-guidelines/', '/privati/promozioni/', '/privati/promozioni/valore-scuola/', '/privati/promozioni/valore-mese/',
-    '/chi-siamo/educazione-finanziaria/', wishopePath, '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
+    '/chi-siamo/educazione-finanziaria/', wishopePath, pressPath, '/power/', '/assistenza/contattaci/', '/assistenza/faq/', comparePath,
     ...profiles.map(profile => `${profileBase}${profile.id}/`),
     ...Object.values(accountCardPaths),
     ...Object.values(paymentPaths),
@@ -31,6 +32,7 @@ export const GET: APIRoute = () => {
     const modified = ['/chi-siamo/', '/chi-siamo/partnership/', '/chi-siamo/charity-e-iniziative-solidali/'].includes(path)
       ? '2026-12-16' : footerPages.some(page => path === `/${page.slug}/`) ? '2026-12-14' : path === '/'
       ? homeLastModified
+      : path === pressPath ? pressLastModified
       : path === wishopePath ? '2026-12-16'
       : path === accountCardPaths.conto ? '2026-12-01'
       : Object.values(accountCardPaths).includes(path) ? '2026-11-27'

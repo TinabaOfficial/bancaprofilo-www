@@ -1,4 +1,5 @@
 import { siteConfig } from '../config/site';
+import { pressPath } from './press';
 
 export interface NavigationLink {
   label: string;
@@ -133,7 +134,7 @@ export const mainNavigation: NavigationSection[] = [
     id: 'chi-siamo',
     label: 'Chi Siamo',
     activePaths: [
-      '/chi-siamo/', '/banca-profilo/', '/stampa/',
+      '/chi-siamo/', '/banca-profilo/', pressPath,
       '/community/charity/',
     ],
     groups: [
@@ -148,7 +149,7 @@ export const mainNavigation: NavigationSection[] = [
       { label: 'Partnership', links: partnershipLinks },
       {
         label: 'Area stampa',
-        links: [{ label: 'Area stampa', href: '/stampa/' }],
+        links: [{ label: 'Area stampa', href: pressPath }],
       },
     ],
   },

@@ -37,6 +37,7 @@
 ## Identità e istituzioni
 
 - [Chi siamo](https://tinaba.bancaprofilo.it/chi-siamo/): identità, struttura e responsabilità.
+- [Area stampa](https://tinaba.bancaprofilo.it/chi-siamo/area-stampa/): comunicati, rassegna e contatti per la stampa.
 - [Banca Profilo](https://tinaba.bancaprofilo.it/banca-profilo/): informazioni sul soggetto bancario di riferimento.
 - Tinaba è descritta come piattaforma e supporto tecnologico; Banca Profilo resta il riferimento bancario.
 

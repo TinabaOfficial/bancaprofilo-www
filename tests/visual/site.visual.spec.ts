@@ -35,7 +35,7 @@ test.describe('visual smoke checks', () => {
   });
 
   test('representative pages do not overflow horizontally', async ({ page }) => {
-    for (const route of ['/privati/carta-prepagata/', '/piani/', '/stampa/', '/assistenza/']) {
+    for (const route of ['/privati/carta-prepagata/', '/piani/', '/chi-siamo/area-stampa/', '/assistenza/']) {
       await page.goto(route);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${route} horizontal overflow`).toBeLessThanOrEqual(1);

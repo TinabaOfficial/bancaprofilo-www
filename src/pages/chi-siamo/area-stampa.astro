@@ -1,0 +1,140 @@
+---
+import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProfileBreadcrumbData from '../../components/ProfileBreadcrumbData.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import { sitePath } from '../../config/site';
+import { press2026, pressArchive, pressPath } from '../../data/press';
+
+const slug = pressPath.slice(1, -1);
+const description = 'Consulta i comunicati di Tinaba di Banca Profilo del 2026 e sfoglia la rassegna stampa per anno.';
+const photoAlt = 'Due donne guardano uno smartphone al tavolo di un locale';
+const dateFormat = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'UTC' });
+const archiveYears = [...new Set(pressArchive.map(({ year }) => year))];
+---
+
+<LandingPageLayout title="Area stampa | Tinaba di Banca Profilo" {description}
+  path={pressPath} socialImage="/social/area-stampa.png" socialImageAlt={photoAlt}>
+  <ProfileBreadcrumbData {slug} />
+
+  <main id="contenuto" class="press-page">
+    <header class="press-hero">
+      <div class="press-shell">
+        <Breadcrumbs {slug} tone="light" />
+        <div class="press-hero-layout">
+          <div class="press-hero-copy">
+            <h1>Area stampa</h1>
+            <p>Consulta i comunicati e la rassegna stampa di Tinaba di Banca Profilo.</p>
+            <div class="press-actions">
+              <a class="button" href="#comunicati">Leggi i comunicati <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <figure class="press-photo">
+            <AssetImage src="/assets/home/hero-persone-brooke-cagle.jpg" alt=""
+              width={1000} widths={[360, 540, 780, 1000]} format="webp"
+              sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1220px) 46vw, 35rem"
+              loading="eager" fetchpriority="high" />
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <section class="press-shell press-section" id="comunicati" aria-labelledby="press-releases-title">
+      <h2 id="press-releases-title">Comunicati stampa 2026</h2>
+      <ul class="press-releases" role="list">
+        {press2026.map((entry) => (
+          <li class="press-release">
+            <time datetime={entry.date}>{dateFormat.format(new Date(entry.date))}</time>
+            <h3>{entry.title}</h3>
+            <p>{entry.excerpt}</p>
+            <a class="press-link" href={entry.href} aria-label={`Leggi il comunicato: ${entry.title} (PDF)`}>
+              Leggi il comunicato <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="press-archive" id="rassegna-stampa" aria-labelledby="press-archive-title">
+      <div class="press-shell press-section press-archive-layout">
+        <h2 id="press-archive-title">Rassegna stampa</h2>
+        <fieldset class="press-year-filter" hidden>
+          <legend>Scegli un anno</legend>
+          <div class="press-year-options">
+            {archiveYears.map((year, index) => (
+              <label>
+                <input type="radio" name="press-year" value={year} checked={index === 0} />
+                <span>{year}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="press-years">
+          {archiveYears.map((year) => (
+            <section class="press-year-panel" data-year={year} aria-labelledby={`press-year-${year}`}>
+              <h3 id={`press-year-${year}`}>{year}</h3>
+              <ul role="list">
+                {pressArchive.filter((entry) => entry.year === year).map(({ source, title, href }) => (
+                  <li>
+                    <p class="press-source">{source}</p>
+                    <a class="press-item-link" href={sitePath(href)}>
+                      {title} <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="press-shell press-section" aria-labelledby="press-institution-title">
+      <div class="press-institution">
+        <div>
+          <h2 id="press-institution-title">Tinaba di Banca Profilo</h2>
+          <p>Paga, condividi le spese, risparmia e investi. Con il conto di Banca Profilo e l’App Tinaba.</p>
+        </div>
+        <a class="button" href={sitePath('/')}>Scopri Tinaba di Banca Profilo <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="press-support" aria-labelledby="press-support-title">
+      <div class="press-shell press-support-layout">
+        <ProfileServiceIcon service="supporto" />
+        <div>
+          <h2 id="press-support-title">Ti serve aiuto con il conto o l’App Tinaba?</h2>
+          <p>Trova una risposta nelle FAQ o scegli come contattare l’assistenza.</p>
+          <div class="press-actions">
+            <a class="press-link" href={sitePath('/assistenza/faq/')}>Consulta le FAQ <span aria-hidden="true">↗</span></a>
+            <a class="press-link" href={sitePath('/assistenza/contattaci/')}>Contatta l’assistenza <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</LandingPageLayout>
+
+<script>
+  const filter = document.querySelector<HTMLFieldSetElement>('.press-year-filter');
+  const panels = document.querySelectorAll<HTMLElement>('.press-year-panel');
+
+  if (filter && panels.length) {
+    const showSelectedYear = () => {
+      const selected = filter.querySelector<HTMLInputElement>('input:checked');
+      if (!selected) return;
+
+      for (const panel of panels) panel.hidden = panel.dataset.year !== selected.value;
+    };
+
+    filter.addEventListener('change', showSelectedYear);
+    window.addEventListener('pageshow', showSelectedYear);
+    showSelectedYear();
+    filter.hidden = false;
+  }
+</script>
+
+<style is:global>
+  @import "../../styles/press.css";
+</style>

@@ -83,7 +83,7 @@ const breadcrumbNodes: Record<string, BreadcrumbNode> = {
     label: 'Partner commerciali e di servizio', parent: 'chi-siamo/partnership',
   },
   'banca-profilo': { label: 'Banca Profilo', parent: 'chi-siamo' },
-  stampa: { label: 'Area stampa', parent: 'chi-siamo' },
+  'chi-siamo/area-stampa': { label: 'Area stampa', parent: 'chi-siamo' },
   'chi-siamo/charity-e-iniziative-solidali': {
     label: 'Charity e iniziative solidali', parent: 'chi-siamo/impegno',
   },

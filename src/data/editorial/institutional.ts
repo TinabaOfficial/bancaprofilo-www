@@ -83,16 +83,4 @@ export const institutionalPages = defineEditorialPages('institutional', [
       { title: 'Il prossimo passo', body: 'Costruire il domani del fintech mantenendo semplice e trasparente la gestione del denaro.' },
     ],
   },
-  {
-    slug: 'stampa', eyebrow: 'Area stampa', title: 'Tinaba di Banca Profilo, in breve.',
-    intro: 'Materiali, contesto e riferimenti per chi racconta l’innovazione nei servizi finanziari.',
-    summary: 'Tinaba è la piattaforma tecnologica e operativa; Banca Profilo è il soggetto bancario titolare dei servizi bancari.',
-    sections: [
-      { title: 'Il progetto', body: 'Un’esperienza digitale per gestire, condividere e orientare il denaro con maggiore semplicità.' },
-      { title: 'I ruoli', body: 'Ogni comunicazione deve distinguere chiaramente il ruolo bancario di Banca Profilo da quello tecnologico e operativo di Tinaba.' },
-      { title: 'Richieste stampa', body: 'Per richieste stampa e partnership editoriali scrivi a info@tinaba.it indicando testata, tema, scadenza e recapito.' },
-    ],
-    links: [{ label: 'Chi siamo', href: '/chi-siamo/' }, { label: 'Banca Profilo', href: '/banca-profilo/' }, { label: 'Scarica il comunicato Tinaba e IULM', href: '/documents/CS-Tinaba-x-IULM-comunicato-stampa.pdf' }],
-    image: { src: '/assets/press/area-stampa-banner.png', alt: 'Area stampa Tinaba e Banca Profilo' },
-  },
 ]);

@@ -1,8 +1,6 @@
 ---
-import { withoutHeadingPeriods } from '../../utils/heading';
 import AssetImage from '../AssetImage.astro';
 import type { EditorialPage } from '../../data/pages';
-import { pressItems } from '../../data/editorial/sections';
 import { sitePath } from '../../config/site';
 
 interface Props {
@@ -12,23 +10,6 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-{page.slug === 'stampa' && <section class="press-archive page-wrap" aria-labelledby="press-archive-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Rassegna stampa</p>
-          <h2 id="press-archive-title">Le storie che raccontano<br /><em>Tinaba di Banca Profilo</em></h2>
-        </div>
-        <p>Una selezione dei comunicati e delle notizie pubblicate nell’area stampa originale. Le iniziative concluse sono archivio e non rappresentano offerte attive.</p>
-      </div>
-      <div class="press-grid">
-        {pressItems.map((item) => <article class="press-card">
-          <span class="press-date">{item.date}</span>
-          <h3>{withoutHeadingPeriods(item.title)}</h3>
-          <p>{item.text}</p>
-          {item.href && <a href={sitePath(item.href)}>Approfondisci <span aria-hidden="true">↗</span></a>}
-        </article>)}
-      </div>
-    </section>}
     {page.slug === 'promozioni' && <section class="promotion-index page-wrap" aria-labelledby="promotion-index-title">
       <div class="promotion-index-intro">
         <div>

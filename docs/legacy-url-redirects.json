@@ -1,5 +1,23 @@
 [
   {
+    "source": "/area-stampa/",
+    "destination": "/chi-siamo/area-stampa/",
+    "status": 301,
+    "reason": "Area stampa: destinazione prevista dal Piano di redirect, riga 41."
+  },
+  {
+    "source": "/stampa/",
+    "destination": "/chi-siamo/area-stampa/",
+    "status": 301,
+    "reason": "Compatibilità con la precedente route Astro."
+  },
+  {
+    "source": "/area-stampa.html",
+    "destination": "/chi-siamo/area-stampa/",
+    "status": 301,
+    "reason": "Compatibilità con l’URL del mirror già mappata nell’inventario."
+  },
+  {
     "source": "/promo-casa/",
     "destination": "/privati/promozioni/valore-mese/",
     "status": 301,
