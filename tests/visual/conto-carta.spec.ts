@@ -35,7 +35,7 @@ for (const route of routes) {
       if (route === 'conto') {
         await expect(page.locator('[data-account-services]')).toHaveAttribute('data-services-enhanced', 'true');
       }
-      await page.locator('.cc-hero-photo > img').waitFor();
+      await page.locator('.cc-hero-photo img').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
       if ([390, 768, 1440].includes(width)) {
