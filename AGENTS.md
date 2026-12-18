@@ -276,6 +276,23 @@ considerare superato il gate finché il comando interessato non è terminato con
 
 ### Decisioni di design
 
+- Il blocco B del Conto usa gli SVG da `B1.svg` a `B9.svg` in
+  `src/assets/media/conto-carta/conto/`, nell’ordine dei servizi in
+  `src/data/conto-carta.ts`. L’ombra e il movimento seguono Premium,
+  con focus da tastiera e rispetto per la preferenza di movimento ridotto.
+- Il media A1 del Conto ricompone la tavola fornita con la foto WebP responsive
+  e sei SVG in `AccountHeroVisual.astro`. I riquadri partono dal telefono
+  al passaggio sul blocco iniziale o al focus visibile dei suoi controlli.
+  Su touch il movimento segue l’ingresso del visual in viewport nei browser
+  compatibili. Con movimento ridotto la tavola è statica.
+- Il media D1 del Conto usa il fronte carta fornito e il telefono da
+  `DIETRO.svg`, convertito in WebP trasparente. Il fronte parte alla scala
+  relativa del formato ID-1 rispetto a iPhone 15, poi entra nel riquadro
+  dell’App Tinaba. L’effetto segue hover, focus e ingresso in viewport su
+  touch compatibile. Con movimento ridotto la carta è già nel riquadro.
+- Il blocco C del Conto usa tre foto dedicate alle schede Start, Premium
+  e Minorenni, con alt descrittivi e WebP responsive.
+
 - Il media A1 di Minorenni ricompone la tavola fornita con sfondo fotografico e
   ritratto trasparente WebP responsive, più quattro SVG sopra il ritratto.
   I box si muovono al passaggio sul blocco iniziale completo o al focus visibile

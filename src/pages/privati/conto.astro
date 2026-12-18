@@ -1,18 +1,19 @@
 ---
 import { withoutHeadingPeriods } from '../../utils/heading';
 import AccountCardLayout from '../../layouts/AccountCardLayout.astro';
+import AccountCardVisual from '../../components/AccountCardVisual.astro';
+import AccountHeroVisual from '../../components/AccountHeroVisual.astro';
 import AccountServices from '../../components/AccountServices.astro';
 import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
 import AssetImage from '../../components/AssetImage.astro';
-import { account, accountCardPaths } from '../../data/conto-carta';
+import { account, accountCardPaths, accountProfilePhotos } from '../../data/conto-carta';
 import { profiles } from '../../data/profiles';
 import { siteConfig, sitePath } from '../../config/site';
 
 const profileTeasers = profiles.map(profile => ({
   id: profile.id,
   name: profile.name,
-  image: profile.image,
-  alt: profile.alt,
+  photo: accountProfilePhotos[profile.id] ?? profile,
   label: profile.eyebrow,
   href: `/privati/profili/${profile.id}/`,
   text: profile.id === 'minorenni'
@@ -34,6 +35,8 @@ const profileTeasers = profiles.map(profile => ({
   jump="#funzionalita"
   jumpLabel="Esplora le funzionalità"
 >
+  <AccountHeroVisual slot="hero-visual" />
+
   <section id="funzionalita" class="cc-section cc-white" aria-labelledby="services-title">
     <div class="cc-wrap">
       <div class="cc-heading">
@@ -60,13 +63,13 @@ const profileTeasers = profiles.map(profile => ({
           <a class="cc-profile-card" data-profile={profile.id} href={sitePath(profile.href)}>
             <figure>
               <AssetImage
-                src={profile.image}
-                alt={profile.alt}
+                src={profile.photo.image}
+                alt={profile.photo.alt}
                 width={700}
                 height={500}
                 fit="cover"
                 widths={[350, 500, 700]}
-                sizes="(max-width: 600px) 92vw, (max-width: 900px) 35vw, 30vw"
+                sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 900px) 38vw, (max-width: 1248px) calc((100vw - 6rem) / 3), 384px"
                 format="webp"
                 loading="lazy"
               />
@@ -105,18 +108,7 @@ const profileTeasers = profiles.map(profile => ({
   <Fragment slot="next">
     <section id="carta" class="cc-band cc-account-card" aria-labelledby="account-card-title">
       <div class="cc-wrap cc-split cc-product-split">
-        <figure class="cc-app">
-          <AssetImage
-            src="/assets/home/app-carta-prepagata.png"
-            alt="Carta prepagata Mastercard e saldo nell’App Tinaba"
-            width={812}
-            height={769}
-            widths={[400, 812]}
-            sizes="(max-width: 760px) 280px, 360px"
-            format="webp"
-            loading="lazy"
-          />
-        </figure>
+        <AccountCardVisual />
         <div>
           <p class="eyebrow">Carta prepagata Mastercard</p>
           <h2 id="account-card-title">La tua carta, a portata di App</h2>

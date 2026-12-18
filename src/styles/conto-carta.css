@@ -62,10 +62,6 @@
 .cc-app { display: grid; place-items: center; margin: 0; }
 .cc-app img { width: 400px; max-width: 100%; height: 380px; object-fit: contain; }
 .cc-page--conto .cc-app img { width: 300px; height: 420px; }
-.cc-page--conto .cc-account-card .cc-app img {
-  width: 360px;
-  height: 340px;
-}
 .cc-account-help-heading {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
@@ -194,7 +190,6 @@
   .cc-page .cc-lead, .cc-features article > p { font-size: 1rem; }
   .cc-page .cc-small { font-size: .9rem; }
   .cc-app img, .cc-page--conto .cc-app img { max-height: 300px; }
-  .cc-page--conto .cc-account-card .cc-app img { width: 280px; height: 265px; }
   .cc-account-help-heading { grid-template-columns: 40px minmax(0, 1fr); gap: 1rem; }
   .cc-product-split { gap: 1.5rem; }
   .cc-profile-list, .cc-steps, .cc-amex-cards { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
@@ -244,13 +239,16 @@
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 .cc-page .cc-features--profile .profile-service-icon {
+  --account-icon-x: -50%;
   position: absolute;
   top: -1.6rem;
   left: 50%;
   width: 64px;
   height: 48px;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 6px 6px rgb(17 69 108 / 10%));
+  transform: translateX(var(--account-icon-x));
+  filter: drop-shadow(0 7px 6px rgb(16 45 67 / 10%));
+  pointer-events: none;
+  transition: transform .25s ease;
 }
 .cc-features--profile h3 { font-size: 1.2rem; line-height: 1.25; }
 .cc-features--profile .cc-feature-bottom { align-self: stretch; }
@@ -407,6 +405,18 @@
 .account-services .cc-service-intro { margin: 0; font-size: 1rem; color: var(--ink-soft); }
 .cc-service-links { display: grid; gap: .75rem; margin-top: 1rem; }
 .cc-service-panel[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .account-services article:focus-within .cc-service-desktop-icon .profile-service-icon,
+  .account-services .cc-service-mobile-trigger:focus-visible .profile-service-icon {
+    transform: translate(var(--account-icon-x), -.35rem) rotate(-3deg);
+  }
+  @media (hover: hover) {
+    .account-services article:hover .cc-service-desktop-icon .profile-service-icon,
+    .account-services .cc-service-mobile-trigger:hover .profile-service-icon {
+      transform: translate(var(--account-icon-x), -.35rem) rotate(-3deg);
+    }
+  }
+}
 @media (min-width: 601px) and (max-width: 900px) {
   .account-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -444,11 +454,10 @@
     cursor: pointer;
   }
   .cc-page .account-services[data-services-enhanced] .cc-service-mobile-trigger .profile-service-icon {
+    --account-icon-x: 0px;
     position: static;
     width: 40px;
     height: 32px;
-    transform: none;
-    filter: none;
   }
   .account-services[data-services-enhanced] .cc-service-mobile-trigger[aria-expanded='true'] {
     background: #dce9f1;

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_2" data-name="Livello 2" xmlns="http://www.w3.org/2000/svg" width="143.98" height="143.98" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 143.98 143.98">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="56.21" cy="61.01" fx="56.21" fy="61.01" r="74.62" gradientTransform="translate(4.62 23.59) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_1-2" data-name="Livello 1">
+    <g>
+      <rect class="cls-1" x="2.41" y="2.41" width="139.16" height="139.16" rx="41.82" ry="41.82" transform="translate(-6.24 6.84) rotate(-5.21)"/>
+      <path class="cls-2" d="M98.56,100.25l-5.54-60.77-.13.33c-.2-2.22-1.18-4.21-2.94-5.97-.71-.73-1.48-1.31-2.4-1.74-.92-.44-1.99-.74-3.29-.94l-31.73,2.89-.32.03-.16.02c-4.35,1.35-7.04,5.28-6.62,9.88l1.83,19.99c1.21,13.33,2.43,26.66,3.64,39.99.24,2.53,1.58,4.97,3.48,6.56,1.92,1.74,4.39,2.48,6.93,2.25l.16-.02c1.42-.13,3.01-.27,4.44-.4l3.65-.34c1.27-.11,2.38-.21,3.65-.33l10.15-.93c2.22-.2,4.45-.4,6.83-.62,5.07-.46,8.82-4.96,8.37-9.88ZM57.26,45.57c0-.33.25-.61.58-.64l23.17-2.12c.35-.03.66.23.69.58v.05c0,.33-.25.61-.58.64l-23.16,2.12c-.36.03-.67-.23-.7-.58v-.05ZM80.86,102.66l-12.05,1.1c-1.32.12-2.48-.85-2.6-2.16-.01-.07-.01-.15-.01-.22,0-1.22.93-2.27,2.17-2.38l12.06-1.1c1.32-.12,2.48.85,2.6,2.17.01.07.01.15.01.22,0,1.22-.93,2.26-2.18,2.37ZM88.09,60.89l-17.62,26.08-2.04-1.41-4.61-3.1-8.18-5.49c-1.7-1.13-2.06-3.34-.94-5.04.71-1.02,1.63-1.43,2.74-1.53,1.11-.1,1.62.17,2.46.58l8.18,5.49,13.52-20.11c1.27-1.88,3.64-2.25,5.5-1.14,1.02.7,1.6,1.77,1.7,2.88v.16c.09.79-.14,1.77-.71,2.63Z"/>
+    </g>
+  </g>
+</svg>

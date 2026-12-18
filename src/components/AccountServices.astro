@@ -29,12 +29,12 @@ const { features, idPrefix = 'account-service' } = Astro.props;
           aria-expanded="false"
           aria-controls={panelId}
         >
-          <ProfileServiceIcon service={feature.icon} />
+          <ProfileServiceIcon service={feature.icon} image={feature.iconImage} />
           <span>{feature.title}</span>
           <span class="cc-service-indicator" aria-hidden="true">+</span>
         </button>
         <div class="cc-service-desktop-icon">
-          <ProfileServiceIcon service={feature.icon} />
+          <ProfileServiceIcon service={feature.icon} image={feature.iconImage} />
         </div>
         <h3 class="cc-service-desktop-title">{withoutHeadingPeriods(feature.title)}</h3>
         <div class="cc-service-panel" id={panelId} data-service-panel>

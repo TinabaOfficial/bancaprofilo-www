@@ -1,0 +1,117 @@
+---
+import AssetImage from './AssetImage.astro';
+
+const assetDir = '/assets/conto-carta/conto';
+
+// Posizioni dei centri sulla tavola A1 di 1200 × 1200 px, espresse in percentuale.
+const tiles = [
+  { name: 'domiciliazioni', x: 66.9, y: 44.6, size: 152.9 },
+  { name: 'bollettini', x: 87.5, y: 58.75, size: 151.72 },
+  { name: 'trasferimenti', x: 89.08, y: 37.92, size: 145.99 },
+  { name: 'risparmi', x: 73.25, y: 27.08, size: 143.41 },
+  { name: 'pagamenti', x: 58.67, y: 17, size: 143.98 },
+  { name: 'investimenti', x: 87.83, y: 14.33, size: 143.41 },
+];
+---
+
+<div class="account-hero-visual">
+  <AssetImage
+    src={`${assetDir}/a1-donna-con-smartphone.webp`}
+    alt="Una donna seduta al tavolo consulta lo smartphone"
+    width={1200}
+    height={1200}
+    widths={[360, 540, 720, 960, 1200]}
+    sizes="(max-width: 760px) min(calc(100vw - 2rem), 460px), (max-width: 1248px) 43vw, 545px"
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+    class="account-hero-visual-photo"
+  />
+  {tiles.map(({ name, x, y, size }, index) => (
+    <AssetImage
+      src={`${assetDir}/a1-${name}.svg`}
+      alt=""
+      width={Math.round(size)}
+      height={Math.round(size)}
+      class="account-hero-visual-tile"
+      style={`--x: ${x}; --y: ${y}; --size: ${size / 12}%; --order: ${index};`}
+    />
+  ))}
+</div>
+
+<style>
+  .account-hero-visual {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1;
+    isolation: isolate;
+  }
+
+  .account-hero-visual :global(.account-hero-visual-photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .account-hero-visual :global(.account-hero-visual-tile) {
+    position: absolute;
+    top: calc(var(--y) * 1%);
+    left: calc(var(--x) * 1%);
+    width: var(--size);
+    height: auto;
+    translate: -50% -50%;
+    pointer-events: none;
+    /* Punto di partenza sulla parte alta del telefono. */
+    --from-phone: translate(calc((69 - var(--x)) * 1cqi), calc((61 - var(--y)) * 1cqi)) scale(.16);
+  }
+
+  @media (max-width: 760px) {
+    .account-hero-visual {
+      max-width: 460px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.cc-page--conto .cc-hero:has(:focus-visible)) .account-hero-visual {
+      --account-tile-animation: account-hero-replay 650ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @media (hover: hover) {
+      :global(.cc-page--conto .cc-hero:hover) .account-hero-visual {
+        --account-tile-animation: account-hero-replay 650ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+    }
+
+    .account-hero-visual :global(.account-hero-visual-tile) {
+      animation: var(--account-tile-animation, none);
+      animation-delay: calc(var(--order) * 36ms);
+    }
+
+    @media (hover: none) {
+      @supports (animation-timeline: view()) and (animation-range: entry) {
+        .account-hero-visual {
+          view-timeline: --account-hero-in-view block;
+        }
+
+        .account-hero-visual :global(.account-hero-visual-tile) {
+          animation: account-hero-emerge linear both;
+          animation-timeline: --account-hero-in-view;
+          animation-range: entry calc(6% + var(--order) * 5%) entry 90%;
+        }
+      }
+    }
+  }
+
+  @keyframes account-hero-replay {
+    0% { opacity: 1; transform: none; }
+    15% { opacity: 0; transform: none; }
+    16% { opacity: 0; transform: var(--from-phone); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @keyframes account-hero-emerge {
+    from { opacity: 0; transform: var(--from-phone); }
+    to { opacity: 1; transform: none; }
+  }
+</style>

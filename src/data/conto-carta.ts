@@ -11,10 +11,26 @@ export const accountCardPaths = {
   amex: '/privati/american-express/',
 };
 
+export const accountProfilePhotos: Partial<Record<string, { image: string; alt: string }>> = {
+  start: {
+    image: '/assets/conto-carta/conto/profilo-start-donna-con-smartphone.webp',
+    alt: 'Una donna con un maglione arancione tiene uno smartphone, seduta a un tavolo',
+  },
+  premium: {
+    image: '/assets/conto-carta/conto/profilo-premium-uomo-con-smartphone.webp',
+    alt: 'Un uomo con un maglione arancione tiene uno smartphone vicino a una finestra',
+  },
+  minorenni: {
+    image: '/assets/conto-carta/conto/profilo-minorenni-ragazzo-con-smartphone.webp',
+    alt: 'Un ragazzo con lo zaino sorride tenendo uno smartphone all’aperto',
+  },
+};
+
 export interface AccountCardFeature {
   title: string;
   text: string;
   icon: string;
+  iconImage?: string;
   detail?: string;
   href?: string;
   action?: string;
@@ -32,6 +48,7 @@ export const account = {
     {
       title: 'Bonifici',
       icon: 'banca',
+      iconImage: '/assets/conto-carta/conto/B1.svg',
       text: 'Invia e ricevi bonifici con il tuo IBAN italiano, direttamente dall’App.',
       detail: 'Le operazioni sono protette da sistemi di sicurezza, tra cui crittografia, riconoscimento biometrico, monitoraggio in tempo reale e protezione dei dati.\nCon Premium puoi inviare bonifici illimitati e senza costi aggiuntivi.',
       href: `${paymentPaths.payments}#bonifici`,
@@ -40,6 +57,7 @@ export const account = {
     {
       title: 'Trasferimenti istantanei',
       icon: 'trasferimenti',
+      iconImage: '/assets/conto-carta/conto/B2.svg',
       text: 'Invia e richiedi denaro in tempo reale ai tuoi contatti, senza commissioni.',
       detail: 'Con la funzione “Invia e Richiedi Denaro” scegli il contatto e l’importo. Segui le operazioni dall’App e ricevi notifiche in tempo reale.',
       href: `${paymentPaths.payments}#trasferimenti`,
@@ -48,6 +66,7 @@ export const account = {
     {
       title: 'Pagamenti',
       icon: 'pagamenti',
+      iconImage: '/assets/conto-carta/conto/B3.svg',
       text: 'Paga in negozio, online e in viaggio con la carta o dall’App.',
       detail: 'Usa la carta prepagata per i tuoi acquisti online e nei negozi. Con Alipay+ puoi pagare tramite QR Code direttamente dall’App Tinaba presso gli esercenti aderenti, in Italia e all’estero, inclusa la Cina continentale.',
       links: [
@@ -58,6 +77,7 @@ export const account = {
     {
       title: 'Bollettini, PagoPA e bollo auto',
       icon: 'bollettini',
+      iconImage: '/assets/conto-carta/conto/B4.svg',
       text: 'Paga bollettini, PagoPA, MAV, RAV e bollo auto dall’App, senza andare allo sportello.',
       detail: 'Con Premium hai 5 operazioni gratuite all’anno. Per valutare un risparmio sulle utenze, puoi anche accedere a Switcho dalla tua App Tinaba.',
       href: '/privati/profili/premium/',
@@ -66,18 +86,21 @@ export const account = {
     {
       title: 'Domiciliazioni',
       icon: 'domiciliazioni',
+      iconImage: '/assets/conto-carta/conto/B5.svg',
       text: 'Attiva sul conto gli addebiti di utenze, servizi e abbonamenti senza preoccuparti delle scadenze.',
       detail: 'Attiva gli addebiti diretti di servizi o abbonamenti e tieni traccia dei pagamenti consultando i movimenti nell’App.',
     },
     {
       title: 'Ricariche telefoniche',
       icon: 'ricariche-telefoniche',
+      iconImage: '/assets/conto-carta/conto/B6.svg',
       text: 'Ricarica il tuo telefono o quello di un contatto direttamente dall’App.',
       detail: 'Scegli numero, operatore e importo. Sono disponibili Fastweb, TIM, Vodafone, WINDTRE, Tiscali, PosteMobile, Digi Mobil, CoopVoce e ho.',
     },
     {
       title: 'Gift Card',
       icon: 'promozioni',
+      iconImage: '/assets/conto-carta/conto/B7.svg',
       text: 'Regala una somma in euro ai tuoi contatti, accompagnata da un messaggio personale.',
       detail: 'Scegli importo e destinatario, personalizza la Gift Card e indica la data in cui potrà essere aperta. Per un compleanno, una ricorrenza o una sorpresa.',
       href: `${paymentPaths.payments}#gift-card`,
@@ -86,6 +109,7 @@ export const account = {
     {
       title: 'Risparmi',
       icon: 'risparmi',
+      iconImage: '/assets/conto-carta/conto/B8.svg',
       text: 'Metti da parte per i tuoi obiettivi con i Salvadanai e ottieni interessi con il Conto Deposito.',
       detail: 'Crea gratuitamente uno o più Salvadanai e metti da parte nel tempo. Con il Conto Deposito puoi invece vincolare una somma, scegliendo tra le durate disponibili e i relativi tassi.',
       href: '/privati/risparmi/',
@@ -94,6 +118,7 @@ export const account = {
     {
       title: 'Investimenti',
       icon: 'investimenti',
+      iconImage: '/assets/conto-carta/conto/B9.svg',
       text: 'Accedi al RoboAdvisor, al Conto Titoli e a Cripto.',
       detail: 'Con il RoboAdvisor investi con una strategia adatta al tuo profilo. Con il Conto Titoli costruisci in autonomia il tuo portafoglio. Con Cripto scopri il mondo degli asset digitali grazie al servizio offerto da CheckSig.',
       href: '/privati/investimenti/',

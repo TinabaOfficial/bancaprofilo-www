@@ -43,9 +43,11 @@ const slug = path.slice(1, -1);
         <slot name="hero-note" />
       </div>
       <figure class="cc-hero-photo">
-        <AssetImage src={image} {alt} width={1100} height={1000} fit="cover"
-          widths={[440, 700, 1100]} sizes="(max-width: 760px) 92vw, 43vw"
-          format="webp" loading="eager" fetchpriority="high" />
+        <slot name="hero-visual">
+          <AssetImage src={image} {alt} width={1100} height={1000} fit="cover"
+            widths={[440, 700, 1100]} sizes="(max-width: 760px) 92vw, 43vw"
+            format="webp" loading="eager" fetchpriority="high" />
+        </slot>
         <slot name="product" />
       </figure>
     </section>

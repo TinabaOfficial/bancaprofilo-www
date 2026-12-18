@@ -1,0 +1,110 @@
+---
+import AssetImage from './AssetImage.astro';
+---
+
+<figure class="account-card-visual">
+  <AssetImage
+    src="/assets/conto-carta/conto/d1-schermata-app-carta-prepagata.webp"
+    alt="Carta prepagata Mastercard e schermata di gestione nell’App Tinaba"
+    width={812}
+    height={769}
+    widths={[320, 480, 640, 812]}
+    sizes="(max-width: 760px) min(100vw - 2rem, 340px), min(44vw, 440px)"
+    format="webp"
+    quality={90}
+    loading="lazy"
+    class="account-card-visual-phone"
+  />
+  <AssetImage
+    src="/assets/conto-carta/conto/d1-fronte-carta-prepagata.png"
+    alt=""
+    width={900}
+    height={567}
+    widths={[160, 240, 360, 480]}
+    sizes="(max-width: 760px) min(48vw, 164px), min(22vw, 211px)"
+    format="webp"
+    quality={90}
+    loading="lazy"
+    class="account-card-visual-front"
+  />
+</figure>
+
+<style>
+  .account-card-visual {
+    position: relative;
+    container-type: inline-size;
+    isolation: isolate;
+    width: min(100%, 440px);
+    aspect-ratio: 812 / 769;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .account-card-visual :global(.account-card-visual-phone) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(.88);
+  }
+
+  .account-card-visual :global(.account-card-visual-front) {
+    position: absolute;
+    top: 25.62%;
+    left: 50%;
+    width: 23.4%;
+    height: auto;
+    translate: -50% -50%;
+    filter: drop-shadow(0 1px 3px rgb(22 29 38 / 26%));
+    pointer-events: none;
+
+    /* Tavola: telefono largo 326 px e carta nel riquadro larga 190 px.
+       Misure fisiche: ID-1 85,60 mm e iPhone 15 71,6 mm. */
+    --physical-scale: calc((326 * 85.6) / (190 * 71.6));
+    --outside-screen: translate(-24.5cqi, 13.6cqi) scale(var(--physical-scale));
+  }
+
+  @media (max-width: 760px) {
+    .account-card-visual { width: min(100%, 340px); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.cc-account-card:has(:focus-visible)) .account-card-visual {
+      --account-card-animation: account-card-replay 1.15s ease both;
+    }
+
+    @media (hover: hover) {
+      :global(.cc-account-card:hover) .account-card-visual {
+        --account-card-animation: account-card-replay 1.15s ease both;
+      }
+    }
+
+    .account-card-visual :global(.account-card-visual-front) {
+      animation: var(--account-card-animation, none);
+    }
+
+    @media (hover: none) {
+      @supports (animation-timeline: view()) and (animation-range: entry) {
+        .account-card-visual { view-timeline: --account-card-in-view block; }
+
+        .account-card-visual :global(.account-card-visual-front) {
+          animation: account-card-dock linear both;
+          animation-timeline: --account-card-in-view;
+          animation-range: entry 15% entry 90%;
+        }
+      }
+    }
+  }
+
+  @keyframes account-card-replay {
+    0% { opacity: 1; transform: none; }
+    10% { opacity: 0; transform: none; }
+    11% { opacity: 0; transform: var(--outside-screen); }
+    25%, 45% { opacity: 1; transform: var(--outside-screen); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @keyframes account-card-dock {
+    0%, 25% { transform: var(--outside-screen); }
+    100% { transform: none; }
+  }
+</style>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_2" data-name="Livello 2" xmlns="http://www.w3.org/2000/svg" width="145.99" height="145.99" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 145.99 145.99">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="80.56" cy="206.81" fx="80.56" fy="206.81" r="74.62" gradientTransform="translate(-47.67 -113.28) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_1-2" data-name="Livello 1">
+    <g>
+      <rect class="cls-1" x="3.42" y="3.42" width="139.16" height="139.16" rx="41.82" ry="41.82" transform="translate(-8.97 10.24) rotate(-7.56)"/>
+      <g>
+        <path class="cls-2" d="M108.62,56.81s.02.15-.11.32-.13.17-.26.34l-.54.53-12.12,15.83c-1.16,1.52-3.24,1.79-4.76.63-.67-.52-1.24-1.35-1.36-2.24s.08-1.68.73-2.52l7.61-9.94-59.48,7.9c-1.78.24-3.47-1.05-3.71-2.84s.06-1.82.73-2.52c.52-.67,1.35-1.24,2.24-1.36l59.48-7.9-9.9-7.31c-1.52-1.16-1.79-3.24-.63-4.76.5-.82,1.35-1.24,2.24-1.36s1.68.08,2.5.58l16.62,12.32h0c.34.26.51.39.69.66.02.15.19.28.36.41l.02.15.08.59c.1.74.2,1.49-.17,2.14l-.26.34Z"/>
+        <path class="cls-2" d="M38.93,92.69s-.02-.15.11-.32q.13-.17.11-.32l.54-.53,12.12-15.83c1.16-1.52,3.24-1.79,4.76-.63.67.52,1.24,1.35,1.36,2.24s-.06,1.82-.73,2.52l-7.61,9.94,59.48-7.9c1.78-.24,3.62,1.03,3.85,2.82s-.06,1.82-.73,2.52c-.52.67-1.35,1.24-2.24,1.36l-59.34,7.88,9.9,7.31c1.52,1.16,1.79,3.24.63,4.76-.5.82-1.35,1.24-2.24,1.36s-1.68-.08-2.5-.58l-16.49-12.49h0c-.34-.26-.51-.39-.69-.66-.02-.15-.19-.28-.36-.41l-.02-.15-.08-.59c-.1-.74-.2-1.49.15-2.29Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
