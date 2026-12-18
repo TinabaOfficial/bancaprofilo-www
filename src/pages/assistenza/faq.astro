@@ -1,22 +1,138 @@
 ---
 import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import EditorialAssistance from '../../components/editorial/EditorialAssistance.astro';
+import ProfileBreadcrumbData from '../../components/ProfileBreadcrumbData.astro';
+import ProfileServiceIcon from '../../components/ProfileServiceIcon.astro';
+import { faqAudiences, faqCategories } from '../../data/faq-structure';
 import { sitePath } from '../../config/site';
-import '../../styles/contact.css';
+import '../../styles/faq.css';
+const searchItems = faqCategories.flatMap(category => [
+  { title: category.title, context: category.audience === 'business' ? 'Business' : 'Privati', id: category.id, text: category.description, audience: category.audience },
+  ...category.groups.filter(group => !group.provisional).map(group => ({
+    title: group.title, context: category.title, id: group.id, text: group.topics.join(' '), audience: category.audience,
+  })),
+]);
 ---
-
 <LandingPageLayout title="FAQ e domande frequenti | Tinaba di Banca Profilo"
-  description="Consulta le domande frequenti su conto, carta e App Tinaba. Trova informazioni utili e il percorso per contattare l’assistenza."
-  path="/assistenza/faq/" robots="noindex, follow">
-  <main id="contenuto" class="contact-page">
-    <header class="contact-hero page-wrap">
-      <Breadcrumbs slug="assistenza/faq" />
-      <p class="eyebrow">Assistenza</p>
-      <h1>Domande frequenti</h1>
-      <p class="contact-intro">Le risposte e i percorsi di aiuto per usare il conto e l’App Tinaba.</p>
-      <a class="contact-text-link" href={sitePath('/assistenza/contattaci/')}>Hai bisogno di supporto? Contattaci <span aria-hidden="true">↗</span></a>
+  description="Esplora la struttura delle FAQ per argomento: conto, carte, pagamenti, risparmio e investimenti. Anteprima in revisione, con risposte da inserire."
+  path="/assistenza/faq/" robots="noindex, follow"
+  socialImage="/social/faq-struttura.png"
+  socialImageAlt="FAQ Tinaba di Banca Profilo: anteprima della struttura per argomento">
+  <ProfileBreadcrumbData slug="assistenza/faq" />
+  <main id="contenuto" class="faq-page">
+    <header class="faq-hero">
+      <div class="faq-wrap">
+        <Breadcrumbs slug="assistenza/faq" tone="light" />
+        <div class="faq-hero-heading">
+          <div>
+            <p class="eyebrow">Assistenza · Aiuto e supporto</p>
+            <h1>Domande frequenti</h1>
+            <p class="faq-lead">Cerca un argomento oppure scegli una categoria per trovare le informazioni che ti servono.</p>
+          </div>
+          <span class="faq-hero-symbol" aria-hidden="true">?</span>
+        </div>
+        <form class="faq-search" role="search" hidden data-faq-search>
+          <label for="faq-search-input">Cerca un argomento</label>
+          <div class="faq-search-field">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2" /><path d="m15 15 6 6" stroke="currentColor" stroke-width="2" /></svg>
+            <input id="faq-search-input" type="search" placeholder="Es. bonifico, carta, Conto Deposito" autocomplete="off" />
+            <button type="submit">Cerca <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
     </header>
-    <EditorialAssistance />
+    <div class="faq-wrap">
+      <nav class="faq-audience-switch" aria-label="Scegli le FAQ per Privati o Business">
+        {faqAudiences.map(audience => <a href={`#${audience.id}`} data-audience-switch={audience.id} aria-current={audience.id === 'privati' ? 'true' : undefined}>{audience.title}</a>)}
+      </nav>
+    </div>
+    <section class="faq-results faq-wrap" data-faq-results hidden aria-labelledby="faq-results-title">
+      <div class="faq-section-title"><h2 id="faq-results-title" tabindex="-1">Risultati della ricerca</h2><button type="button" class="faq-text-link" data-clear-search>Azzera ricerca</button></div>
+      <p role="status" aria-live="polite" data-result-status></p>
+      <ul>{searchItems.map(item => (
+        <li data-search-item data-audience={item.audience} data-search-text={`${item.title} ${item.context} ${item.text}`}>
+          <a href={`#${item.id}`}><span><small>{item.context}</small><strong>{item.title}</strong></span><span aria-hidden="true">↗</span></a>
+        </li>
+      ))}</ul>
+    </section>
+    <div id="argomenti" data-faq-root>
+      {faqAudiences.map(audience => <section id={audience.id} class="faq-topics faq-wrap" data-audience-index={audience.id} aria-labelledby={`${audience.id}-topics-title`}>
+        <div class="faq-section-title">
+          <div><p class="eyebrow">FAQ {audience.title}</p><h2 id={`${audience.id}-topics-title`} tabindex="-1">Scegli l’argomento</h2></div>
+        </div>
+        <div class="faq-topic-grid">
+          {faqCategories.filter(category => category.audience === audience.id).map((category, index) => (
+            <a class="faq-topic" href={`#${category.id}`}>
+              <span class="faq-topic-top"><ProfileServiceIcon service={category.icon} /><span class="faq-topic-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></span>
+              <h3>{category.title}</h3><p>{category.description}</p>
+              <span class="faq-topic-action">Esplora l’argomento <span aria-hidden="true">↗</span></span>
+            </a>
+          ))}
+        </div>
+      </section>)}
+    </div>
+    <div data-faq-browser>
+      {faqCategories.map(category => (
+        <section id={category.id} class="faq-category faq-wrap" data-category={category.id} data-audience={category.audience} aria-labelledby={`${category.id}-title`}>
+          <a class="faq-back" href={`#${category.audience}`}><span aria-hidden="true">←</span> Tutti gli argomenti {category.audience === 'business' ? 'Business' : 'Privati'}</a>
+          <header class="faq-category-heading">
+            <ProfileServiceIcon service={category.icon} />
+            <div><p class="eyebrow">Aiuto e supporto</p><h2 id={`${category.id}-title`} tabindex="-1">{category.title}</h2><p>{category.description}</p></div>
+          </header>
+          <div data-group-overview>
+            {category.groups.some(group => group.provisional) && <p class="faq-pending-note">Sottoargomenti da definire nella fase contenuti. Puoi già provare l’apertura delle domande segnaposto.</p>}
+            <div class="faq-group-grid">
+              {category.groups.map(group => (
+                <article>
+                  <h3>{group.title}</h3>
+                  {group.topics.length > 0 && <ul>{group.topics.map(topic => <li><a href={`#${group.id}`}>{topic} <span aria-hidden="true">›</span></a></li>)}</ul>}
+                  {group.provisional && <p class="faq-placeholder-label">Segnaposto di navigazione</p>}
+                  <a class="faq-group-action" href={`#${group.id}`}>{group.provisional ? 'Prova la struttura' : 'Apri l’argomento'} <span aria-hidden="true">↗</span></a>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div class="faq-detail-layout" data-detail-layout>
+            <nav class="faq-local-nav" aria-label={`Sottoargomenti: ${category.title}`}>
+              <a class="faq-back" href={`#${category.id}`}>← Torna a {category.title}</a>
+              {category.groups.map(group => <a href={`#${group.id}`} data-group-nav={group.id}>{group.title}<span aria-hidden="true">›</span></a>)}
+            </nav>
+            <div class="faq-group-content">
+              {category.groups.map(group => (
+                <section id={group.id} data-group={group.id} aria-labelledby={`${group.id}-title`}>
+                  <div class="faq-section-title">
+                    <div><p class="eyebrow">Domande · anteprima</p><h3 id={`${group.id}-title`} tabindex="-1">{group.title}</h3></div>
+                    <button class="faq-text-link" type="button" data-expand hidden>Espandi tutte</button>
+                  </div>
+                  <p class="faq-placeholder-label">{group.slots} segnaposto di impaginazione · contenuti da inserire</p>
+                  <div class="faq-question-list">
+                    {Array.from({ length: group.slots }, (_, index) => (
+                      <details>
+                        <summary><span><span class="faq-question-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>Domanda {String(index + 1).padStart(2, '0')} <small>Segnaposto</small></span><span class="faq-plus" aria-hidden="true">+</span></summary>
+                        <div class="faq-answer-placeholder">
+                          <span class="faq-status">Risposta da inserire</span>
+                          <p>Questo spazio è un segnaposto. Non contiene istruzioni o condizioni approvate.</p>
+                          <a href={sitePath('/trasparenza/')}>Consulta i documenti ufficiali <span aria-hidden="true">↗</span></a>
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section id="reclami-e-contatti" class="faq-help" aria-labelledby="faq-help-title">
+      <div class="faq-wrap faq-help-layout">
+        <div><p class="eyebrow">Assistenza</p><h2 id="faq-help-title">Non hai trovato quello che cerchi?</h2>
+          <a class="button" href={sitePath('/assistenza/contattaci/')}>Contattaci <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
   </main>
 </LandingPageLayout>
+<script>
+  import '../../scripts/faq-navigation';
+</script>

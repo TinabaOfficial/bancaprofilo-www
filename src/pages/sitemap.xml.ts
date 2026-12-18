@@ -28,7 +28,8 @@ export const GET: APIRoute = () => {
     ...footerPages.map(page => `/${page.slug}/`),
     ...editorialPages.filter((page) => !['chi-siamo/valori', 'promozioni'].includes(page.slug)).map((page) => `/${page.slug}/`)];
   paths.push(...navigationPages.map((page) => `/${page.slug}/`));
-  const urls = [...new Set(paths)].map((path) => {
+  // FAQ draft remains noindex until its real questions and answers are approved.
+  const urls = [...new Set(paths)].filter(path => path !== '/assistenza/faq/').map((path) => {
     const modified = ['/chi-siamo/', '/chi-siamo/partnership/', '/chi-siamo/charity-e-iniziative-solidali/'].includes(path)
       ? '2026-12-16' : footerPages.some(page => path === `/${page.slug}/`) ? '2026-12-14' : path === '/'
       ? homeLastModified

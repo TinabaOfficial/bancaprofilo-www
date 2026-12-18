@@ -605,3 +605,16 @@ Dettagli e verifiche: docs/chi-siamo-staging-20261216.md.
 Prima dell'invio integrato lo staging WISHOPe 4436b91 pubblicato nel frattempo;
 la sua pagina, asset e destinazioni restano conservati integralmente.
 
+
+
+## FAQ e Contattaci — staging del 18 dicembre 2026
+
+Su richiesta esplicita, trasferimento selettivo dalla base d2a1a6f: nuova struttura
+FAQ con le ultime revisioni e link Assistenza condivisi fra menu e footer.
+Contattaci già allineata e conservata integralmente; nessuna migrazione di altri
+link legali locali. Otto categorie Privati e cinque Business, risposte segnaposto,
+ricerca degli argomenti e noindex. FAQ esclusa temporaneamente dalla sitemap.
+Preservati i rilasci più recenti di Minorenni, Start, Premium e Area stampa: 168
+HTML invariati byte per byte e tutti gli asset precedenti identici. Solo FAQ,
+sitemap e nuove risorse dedicate cambiano nel runtime. Produzione, WordPress
+e server locale 4321 invariati. Dettagli: docs/assistenza-staging-20261218.md.

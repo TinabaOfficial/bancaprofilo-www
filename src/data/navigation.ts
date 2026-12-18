@@ -28,6 +28,11 @@ export interface NavigationFeature {
   links: NavigationLink[];
 }
 
+const assistanceLinks: NavigationLink[] = [
+  { label: 'FAQ', href: '/assistenza/faq/' },
+  { label: 'Contattaci', href: '/assistenza/contattaci/' },
+];
+
 export const initiativesGroup: NavigationGroup = {
   label: 'Più valore per te',
   links: [
@@ -157,16 +162,7 @@ export const mainNavigation: NavigationSection[] = [
     id: 'assistenza',
     label: 'Assistenza',
     activePaths: ['/assistenza/', '/documenti/', '/accessibilita/', '/privacy/', '/cookie/', '/sicurezza/', '/trasparenza/', '/documenti-legali/', '/promozioni-e-regolamenti/', '/informativa-sulla-privacy/', '/informativa-privacy-sito/', '/informativa-sui-cookie/'],
-    groups: [
-      {
-        label: 'FAQ',
-        links: [{ label: 'FAQ', href: '/assistenza/faq/' }],
-      },
-      {
-        label: 'Contattaci',
-        links: [{ label: 'Contattaci', href: '/assistenza/contattaci/' }],
-      },
-    ],
+    groups: assistanceLinks.map(link => ({ label: link.label, links: [link] })),
   },
 ];
 
@@ -174,8 +170,7 @@ export const footerGroups: NavigationGroup[] = [
   {
     label: 'Assistenza',
     links: [
-      { label: 'FAQ', href: '/assistenza/faq/' },
-      { label: 'Contattaci', href: '/assistenza/contattaci/' },
+      ...assistanceLinks,
       { label: 'Manuali d’uso', href: '/assistenza/manuale-d-uso/' },
       { label: 'Accessibilità', href: '/accessibilita/' },
       { label: 'Reclami e disconoscimenti', href: '/assistenza/reclami-e-disconoscimenti/' },
