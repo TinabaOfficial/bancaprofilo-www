@@ -12,15 +12,15 @@ export const paymentOverview = {
     intro: 'Con la carta, dal tuo dispositivo o tramite bonifico: per ogni pagamento scegli la modalità che ti serve.',
     methods: [
       {
-        id: 'carta', icon: 'conto-carta', title: 'Con la carta, online e in negozio',
+        id: 'carta', icon: 'conto-carta', image: '/assets/payments/B1.svg', title: 'Con la carta, online e in negozio',
         text: 'Usa la tua Mastercard per i tuoi acquisti nei negozi fisici oppure online. Per pagare in negozio puoi utilizzare la carta fisica oppure uno dei tuoi dispositivi compatibili.',
       },
       {
-        id: 'bonifici', icon: 'banca', title: 'Con un bonifico',
+        id: 'bonifici', icon: 'banca', image: '/assets/payments/B2.svg', title: 'Con un bonifico',
         text: 'Effettua un bonifico dall’App Tinaba. Controlla i dati del destinatario e l’importo prima di confermare l’operazione.',
       },
       {
-        id: 'bollettini', icon: 'bollettini', title: 'Con bollettini, PagoPA e bollo auto',
+        id: 'bollettini', icon: 'bollettini', image: '/assets/payments/B3.svg', title: 'Con bollettini, PagoPA e bollo auto',
         text: 'Salda bollettini, MAV, RAV, avvisi PagoPA e bollo auto direttamente dall’App, anche quando sei lontano da casa.',
       },
     ],
@@ -55,19 +55,19 @@ export const paymentOverview = {
     intro: 'Restituisci una spesa, invia la paghetta o contribuisci alle uscite comuni direttamente dall’App.',
     items: [
       {
-        icon: 'trasferimenti', title: 'Invia e richiedi denaro',
+        icon: 'trasferimenti', image: '/assets/payments/D2.svg', title: 'Invia e richiedi denaro',
         paragraphs: [
           'Hai anticipato una spesa o devi restituire una somma? Con “Invia e Richiedi Denaro” scegli un contatto Tinaba e indica l’importo. Il trasferimento tra contatti avviene in tempo reale, senza commissioni.',
           'Puoi seguire le operazioni dall’App e ricevere le notifiche dei movimenti.',
         ],
       },
       {
-        icon: 'controllo', title: 'Invia la paghetta',
+        icon: 'controllo', image: '/assets/payments/D3.svg', title: 'Invia la paghetta',
         paragraphs: ['Invia denaro sul conto dei tuoi figli e accompagnali nella gestione delle prime spese. Con il parental control puoi seguirne i movimenti e impostare i limiti previsti.'],
         href: '/privati/profili/minorenni/', action: 'Esplora Minorenni',
       },
       {
-        icon: 'condivisione', title: 'Trasferisci denaro nei Gruppi',
+        icon: 'condivisione', image: '/assets/payments/D4.svg', title: 'Trasferisci denaro nei Gruppi',
         paragraphs: ['Per le spese con amici, familiari o colleghi, crea un Gruppo e invita i tuoi contatti. Riunisci contributi e pagamenti in un unico spazio: ogni movimento è tracciato e visibile ai partecipanti.'],
         href: '/privati/spese-condivise/gruppi-e-raccolte/', action: 'Esplora Gruppi e raccolte',
       },

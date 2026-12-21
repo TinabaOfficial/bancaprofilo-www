@@ -69,7 +69,12 @@
   -webkit-text-stroke: 1.5px var(--ink);
   paint-order: stroke fill;
 }
-.pay-page--payments .pay-gift-instructions { padding: 1.75rem; border: 1px solid #a93d00; border-radius: 1.2rem; }
+.pay-page--payments .pay-gift-instructions {
+  padding: 1.75rem;
+  border: 1px solid #a93d00;
+  border-radius: 1.2rem;
+  background: #fff;
+}
 .pay-page--payments .pay-gift-instructions > p { margin-bottom: 0; }
 .pay-page--payments .pay-gift-dedication { margin-block: 1.5rem .75rem; }
 .pay-page--payments .pay-gift-steps { padding-left: 1.5rem; margin-block: 1rem 1.5rem; }

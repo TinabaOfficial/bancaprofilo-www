@@ -13,8 +13,9 @@ import '../../../styles/payments-overview.css';
   title="Pagare e trasferire denaro | Tinaba di Banca Profilo"
   description="Scegli come pagare con carta, bonifico o smartphone. Invia denaro ai contatti, gestisci paghette e Gruppi e personalizza le Gift Card in Euro."
   heading={content.hero.heading} accent={content.hero.accent} intro={content.hero.intro}
-  image="/assets/home/hero-persone-brooke-cagle.jpg"
-  alt="Due amiche guardano insieme lo smartphone al tavolo di un caffè"
+  image="/assets/payments/a1-viaggiatrice-in-stazione.webp"
+  alt="Una viaggiatrice con lo smartphone in mano in una stazione ferroviaria"
+  socialImageAlt="Due amiche guardano insieme lo smartphone al tavolo di un caffè"
   jump="#pagamenti" jumpLabel="Esplora le possibilità">
   <section id="pagamenti" class="pay-payments cc-white" aria-labelledby="payments-title">
     <div class="cc-wrap">
@@ -25,14 +26,14 @@ import '../../../styles/payments-overview.css';
       <div class="pay-methods">
         {content.payments.methods.map(method => (
           <article id={method.id}>
-            <ProfileServiceIcon service={method.icon} />
+            <ProfileServiceIcon service={method.icon} image={method.image} />
             <h3>{withoutHeadingPeriods(method.title)}</h3>
             <p>{method.text}</p>
             <div class="pay-card-action"></div>
           </article>
         ))}
         <article id="wallet" class="pay-devices" aria-labelledby="devices-title">
-          <ProfileServiceIcon service="contactless" />
+          <ProfileServiceIcon service="contactless" image="/assets/payments/B4.svg" />
           <h3 id="devices-title">{withoutHeadingPeriods(content.payments.devices.heading)}</h3>
           <p>{content.payments.devices.intro}</p>
           <div class="pay-wallets">
@@ -46,9 +47,9 @@ import '../../../styles/payments-overview.css';
     <section id="in-viaggio" class="cc-band pay-travel" aria-labelledby="travel-title">
       <div class="cc-wrap cc-split">
         <figure>
-          <AssetImage src="/assets/home/profilo-premium-viaggio.jpg"
-            alt="Una coppia con una valigia passeggia in città durante un viaggio"
-            width={1100} height={850} fit="cover" widths={[400, 700, 1100]}
+          <AssetImage src="/assets/payments/c1-viaggiatore-con-smartphone.webp"
+            alt="Un viaggiatore con lo smartphone in mano davanti a una pagoda"
+            width={1120} height={800} widths={[420, 700, 1120]}
             sizes="(max-width: 760px) calc(100vw - 32px), 45vw" format="webp" loading="lazy" />
         </figure>
         <div>
@@ -72,7 +73,7 @@ import '../../../styles/payments-overview.css';
       <div class="pay-transfer-grid">
         {content.transfers.items.map(item => (
           <article>
-            <ProfileServiceIcon service={item.icon} />
+            <ProfileServiceIcon service={item.icon} image={item.image} />
             <h3>{withoutHeadingPeriods(item.title)}</h3>
             <div>{item.paragraphs.map(text => <p>{text}</p>)}</div>
             <div class="pay-card-action">
@@ -89,7 +90,7 @@ import '../../../styles/payments-overview.css';
   <section id="gift-card" class="pay-gift" aria-labelledby="gift-title">
     <div class="cc-wrap pay-gift-grid">
       <div>
-        <ProfileServiceIcon service="promozioni" />
+        <ProfileServiceIcon service="promozioni" image="/assets/payments/E1.svg" />
         <h2 id="gift-title">{withoutHeadingPeriods(content.gift.heading)}</h2>
         <p>{content.gift.intro}</p>
       </div>

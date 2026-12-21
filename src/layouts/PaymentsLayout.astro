@@ -17,15 +17,16 @@ interface Props {
   intro: string;
   image: string;
   alt: string;
+  socialImageAlt?: string;
   jump: string;
   jumpLabel: string;
 }
-const { kind, title, description, heading, accent, intro, image, alt, jump, jumpLabel } = Astro.props;
+const { kind, title, description, heading, accent, intro, image, alt, socialImageAlt = alt, jump, jumpLabel } = Astro.props;
 const path = paymentPaths[kind];
 const slug = path.slice(1, -1);
 const socialImage = `/social/${kind === 'alipay' ? 'alipay-plus' : 'pagamenti'}.png`;
 ---
-<LandingPageLayout {title} {description} {path} {socialImage} socialImageAlt={alt}
+<LandingPageLayout {title} {description} {path} {socialImage} {socialImageAlt}
   robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
   <ProfileBreadcrumbData {slug} />
   <main id="contenuto" class:list={['cc-page', 'pay-page', `pay-page--${kind}`]}>
