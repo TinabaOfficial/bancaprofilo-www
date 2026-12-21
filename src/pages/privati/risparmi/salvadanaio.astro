@@ -2,18 +2,23 @@
 import { withoutHeadingPeriods } from '../../../utils/heading';
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import AssetImage from '../../../components/AssetImage.astro';
-import ProductMotion from '../../../components/ProductMotion.astro';
-import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import { asset } from '../../../data/media';
 import { goalSteps, goalExamples, savingsPaths } from '../../../data/savings';
 import { siteConfig, sitePath } from '../../../config/site';
 import '../../../styles/goals.css';
+
+const screens = [
+  { file: 'creazione', alt: 'Creazione di un Salvadanaio nell’App Tinaba con nome, copertina e descrizione' },
+  { file: 'ricarica-smart', alt: 'Impostazione di importo, frequenza e data di inizio della ricarica Smart' },
+  { file: 'obiettivo', alt: 'Obiettivo di risparmio per il viaggio Cina 2027 nel nuovo Salvadanaio' },
+];
 ---
 <SavingsLayout kind="goals">
   <section class="goals-benefits" aria-label="I vantaggi del Salvadanaio">
     <dl class="cc-wrap">
-      <div><dt>Personalizzazione</dt><dd>Nome e copertina</dd></div>
-      <div><dt>Ricarica Smart</dt><dd>Risparmi in automatico</dd></div>
-      <div><dt>Il tuo obiettivo</dt><dd>Lo scegli tu</dd></div>
+      <div class="goals-custom"><dt>Personalizzazione</dt><dd>Nome e copertina</dd></div>
+      <div class="goals-smart"><dt>Ricarica Smart</dt><dd>Risparmi in automatico</dd></div>
+      <div class="goals-target"><dt>Il tuo obiettivo</dt><dd>Lo scegli tu</dd></div>
     </dl>
   </section>
   <section class="cc-section cc-light" aria-labelledby="goals-ideas-title">
@@ -27,7 +32,7 @@ import '../../../styles/goals.css';
       <div class="goals-examples">
         {goalExamples.map(example => (
           <article>
-            <ProfileServiceIcon service={example.icon} />
+            <img src={asset(example.icon).src} alt="" width="44" height="44" loading="lazy" />
             <p class="goals-example-category">{example.category}</p>
             <h3>{withoutHeadingPeriods(example.name)}</h3>
             <p>{example.text}</p>
@@ -38,11 +43,14 @@ import '../../../styles/goals.css';
   </section>
   <section id="come-funziona" class="cc-section" aria-labelledby="goal-title">
     <div class="cc-wrap cc-split save-app-split">
-      <figure class="save-app">
-        <AssetImage src="/assets/savings/salvadanai-app.png"
-          alt="Elenco dei Salvadanai nell’App Tinaba, con nome, obiettivo e avanzamento di ciascun progetto"
-          width={813} height={769} widths={[440, 700, 813]}
-          sizes="(max-width: 760px) 340px, 440px" format="webp" loading="lazy" />
+      <figure class="goals-phones">
+        {screens.map(({ file, alt }) => (
+          <AssetImage src={`/assets/savings/salvadanaio/salvadanaio-${file}.png`}
+            {alt} width={812} height={769} widths={[360, 440, 640, 812]}
+            sizes="(max-width: 760px) min(100vw - 32px, 340px), min(45vw, 440px)"
+            format="webp" quality={85} loading="lazy" />
+        ))}
+        <button type="button" aria-label="Pausa animazione dei Salvadanai">Pausa</button>
       </figure>
       <div>
         <p class="eyebrow">Ricarica Smart, un’abitudine semplice</p>
@@ -55,7 +63,6 @@ import '../../../styles/goals.css';
             <li><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p></li>
           ))}
         </ol>
-        <ProductMotion kind="saving" />
         <p class="goals-manual-note"><strong>Vuoi aggiungere qualcosa quando ti va?</strong>
           Puoi alimentare il Salvadanaio anche con una ricarica manuale,
           scegliendo di volta in volta la cifra.</p>
@@ -94,3 +101,20 @@ import '../../../styles/goals.css';
     </div>
   </section>
 </SavingsLayout>
+
+<script>
+  const phones = document.querySelector('.goals-phones');
+  const control = phones?.querySelector('button');
+  if (phones && control && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      phones.classList.toggle('is-visible', entry.intersectionRatio >= 0.25);
+    }, { threshold: 0.25 });
+    control.addEventListener('click', () => {
+      const paused = phones.classList.toggle('is-paused');
+      const label = paused ? 'Riprendi' : 'Pausa';
+      control.textContent = label;
+      control.setAttribute('aria-label', label + ' animazione dei Salvadanai');
+    });
+    observer.observe(phones);
+  }
+</script>

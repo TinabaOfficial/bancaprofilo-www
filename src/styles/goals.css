@@ -1,6 +1,89 @@
+.save-page.save-page--goals .cc-hero-photo > img {
+  aspect-ratio: 1;
+  max-height: none;
+  border-radius: 0;
+}
+
+.goals-phones {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 440 / 610;
+  margin: 0 auto;
+  overflow: clip;
+}
+.goals-phones img {
+  position: absolute;
+  width: 95%;
+  height: auto;
+  left: -10%;
+  top: 1.5%;
+  transform: rotate(5deg);
+}
+.goals-phones img:nth-child(2) {
+  left: 17%;
+  top: 19%;
+  transform: none;
+  animation-delay: 1s;
+}
+.goals-phones img:nth-child(3) {
+  width: 99%;
+  left: -18%;
+  top: 31.5%;
+  transform: none;
+  animation-delay: 2s;
+}
+@media (max-width: 760px) {
+  .goals-phones { order: 2; max-width: 340px; }
+}
+.goals-phones button { display: none; }
+@keyframes goal-screen {
+  0%, 53.5%, 100% { opacity: 0; translate: 0 8px; }
+  3.5%, 50% { opacity: 1; translate: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .goals-phones.is-visible img {
+    animation-name: goal-screen;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+  .goals-phones.is-paused img { animation-play-state: paused; }
+  .goals-phones.is-visible button {
+    display: block;
+    position: absolute;
+    bottom: 4%;
+    right: 3%;
+    min-height: 44px;
+    padding: 0 .75rem;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    cursor: pointer;
+  }
+}
+
 .goals-benefits { padding-block: 1.8rem; }
 .goals-benefits dl { display: grid; gap: 1.5rem; margin-block: 0; }
-.goals-benefits dl > div { border-left: 2px solid var(--accent); padding-left: 1rem; }
+.goals-benefits dl > div {
+  position: relative;
+  margin-left: 3.75rem;
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+}
+.goals-benefits dl > div::before {
+  content: "";
+  position: absolute;
+  left: -3.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  background: var(--benefit-icon) center / contain no-repeat;
+}
+.goals-benefits .goals-custom { --benefit-icon: url("../assets/media/savings/salvadanaio/B1.svg"); }
+.goals-benefits .goals-smart { --benefit-icon: url("../assets/media/savings/salvadanaio/B2.svg"); }
+.goals-benefits .goals-target { --benefit-icon: url("../assets/media/savings/salvadanaio/B3.svg"); }
 .goals-benefits dt { color: var(--ink-soft); font-size: .85rem; }
 .goals-benefits dd { margin: .4rem 0 0; font-size: 1.3rem; font-weight: 700; }
 .goals-examples { display: grid; gap: 1.25rem; }
@@ -14,9 +97,8 @@
 }
 .goals-examples article > :is(h3, p) { margin: 0; }
 .goals-examples h3 { font-size: clamp(1.6rem, 2.5vw, 2rem); }
-.goals-examples .profile-service-icon { position: static; transform: none; width: 48px; height: 36px; color: var(--accent); filter: none; }
 .save-page .goals-example-category { font-size: .85rem; color: var(--ink-soft); }
-.goals-manual-note { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.goals-manual-note { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .save-page .goals-transparency { font-size: .85rem; color: var(--ink-soft); margin-top: 1.5rem; }
 .goals-transparency a { color: inherit; text-underline-offset: .2em; }
 @media (min-width: 1000px) {
@@ -24,21 +106,12 @@
   .save-page--goals #goals-ideas-title { text-wrap: nowrap; }
 }
 @media (max-width: 760px) {
-  .goals-benefits dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .goals-benefits dl > div { border-left: 0; border-top: 2px solid var(--accent); padding: .8rem 0 0; }
-  .goals-benefits dt { font-size: .75rem; }
-  .goals-benefits dd { font-size: 1rem; }
+  .goals-benefits dd { font-size: 1.1rem; }
   .goals-title-continuation { display: block; }
 }
-@media (max-width: 479px) {
-  .goals-benefits dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .goals-benefits dl > div { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1rem; align-items: center; padding: .9rem 0; border-top: 1px solid var(--line); }
-  .goals-benefits dl > div:first-child { border-top: 0; }
-  .goals-benefits dt { font-size: .8rem; }
-  .goals-benefits dd { margin: 0; font-size: .95rem; }
-}
 @media (min-width: 761px) {
-  .goals-benefits dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .goals-benefits dl { grid-template-columns: 1fr 1.1fr .85fr; }
+  .goals-benefits dd { font-size: clamp(1rem, 1.8vw, 1.3rem); }
   .goals-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .goals-examples article { grid-template-rows: subgrid; grid-row: span 4; }
 }
