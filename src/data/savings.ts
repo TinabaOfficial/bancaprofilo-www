@@ -13,8 +13,8 @@ export const savingsPages = {
     heading: 'I tuoi progetti.',
     accent: 'Il risparmio per realizzarli.',
     intro: 'Dal prossimo viaggio a un progetto importante: trova il tuo modo di risparmiare, un po’ alla volta o partendo da una somma già disponibile.',
-    image: '/assets/home/profilo-premium-viaggio.jpg',
-    alt: 'Una coppia con una valigia passeggia insieme durante un viaggio',
+    image: '/assets/savings/overview/a1-coppia-sul-divano.webp',
+    alt: 'Una coppia guarda insieme lo schermo dello smartphone sul divano',
     jump: '#soluzioni',
     jumpLabel: 'Scopri le soluzioni',
   },
@@ -46,7 +46,7 @@ export const savingsPages = {
 
 export const savingsChoices = [
   {
-    name: 'Salvadanaio', icon: 'risparmi',
+    name: 'Salvadanaio', icon: '/assets/savings/overview/B2.svg',
     need: 'Per mettere da parte un po’ alla volta',
     text: 'Dai forma ai tuoi desideri. Con la ricarica Smart scegli una ricorrenza e metti da parte in automatico, un passo alla volta.',
     facts: [
@@ -57,7 +57,7 @@ export const savingsChoices = [
     href: savingsPaths.goals, action: 'Esplora il Salvadanaio',
   },
   {
-    name: 'Conto Deposito', icon: 'banca',
+    name: 'Conto Deposito', icon: '/assets/savings/overview/B1.svg',
     need: 'Per una somma già da parte',
     text: 'Hai già una somma da parte? Scegli una durata e valorizza i tuoi risparmi con gli interessi, anche per un progetto a breve termine.',
     facts: [

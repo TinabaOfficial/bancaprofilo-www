@@ -19,11 +19,25 @@
 .so-orient { background: #dce9f1; }
 .so-education { max-width: 850px; text-align: center; }
 .so-investing { background: #fff; }
-.so-investing .cc-split { align-items: start; }
+.so-investing-panel {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #dce9f1;
+}
+.so-investing-panel > div { padding: clamp(1.5rem, 3.6vw, 2.75rem); }
+.so-investing-panel > div:first-child { background: var(--ink); color: #fff; }
+.so-investing-panel h2 { color: inherit; margin-bottom: 0; }
+.so-investing-panel .eyebrow { color: #ffb08a; }
+.so-investing-panel img { display: block; margin-bottom: 1.5rem; }
+.so-investing-panel img, .save-page--overview .save-choices img {
+  filter: drop-shadow(0 7px 6px rgb(16 45 67 / 16%));
+}
 @media (max-width: 760px) {
   .so-value-layout { grid-template-columns: 1fr; }
   .so-value-photo { order: 1; }
   .so-value-photo img { aspect-ratio: 1.25; border-bottom-right-radius: 3rem; }
   .so-education { text-align: left; }
-  .so-investing .cc-split { gap: .75rem; }
+  .so-investing-panel { grid-template-columns: minmax(0, 1fr); }
 }

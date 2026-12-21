@@ -210,7 +210,7 @@
   .cc-page h1 { font-size: var(--page-title-size); max-width: 20ch; }
   .cc-hero-photo { width: min(100%, 480px); margin-inline: auto; }
   .cc-hero-photo > img { aspect-ratio: 4/3; max-height: 360px; border-radius: 1rem 1rem 2.5rem 1rem; }
-  .cc-page--carta .cc-hero-photo { margin-bottom: 1.5rem; }
+  .cc-hero-photo:has(.cc-product-overlay) { margin-bottom: 1.5rem; }
   .cc-product-overlay { width: clamp(172px, 52%, 228px); right: -.5rem; bottom: -1.8rem; }
   .cc-actions { gap: .5rem 1.2rem; margin-block: 1.5rem; }
   .cc-section, .cc-band { padding-block: 3rem; }
