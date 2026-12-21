@@ -1,0 +1,45 @@
+---
+import world from '../data/motion-world.json';
+import { alipayPlusCountries } from '../data/editorial/sections';
+
+// Indici dei contorni nella tavola Natural Earth 110m locale.
+// Per le destinazioni senza contorno usiamo un punto nella stessa proiezione.
+const regions: Record<string, number | [number, number]> = {
+  Cina: 139, Giappone: 155, 'Hong Kong': [506, 115], Macao: [504, 115.5],
+  'Emirati Arabi': 84, Italia: 141, Qatar: 85, Spagna: 132, Francia: 43,
+  Germania: 121, 'Regno Unito': 143, Svizzera: 127, Mongolia: 97,
+  'Sri Lanka': 138, Nepal: 101, 'Nuova Zelanda': 136, Singapore: [494, 157.4],
+  Thailandia: 91, Filippine: 147, 'Stati Uniti': 4, Australia: 137, Malesia: 148,
+  'Corea del Sud': 96, 'San Marino': [338, 71], Turchia: 124, Cambogia: 90,
+  Laos: 92, Maldive: [442.5, 151.7], Armenia: 109, Kazakistan: 5,
+  Mauritius: [413.5, 200.7], Cile: 10, 'Perù': 31, Argentina: 9,
+  Colombia: 32, Uzbekistan: 6, Messico: 27,
+};
+const areas = new Map<number, string>();
+const points: { name: string; x: number; y: number }[] = [];
+for (const name of alipayPlusCountries) {
+  const region = regions[name];
+  if (typeof region === 'number') areas.set(region, name);
+  else if (region) points.push({ name, x: region[0], y: region[1] });
+  else throw new Error('Manca la posizione sulla mappa Alipay+ per ' + name);
+}
+---
+<svg class="motion-world" viewBox="0 0 640 273" focusable="false">
+  <g class="motion-land">
+    {world.land.map((d, index) => index !== 159 && <path d={d} data-country={areas.get(index)} />)}
+    {points.map(({ name, x, y }) => <circle data-country={name} cx={x} cy={y} r="1.55" />)}
+  </g>
+  <g class="flight-trail" fill="none" stroke-linecap="round">
+    {Array.from({ length: 10 }, (_, i) => <path opacity={1 - i / 10} />)}
+  </g>
+  <g class="motion-plane" transform="translate(338.7 74.9) rotate(-72)">
+    <path d="m0-11 3 8 8 5-1 2-8-2v6l3 2-1 2-4-1-4 1-1-2 3-2V2l-8 2-1-2 8-5Z" />
+  </g>
+</svg>
+<style>
+  .motion-world { width: 100%; height: auto; }
+  .motion-land { fill: #CFE0EE; stroke: white; stroke-width: .45; }
+  [data-country] { fill: #ff5e00; }
+  .flight-trail { stroke: #0C2E47; stroke-width: 1.6; }
+  .motion-plane { fill: #0C2E47; stroke: white; stroke-width: 1.1; stroke-linejoin: round; }
+</style>

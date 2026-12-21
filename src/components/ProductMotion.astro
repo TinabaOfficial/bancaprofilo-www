@@ -1,6 +1,6 @@
 ---
 import AssetImage from './AssetImage.astro';
-import world from '../data/motion-world.json';
+import AlipayMap from './AlipayMap.astro';
 import '../styles/product-motion.css';
 interface Props {
   kind: 'transfer' | 'world' | 'profile' | 'saving' | 'safe' | 'card';
@@ -16,11 +16,7 @@ const { kind } = Astro.props;
       </div>)}
       <span class="motion-euro">€</span>
     </>}
-    {kind === 'world' && <svg class="motion-world" viewBox="0 0 640 320" focusable="false">
-      <g class="motion-land">{world.land.map(d => <path d={d} />)}</g>
-      <path class="motion-route" d={world.route} fill="none" />
-      <g class="motion-plane" transform={`translate(${world.route.slice(1).split(' Q')[0].replace(',', ' ')}) rotate(90)`}><path d="m0-11 3 8 8 5-1 2-8-2v6l3 2-1 2-4-1-4 1-1-2 3-2V2l-8 2-1-2 8-5Z" /></g>
-    </svg>}
+    {kind === 'world' && <AlipayMap />}
     {kind === 'profile' && <svg class="motion-profile" viewBox="0 0 120 120" fill="none" focusable="false">
       <circle class="motion-profile-head" cx="60" cy="39" r="18" pathLength="1" />
       <path class="motion-profile-body" d="M26 101a34 34 0 0 1 68 0" pathLength="1" />

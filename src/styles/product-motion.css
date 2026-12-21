@@ -13,9 +13,6 @@
 .motion-person small { color: #3e586b; font-size: 11px; line-height: 1.5; white-space: nowrap; }
 .motion-euro { position: absolute; left: 50%; top: 75px; width: 24px; height: 28px; margin: -14px 0 0 -12px; display: grid; place-items: center; color: #b5430b; font-size: 22px; line-height: 1; pointer-events: none; }
 .product-motion--world { width: 100%; }
-.motion-world { width: 100%; height: auto; overflow: visible; }
-.motion-land path { fill: #c5d5df; stroke: #fff; stroke-width: .5; opacity: .7; }
-.motion-plane { fill: #fffdf8; stroke: var(--motion-orange); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .product-motion--profile { width: 120px; justify-self: end; }
 .motion-profile { width: 120px; height: 120px; stroke: var(--motion-blue); stroke-width: 1.4; stroke-linecap: round; }
 .motion-profile-head { stroke: var(--motion-orange); stroke-width: 2; }

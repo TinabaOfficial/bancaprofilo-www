@@ -1,4 +1,6 @@
 /** Shared, local-only decorative motion. Static content is useful without JavaScript. */
+import { createAlipayFlight } from './alipay-flight';
+
 export function initProductMotion() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -7,7 +9,8 @@ export function initProductMotion() {
     root.dataset.motionReady = 'true';
     const kind = root.dataset.productMotion!;
     const path = root.querySelector<SVGPathElement>('.motion-route');
-    const scene = { root, kind, path, length: 0, visible: false, time: 0 };
+    const flight = kind === 'world' ? createAlipayFlight(root) : undefined;
+    const scene = { root, kind, path, flight, length: 0, visible: false, time: 0 };
     const resize = () => {
       if (kind === 'transfer' && path) {
         const w = root.clientWidth;
@@ -16,7 +19,7 @@ export function initProductMotion() {
       if (path?.getAttribute('d')) scene.length = path.getTotalLength();
       paint(scene, reduced.matches || !scene.visible);
     };
-    if (path) { new ResizeObserver(resize).observe(root); resize(); }
+    if (path || flight) { new ResizeObserver(resize).observe(root); resize(); }
     return scene;
   });
   if (!scenes.length) return;
@@ -34,14 +37,7 @@ export function initProductMotion() {
       euro.style.transform = `translate(${q.x}px,${q.y}px)`;
       euro.style.opacity = String(still ? 1 : clamp(Math.min((p - .04) / .1, (.96 - p) / .1)) * .92);
     }
-    if (kind === 'world' && path && length) {
-      const at = length * ease((p - .03) / .77);
-      const q = path.getPointAtLength(at), next = path.getPointAtLength(Math.min(length, at + 1)), prev = path.getPointAtLength(Math.max(0, at - 1));
-      const plane = element<SVGGElement>('.motion-plane');
-      const scale = 640 / Math.max(root.clientWidth, 240);
-      plane.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${Math.atan2(next.y - prev.y, next.x - prev.x) * 180 / Math.PI + 90}) scale(${scale})`);
-      plane.style.opacity = String(still ? 1 : 1 - ease((p - .84) / .12));
-    }
+    scene.flight?.(scene.time, still);
     if (kind === 'profile') {
       const q = still ? 1 : ease((p - .04) / .32) * (1 - ease((p - .89) / .1));
       for (const [i, selector] of ['.motion-profile-head', '.motion-profile-body'].entries()) {
