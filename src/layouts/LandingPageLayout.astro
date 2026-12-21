@@ -13,9 +13,10 @@ interface Props {
   robots?: string;
   socialImage?: string;
   socialImageAlt?: string;
+  socialImageMeta?: { type: string; width: number; height: number };
 }
 
-const { title, description, path, robots, socialImage, socialImageAlt } = Astro.props;
+const { title, description, path, robots, socialImage, socialImageMeta, socialImageAlt } = Astro.props;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -42,7 +43,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout {title} {description} {robots} {socialImage} {socialImageAlt}
+<BaseLayout {title} {description} {robots} {socialImage} {socialImageMeta} {socialImageAlt}
   canonicalPath={path} font="be-vietnam-pro">
   <script slot="head" is:inline type="application/ld+json"
     set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />

@@ -8,7 +8,7 @@
 .sharing-page .sharing-hero .cc-actions { gap:1.25rem 1.75rem; }
 .sharing-page .sharing-hero-photo { margin:0; position:relative; padding:0 0 1.5rem 1.5rem; }
 .sharing-page .sharing-hero-photo::before { content:''; position:absolute; inset:24% 20% 0 0; background:#ff5e00; border-radius:1.2rem 1.2rem 1.2rem 4rem; }
-.sharing-page .sharing-hero-photo img { position:relative; display:block; width:100%; height:auto; aspect-ratio:1.12; object-fit:cover; object-position:50% 55%; border-radius:1.2rem 1.2rem 4rem 1.2rem; }
+.sharing-page .sharing-hero-photo img { position:relative; display:block; width:100%; height:auto; aspect-ratio:1; }
 .sharing-page .sharing-tools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; padding-block:2rem 3.5rem; border-top:1px solid #b5c9d6; }
 .sharing-page .sharing-tools article { display:grid; grid-template-rows:auto auto 1fr auto; gap:.9rem; min-width:0; padding:0; }
 .sharing-page .sharing-tool-mark { display:flex; align-items:center; justify-content:space-between; padding-bottom:.5rem; }
@@ -113,7 +113,6 @@
  .sharing-page { --sharing-space:3.5rem; }
  .sharing-page .sharing-hero { gap:1.5rem; }
  .sharing-page .sharing-hero h1 { font-size: var(--page-title-size); }
- .sharing-page .sharing-hero-photo img { aspect-ratio:.85; }
  .sharing-page .sharing-tools { gap:1.5rem; }
  .sharing-page .sharing-tools h2 { font-size:1.3rem; }
  .sharing-page .sharing-video-layout { grid-template-columns:minmax(0,1fr); }
@@ -127,7 +126,6 @@
  .sharing-page .sharing-hero { grid-template-columns:minmax(0,1fr); padding-block:1.5rem 2rem; gap:1.75rem; }
  .sharing-page .sharing-hero h1 { font-size: var(--page-title-size); max-width:none; }
  .sharing-page .sharing-hero-photo { padding:0 0 .85rem .85rem; }
- .sharing-page .sharing-hero-photo img { aspect-ratio:16/9; border-radius:1rem 1rem 2.5rem 1rem; }
  .sharing-page .sharing-tools { grid-template-columns:minmax(0,1fr); gap:1.25rem; padding-block:1.5rem 2.5rem; }
  .sharing-page .sharing-tools article { grid-row:auto; grid-template-columns:44px minmax(0,1fr); grid-template-rows:auto auto auto; gap:.5rem 1rem; align-items:start; }
  .sharing-page .sharing-tool-mark { grid-row:span 3; display:flex; flex-direction:column; gap:.8rem; align-items:start; padding-top:.15rem; }
@@ -159,3 +157,4 @@
  .sharing-page .sharing-video-choices { grid-template-columns:minmax(0,1fr); }
  .sharing-page .sharing-hero .button { width:100%; justify-content:center; }
 }
+.sharing-page .profile-service-icon-image { display:block; width:100%; height:100%; object-fit:contain; }

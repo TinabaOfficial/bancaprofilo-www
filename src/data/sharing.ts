@@ -8,9 +8,9 @@ export const sharing = {
     intro: 'La cena con gli amici, un regalo di gruppo o un progetto da realizzare insieme: con l’App Tinaba gestisci le spese comuni e crei raccolte a cui invitare chi vuoi.',
   },
   tools: [
-    { id: 'gruppi', title: 'Gruppi', icon: 'condivisione', text: 'Per le spese che condividi con familiari, amici, coinquilini e colleghi.', action: 'Esplora i Gruppi' },
-    { id: 'raccolta-flash', title: 'Raccolte Flash', icon: 'bollettini', text: 'Per dividere uno scontrino e raccogliere la quota di ciascuno.', action: 'Esplora le Raccolte Flash' },
-    { id: 'raccolta-fondi', title: 'Raccolte Fondi', icon: 'progetti-comuni', text: 'Per riunire i contributi destinati a un regalo o a un progetto comune.', action: 'Esplora le Raccolte Fondi' },
+    { id: 'gruppi', title: 'Gruppi', icon: 'condivisione', iconImage: '/assets/sharing/B1.svg', text: 'Per le spese che condividi con familiari, amici, coinquilini e colleghi.', action: 'Esplora i Gruppi' },
+    { id: 'raccolta-flash', title: 'Raccolte Flash', icon: 'bollettini', iconImage: '/assets/sharing/B2.svg', text: 'Per dividere uno scontrino e raccogliere la quota di ciascuno.', action: 'Esplora le Raccolte Flash' },
+    { id: 'raccolta-fondi', title: 'Raccolte Fondi', icon: 'progetti-comuni', iconImage: '/assets/sharing/B3.svg', text: 'Per riunire i contributi destinati a un regalo o a un progetto comune.', action: 'Esplora le Raccolte Fondi' },
   ],
   groups: {
     heading: 'Spese comuni. Conti separati.',

@@ -13,12 +13,13 @@ interface Props {
   description: string;
   socialImage?: string;
   socialImageAlt?: string;
+  socialImageMeta?: { type: string; width: number; height: number };
   font?: 'manrope' | 'be-vietnam-pro';
   canonicalPath?: string;
   robots?: string;
 }
 
-const { title, description, socialImage, socialImageAlt = '', font = 'manrope', canonicalPath, robots = 'index, follow' } = Astro.props;
+const { title, description, socialImage, socialImageMeta, socialImageAlt = '', font = 'manrope', canonicalPath, robots = 'index, follow' } = Astro.props;
 const isPreview = import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/';
 const robotsDirective = isPreview ? 'noindex, follow' : robots;
 const fontPreloads = font === 'be-vietnam-pro'
@@ -57,9 +58,9 @@ const canLoadConsent = consentEnabled && Boolean(cookiebotId) && Astro.url.hostn
     {socialImageUrl && <>
       <meta property="og:image" content={socialImageUrl} />
       <meta property="og:image:alt" content={socialImageAlt} />
-      <meta property="og:image:type" content="image/png" />
-      <meta property="og:image:width" content="1734" />
-      <meta property="og:image:height" content="907" />
+      <meta property="og:image:type" content={socialImageMeta?.type ?? "image/png"} />
+      <meta property="og:image:width" content={String(socialImageMeta?.width ?? 1734)} />
+      <meta property="og:image:height" content={String(socialImageMeta?.height ?? 907)} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

@@ -11,11 +11,13 @@ import { siteConfig, sitePath } from '../../../config/site';
 import { paymentPaths } from '../../../data/payments';
 import '../../../styles/conto-carta.css';
 import '../../../styles/sharing.css';
+const heroAlt = 'Tre amici sorridono in una piazza al tramonto. Una di loro tiene in mano uno smartphone.';
 const slug = sharingPath.slice(1, -1);
 ---
 <LandingPageLayout title="Gruppi e raccolte: condividi le spese | Tinaba di Banca Profilo"
   description="Organizza le spese comuni con i Gruppi, dividi uno scontrino con le Raccolte Flash e raccogli contributi con le Raccolte Fondi nell’App Tinaba."
-  path={sharingPath} socialImage="/social/gruppi-raccolte.jpg" socialImageAlt="Un gruppo di amici seduti insieme davanti al mare"
+  path={sharingPath} socialImage="/social/gruppi-raccolte.jpg" socialImageAlt={heroAlt}
+  socialImageMeta={{type: "image/jpeg", width: 1200, height: 630}}
   robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
   <ProfileBreadcrumbData {slug} />
   <main id="contenuto" class="cc-page sharing-page">
@@ -31,14 +33,15 @@ const slug = sharingPath.slice(1, -1);
         </div>
       </div>
       <figure class="sharing-hero-photo">
-        <AssetImage src="/assets/home/profilo-start.jpg" alt="Un gruppo di amici seduti insieme davanti al mare"
-          width={1300} widths={[440, 700, 1000, 1300]} sizes="(max-width: 760px) calc(100vw - 32px), 1200px"
+        <AssetImage src="/assets/sharing/gruppi-raccolte-amici-in-piazza.webp" alt={heroAlt} itemprop="image"
+          width={1200} height={1200} widths={[360, 540, 720, 900, 1080, 1200]}
+          sizes="(max-width: 760px) calc(100vw - 46px), (max-width: 1100px) calc(49vw - 60px), (max-width: 1248px) calc(49vw - 79px), 530px"
           format="webp" loading="eager" fetchpriority="high" />
       </figure>
     </section>
     <section id="strumenti" class="sharing-tools cc-wrap" aria-label="Scegli lo strumento per le tue spese condivise">
       {content.tools.map((tool, index) => <article>
-        <div class="sharing-tool-mark"><span aria-hidden="true">0{index + 1}</span><ProfileServiceIcon service={tool.icon} /></div><h2>{withoutHeadingPeriods(tool.title)}</h2><p>{tool.text}</p>
+        <div class="sharing-tool-mark"><span aria-hidden="true">0{index + 1}</span><ProfileServiceIcon service={tool.icon} image={tool.iconImage} /></div><h2>{withoutHeadingPeriods(tool.title)}</h2><p>{tool.text}</p>
         <a class="cc-link" href={`#${tool.id}`}>{tool.action} <span aria-hidden="true">↓</span></a>
       </article>)}
     </section>
@@ -63,7 +66,7 @@ const slug = sharingPath.slice(1, -1);
       </div>
       <section id="raccolta-flash" class="sharing-flash-section" aria-labelledby="flash-title">
         <div class="cc-wrap sharing-flash">
-          <div class="sharing-collection-heading"><ProfileServiceIcon service="bollettini" /><p class="eyebrow">Raccolte Flash</p><h3 id="flash-title">{withoutHeadingPeriods(content.flash.heading)}</h3></div>
+          <div class="sharing-collection-heading"><ProfileServiceIcon service="bollettini" image="/assets/sharing/D1.svg" /><p class="eyebrow">Raccolte Flash</p><h3 id="flash-title">{withoutHeadingPeriods(content.flash.heading)}</h3></div>
           <div class="sharing-flash-copy"><p>{content.flash.intro}</p>
             <ol class="sharing-flash-steps" role="list">{content.flash.steps.map((step, index) => <li><span class="sharing-number" aria-hidden="true">0{index + 1}</span><div><h4>{withoutHeadingPeriods(step.title)}</h4><p>{step.text}</p></div></li>)}</ol>
           </div>
@@ -74,7 +77,7 @@ const slug = sharingPath.slice(1, -1);
       </section>
       <section id="raccolta-fondi" class="sharing-funds" aria-labelledby="funds-title">
         <div class="cc-wrap sharing-funds-panel">
-          <div class="sharing-funds-heading sharing-collection-heading"><ProfileServiceIcon service="progetti-comuni" /><p class="eyebrow">Raccolte Fondi</p><h3 id="funds-title">{withoutHeadingPeriods(content.funds.heading)}</h3></div>
+          <div class="sharing-funds-heading sharing-collection-heading"><ProfileServiceIcon service="progetti-comuni" image="/assets/sharing/E1.svg" /><p class="eyebrow">Raccolte Fondi</p><h3 id="funds-title">{withoutHeadingPeriods(content.funds.heading)}</h3></div>
           <div class="sharing-funds-copy"><p>{content.funds.text}</p><p>{content.funds.methodsIntro}</p></div>
           <div class="sharing-funds-video">
             <GroupVideos id="funds-tutorial" items={[content.tutorials[2]]} title="Come funziona la Raccolta Fondi" eyebrow="" headingTag="h4" />
@@ -84,14 +87,14 @@ const slug = sharingPath.slice(1, -1);
     </section>
     <section class="cc-section cc-white" aria-label="Altri modi di condividere">
       <div class="cc-wrap sharing-related">
-        <article><ProfileServiceIcon service="progetti-comuni" /><h2>{withoutHeadingPeriods(content.charity.heading)}</h2><p>{content.charity.text}</p>
+        <article><ProfileServiceIcon service="progetti-comuni" image="/assets/sharing/F1.svg" /><h2>{withoutHeadingPeriods(content.charity.heading)}</h2><p>{content.charity.text}</p>
           <p>{content.charity.details}</p><p>{content.charity.donations}</p><p>{content.charity.costs}</p>
           <a class="cc-link" href={sitePath('/chi-siamo/charity-e-iniziative-solidali/')}>Esplora le iniziative solidali <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
     <section class="cc-next sharing-next" aria-labelledby="sharing-transfer-title">
       <div class="cc-wrap sharing-next-layout">
-        <div class="sharing-next-transfer"><ProfileServiceIcon service="trasferimenti" /><h2 id="sharing-transfer-title">{withoutHeadingPeriods(content.transfers.heading)}</h2><p>{content.transfers.text}</p>
+        <div class="sharing-next-transfer"><ProfileServiceIcon service="trasferimenti" image="/assets/sharing/G1.svg" /><h2 id="sharing-transfer-title">{withoutHeadingPeriods(content.transfers.heading)}</h2><p>{content.transfers.text}</p>
           <nav class="cc-next-links" aria-label="Trasferimenti e conto"><a class="cc-link" href={sitePath(`${paymentPaths.payments}#trasferimenti`)}>Esplora i trasferimenti di denaro <span aria-hidden="true">↗</span></a><a class="cc-link" href={sitePath('/privati/conto/')}>Esplora il conto <span aria-hidden="true">↗</span></a></nav>
         </div>
       </div>
