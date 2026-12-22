@@ -151,7 +151,7 @@
 }
 .inv-crypto-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; margin-block: 3rem 2rem; }
 .inv-crypto-actions article { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 1rem; border-top: 1px solid #9db5c5; padding-top: 1.5rem; padding-bottom: 1.5rem; }
-.inv-crypto-actions .profile-service-icon { width: 48px; height: 38px; color: #11456c; }
+.inv-crypto-actions .profile-service-icon { width: 50px; height: 50px; }
 .inv-crypto-actions h3 { font-size: 1.4rem; margin: 0; }
 .inv-crypto-actions p { margin: 0; }
 .inv-page--crypto #costi { background: #fff; }

@@ -1,0 +1,29 @@
+---
+import '../styles/crypto-hero.css';
+import AssetImage from './AssetImage.astro';
+
+const base = '/assets/investments/cripto/';
+// Offsets from the phone, in percent of the square photograph.
+const tiles = [
+  { id: 'A7', x: 3, y: -40, size: 11, angle: 12 },
+  { id: 'A6', x: -21, y: -38, size: 9, angle: -9 },
+  { id: 'A3', x: -10, y: -27, size: 14, angle: 9 },
+  { id: 'A2', x: -23, y: -19, size: 10, angle: -12 },
+  { id: 'A4', x: 4, y: -16, size: 12, angle: 8 },
+  { id: 'A8', x: -25, y: 1, size: 9, angle: 10 },
+  { id: 'A5', x: -14, y: -10, size: 11, angle: -7 },
+];
+---
+<figure class="crypto-visual">
+  <AssetImage src={base + 'A1.webp'} alt="Un uomo con lo smartphone in mano e i simboli delle criptovalute accanto al telefono"
+    width={600} widths={[360, 480, 600, 800, 960, 1200]}
+    sizes="(max-width: 760px) min(100vw - 32px, 480px), min(45vw, 550px)"
+    format="webp" loading="eager" fetchpriority="high" />
+  <div class="symbols" aria-hidden="true">
+    {tiles.map(({ id, x, y, size, angle }, order) => (
+      <span style={`--x:${x}%;--y:${y}%;--size:${size}%;--angle:${angle}deg;--order:${order}`}>
+        <AssetImage src={base + id + '.svg'} alt="" width={100} height={100} loading="eager" />
+      </span>
+    ))}
+  </div>
+</figure>

@@ -4,6 +4,7 @@ import LandingPageLayout from './LandingPageLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
 import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
+import CryptoHeroVisual from '../components/CryptoHeroVisual.astro';
 import AssetImage from '../components/AssetImage.astro';
 import { investmentPages, roboHero, type InvestmentKind } from '../data/investments';
 import { sitePath } from '../config/site';
@@ -32,28 +33,32 @@ const slug = page.path.slice(1, -1);
           <a class="button" href="#come-iniziare">Come attivare {kind === 'crypto' ? 'il servizio Cripto' : kind === 'titles' ? 'il Conto Titoli' : 'il RoboAdvisor'} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="inv-hero-media">
-        <AssetImage src={hero.image} alt={hero.alt} width={photoHero ? 600 : 812}
-          widths={photoHero ? [360, 480, 600, 800, 960, 1200] : [440, 650, 812]}
-          sizes={photoHero
-            ? '(max-width: 760px) min(100vw - 32px, 480px), min(45vw, 550px)'
-            : '(max-width: 760px) calc(100vw - 32px), 43vw'} format="webp"
-          loading="eager" fetchpriority="high" />
-      </figure>
+      {kind === 'crypto' ? <CryptoHeroVisual /> : (
+        <figure class="inv-hero-media">
+          <AssetImage src={hero.image} alt={hero.alt} width={photoHero ? 600 : 812}
+            widths={photoHero ? [360, 480, 600, 800, 960, 1200] : [440, 650, 812]}
+            sizes={photoHero
+              ? '(max-width: 760px) min(100vw - 32px, 480px), min(45vw, 550px)'
+              : '(max-width: 760px) calc(100vw - 32px), 43vw'} format="webp"
+            loading="eager" fetchpriority="high" />
+        </figure>
+      )}
     </section>
     <slot />
-    <section class="cc-section inv-explore" aria-labelledby="explore-title">
-      <div class="cc-wrap cc-split">
-        <div><p class="eyebrow">Continua a esplorare</p><h2 id="explore-title">Modi diversi di investire</h2>
-          <p>{kind === 'roboadvisor'
-            ? 'Scopri anche il Conto Titoli e il servizio Cripto, le altre soluzioni di investimento disponibili nell’App Tinaba.'
-            : 'Confronta il livello di autonomia, il funzionamento e i rischi delle altre soluzioni.'}</p></div>
-        <nav class="cc-next-links" aria-label="Altre soluzioni di investimento">
-          {Object.entries(investmentPages).filter(([key]) => key !== kind).map(([, item]) =>
-            <a href={sitePath(item.path)}>Esplora {item.name === 'Cripto' ? 'il servizio Cripto' : item.name === 'Conto Titoli' ? 'il Conto Titoli' : 'il RoboAdvisor'} <span aria-hidden="true">↗</span></a>)}
-        </nav>
-      </div>
-    </section>
+    <slot name="explore">
+      <section class="cc-section inv-explore" aria-labelledby="explore-title">
+        <div class="cc-wrap cc-split">
+          <div><p class="eyebrow">Continua a esplorare</p><h2 id="explore-title">Modi diversi di investire</h2>
+            <p>{kind === 'roboadvisor'
+              ? 'Scopri anche il Conto Titoli e il servizio Cripto, le altre soluzioni di investimento disponibili nell’App Tinaba.'
+              : 'Confronta il livello di autonomia, il funzionamento e i rischi delle altre soluzioni.'}</p></div>
+          <nav class="cc-next-links" aria-label="Altre soluzioni di investimento">
+            {Object.entries(investmentPages).filter(([key]) => key !== kind).map(([, item]) =>
+              <a href={sitePath(item.path)}>Esplora {item.name === 'Cripto' ? 'il servizio Cripto' : item.name === 'Conto Titoli' ? 'il Conto Titoli' : 'il RoboAdvisor'} <span aria-hidden="true">↗</span></a>)}
+          </nav>
+        </div>
+      </section>
+    </slot>
     <section class="cc-section inv-help" aria-labelledby="investment-help-title">
       <div class="cc-wrap cc-split">
         <div class="cc-account-help-heading"><ProfileServiceIcon service="supporto" />

@@ -1,10 +1,13 @@
 ---
 import InvestmentLayout from '../../../layouts/InvestmentLayout.astro';
+import InvestmentVisual from '../../../components/InvestmentVisual.astro';
+import '../../../styles/investment-overview.css';
 import InvestmentCosts from '../../../components/InvestmentCosts.astro';
 import AssetImage from '../../../components/AssetImage.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
-import { crypto, cryptoCosts, coins } from '../../../data/investments';
-import { siteConfig } from '../../../config/site';
+import { crypto, cryptoCosts, coins, investmentPages } from '../../../data/investments';
+import '../../../styles/savings-overview.css';
+import { siteConfig, sitePath } from '../../../config/site';
 ---
 <InvestmentLayout kind="crypto">
   <section class="cc-band inv-crypto-partner" aria-labelledby="partner-title">
@@ -29,25 +32,28 @@ import { siteConfig } from '../../../config/site';
       <div class="cc-heading"><p class="eyebrow">Cosa puoi fare</p><h2 id="coins-title">Le tue cripto, in App</h2><p>Scegli tra nove criptovalute e gestisci acquisti, vendite e monitoraggio direttamente dall’App Tinaba.</p></div>
       <ul class="inv-coins" role="list" aria-label="Criptovalute disponibili">{coins.map(coin => <li>{coin}</li>)}</ul>
       <div class="inv-crypto-actions">
-        <article><ProfileServiceIcon service="trasferimenti" /><h3>Acquista e vendi</h3><p>Scegli la criptovaluta e l’importo, a partire da 25 €. Prima di confermare, controlla il riepilogo dell’operazione e le commissioni applicate da CheckSig.</p></article>
-        <article><ProfileServiceIcon service="investimenti" /><h3>Segui il tuo portafoglio</h3><p>Monitora l’andamento delle tue criptovalute e consulta commissioni, movimenti e controvalore in euro delle tue posizioni direttamente nell’App Tinaba.</p></article>
-        <article><ProfileServiceIcon service="acquisti-ricorrenti" /><h3>Automatizza i tuoi acquisti</h3><p>Scegli la criptovaluta, l’importo e la frequenza: gli acquisti vengono eseguiti alle scadenze impostate nell’App Tinaba. L’acquisto ricorrente non elimina i rischi e non garantisce un prezzo favorevole.</p></article>
-        <article><ProfileServiceIcon service="alert-prezzo" /><h3>Imposta un alert sul prezzo</h3><p>Decidi quale valore monitorare: quando la criptovaluta raggiunge la soglia impostata, ricevi una notifica in App. L’alert ti informa e non esegue un ordine di acquisto o vendita.</p></article>
+        <article><ProfileServiceIcon service="trasferimenti" image="/assets/investments/cripto/C1.svg" /><h3>Acquista e vendi</h3><p>Scegli la criptovaluta e l’importo, a partire da 25 €. Prima di confermare, controlla il riepilogo dell’operazione e le commissioni applicate da CheckSig.</p></article>
+        <article><ProfileServiceIcon service="investimenti" image="/assets/investments/cripto/C2.svg" /><h3>Segui il tuo portafoglio</h3><p>Monitora l’andamento delle tue criptovalute e consulta commissioni, movimenti e controvalore in euro delle tue posizioni direttamente nell’App Tinaba.</p></article>
+        <article><ProfileServiceIcon service="acquisti-ricorrenti" image="/assets/investments/cripto/C3.svg" /><h3>Automatizza i tuoi acquisti</h3><p>Scegli la criptovaluta, l’importo e la frequenza: gli acquisti vengono eseguiti alle scadenze impostate nell’App Tinaba. L’acquisto ricorrente non elimina i rischi e non garantisce un prezzo favorevole.</p></article>
+        <article><ProfileServiceIcon service="alert-prezzo" image="/assets/investments/cripto/C4.svg" /><h3>Imposta un alert sul prezzo</h3><p>Decidi quale valore monitorare: quando la criptovaluta raggiunge la soglia impostata, ricevi una notifica in App. L’alert ti informa e non esegue un ordine di acquisto o vendita.</p></article>
       </div>
       <p class="inv-crypto-transfer-note">Non puoi trasferire cripto verso altri account o wallet esterni, né riceverle da questi.</p>
       <a class="cc-link" href={siteConfig.destinations.cryptoGuide}>Leggi la guida alla compravendita <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-  <section class="cc-section inv-fiscal" aria-labelledby="fiscal-title">
-    <div class="cc-wrap inv-narrow">
-      <p class="eyebrow">Fiscalità delle cripto-attività</p><h2 id="fiscal-title">Come gestire la fiscalità delle tue cripto</h2>
-      <p>Per l’operatività relativa all’anno fiscale <strong>2025</strong>, nell’App Tinaba trovi:</p>
-      <ul class="inv-fiscal-reports">
-        <li>Un <strong>resoconto della tua operatività</strong> relativa all’anno fiscale 2025.</li>
-        <li>Un <strong>Report Fiscale Evoluto</strong> con una guida passo-passo alla compilazione della dichiarazione dei redditi, sulla base della tua posizione fiscale.</li>
-      </ul>
-      <p>Il Report Fiscale Evoluto 2025 costa 29,99 € per Start e 19,99 € per Premium.</p>
-      <a class="cc-link" href={siteConfig.destinations.cryptoGuide}>Approfondisci la fiscalità nella guida Cripto <span aria-hidden="true">↗</span></a>
+  <section class="cc-section inv-fiscal io-product" aria-labelledby="fiscal-title">
+    <div class="cc-wrap io-product-layout">
+      <div>
+        <p class="eyebrow">Fiscalità delle cripto-attività</p><h2 id="fiscal-title">Come gestire la fiscalità delle tue cripto</h2>
+        <p>Per l’operatività relativa all’anno fiscale <strong>2025</strong>, nell’App Tinaba trovi:</p>
+        <ul class="inv-fiscal-reports">
+          <li>Un <strong>resoconto della tua operatività</strong> relativa all’anno fiscale 2025.</li>
+          <li>Un <strong>Report Fiscale Evoluto</strong> con una guida passo-passo alla compilazione della dichiarazione dei redditi, sulla base della tua posizione fiscale.</li>
+        </ul>
+        <p>Il Report Fiscale Evoluto 2025 costa 29,99 € per Start e 19,99 € per Premium.</p>
+        <a class="cc-link" href={siteConfig.destinations.cryptoGuide}>Approfondisci la fiscalità nella guida Cripto <span aria-hidden="true">↗</span></a>
+      </div>
+      <InvestmentVisual product="report-fiscale" />
     </div>
   </section>
   <section id="come-iniziare" class="cc-section" aria-labelledby="start-title">
@@ -76,4 +82,23 @@ import { siteConfig } from '../../../config/site';
       <ul class="inv-documents"><li><a href={siteConfig.destinations.cryptoRiskWarning}>Leggi l’avviso delle autorità europee sui rischi delle cripto-attività (PDF) ↗</a></li><li><a href={siteConfig.destinations.cryptoGuide}>Consulta la guida ufficiale al servizio Cripto ↗</a></li></ul>
     </div>
   </section>
+  <section slot="explore" class="cc-section so-investing" aria-labelledby="explore-title">
+    <div class="cc-wrap so-investing-panel">
+      <div>
+        <p class="eyebrow">Continua a esplorare</p>
+        <h2 id="explore-title">Modi diversi di investire</h2>
+      </div>
+      <div>
+        <p>Confronta il livello di autonomia, il funzionamento e i rischi delle altre soluzioni.</p>
+        <nav aria-label="Altre soluzioni di investimento" class="crypto-explore-links">
+          <a class="cc-link" href={sitePath(investmentPages.roboadvisor.path)}>Esplora il RoboAdvisor <span aria-hidden="true">↗</span></a>
+          <a class="cc-link" href={sitePath(investmentPages.titles.path)}>Esplora il Conto Titoli <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </div>
+  </section>
 </InvestmentLayout>
+
+<style>
+  .crypto-explore-links { display: grid; justify-items: start; }
+</style>

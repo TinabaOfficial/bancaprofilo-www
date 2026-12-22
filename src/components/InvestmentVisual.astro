@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import report from '../assets/media/investments/cripto/report-fiscale.webp';
 import robo from '../assets/media/investments/overview/B1.webp';
 import titles from '../assets/media/investments/overview/B2.webp';
 import crypto from '../assets/media/investments/overview/B3.webp';
@@ -9,6 +10,7 @@ const icons = import.meta.glob<string>('../assets/media/investments/overview/*.s
 });
 const positions = [[22, 18, 16], [13, 43, 12], [88, 52, 14], [78, 80, 17], [62, 92, 11]];
 const designs = {
+  'report-fiscale': { code: 'D1', phone: report, alt: 'Schermata dei report fiscali Cripto nell’App Tinaba', points: [] },
   roboadvisor: { code: 'B1', phone: robo, alt: 'Scelta del profilo di rischio del RoboAdvisor nell’App Tinaba', points: positions },
   'conto-titoli': { code: 'B2', phone: titles, alt: 'Mappa dei mercati del Conto Titoli nell’App Tinaba', points: positions },
   cripto: { code: 'B3', phone: crypto, alt: 'Elenco delle criptovalute nell’App Tinaba',

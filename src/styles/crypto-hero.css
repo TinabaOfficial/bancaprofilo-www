@@ -1,0 +1,59 @@
+.crypto-visual { position: relative; margin: 0; min-width: 0; }
+.crypto-visual > img { display: block; width: 100%; height: auto; }
+/* The notch follows the phone's top edge in A1 and stays fixed as the tiles rise. */
+.crypto-visual .symbols {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 41% 100%, 41% 49.8%, 28% 49.8%, 28% 100%, 0 100%);
+}
+.crypto-visual span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 35% 55%;
+  transform: translate(var(--x), var(--y));
+}
+.crypto-visual span img {
+  position: absolute;
+  left: 35%;
+  top: 55%;
+  width: calc(var(--size) * .88);
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  filter: drop-shadow(0 5px 5px rgb(16 32 48 / 22%));
+}
+@media (max-width: 760px) {
+  .crypto-visual { width: min(100%, 480px); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crypto-visual span {
+    animation: crypto-phone-emerge 1050ms linear calc(var(--order) * 225ms) backwards;
+  }
+  .inv-hero:has(:focus-visible) .crypto-visual span {
+    animation-name: crypto-phone-emerge, crypto-phone-emerge;
+  }
+  @media (hover: hover) {
+    .inv-hero:hover .crypto-visual span {
+      animation-name: crypto-phone-emerge, crypto-phone-emerge;
+    }
+  }
+  @media (hover: none) {
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+      .crypto-visual { view-timeline: --crypto-photo block; }
+      .crypto-visual span {
+        animation: crypto-phone-emerge linear both;
+        animation-timeline: --crypto-photo;
+        animation-range: entry calc(12% + var(--order) * 7%) entry calc(46% + var(--order) * 7%);
+      }
+    }
+  }
+}
+@keyframes crypto-phone-emerge {
+  from { transform: translate(-.8%, 1%) scale(.6); }
+  23% {
+    transform: translate(-.8%, -10.5%) scale(.64);
+    animation-timing-function: cubic-bezier(.18, .62, .28, 1);
+  }
+  to { transform: translate(var(--x), var(--y)) scale(1); }
+}
