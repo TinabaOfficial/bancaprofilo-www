@@ -1,0 +1,98 @@
+---
+import AssetImage from './AssetImage.astro';
+
+interface Props {
+  screens: { file: string; alt: string }[];
+  label: string;
+}
+
+const { screens, label } = Astro.props;
+---
+<figure class="phone-sequence">
+  {screens.map(({ file, alt }) => (
+    <AssetImage src={file}
+      {alt} width={812} height={769} widths={[360, 440, 640, 812]}
+      sizes="(max-width: 760px) min(100vw - 32px, 340px), min(45vw, 440px)"
+      format="webp" quality={85} loading="lazy" />
+  ))}
+  <button type="button" data-animation={label} aria-label={`Pausa ${label}`}>Pausa</button>
+</figure>
+
+<script>
+  document.querySelectorAll('.phone-sequence').forEach(phones => {
+    const control = phones.querySelector("button");
+    if (control && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        phones.classList.toggle('is-visible', entry.intersectionRatio >= 0.25);
+      }, { threshold: 0.25 });
+      control.addEventListener('click', () => {
+        const paused = phones.classList.toggle('is-paused');
+        const label = paused ? 'Riprendi' : 'Pausa';
+        control.textContent = label;
+        control.setAttribute('aria-label', label + ' ' + control.dataset.animation);
+      });
+      observer.observe(phones);
+    }
+  });
+</script>
+
+<style is:global>
+  .phone-sequence {
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 440 / 610;
+    margin: 0 auto;
+    overflow: clip;
+  }
+  .phone-sequence img {
+    position: absolute;
+    width: 95%;
+    height: auto;
+    left: -10%;
+    top: 1.5%;
+    transform: rotate(5deg);
+  }
+  .phone-sequence img:nth-child(2) {
+    left: 17%;
+    top: 19%;
+    transform: none;
+    animation-delay: 1s;
+  }
+  .phone-sequence img:nth-child(3) {
+    width: 99%;
+    left: -18%;
+    top: 31.5%;
+    transform: none;
+    animation-delay: 2s;
+  }
+  @media (max-width: 760px) {
+    .phone-sequence { order: 2; max-width: 340px; }
+  }
+  .phone-sequence button { display: none; }
+  @keyframes phone-screen {
+    0%, 53.5%, 100% { opacity: 0; translate: 0 8px; }
+    3.5%, 50% { opacity: 1; translate: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-sequence.is-visible img {
+      animation-name: phone-screen;
+      animation-duration: 6s;
+      animation-iteration-count: infinite;
+      animation-fill-mode: both;
+    }
+    .phone-sequence.is-paused img { animation-play-state: paused; }
+    .phone-sequence.is-visible button {
+      display: block;
+      position: absolute;
+      bottom: 4%;
+      right: 3%;
+      min-height: 44px;
+      padding: 0 .75rem;
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+  }
+</style>

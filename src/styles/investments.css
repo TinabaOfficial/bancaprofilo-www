@@ -194,7 +194,19 @@
   gap: 3rem;
 }
 .inv-sphere .inv-process { margin-top: 0; }
-.inv-sphere-app img { max-height: 520px; }
+@media (min-width: 1001px) {
+  /* Solo il testo determina la dimensione verticale della riga. */
+  .inv-sphere-layout .phone-sequence {
+    contain: size;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    justify-self: center;
+  }
+}
+@media (max-width: 1000px) {
+  .inv-sphere-layout .phone-sequence { max-width: 300px; }
+}
 .inv-page .inv-sphere-detail { margin-top: 1.5rem; font-size: .94rem; }
 .inv-page--roboadvisor .inv-robo-costs {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -206,8 +218,6 @@
 }
 @media (max-width: 1000px) {
   .inv-sphere-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .inv-sphere-app img { max-height: 370px; }
-  .inv-sphere-app { order: 1; }
   .inv-robo-benefits .cc-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .inv-robo-benefits .inv-photo { width: min(100%, 480px); margin-inline: auto; }
   .inv-hero { gap: 1.5rem; }
@@ -237,26 +247,18 @@
 }
 .inv-robo-features { background: #fff; }
 .inv-robo-features .cc-heading { margin-inline: auto; }
-.inv-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 3rem; }
-.inv-feature-grid article { display: grid; grid-template-rows: subgrid; grid-row: span 3; text-align: center; padding-block: 1.5rem; }
-.inv-feature-icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #dce9f1; margin-inline: auto; }
-.inv-feature-grid article:nth-child(even) .inv-feature-icon { background: #ffd9c2; }
-.inv-feature-grid .profile-service-icon { display: block; width: 48px; height: 38px; color: #11456c; }
-.inv-feature-grid h3 { margin: 0; font-size: 1.35rem; }
-.inv-feature-grid p { margin: 0; font-size: .95rem; }
-@media (max-width: 1000px) {
-  .inv-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.inv-feature-grid article { text-align: center; }
+.inv-robo-features .inv-feature-grid .profile-service-icon {
+  position: absolute;
+  top: -1.4375rem;
+  width: 2.875rem;
+  height: 2.875rem;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 7px 6px rgb(16 45 67 / 10%));
 }
-@media (min-width: 601px) and (max-width: 1000px) {
-  .inv-feature-grid article:nth-child(4n + 3) .inv-feature-icon { background: #ffd9c2; }
-  .inv-feature-grid article:nth-child(4n + 4) .inv-feature-icon { background: #dce9f1; }
-}
-@media (max-width: 600px) {
-  .inv-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .inv-feature-grid article { grid-row: auto; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; gap: .6rem 1rem; text-align: left; border-top: 1px solid #dce9f1; }
-  .inv-feature-icon { grid-row: span 2; width: 64px; height: 64px; }
-  .inv-feature-grid h3, .inv-feature-grid p { grid-column: 2; }
-  .inv-feature-grid .profile-service-icon { width: 38px; height: 30px; }
+.inv-feature-grid h3, .inv-feature-grid p { margin: 0; }
+@media (max-width: 1000px) and (min-width: 601px) {
+  .inv-robo-features .inv-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .inv-robo-features .cc-heading p:last-child { max-width: 70ch; margin-inline: auto; }
 .inv-feature-guide { border-top: 1px solid #dce9f1; padding-top: 2rem; margin-top: 2rem; }
@@ -297,3 +299,6 @@
   .inv-titles-themes .inv-themes { grid-template-columns: minmax(0, 1fr); }
   .inv-titles-themes .inv-themes li { grid-template-rows: auto auto auto; grid-row: auto; row-gap: .75rem; padding-bottom: 1.5rem; }
 }
+
+.inv-page--roboadvisor .inv-hero-media { background: transparent; padding: 0; }
+.inv-page--roboadvisor .inv-hero-media img { max-height: none; }

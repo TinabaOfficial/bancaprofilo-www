@@ -5,7 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../components/ProfileBreadcrumbData.astro';
 import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
 import AssetImage from '../components/AssetImage.astro';
-import { investmentPages, type InvestmentKind } from '../data/investments';
+import { investmentPages, roboHero, type InvestmentKind } from '../data/investments';
 import { sitePath } from '../config/site';
 import '../styles/conto-carta.css';
 import '../styles/investments.css';
@@ -13,6 +13,8 @@ import '../styles/investments.css';
 interface Props { kind: InvestmentKind }
 const { kind } = Astro.props;
 const page = investmentPages[kind];
+const hero = kind === 'roboadvisor' ? roboHero : page;
+const photoHero = kind === 'roboadvisor';
 const slug = page.path.slice(1, -1);
 ---
 <LandingPageLayout title={page.title} description={page.description} path={page.path}
@@ -31,8 +33,11 @@ const slug = page.path.slice(1, -1);
         </div>
       </div>
       <figure class="inv-hero-media">
-        <AssetImage src={page.image} alt={page.alt} width={812} widths={[440, 650, 812]}
-          sizes="(max-width: 760px) calc(100vw - 32px), 43vw" format="webp"
+        <AssetImage src={hero.image} alt={hero.alt} width={photoHero ? 600 : 812}
+          widths={photoHero ? [360, 480, 600, 800, 960, 1200] : [440, 650, 812]}
+          sizes={photoHero
+            ? '(max-width: 760px) min(100vw - 32px, 480px), min(45vw, 550px)'
+            : '(max-width: 760px) calc(100vw - 32px), 43vw'} format="webp"
           loading="eager" fetchpriority="high" />
       </figure>
     </section>

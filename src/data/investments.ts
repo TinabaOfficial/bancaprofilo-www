@@ -1,3 +1,9 @@
+import roboB1 from '../assets/media/investments/roboadvisor/B1.svg';
+import roboB2 from '../assets/media/investments/roboadvisor/B2.svg';
+import roboB3 from '../assets/media/investments/roboadvisor/B3.svg';
+import roboB4 from '../assets/media/investments/roboadvisor/B4.svg';
+import roboB5 from '../assets/media/investments/roboadvisor/B5.svg';
+import roboB6 from '../assets/media/investments/roboadvisor/B6.svg';
 import { productsPages } from './editorial/products';
 import { siteConfig } from '../config/site';
 
@@ -17,6 +23,11 @@ function approved(slug: string) {
 export const robo = approved('investimenti/roboadvisor');
 export const titles = approved('investimenti/conto-titoli');
 export const crypto = approved('investimenti/cripto');
+
+export const roboHero = {
+  image: '/assets/investments/roboadvisor/roboadvisor-uomo-con-smartphone.webp',
+  alt: 'Un uomo con gli occhiali consulta lo smartphone seduto in poltrona',
+};
 
 export const investmentPages = {
   roboadvisor: {
@@ -122,10 +133,10 @@ export const titlesBenefits = [
 ];
 export const coins = ['Bitcoin', 'Bitcoin Cash', 'Ethereum', 'Litecoin', 'Polygon (MATIC)', 'Ripple', 'Zcash', 'Solana', 'Cardano'];
 export const roboFeatures = [
-  { icon: 'conto-carta', title: 'Parti da 2.000 €', text: 'Accedi al servizio con un investimento iniziale minimo di 2.000 €.' },
-  { icon: 'investimenti', title: 'Scegli e cambia profilo', text: 'Scegli tra 8 portafogli in ETF con diversi livelli di rischio e modifica il profilo dall’App Tinaba.' },
-  { icon: 'trasferimenti', title: 'Modifica l’importo', text: 'Aumenta o riduci la somma investita direttamente dall’App Tinaba.' },
-  { icon: 'risparmi', title: 'Aggiungi un PAC', text: 'Imposta versamenti mensili automatici da 50 € e puoi modificare l’importo del piano.' },
-  { icon: 'power', title: 'Metti in pausa', text: 'Metti in pausa il tuo investimento e riattivalo quando vuoi.' },
-  { icon: 'pagamenti', title: 'Segui il tuo portafoglio', text: 'Controlla l’andamento del tuo portafoglio e consulta i report mensili disponibili in App.' },
+  { icon: roboB1, title: 'Parti da 2.000 €', text: 'Accedi al servizio con un investimento iniziale minimo di 2.000 €.' },
+  { icon: roboB2, title: 'Scegli e cambia profilo', text: 'Scegli tra 8 portafogli in ETF con diversi livelli di rischio e modifica il profilo dall’App Tinaba.' },
+  { icon: roboB3, title: 'Modifica l’importo', text: 'Aumenta o riduci la somma investita direttamente dall’App Tinaba.' },
+  { icon: roboB4, title: 'Aggiungi un PAC', text: 'Imposta versamenti mensili automatici da 50 € e puoi modificare l’importo del piano.' },
+  { icon: roboB5, title: 'Metti in pausa', text: 'Metti in pausa il tuo investimento e riattivalo quando vuoi.' },
+  { icon: roboB6, title: 'Segui il tuo portafoglio', text: 'Controlla l’andamento del tuo portafoglio e consulta i report mensili disponibili in App.' },
 ];
