@@ -1,28 +1,73 @@
 .save-page--deposit .cc-hero { padding-top: 2rem; }
 .save-page--deposit h1 { max-width: none; margin-block: .8rem 1rem; }
-.deposit-hero-heading { display: block; font-size: var(--page-title-size); }
-.deposit-rate-prefix { display: block; font-size: 1rem; margin-top: 1rem; letter-spacing: 0; }
-.deposit-hero-rate {
-  display: block;
-  font-size: clamp(7rem, 12vw, 10.5rem);
-  line-height: .96;
-  color: var(--accent);
-  letter-spacing: -.08em;
+.save-page--deposit .cc-hero-photo { container-type: inline-size; }
+.save-page--deposit .cc-hero-photo > img {
+  aspect-ratio: 1;
+  max-height: none;
+  border-radius: 0;
 }
-.deposit-hero-rate > span { font-size: .6em; letter-spacing: -.07em; }
-.deposit-rate-unit { display: block; margin-top: .5rem; font-size: 1.15rem; letter-spacing: 0; }
+.deposit-rate-badge {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  width: 43%;
+  box-sizing: border-box;
+  padding: 5cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45cqi;
+  background: #fff;
+  color: var(--accent);
+  font-size: 4.2cqi;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.deposit-rate-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.deposit-rate-badge strong {
+  font-size: 19cqi;
+  line-height: .9;
+  letter-spacing: -.05em;
+}
+.deposit-rate-badge strong span { font-size: .56em; }
+.deposit-rate-badge > span:last-child { font-size: 3.85cqi; }
 .save-page--deposit .deposit-hero-terms { font-size: .85rem; line-height: 1.65; color: var(--ink-soft); }
 .deposit-rate-table { table-layout: fixed; }
-.save-page--deposit #tassi > .cc-wrap { max-width: 900px; }
-.save-page--deposit .deposit-rate-table caption { padding-block: 1rem; font-size: 1rem; font-weight: 400; line-height: 1.7; }
-.deposit-rate-table th:first-child { width: 30%; }
-.deposit-rate-table :is(th, td) { text-align: center; padding: .8rem .5rem; }
-.deposit-rate-table td { font-size: 1.4rem; line-height: 2rem; font-weight: 700; }
-.deposit-rate-table td.deposit-rate-featured { background: var(--accent); color: var(--ink); }
-.deposit-table-rate { display: block; }
-.deposit-table-label { display: block; font-size: .75rem; font-weight: 400; line-height: 1.5; }
-.deposit-table-base { display: block; font-size: .8rem; font-weight: 400; line-height: 1.6; margin-top: .5rem; }
-.deposit-rate-featured .deposit-table-rate { font-size: 2rem; }
+.save-page--deposit .deposit-rate-table caption { padding-block: 1rem; font-size: 1rem; line-height: 1.7; }
+.deposit-rate-table th:first-child { width: 21%; }
+.save-rates.deposit-rate-table :is(th, td) {
+  text-align: center;
+  vertical-align: middle;
+  padding: 1rem 0;
+}
+.deposit-rate-table th { font-size: clamp(.85rem, 1.8vw, 1.3rem); }
+.deposit-rate-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  font-size: clamp(1.15rem, 2.7vw, 1.9rem);
+  line-height: 1.25;
+}
+.deposit-rate-options strong { display: block; }
+.deposit-table-label { display: block; font-size: clamp(.8rem, 1.5vw, 1rem); line-height: 1.4; }
+.deposit-table-base + span { border-left: 1px solid #91afc5; }
+.deposit-rate-featured { color: var(--accent-dark); }
+@media (max-width: 760px) {
+  .deposit-rate-table th:first-child { width: 23%; }
+  .deposit-rate-options { grid-auto-flow: row; gap: .55rem; }
+  .deposit-table-base + span {
+    border-left: 0;
+    border-top: 1px solid #91afc5;
+    padding-top: .55rem;
+    margin-inline: 5%;
+  }
+  .save-rates.deposit-rate-table :is(th, td) { padding-block: .8rem; }
+}
 .deposit-rate-documents { gap: .5rem 1.5rem; }
 .save-page--deposit .save-basics dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
 .save-page--deposit .deposit-protection-fact dd { font-size: 1.3rem; }
@@ -79,10 +124,65 @@
 .deposit-calculator-notes > p { max-width: 105ch; }
 .deposit-calculator-notes details { max-width: 105ch; }
 .deposit-calculator noscript { display: block; padding: 1.5rem; }
-.deposit-app-screen { margin: 0; text-align: center; }
-.deposit-app-image { width: min(100%, 260px); aspect-ratio: .59; overflow: hidden; margin-inline: auto; }
-.deposit-app-image img { width: 180%; max-width: none; height: auto; transform: translateX(-22.222%); }
-.deposit-app-screen figcaption { font-size: .8rem; line-height: 1.6; max-width: 42ch; margin: .7rem auto 0; color: var(--ink-soft); }
+.deposit-phones {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 440 / 610;
+  margin: 0 auto;
+  overflow: clip;
+}
+.deposit-phones img {
+  position: absolute;
+  width: 95%;
+  height: auto;
+  left: -10%;
+  top: 1.5%;
+  transform: rotate(5deg);
+}
+.deposit-phones img:nth-child(2) {
+  left: 17%;
+  top: 19%;
+  transform: none;
+  animation-delay: 1s;
+}
+.deposit-phones img:nth-child(3) {
+  width: 99%;
+  left: -18%;
+  top: 31.5%;
+  transform: none;
+  animation-delay: 2s;
+}
+@media (max-width: 760px) {
+  .deposit-phones { order: 2; max-width: 340px; }
+}
+.deposit-phones button { display: none; }
+@keyframes deposit-screen {
+  0%, 53.5%, 100% { opacity: 0; translate: 0 8px; }
+  3.5%, 50% { opacity: 1; translate: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deposit-phones.is-visible img {
+    animation-name: deposit-screen;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+  .deposit-phones.is-paused img { animation-play-state: paused; }
+  .deposit-phones.is-visible button {
+    display: block;
+    position: absolute;
+    bottom: 4%;
+    right: 3%;
+    min-height: 44px;
+    padding: 0 .75rem;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    cursor: pointer;
+  }
+}
+
 .deposit-app-flow { list-style: none; padding: 0; margin: 1.8rem 0 0; }
 .deposit-app-flow li { display: grid; grid-template-columns: 32px 1fr; gap: 1rem; margin-bottom: 1.4rem; }
 .deposit-app-flow li > span { display: grid; place-items: center; background: var(--accent); color: #102d43; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; }
@@ -117,13 +217,6 @@
   .deposit-value-grid article { grid-template-rows: subgrid; grid-row: span 4; padding: 2rem; }
 }
 @media (max-width: 760px) {
-  .deposit-hero-rate { font-size: 7rem; }
-  .deposit-hero-heading { font-size: var(--page-title-size); }
-  .save-page--deposit .cc-hero-photo img { max-height: 250px; }
-  .deposit-rate-table :is(th, td) { padding: 1rem .35rem; }
-  .deposit-rate-table td { font-size: 1.2rem; }
-  .deposit-rate-featured .deposit-table-rate { font-size: 1.6rem; }
-  .deposit-table-base { font-size: .7rem; }
   .deposit-protection-callout { display: block; }
   .deposit-protection-callout h3 { margin-top: .7rem; }
   .save-page--deposit .save-basics dl { grid-template-columns: 1fr 1fr; }
@@ -134,3 +227,4 @@
   .deposit-app-image { width: min(100%, 200px); }
   .deposit-field-row { grid-template-columns: 1fr; gap: 0; }
 }
+.deposit-protection-callout .profile-service-icon-image { display: block; width: 100%; height: 100%; object-fit: contain; }

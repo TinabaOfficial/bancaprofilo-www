@@ -2,21 +2,21 @@
 import SavingsLayout from '../../../layouts/SavingsLayout.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import AssetImage from '../../../components/AssetImage.astro';
-import ProductMotion from '../../../components/ProductMotion.astro';
 import DepositCalculator from '../../../components/DepositCalculator.astro';
 import DepositRates from '../../../components/DepositRates.astro';
 import { siteConfig, sitePath } from '../../../config/site';
 import '../../../styles/deposit.css';
+
+const screens = [
+  { file: 'B1', alt: 'Scelta di importo e durata del Conto Deposito nell’App Tinaba' },
+  { file: 'B2', alt: 'Confronto dei tassi del Conto Deposito per durata e profilo' },
+  { file: 'B3', alt: 'Riepilogo del deposito attivo con capitale, interessi e scadenza' },
+];
 ---
 <SavingsLayout kind="deposit">
   <div slot="hero-copy" class="deposit-hero-copy">
     <p class="eyebrow">Conto Deposito</p>
-    <h1 id="save-title">
-      <span class="deposit-hero-heading">Il tuo Conto Deposito</span>
-      <span class="deposit-rate-prefix">Fino al</span>
-      <strong class="deposit-hero-rate">4<span>%</span></strong>
-      <span class="deposit-rate-unit">annuo lordo*</span>
-    </h1>
+    <h1 id="save-title">Il tuo Conto Deposito</h1>
     <p class="cc-lead">Parti da <strong>1.000 €</strong>, con durate da
       <strong>3 mesi</strong>. Apri il Conto Deposito in pochi minuti nell’App Tinaba,
       tutto in digitale, senza costi di apertura e gestione.</p>
@@ -26,6 +26,14 @@ import '../../../styles/deposit.css';
       <a class="cc-link" href="#tassi">Confronta tutti i tassi <span aria-hidden="true">↓</span></a>
     </div>
   </div>
+  <figcaption slot="product" class="deposit-rate-badge">
+    <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-linecap="round">
+      <path d="M20 80 A43 43 0 0 1 26 14.3 M40.5 8 A43 43 0 0 1 78 17.4 M91.6 39 A43 43 0 0 1 93 51 M81 79.8 A43 43 0 0 1 26 85.7" />
+    </svg>
+    <span>Fino al</span>
+    <strong>4<span>%</span></strong>
+    <span>annuo lordo*</span>
+  </figcaption>
   <section class="save-basics cc-light" aria-label="Il Conto Deposito in breve">
     <dl class="cc-wrap">
       <div><dt>Importo minimo</dt><dd>1.000 €</dd></div>
@@ -70,19 +78,19 @@ import '../../../styles/deposit.css';
           <li><span>2</span><strong>Simula quanto puoi ottenere</strong></li>
           <li><span>3</span><strong>Consulta i documenti e conferma</strong></li>
         </ol>
-        <ProductMotion kind="safe" />
         <p>Non sei ancora cliente?</p>
         <a class="button" href={siteConfig.destinations.onboarding}>
           Apri il conto <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <figure class="deposit-app-screen">
-        <div class="deposit-app-image">
-          <AssetImage src="/assets/savings/conto-deposito-simulazione-app.png"
-            alt="Simulatore ufficiale nell’App Tinaba: importo, durata, tasso Premium e stima degli interessi, con indicazione della maggiorazione stipendio"
-            width={813} height={769} widths={[440, 700, 813]}
-            sizes="470px" format="webp" loading="lazy" />
-        </div>
+      <figure class="deposit-phones">
+        {screens.map(({ file, alt }) => (
+          <AssetImage src={`/assets/savings/conto-deposito/${file}.png`}
+            {alt} width={812} height={769} widths={[360, 440, 640, 812]}
+            sizes="(max-width: 760px) min(100vw - 32px, 340px), min(45vw, 440px)"
+            format="webp" quality={85} loading="lazy" />
+        ))}
+        <button type="button" aria-label="Pausa animazione del Conto Deposito">Pausa</button>
       </figure>
     </div>
   </section>
@@ -91,7 +99,7 @@ import '../../../styles/deposit.css';
       <p class="eyebrow">Le informazioni a portata di mano</p>
       <h2 id="documents-title">Condizioni chiare, quando ti servono</h2>
       <aside class="deposit-protection-callout" aria-labelledby="deposit-protection-title">
-        <ProfileServiceIcon service="controllo" />
+        <ProfileServiceIcon service="controllo" image="/assets/savings/conto-deposito/C1.svg" />
         <div>
           <h3 id="deposit-protection-title">La tutela che accompagna i tuoi risparmi</h3>
           <p>Banca Profilo aderisce al Fondo Interbancario di Tutela dei Depositi.
@@ -167,9 +175,11 @@ import '../../../styles/deposit.css';
       <div class="deposit-value-grid">
         <article>
           <div class="deposit-value-visual deposit-value-mese">
-            <AssetImage src="/assets/home/coppia-spese-di-casa.png" alt="Una coppia pianifica le spese di casa"
-              width={1200} height={1000} widths={[440, 700, 1200]}
-              sizes="(max-width: 760px) 90vw, 44vw" format="webp" loading="lazy" />
+            <AssetImage src="/assets/savings/conto-deposito/valore-mese-spese-di-casa.webp"
+              alt="Una coppia pianifica le spese di casa con un portatile e prende appunti"
+              width={1440} height={600} widths={[324, 432, 528, 684, 864, 1056, 1440]}
+              sizes="(max-width: 760px) calc(100vw - 82px), min(44vw, 522px)"
+              format="webp" loading="lazy" />
           </div>
           <h3>Più Valore per le spese di casa</h3>
           <p>Le bollette e le spese di casa diventano un’opportunità: scopri il
@@ -180,9 +190,11 @@ import '../../../styles/deposit.css';
         </article>
         <article>
           <div class="deposit-value-visual">
-            <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg" alt="Una famiglia si abbraccia sul divano"
-              width={1600} height={2400} widths={[440, 700, 1000]}
-              sizes="(max-width: 760px) 90vw, 44vw" format="webp" loading="lazy" />
+            <AssetImage src="/assets/savings/conto-deposito/valore-scuola-spese-scolastiche.webp"
+              alt="Un padre e suo figlio guardano insieme lo schermo dello smartphone"
+              width={1440} height={600} widths={[324, 432, 528, 684, 864, 1056, 1440]}
+              sizes="(max-width: 760px) calc(100vw - 82px), min(44vw, 522px)"
+              format="webp" loading="lazy" />
           </div>
           <h3>Più Valore per le spese scolastiche</h3>
           <p>Dalla mensa alle rette scolastiche, dai più valore alle spese per chi
@@ -195,3 +207,20 @@ import '../../../styles/deposit.css';
     </div>
   </section>
 </SavingsLayout>
+
+<script>
+  const phones = document.querySelector('.deposit-phones');
+  const control = phones?.querySelector('button');
+  if (phones && control && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      phones.classList.toggle('is-visible', entry.intersectionRatio >= 0.25);
+    }, { threshold: 0.25 });
+    control.addEventListener('click', () => {
+      const paused = phones.classList.toggle('is-paused');
+      const label = paused ? 'Riprendi' : 'Pausa';
+      control.textContent = label;
+      control.setAttribute('aria-label', label + ' animazione del Conto Deposito');
+    });
+    observer.observe(phones);
+  }
+</script>

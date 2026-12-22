@@ -12,13 +12,18 @@ import { depositRateOptions, formatDepositRate } from '../data/deposit-offer';
         <tr>
           <th scope="row">{rate.months} mesi</th>
           {(['start', 'premium'] as const).map(profile => (
-            <td data-months={rate.months} data-profile={profile}
-              class:list={{ 'deposit-rate-featured': rate.months === 12 && profile === 'premium' }}>
-              <strong class="deposit-table-rate">{formatDepositRate(rate[profile] + rate.salaryBonus)}</strong>
-              {rate.salaryBonus > 0 && <>
-                <span class="deposit-table-label">con stipendio</span>
-                <span class="deposit-table-base">{formatDepositRate(rate[profile])} senza stipendio</span>
-              </>}
+            <td data-months={rate.months} data-profile={profile}>
+              <div class="deposit-rate-options">
+                {rate.salaryBonus > 0 && (
+                  <span class="deposit-table-base">
+                    <strong>{formatDepositRate(rate[profile])}</strong> <span class="deposit-table-label">senza stipendio</span>
+                  </span>
+                )}
+                <span class:list={{ 'deposit-rate-featured': rate.months === 12 && profile === 'premium' }}>
+                  <strong class="deposit-table-rate">{formatDepositRate(rate[profile] + rate.salaryBonus)}</strong>
+                  {rate.salaryBonus > 0 && <span class="deposit-table-label">con stipendio</span>}
+                </span>
+              </div>
             </td>
           ))}
         </tr>
