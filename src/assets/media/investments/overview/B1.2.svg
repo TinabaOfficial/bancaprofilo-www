@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="57.1" cy="42.55" fx="57.1" fy="42.55" r="54.81" gradientTransform="translate(-14.52 19.86) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_2" data-name="Livello 2">
+    <rect class="cls-1" x="0" y="0" width="100" height="100" rx="23.5" ry="23.5"/>
+  </g>
+  <g id="Livello_5" data-name="Livello 5">
+    <g id="solidita">
+      <path class="cls-2" d="M77.83,74.77v1.56c0,.89-.78,1.56-1.67,1.56H23.85c-.89,0-1.67-.67-1.67-1.56v-1.56c0-.89.78-1.56,1.67-1.56h52.31c.89,0,1.67.67,1.67,1.56Z"/>
+      <path class="cls-2" d="M61.1,68.64v-21.64c0-1.12,1-2.12,2.23-2.12h3.46c1.23,0,2.23.89,2.23,2.12v21.64c0,1.12-1,2.12-2.23,2.12h-3.46c-1.23,0-2.23-.89-2.23-2.12Z"/>
+      <path class="cls-2" d="M30.65,68.64v-21.64c0-1.12,1-2.12,2.23-2.12h3.35c1.23,0,2.23.89,2.23,2.12v21.64c0,1.12-1,2.12-2.23,2.12h-3.35c-1.23,0-2.23-.89-2.23-2.12Z"/>
+      <path class="cls-2" d="M45.93,68.64v-21.53c0-1.23,1-2.12,2.34-2.12h3.23c1.34,0,2.34,1,2.34,2.12v21.53c0,1.23-1,2.12-2.34,2.12h-3.23c-1.34,0-2.34-1-2.34-2.12Z"/>
+      <path class="cls-2" d="M77.83,39.75v1.45c0,.78-.67,1.45-1.56,1.45H23.85c-.89,0-1.56-.67-1.56-1.45v-1.34c0-.45.22-.89.67-1.23l26.21-16.28c.56-.33,1.23-.33,1.67,0l26.32,16.17c.45.22.67.67.67,1.23Z"/>
+    </g>
+  </g>
+</svg>

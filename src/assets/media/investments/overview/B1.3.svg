@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_3" data-name="Livello 3" xmlns="http://www.w3.org/2000/svg" width="100" height="100" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="54.61" cy="66.92" fx="54.61" fy="66.92" r="54.81" gradientTransform="translate(-17 -4.51) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <rect class="cls-1" x="0" y="0" width="100" height="100" rx="23.5" ry="23.5"/>
+  <path class="cls-2" d="M75.48,69.51c0,1.22-.55,2.32-1.44,3.1h0c-.22.22-.44.33-.77.55-4.31,2.76-9.4,4.42-14.92,4.42-11.5,0-21.33-7.07-25.53-17.02h-4.2c-2.32,0-4.2-1.88-4.2-4.2s1.88-4.2,4.2-4.2h2.1v-2.32c0-.77,0-.33,0-.44h-1.99c-2.32,0-4.2-1.88-4.2-4.2s1.88-4.2,4.2-4.2h3.43c3.54-10.72,13.93-18.57,26.09-18.57s10.94,1.66,15.36,4.64h0c1.22.77,1.99,2.1,1.99,3.54,0,2.32-1.88,4.2-4.2,4.2s-1.44-.22-1.99-.55h0c-.11-.11-.33-.22-.44-.33h-.11c-2.98-1.99-6.63-3.1-10.5-3.1-7.52,0-13.93,4.31-17.13,10.5h18.57c2.32,0,4.2,1.88,4.2,4.2s-.44,2.21-1.22,2.98c-.77.77-1.77,1.22-2.98,1.22h-20.89v.44c0,.77,0,1.55.11,2.32h20.56c2.32,0,4.2,1.88,4.2,4.2s-.44,2.21-1.22,2.98-1.77,1.22-2.98,1.22h-17.47c3.43,5.2,9.4,8.62,16.14,8.62s7.63-1.22,10.72-3.21h0c.66-.44,1.44-.66,2.32-.66,2.32,0,4.2,1.88,4.2,4.2v-.33Z"/>
+</svg>

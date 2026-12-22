@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_2" data-name="Livello 2" xmlns="http://www.w3.org/2000/svg" width="100" height="100" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-3 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="57.1" cy="42.55" fx="57.1" fy="42.55" r="54.81" gradientTransform="translate(-14.52 19.86) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <rect class="cls-2" x="0" y="0" width="100" height="100" rx="23.5" ry="23.5"/>
+  <g>
+    <path class="cls-3" d="M70.22,24.28c0-1.9-.67-3.66-2.04-5.29-1.09-1.35-2.44-2.17-4.61-2.72h-27.56c-3.8.82-6.38,3.94-6.38,7.88v51.31c0,2.17.95,4.35,2.44,5.84,1.49,1.63,3.52,2.44,5.71,2.44h24.7c4.34,0,7.87-3.52,7.87-7.73V24.01l-.13.27ZM40.09,25.91h19.81c.3,0,.55.24.55.54s-.25.55-.55.55h-19.81c-.3,0-.55-.25-.55-.55s.25-.54.55-.54ZM56.6,76.07c-.37.37-.88.6-1.44.6h-10.33c-1.12,0-2.04-.91-2.04-2.04,0-.56.23-1.06.6-1.44s.88-.6,1.44-.6h10.33c1.12,0,2.04.92,2.04,2.04,0,.57-.23,1.07-.6,1.44Z"/>
+    <path class="cls-3" d="M57.2,74.64c0,.57-.23,1.07-.6,1.44-.37.37-.88.6-1.44.6h-10.33c-1.12,0-2.04-.91-2.04-2.04,0-.56.23-1.06.6-1.44s.88-.6,1.44-.6h10.33c1.12,0,2.04.92,2.04,2.04Z"/>
+    <path class="cls-3" d="M60.46,26.45c0,.3-.25.55-.55.55h-19.81c-.3,0-.55-.25-.55-.55s.25-.54.55-.54h19.81c.3,0,.55.24.55.54Z"/>
+    <path class="cls-1" d="M60.46,26.45c0,.3-.25.55-.55.55h-19.81c-.3,0-.55-.25-.55-.55s.25-.54.55-.54h19.81c.3,0,.55.24.55.54Z"/>
+    <path class="cls-1" d="M57.2,74.64c0,.57-.23,1.07-.6,1.44-.37.37-.88.6-1.44.6h-10.33c-1.12,0-2.04-.91-2.04-2.04,0-.56.23-1.06.6-1.44s.88-.6,1.44-.6h10.33c1.12,0,2.04.92,2.04,2.04Z"/>
+  </g>
+</svg>

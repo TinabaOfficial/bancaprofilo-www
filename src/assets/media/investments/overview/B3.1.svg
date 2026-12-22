@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Sfumatura_senza_nome_34);
+      }
+
+      .cls-2 {
+        fill: #ff5e00;
+      }
+    </style>
+    <radialGradient id="Sfumatura_senza_nome_34" data-name="Sfumatura senza nome 34" cx="59.62" cy="17.82" fx="59.62" fy="17.82" r="54.81" gradientTransform="translate(-11.99 44.59) rotate(-11.65)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".81"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+  </defs>
+  <g id="Livello_1" data-name="Livello 1">
+    <rect class="cls-1" x="0" y="0" width="100" height="100" rx="23.5" ry="23.5"/>
+  </g>
+  <g id="Livello_5" data-name="Livello 5">
+    <polygon class="cls-2" points="67.38 35.22 46.75 62.49 67.38 62.49 67.38 72.09 54.08 72.08 54.09 79.99 45.9 80 45.91 72.09 32.61 72.09 32.61 64.85 53.24 37.57 32.61 37.57 32.61 27.97 45.91 27.97 45.91 20 54.09 20 54.08 27.97 67.39 27.97 67.38 35.22"/>
+  </g>
+</svg>

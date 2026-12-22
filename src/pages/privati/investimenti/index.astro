@@ -4,6 +4,8 @@ import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
+import heroPhoto from '../../../assets/media/investments/soluzioni-investimento-a1.webp';
+import InvestmentVisual from '../../../components/InvestmentVisual.astro';
 import AssetImage from '../../../components/AssetImage.astro';
 import { investmentPages, investmentPaths } from '../../../data/investments';
 import { sitePath } from '../../../config/site';
@@ -36,7 +38,7 @@ const options = [
       '9 criptovalute disponibili',
       'Acquisti ricorrenti e alert sul prezzo',
     ], action: 'Scopri il servizio Cripto' },
-];
+] as const;
 ---
 <LandingPageLayout title="Soluzioni di investimento | Tinaba di Banca Profilo"
   description="Scopri RoboAdvisor, Conto Titoli e Cripto nell’App Tinaba: gestione del portafoglio, scelta degli strumenti e servizi CheckSig. Trova il tuo percorso."
@@ -50,14 +52,14 @@ const options = [
       <div><p class="eyebrow">Soluzioni di investimento</p><h1 id="overview-title">Tre soluzioni per investire<em>Una sola App</em></h1>
         <p class="cc-lead">Scopri le tre soluzioni disponibili nell’App Tinaba e scegli come investire in base ai tuoi obiettivi e al livello di autonomia che cerchi.</p>
         <a class="button" href="#roboadvisor">Esplora le soluzioni <span aria-hidden="true">↓</span></a></div>
-      <figure class="io-hero-photo"><AssetImage src="/assets/home/hero-persone-brooke-cagle.jpg" alt="Due persone guardano insieme uno smartphone al tavolo di un locale" width={900} widths={[440, 650, 900]} sizes="(max-width: 760px) 92vw, 46vw" format="webp" loading="eager" fetchpriority="high" /></figure>
+      <figure class="io-hero-photo"><AssetImage src={heroPhoto} alt="Un uomo in camicia arancione guarda lo smartphone mentre beve un caffè" width={1200} widths={[440, 650, 900, 1200]} sizes="(max-width: 760px) 92vw, 46vw" format="webp" loading="eager" fetchpriority="high" /></figure>
     </section>
     {options.map(option => <section id={option.id} class={`cc-section io-product io-product--${option.id}`} aria-labelledby={`title-${option.id}`}>
       <div class="cc-wrap io-product-layout"><div><p class="eyebrow">{option.label}</p><h2 id={`title-${option.id}`}>{withoutHeadingPeriods(option.name)}</h2>
         <p class="io-product-heading">{option.heading}</p><p>{option.text}</p>
         <ul class="io-product-features">{option.features.map(feature => <li><span aria-hidden="true">✓</span><span>{feature}</span></li>)}</ul>
         <a class="button" href={sitePath(option.path)}>{option.action}<span aria-hidden="true">↗</span></a></div>
-        <figure class="io-product-media"><AssetImage src={option.image} alt={option.alt} width={812} widths={[440, 650, 812]} sizes="(max-width: 760px) 90vw, 42vw" format="webp" loading="lazy" /></figure>
+        <InvestmentVisual product={option.id} />
       </div>
     </section>)}
     <section class="cc-section io-orient" aria-labelledby="choose-title"><div class="cc-wrap io-education">
