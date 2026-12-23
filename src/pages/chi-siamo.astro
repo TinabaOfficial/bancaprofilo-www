@@ -1,15 +1,21 @@
 ---
 import AboutPageLayout from '../layouts/AboutPageLayout.astro';
 import AssetImage from '../components/AssetImage.astro';
-import ProfileServiceIcon from '../components/ProfileServiceIcon.astro';
 import { sitePath } from '../config/site';
 import '../styles/about-story.css';
 
+const heroPhotos = [
+  { file: 'A1.1', alt: 'Una coppia mostra il Conto Deposito sullo smartphone' },
+  { file: 'A1.2', alt: 'La sezione Mercati del Conto Titoli su uno smartphone' },
+  { file: 'A1.3', alt: 'Una donna in stazione con lo smartphone in mano' },
+  { file: 'A1.4', alt: 'La schermata principale dell’App Tinaba con saldo e pagamenti rapidi' },
+];
+
 const values = [
-  { title: 'Accessibilità', icon: 'contactless', text: 'Strumenti semplici da usare, per gestire il tuo denaro con autonomia e trovare quello che ti serve.' },
-  { title: 'Trasparenza', icon: 'conto-carta', text: 'Informazioni e interfacce chiare, per capire i servizi e scegliere con più consapevolezza.' },
-  { title: 'Sicurezza', icon: 'controllo', text: 'Proteggere dati, operazioni e persone, con strumenti e comportamenti corretti.' },
-  { title: 'Ascolto', icon: 'supporto', text: 'Partire dalle tue esigenze e dalle tue abitudini, per migliorare l’esperienza di ogni giorno.' },
+  { title: 'Accessibilità', icon: '/assets/about/valori/C1.svg', text: 'Strumenti semplici da usare, per gestire il tuo denaro con autonomia e trovare quello che ti serve.' },
+  { title: 'Trasparenza', icon: '/assets/about/valori/C2.svg', text: 'Informazioni e interfacce chiare, per capire i servizi e scegliere con più consapevolezza.' },
+  { title: 'Sicurezza', icon: '/assets/about/valori/C3.svg', text: 'Proteggere dati, operazioni e persone, con strumenti e comportamenti corretti.' },
+  { title: 'Ascolto', icon: '/assets/about/valori/C4.svg', text: 'Partire dalle tue esigenze e dalle tue abitudini, per migliorare l’esperienza di ogni giorno.' },
 ];
 const milestones = [
   { date: '2015', title: 'Nasce Tinaba', text: 'Con il supporto del fondo Sator e la collaborazione con Banca Profilo, prende forma il progetto che unisce tecnologia e servizi bancari.' },
@@ -31,11 +37,13 @@ const milestones = [
         <p class="eyebrow">Tinaba di Banca Profilo</p>
         <h1>Competenze bancarie.<br /><em>Esperienza digitale.</em></h1>
       </div>
-      <figure>
-        <AssetImage src="/assets/home/hero-persone-brooke-cagle.jpg"
-          alt="Due amiche al tavolo di un caffè guardano insieme uno smartphone"
-          width={1500} widths={[480, 800, 1200, 1500]} sizes="(max-width: 760px) 92vw, 1200px"
-          loading="eager" fetchpriority="high" format="webp" />
+      <figure class="about-hero-photos">
+        {heroPhotos.map(({ file, alt }, index) => (
+          <AssetImage src={`/assets/about/header/${file}.webp`} alt={alt}
+            width={720} widths={[180, 240, 320, 480, 640, 720, 960]}
+            sizes="(max-width: 760px) 48vw, (max-width: 1248px) 25vw, 300px"
+            loading="eager" fetchpriority={index === 0 ? 'high' : 'auto'} format="webp" />
+        ))}
       </figure>
     </div>
   </section>
@@ -43,10 +51,10 @@ const milestones = [
   <section id="evoluzione" class="about-evolution cc-section" aria-labelledby="evolution-title">
     <div class="cc-wrap">
       <div class="about-evolution-intro">
-        <div><p class="eyebrow">Un percorso iniziato nel 2015</p>
-          <h2 id="evolution-title">Da Tinaba a<br /><em>Tinaba di Banca Profilo</em></h2>
-        </div>
+        <AssetImage class="about-evolution-logo" src="/assets/about/logo-verticale.svg" alt="" width={733} height={655} />
         <div>
+          <p class="eyebrow">Un percorso iniziato nel 2015</p>
+          <h2 id="evolution-title">Da Tinaba a<br /><em>Tinaba di Banca Profilo</em></h2>
           <p>Dal primo progetto fintech del 2015, la collaborazione tra Banca Profilo e
             Tinaba ha ampliato l’offerta digitale e avvicinato nuove persone ai servizi della banca.</p>
           <p>Nel 2026 questo percorso compie un ulteriore passo: Banca Profilo assume un ruolo
@@ -95,7 +103,7 @@ const milestones = [
       </div>
       <div class="about-human-cards">
         {values.map(value => <article>
-          <div class="about-value-icon"><ProfileServiceIcon service={value.icon} /></div>
+          <div class="about-value-icon"><AssetImage src={value.icon} alt="" width={32} height={32} /></div>
           <h3>{value.title}</h3><p>{value.text}</p>
         </article>)}
       </div>
@@ -111,7 +119,7 @@ const milestones = [
       </div>
       <div class="about-commitment-cards">
         <article>
-          <div class="about-commitment-mark"><ProfileServiceIcon service="investimenti" /></div>
+          <AssetImage class="about-commitment-mark" src="/assets/about/impegno/D1.svg" alt="" width={58} height={48} />
           <p class="eyebrow">Educazione finanziaria</p><h3>Più strumenti<br />per orientarti</h3>
           <p>Articoli, video e percorsi di formazione per capire meglio risparmio,
             investimenti e innovazione digitale.</p>
@@ -121,7 +129,7 @@ const milestones = [
           </a>
         </article>
         <article>
-          <div class="about-commitment-mark"><ProfileServiceIcon service="progetti-comuni" /></div>
+          <AssetImage class="about-commitment-mark" src="/assets/about/impegno/D2.svg" alt="" width={58} height={48} />
           <p class="eyebrow">Solidarietà</p><h3>Strumenti concreti<br />per aiutare</h3>
           <p>Progetti che collegano associazioni, aziende e persone per dare forma
             a un aiuto concreto e condividere un obiettivo.</p>
@@ -144,7 +152,7 @@ const milestones = [
       </div>
       <nav class="about-collaboration-links" aria-label="Esplora le nostre collaborazioni">
         <a href={sitePath('/chi-siamo/partnership/#partner-tecnologici')}>
-          <span class="about-collaboration-icon"><ProfileServiceIcon service="pagamenti" /></span>
+          <span class="about-collaboration-icon"><AssetImage src="/assets/about/collaborazioni/E1.svg" alt="" width={34} height={28} /></span>
           <span>
             <strong>Partner tecnologici</strong>
             <span>Le competenze che contribuiscono alla piattaforma e ai servizi digitali.</span>
@@ -152,7 +160,7 @@ const milestones = [
           </span>
         </a>
         <a href={sitePath('/chi-siamo/partnership/#partner-commerciali-e-di-servizio')}>
-          <span class="about-collaboration-icon"><ProfileServiceIcon service="condivisione" /></span>
+          <span class="about-collaboration-icon"><AssetImage src="/assets/about/collaborazioni/E2.svg" alt="" width={34} height={28} /></span>
           <span>
             <strong>Partner commerciali e di servizio</strong>
             <span>Collaborazioni per i servizi, la formazione e le esperienze dedicate ai clienti.</span>

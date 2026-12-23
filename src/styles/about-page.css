@@ -53,18 +53,20 @@
   grid-row: 3;
   justify-self: start;
 }
-.about-v2-opening figure {
+.about-hero-photos {
+  display: grid;
+  grid-template-columns: 1.06fr .93fr 1.09fr .97fr;
+  align-items: center;
+  gap: clamp(.875rem, 1.8vw, 1.5rem);
   margin: 0;
 }
-.about-v2-opening img {
+.about-hero-photos img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 480px;
-  aspect-ratio: 2.6;
-  border-radius: 1.4rem;
-  object-fit: cover;
-  object-position: center 45%;
+  aspect-ratio: 1;
+  border-radius: 8%;
+  box-shadow: 0 12px 26px -8px rgb(10 47 76 / 22%), 0 3px 8px rgb(10 47 76 / 8%);
 }
 .about-v2-section {
   padding-block: 4.5rem;
@@ -285,8 +287,22 @@
     grid-column: auto;
     grid-row: auto;
   }
-  .about-v2-opening img {
-    aspect-ratio: 1.35;
+  .about-hero-photos {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .about-hero-photos img:nth-child(2) {
+    width: 89%;
+    align-self: end;
+  }
+  .about-hero-photos img:nth-child(3) {
+    width: 96%;
+    justify-self: end;
+    align-self: start;
+  }
+  .about-hero-photos img:nth-child(4) {
+    width: 92%;
+    align-self: start;
   }
   .about-v2-section, .about-page .partner-category,
   .about-page .charity-purpose {
