@@ -14,32 +14,38 @@ export const scuola = {
     {
       "title": "1. Aderisci alla promozione",
       "text": "Compila il form di adesione e inserisci le informazioni richieste, bastano pochi minuti.",
-      "icon": "pagamenti"
+      "icon": "pagamenti",
+      "iconImage": "/assets/promotions/school/B1.svg"
     },
     {
       "title": "2. Paga le spese scolastiche",
       "text": "Mensa o rette che includono il servizio mensa. Paga con Carta, PagoPA, bonifico o addebito diretto da App Tinaba.",
-      "icon": "conto-carta"
+      "icon": "conto-carta",
+      "iconImage": "/assets/promotions/school/B2.svg"
     },
     {
       "title": "3. Ricevi il Cashback",
       "text": "Ottieni 30€ di Cashback dopo il primo pagamento idoneo.",
-      "icon": "promozioni"
+      "icon": "promozioni",
+      "iconImage": "/assets/promotions/school/B3.svg"
     },
     {
       "title": "4. Attiva il Conto Deposito a 12 mesi",
       "text": "Scegli l’importo, a partire da 1.000€ e attivalo direttamente in App.",
-      "icon": "risparmi"
+      "icon": "risparmi",
+      "iconImage": "/assets/promotions/school/C1.svg"
     },
     {
       "title": "5. +5% su ogni spesa scolastica",
       "text": "Con il Conto Deposito attivo, ottieni il 5% di Cashback sui successivi pagamenti.",
-      "icon": "sconti"
+      "icon": "sconti",
+      "iconImage": "/assets/promotions/school/C2.svg"
     },
     {
       "title": "6. Rendimento sui tuoi risparmi",
       "text": "Il Conto Deposito genera interessi per tutti i 12 mesi, indipendentemente dalla promozione.",
-      "icon": "investimenti"
+      "icon": "investimenti",
+      "iconImage": "/assets/promotions/school/C3.svg"
     }
   ],
   "extraTitle": "Attiva il Conto Deposito e ottieni di più",

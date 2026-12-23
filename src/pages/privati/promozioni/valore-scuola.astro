@@ -3,9 +3,10 @@ import { withoutHeadingPeriods } from '../../../utils/heading';
 import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
+import schoolHero from '../../../assets/media/promotions/school/A1.webp';
 import AssetImage from '../../../components/AssetImage.astro';
 import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
-import SchoolTexture from '../../../components/SchoolTexture.astro';
+const textureIcons = ['D3.1', 'D3.2', 'D3.3', 'D3.4', 'D3.5', 'D3.6'];
 import { siteConfig } from '../../../config/site';
 import { scuola } from '../../../data/valore-scuola';
 import '../../../styles/valore-scuola.css';
@@ -27,11 +28,10 @@ const destinations = siteConfig.destinations;
           {scuola.hero.button} <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <figure class="school-hero-photo">
-        <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg" alt="Una famiglia condivide un abbraccio"
-          width={900} height={1000} fit="cover" widths={[450, 700, 900]}
+      <figure class="school-hero-collage">
+        <AssetImage src={schoolHero} alt="Padre e figlio guardano uno smartphone. Sullo sfondo, bambini a scuola e in mensa."
+          width={1200} height={1200} widths={[450, 700, 900, 1200]}
           sizes="(max-width: 800px) 92vw, 48vw" format="webp" loading="eager" fetchpriority="high" />
-        <span class="school-photo-mark" aria-hidden="true">↗</span>
       </figure>
     </section>
     <section class="school-wrap school-section school-how" aria-labelledby="how-title">
@@ -41,16 +41,16 @@ const destinations = siteConfig.destinations;
       </div>
       <div class="school-steps">
         {scuola.steps.slice(0, 3).map(step => <article class="school-step">
-          <ProfileServiceIcon service={step.icon} /><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p>
+          <ProfileServiceIcon service={step.icon} image={step.iconImage} /><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p>
         </article>)}
       </div>
     </section>
     <section class="school-extra" aria-labelledby="extra-title">
       <div class="school-wrap school-section">
-        <h2 id="extra-title"><span class="school-highlight">{withoutHeadingPeriods(scuola.extraTitle.replace('Conto Deposito', 'Conto\u00a0Deposito'))}</span></h2>
+        <h2 id="extra-title"><span class="school-deposit-title">{withoutHeadingPeriods(scuola.extraTitle.replace('Conto Deposito', 'Conto\u00a0Deposito'))}</span></h2>
         <div class="school-steps">
           {scuola.steps.slice(3).map(step => <article class="school-step">
-            <ProfileServiceIcon service={step.icon} /><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p>
+            <ProfileServiceIcon service={step.icon} image={step.iconImage} /><h3>{withoutHeadingPeriods(step.title)}</h3><p>{step.text}</p>
           </article>)}
         </div>
         <div class="school-deposit">
@@ -73,13 +73,14 @@ const destinations = siteConfig.destinations;
       <h2 id="join-title">Come aderire? <br /><em>Scegli il percorso giusto per te</em></h2>
       <div class="school-join-grid">
         {scuola.join.paths.map((item, index) => <article class:list={['school-path', {'school-path-existing': index === 1}]}>
-          <SchoolTexture />
-          <span class="school-path-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" focusable="false">
-              {index === 0 ? <><rect x="13" y="4" width="22" height="40" rx="5" /><path d="M20 10h8M21 37h6M24 17v13M18 24h12" /></>
-                : <><circle cx="24" cy="14" r="8" /><path d="M8 43v-5c0-9 7-14 16-14s16 5 16 14v5M18 35l4 4 9-10" /></>}
-            </svg>
-          </span>
+          <div class="school-texture" aria-hidden="true">
+            {textureIcons.map((icon, i) => (
+              <AssetImage src={'/assets/promotions/school/' + icon + '.svg'} alt="" width={72} height={72}
+                class={'school-texture-mark school-texture-mark-' + (i + 1)} />
+            ))}
+          </div>
+          <AssetImage src={index === 0 ? '/assets/promotions/school/D1.svg' : '/assets/promotions/school/D2.svg'}
+            alt="" width={48} height={48} class="school-path-icon" />
           <h3>{withoutHeadingPeriods(item.title)}</h3><p>{item.text}</p>
           <a class="button" href={index === 0 ? destinations.scuolaDownload : destinations.promoScuolaForm}>
             {item.button} <span aria-hidden="true">↗</span>
@@ -90,9 +91,11 @@ const destinations = siteConfig.destinations;
     <section class="school-story" aria-labelledby="story-title">
       <div class="school-wrap school-section school-story-grid">
         <figure>
-          <AssetImage src="/assets/home/hero-famiglia-luce.jpg" alt="Un momento insieme in famiglia"
-            width={800} height={1000} fit="cover" widths={[400, 600, 800]}
-            sizes="(max-width: 800px) 92vw, 40vw" format="webp" loading="lazy" />
+          <AssetImage class="school-story-photo" src="/assets/promotions/school/valore-scuola-madre-figlio-ingresso-scuola.webp"
+            alt="Una madre e il figlio con lo zaino si sorridono davanti all’ingresso della scuola."
+            width={1400} height={1000} widths={[364, 490, 728, 980, 1400]}
+            sizes="(max-width: 500px) calc(100vw - 2rem), (max-width: 800px) calc(100vw - 3rem), (max-width: 1000px) calc(74.375vw - 3.71875rem), (max-width: 1248px) calc(74.375vw - 5.20625rem), 845px"
+            format="webp" loading="lazy" decoding="async" />
         </figure>
         <div>
           <h2 id="story-title">Le spese scolastiche sono inevitabili <em>Farle rendere, invece, è una scelta</em></h2>
