@@ -1,6 +1,24 @@
-.mese-hero-photo { overflow: hidden; }
-/* Keep only the photographic area; the source's embedded promotional panel is hidden. */
-.mese-hero-photo img { position: absolute; inset: 0; width: 100%; height: auto; transform: scale(2.1); transform-origin: 50% 0; }
+.mese-hero-photo { position: relative; margin: 0; width: 100%; aspect-ratio: 1; }
+.mese-hero-photo > img { display: block; width: 100%; height: auto; }
+.mese-tiles { position: absolute; inset: 0; pointer-events: none; }
+.mese-tiles img {
+  position: absolute;
+  width: 14%;
+  height: auto;
+  filter: drop-shadow(0 5px 9px rgb(12 46 71 / 18%));
+  transform: rotate(var(--tilt));
+}
+.mese-tiles img:nth-child(1) { left: 4%; top: 39%; --tilt: -16deg; --delay: 0s; }
+.mese-tiles img:nth-child(2) { left: 24%; top: 15%; --tilt: 13deg; --delay: .28s; }
+.mese-tiles img:nth-child(3) { right: 29%; top: 5%; --tilt: -7deg; --delay: .56s; }
+.mese-tiles img:nth-child(4) { right: 3%; top: 54%; --tilt: 17deg; --delay: .84s; }
+.mese-tiles img:nth-child(5) { left: 22%; top: 71%; --tilt: -5deg; --delay: 1.12s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mese-tiles.is-waiting img { opacity: 0; }
+  .mese-tiles.is-visible img { animation: mese-appear .26s ease-out var(--delay) backwards; }
+}
+@keyframes mese-appear { from { opacity: 0; } to { opacity: 1; } }
 .mese-page .school-extra h2 { max-width: 30ch; }
 .mese-deposit-copy { max-width: 76ch; margin-bottom: 3rem; }
 .mese-deposit-copy .button { margin-top: .5rem; }
@@ -12,4 +30,37 @@
 .mese-page .school-story h2 { color: var(--accent-dark); }
 @media (max-width: 800px) {
   .mese-existing { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+.mese-existing.school-path {
+  padding: 3rem clamp(2.5rem, 6vw, 5rem);
+}
+.mese-existing .mese-texture {
+  mask-image: none;
+  opacity: .14;
+}
+.mese-texture img {
+  position: absolute;
+  width: clamp(3.5rem, 6vw, 5rem);
+  height: auto;
+}
+.mese-texture img:nth-child(1) { top: -1.6rem; left: 18%; transform: rotate(-15deg); }
+.mese-texture img:nth-child(2) { top: 36%; right: -1.65rem; transform: rotate(14deg); }
+.mese-texture img:nth-child(3) { bottom: -1.8rem; left: 29%; transform: rotate(-12deg); }
+.mese-texture img:nth-child(4) { top: -2.65rem; right: 16%; transform: rotate(18deg); }
+.mese-texture img:nth-child(5) { bottom: -1.8rem; right: 9%; transform: rotate(-14deg); }
+.mese-texture img:nth-child(6) { top: 50%; left: -1.65rem; transform: rotate(15deg); }
+@media (max-width: 800px) {
+  .mese-existing.school-path { padding: 2.5rem 1.75rem; }
+  .mese-texture img { width: 3rem; }
+  .mese-texture img:nth-child(4) { top: -1.4rem; }
+  .mese-texture img:nth-child(3) { left: 14%; }
+}
+
+/* Keep the lamp switch and book in the desktop crop. */
+.mese-page .mese-reading { object-position: left center; }
+
+.mese-page .school-story img.mese-reading { display: block; height: auto; aspect-ratio: 4 / 5; }
+@media (max-width: 800px) {
+  .mese-page .school-story img.mese-reading { aspect-ratio: 7 / 5; border-radius: 0; }
 }

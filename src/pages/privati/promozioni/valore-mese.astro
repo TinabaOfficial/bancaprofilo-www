@@ -3,16 +3,49 @@ import { withoutHeadingPeriods } from '../../../utils/heading';
 import LandingPageLayout from '../../../layouts/LandingPageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProfileBreadcrumbData from '../../../components/ProfileBreadcrumbData.astro';
-import AssetImage from '../../../components/AssetImage.astro';
-import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
-import ValueTexture from '../../../components/SchoolTexture.astro';
-import { siteConfig } from '../../../config/site';
+import { Image, getImage } from 'astro:assets';
+import heroPhoto from '../../../assets/media/valore-mese/valore-mese-coppia-spese-casa-A1.webp';
+import tile1 from '../../../assets/media/valore-mese/A2.1.svg?url';
+import tile2 from '../../../assets/media/valore-mese/A2.2.svg?url';
+import tile3 from '../../../assets/media/valore-mese/A2.3.svg?url';
+import tile4 from '../../../assets/media/valore-mese/A2.4.svg?url';
+import tile5 from '../../../assets/media/valore-mese/A2.5.svg?url';
+import storyPhoto from '../../../assets/media/valore-mese/valore-mese-lettura-lampada-D1.webp';
+import stepIcon1 from '../../../assets/media/valore-mese/B1.svg?url';
+import stepIcon2 from '../../../assets/media/valore-mese/B2.svg?url';
+import stepIcon3 from '../../../assets/media/valore-mese/B3.svg?url';
+import promoIcon from '../../../assets/media/valore-mese/C1.svg?url';
+import mark1 from '../../../assets/media/valore-mese/C2.1.svg?url';
+import mark2 from '../../../assets/media/valore-mese/C2.2.svg?url';
+import mark3 from '../../../assets/media/valore-mese/C2.3.svg?url';
+import mark4 from '../../../assets/media/valore-mese/C2.4.svg?url';
+import mark5 from '../../../assets/media/valore-mese/C2.5.svg?url';
+import mark6 from '../../../assets/media/valore-mese/C2.6.svg?url';
+import { siteConfig, siteUrl } from '../../../config/site';
 import { valoreMese as mese } from '../../../data/valore-mese';
 import '../../../styles/valore-scuola.css';
 import '../../../styles/valore-mese.css';
 
+const heroAlt = 'Una coppia consulta il computer e prende appunti al tavolo di casa';
+const storyAlt = 'Una donna sul divano regola la lampada accanto a sé con un libro aperto in mano';
+const pageId = siteUrl('/privati/promozioni/valore-mese/#webpage');
+const [heroMedia, storyMedia, portrait, share] = await Promise.all([
+  getImage({ src: heroPhoto, width: 1200, format: 'webp', quality: 80 }),
+  getImage({ src: storyPhoto, width: 1400, format: 'webp', quality: 80 }),
+  getImage({ src: storyPhoto, width: 980, height: 1000, fit: 'cover', format: 'webp', quality: 80, widths: [392, 588, 784, 980] }),
+  getImage({ src: heroPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 }),
+]);
+const imageOrigin = import.meta.env.BASE_URL === '/bancaprofilo-www/' ? siteConfig.previewUrl : siteConfig.canonicalUrl;
+const imageData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': pageId,
+  primaryImageOfPage: { '@type': 'ImageObject', contentUrl: new URL(heroMedia.src, imageOrigin).href, width: 1200, height: 1200, description: heroAlt },
+  image: { '@type': 'ImageObject', contentUrl: new URL(storyMedia.src, imageOrigin).href, width: 1400, height: 1000, description: storyAlt },
+};
 const destinations = siteConfig.destinations;
 const emphasize = (text: string) => text.split(/(20€ di Cashback|5% di Cashback|Conto Deposito a 12 mesi|stipendio|domiciliazioni valide)/gi);
+const stepIcons = [stepIcon1, stepIcon2, stepIcon3];
 const stepEmphasis = [
   /(Accredita lo stipendio sul tuo Conto)/g,
   /(stipendio|almeno una domiciliazione valida|20€ di Cashback)/g,
@@ -22,7 +55,10 @@ const stepEmphasis = [
 <LandingPageLayout title="Valore Mese: Cashback | Tinaba di Banca Profilo"
   description="Scopri Valore Mese: la promozione su stipendio, domiciliazioni delle spese di casa e Conto Deposito. Leggi come aderire e consulta il regolamento."
   path="/privati/promozioni/valore-mese/"
+  socialImage={share.src.slice(import.meta.env.BASE_URL.length)} socialImageAlt={heroAlt}
+  socialImageMeta={{ type: 'image/jpeg', width: 1200, height: 630 }}
   robots={import.meta.env.DEV || import.meta.env.BASE_URL === '/bancaprofilo-www/' ? 'noindex, follow' : 'index, follow'}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(imageData)} />
   <ProfileBreadcrumbData slug="privati/promozioni/valore-mese" />
   <main id="contenuto" class="school-page mese-page">
     <div class="school-wrap school-breadcrumb"><Breadcrumbs slug="privati/promozioni/valore-mese" /></div>
@@ -33,12 +69,26 @@ const stepEmphasis = [
         <p class="school-lead">{emphasize(mese.hero.lead).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
         <a class="button" href={destinations.onboarding}>{mese.hero.button} <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="school-hero-photo mese-hero-photo">
-        <AssetImage src="/assets/home/coppia-spese-di-casa.png"
-          alt="Una coppia condivide un momento al tavolo di casa"
-          width={1200} height={1000} fit="cover" widths={[450, 700, 1200]}
-          sizes="(max-width: 800px) 92vw, 48vw" format="webp" loading="eager" fetchpriority="high" />
+      <figure class="mese-hero-photo">
+        <Image src={heroPhoto} alt={heroAlt} quality={80}
+          widths={[360, 540, 720, 960, 1200]} sizes="(max-width: 800px) 92vw, (max-width: 1280px) 43vw, 540px"
+          format="webp" loading="eager" fetchpriority="high" />
+        <div class="mese-tiles" aria-hidden="true">
+          {[tile1, tile2, tile3, tile4, tile5].map(src => <img src={src} width="100" height="100" alt="" />)}
+        </div>
       </figure>
+      <script>
+        const tiles = document.querySelector('.mese-tiles');
+        if (tiles && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < 0.25) return;
+            tiles.classList.replace('is-waiting', 'is-visible');
+            observer.disconnect();
+          }, { threshold: 0.25 });
+          tiles.classList.add('is-waiting');
+          observer.observe(tiles);
+        }
+      </script>
     </section>
     <section class="school-wrap school-section school-how" aria-labelledby="mese-how-title">
       <div class="school-heading">
@@ -47,7 +97,7 @@ const stepEmphasis = [
       </div>
       <div class="school-steps">
         {mese.steps.map((step, stepIndex) => <article class="school-step">
-          <ProfileServiceIcon service={step.icon} />
+          <img class="profile-service-icon" src={stepIcons[stepIndex]} width="48" height="48" loading="lazy" decoding="async" alt="" />
           <h3>{withoutHeadingPeriods(step.title)}</h3>
           <p>{step.text.split(stepEmphasis[stepIndex]).map((part, index) => index % 2 ? <strong>{part}</strong> : part)}</p>
         </article>)}
@@ -56,10 +106,12 @@ const stepEmphasis = [
     <section class="school-extra" aria-labelledby="mese-existing-title mese-deposit-title">
       <div class="school-wrap school-section">
         <article id="aderisci" class="school-path mese-existing">
-          <ValueTexture />
+          <div class="school-texture mese-texture" aria-hidden="true">
+            {[mark1, mark2, mark3, mark4, mark5, mark6].map(src => <img src={src} width="50" height="50" loading="lazy" decoding="async" alt="" />)}
+          </div>
           <div class="mese-existing-heading">
             <span class="school-path-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none" focusable="false"><circle cx="24" cy="14" r="8" /><path d="M8 43v-5c0-9 7-14 16-14s16 5 16 14v5M18 35l4 4 9-10" /></svg>
+              <img src={promoIcon} width="48" height="48" loading="lazy" decoding="async" alt="" />
             </span>
             <h2 id="mese-existing-title">{withoutHeadingPeriods(mese.existing.title)}</h2>
           </div>
@@ -81,9 +133,14 @@ const stepEmphasis = [
     <section class="school-story" aria-labelledby="mese-story-title">
       <div class="school-wrap school-section school-story-grid">
         <figure>
-          <AssetImage src="/assets/home/hero-famiglia-abbraccio.jpg" alt="Una famiglia condivide un abbraccio a casa"
-            width={800} height={1000} fit="cover" widths={[400, 600, 800]}
-            sizes="(max-width: 800px) 92vw, 40vw" format="webp" loading="lazy" />
+          <picture>
+            <source media="(min-width: 801px)" type="image/webp" srcset={portrait.srcSet.attribute}
+              sizes="(max-width: 1000px) calc(52vw - 41px), (max-width: 1248px) calc(52vw - 58px), 592px"
+              width="980" height="1000" />
+            <Image class="school-story-photo mese-reading" src={storyPhoto} alt={storyAlt}
+              widths={[350, 490, 700, 980, 1400]} sizes="(max-width: 500px) calc(100vw - 32px), calc(100vw - 48px)"
+              format="webp" quality={80} loading="lazy" decoding="async" />
+          </picture>
         </figure>
         <div>
           <h2 id="mese-story-title">{withoutHeadingPeriods(mese.story.title)}</h2>
