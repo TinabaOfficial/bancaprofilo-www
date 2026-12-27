@@ -1,4 +1,7 @@
 ---
+import marketsIcon from '../../assets/media/education/INVESTIMENTI.svg?url';
+import savingsIcon from '../../assets/media/education/SALVADANAIO.svg?url';
+import appIcon from '../../assets/media/education/APP.svg?url';
 import LandingPageLayout from '../../layouts/LandingPageLayout.astro';
 import AssetImage from '../../components/AssetImage.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -21,24 +24,28 @@ const eventVideo = {
   href: investiamoStartingFinance,
 };
 const dateFormat = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'Europe/Rome' });
+// Posizioni finali in percentuale della foto quadrata.
+const heroTiles = [
+  { id: 'A2', x: 48, y: 16, size: 15 },
+  { id: 'A3', x: 73, y: 22, size: 17 },
+  { id: 'A4', x: 87, y: 40, size: 14 },
+  { id: 'A5', x: 71, y: 49, size: 13 },
+];
 const appGuides = [
   {
     title: 'News dai mercati',
     text: 'Segui le videoanalisi per capire, per esempio, come un annuncio sui dazi si riflette sui mercati.',
-    image: 'app-approfondimenti.webp',
-    alt: 'Sezione Tutti gli approfondimenti dell’App Tinaba con le anteprime delle videoanalisi',
+    icon: marketsIcon,
   },
   {
     title: 'Guide al risparmio',
     text: 'Parti da un obiettivo e metti da parte un po’ alla volta. Puoi provare a farlo con un Salvadanaio.',
-    image: 'app-obiettivo-risparmio.webp',
-    alt: 'Schermata dei Salvadanai con il pulsante Crea un nuovo salvadanaio',
+    icon: savingsIcon,
   },
   {
     title: 'Tinaba in Pillole',
     text: 'Brevi video sulle funzioni dell’App Tinaba. Per esempio, scopri come ricaricare la carta o consultare i movimenti.',
-    image: 'app-gestione-carta.webp',
-    alt: 'Comandi per ricaricare la carta prepagata, vedere i movimenti e gestire la carta nell’App Tinaba',
+    icon: appIcon,
   },
 ];
 ---
@@ -61,11 +68,19 @@ const appGuides = [
             </p>
             <a class="button" href="#investiamo">Scopri i progetti <span aria-hidden="true">↓</span></a>
           </div>
-          <AssetImage src="/assets/education/investiamo-schermate.webp"
-            alt="Gli approfondimenti nell’App Tinaba, il blog Investiamo e il canale YouTube su tre smartphone"
-            class="education-illustration" width={812} widths={[320, 480, 640, 812]}
-            sizes="(max-width: 512px) calc(100vw - 3rem), (max-width: 760px) 29rem, min(43vw, 29rem)"
-            format="webp" loading="eager" fetchpriority="high" />
+          <div class="education-illustration">
+            <AssetImage src="/assets/education/A1.webp" alt="Una donna guarda lo smartphone seduta sul divano"
+              width={960} widths={[320, 480, 640, 960, 1200]}
+              sizes="(max-width: 512px) calc(100vw - 3rem), (max-width: 760px) 29rem, min(43vw, 29rem)"
+              format="webp" loading="eager" fetchpriority="high" />
+            <div class="education-tiles" aria-hidden="true">
+              {heroTiles.map(({ id, x, y, size }, order) => (
+                <span style={`--dx:${x - 73}%;--dy:${y - 69}%;--size:${size}%;--order:${order}`}>
+                  <AssetImage src={`/assets/education/${id}.svg`} alt="" width={100} height={100} loading="eager" />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -105,7 +120,9 @@ const appGuides = [
         </div>
       </section>
 
-      <section class="education-blog education-split education-project" aria-labelledby="education-blog-title">
+    </div>
+    <div class="education-blog">
+      <section class="education-shell education-split education-project" aria-labelledby="education-blog-title">
         <div class="education-project-copy">
           <p class="eyebrow">Guide e approfondimenti</p>
           <h2 id="education-blog-title">Il blog Investiamo</h2>
@@ -117,12 +134,7 @@ const appGuides = [
         <article class="education-feature" aria-labelledby="education-article-title">
           {article.cover && <img class="education-article-cover" src={sitePath(article.cover)} alt="" loading="lazy" decoding="async" />}
           <div class="education-feature-copy">
-            <p class="education-meta">
-              Ultimo articolo <span aria-hidden="true">·</span>
-              <time datetime={article.published}>{dateFormat.format(new Date(article.published))}</time>
-            </p>
             <h3 id="education-article-title">{article.title}</h3>
-            {article.excerpt && <p>{article.excerpt}</p>}
             <div class="education-links">
               <a href={article.href}>Leggi l’articolo <span aria-hidden="true">↗</span></a>
               <a class="education-archive" href={blogUrl}>Scopri tutti gli articoli <span aria-hidden="true">↗</span></a>
@@ -131,6 +143,8 @@ const appGuides = [
         </article>
       </section>
 
+    </div>
+    <div class="education-shell education-content-rest">
       <section class="education-course education-split" aria-labelledby="education-course-title">
         <div>
           <p class="eyebrow">Formazione online</p>
@@ -154,12 +168,16 @@ const appGuides = [
           <h2 id="education-app-title">Continua a imparare nell’App Tinaba</h2>
           <p>Segui le notizie finanziarie e trova indicazioni pratiche da usare tutti i giorni.</p>
         </div>
+        <div class="education-app-visual">
+          <AssetImage src="/assets/education/investiamo-schermate.webp" alt=""
+            width={960} widths={[320, 480, 640, 960, 1200]}
+            sizes="(max-width: 760px) min(100vw, 24rem), min(41vw, 30rem)"
+            format="webp" loading="lazy" />
+        </div>
         <ul class="education-app-grid">
           {appGuides.map((guide) => (
             <li>
-              <div class="education-app-visual">
-                <AssetImage src={`/assets/education/${guide.image}`} alt={guide.alt} format="webp" loading="lazy" />
-              </div>
+              <span class="education-app-badge"><img src={guide.icon} alt="" width="56" height="56" loading="lazy" /></span>
               <div>
                 <h3>{guide.title}</h3>
                 <p>{guide.text}</p>
@@ -167,7 +185,6 @@ const appGuides = [
             </li>
           ))}
         </ul>
-        <a class="button education-app-cta" href="#download-app-title">Scarica l’App Tinaba <span aria-hidden="true">↓</span></a>
       </section>
 
       <section class="education-event education-split education-project" aria-labelledby="education-events-title">
@@ -234,9 +251,54 @@ const appGuides = [
     align-items: center;
   }
   .education-illustration {
+    position: relative;
     width: min(100%, 29rem);
-    height: auto;
     justify-self: center;
+  }
+  .education-illustration > img { display: block; width: 100%; height: auto; }
+  .education-tiles, .education-tiles span { position: absolute; inset: 0; pointer-events: none; }
+  .education-tiles { overflow: clip; clip-path: inset(0 0 36%); }
+  .education-tiles span {
+    transform-origin: 73% 69%;
+    transform: translate(var(--dx), var(--dy));
+  }
+  .education-tiles img {
+    position: absolute;
+    left: 73%;
+    top: 69%;
+    width: var(--size);
+    height: auto;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 5px 5px rgb(16 32 48 / 22%));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .education-tiles span {
+      animation: education-rise 1050ms linear calc(var(--order) * 225ms) backwards;
+    }
+    .education-hero:has(:focus-visible) .education-tiles span {
+      animation-name: education-rise, education-rise;
+    }
+    @media (hover: hover) {
+      .education-hero:hover .education-tiles span { animation-name: education-rise, education-rise; }
+    }
+    @media (hover: none) {
+      @supports (animation-timeline: view()) and (animation-range: entry) {
+        .education-illustration { view-timeline: --education-photo block; }
+        .education-tiles span {
+          animation: education-rise linear both;
+          animation-timeline: --education-photo;
+          animation-range: entry calc(12% + var(--order) * 7%) entry calc(46% + var(--order) * 7%);
+        }
+      }
+    }
+  }
+  @keyframes education-rise {
+    from { transform: scale(.55); }
+    23% {
+      transform: translateY(-11%) scale(.64);
+      animation-timing-function: cubic-bezier(.18, .62, .28, 1);
+    }
+    to { transform: translate(var(--dx), var(--dy)); }
   }
   .eyebrow { color: var(--accent-dark); }
   h1, h2, h3, p { margin: 0; }
@@ -248,7 +310,7 @@ const appGuides = [
   .education-intro-detail { margin-top: .75rem; max-width: 45ch; }
   .education-intro .button { margin-top: 1.25rem; }
   .education-content { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-  .education-section-heading { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .education-content-rest { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
   .education-section-heading p { max-width: 62ch; margin-top: .75rem; }
   .education-split {
     display: grid;
@@ -270,7 +332,11 @@ const appGuides = [
   .education-stats > div { display: flex; flex-direction: column-reverse; gap: .2rem; }
   .education-stats dd { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
   .education-stats dt { font-size: .9rem; }
-  .education-blog, .education-app, .education-event {
+  .education-blog {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: #FFD9C2;
+  }
+  .education-app, .education-event {
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
     padding-top: clamp(2rem, 5vw, 3.5rem);
     border-top: 1px solid #c9d8e3;
@@ -296,7 +362,7 @@ const appGuides = [
     gap: .5rem 1.1rem;
     margin-top: 1rem;
   }
-  .education-links a, .education-archive, .education-intro .button, .education-app-cta {
+  .education-links a, .education-archive, .education-intro .button {
     display: inline-flex;
     align-items: center;
     gap: .4em;
@@ -416,36 +482,59 @@ const appGuides = [
   .education-course-certificate { margin-top: .85rem; }
   .education-course .education-archive { margin-top: 1rem; }
   .education-course .education-archive:hover { color: #11456c; background: var(--white); }
+  .education-app {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .education-section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    text-wrap: balance;
+  }
+  .education-app p {
+    font-size: clamp(1rem, 1.55vw, 1.25rem);
+    line-height: 1.32;
+  }
+  .education-app-visual {
+    width: min(100%, 24rem);
+    justify-self: center;
+    clip-path: inset(-2rem -2rem 0);
+  }
+  .education-app-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 32%));
+  }
   .education-app-grid {
     display: grid;
-    gap: 1rem;
-    margin: 0 0 1.5rem;
+    gap: clamp(2rem, 3.2vw, 2.75rem);
+    margin: 0;
     padding: 0;
     list-style: none;
   }
   .education-app-grid li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    align-items: center;
-    gap: .75rem;
-    padding: .85rem;
-    border: 1px solid #c9d8e3;
-    border-radius: var(--radius);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.125rem, 2.5vw, 2rem);
   }
-  .education-app-grid h3 { margin-bottom: .35rem; font-size: 1.15rem; }
-  .education-app-grid p { font-size: .9rem; }
-  .education-app-visual {
+  .education-app-badge {
     display: grid;
     place-items: center;
-    min-width: 0;
-    padding: .25rem;
-    border-radius: .5rem;
-    background: #f0f5f8;
+    align-self: start;
+    --icon-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    --badge-scale: .7225;
+    width: calc((var(--icon-size) + clamp(1rem, 1.7vw, 1.5rem) + 2px) * var(--badge-scale));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #CFE0EE;
   }
-  .education-app-visual img { width: auto; max-width: 100%; max-height: 7rem; border-radius: .3rem; }
-  .education-app-cta { min-height: 48px; }
+  .education-app-badge img { width: calc(var(--icon-size) * .8 * var(--badge-scale)); height: auto; }
+  .education-app-grid h3 {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    letter-spacing: -.02em;
+    margin-bottom: .15rem;
+  }
   .education-event .education-meta { margin-top: 1rem; }
-  :global(#download-app-title) { scroll-margin-top: 7rem; }
   .education-help {
     padding-block: clamp(2.5rem, 6vw, 4rem);
     background: #f0f5f8;
@@ -458,8 +547,18 @@ const appGuides = [
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(1.75rem, 5vw, 4.5rem);
     }
-    .education-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .education-app-grid li { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1rem; }
-    .education-app-visual { min-height: 7.5rem; }
+    .education-app {
+      grid-template-columns: minmax(0, 42fr) minmax(0, 55fr);
+      grid-template-rows: auto auto;
+      column-gap: 3%;
+      align-content: center;
+    }
+    .education-app-visual {
+      grid-area: 1 / 1 / 3 / 2;
+      align-self: center;
+      width: 100%;
+    }
+    .education-section-heading { align-self: end; }
+    .education-app-grid { align-self: start; }
   }
 </style>
