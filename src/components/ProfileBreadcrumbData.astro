@@ -5,9 +5,12 @@ interface Props { slug: string }
 const { slug } = Astro.props;
 const data = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: getBreadcrumbs(slug).map((item, index) => ({
-    '@type': 'ListItem', position: index + 1, name: item.label, item: siteUrl(item.href),
-  })),
+  // Only include entries with a real destination; section labels may not be pages.
+  itemListElement: getBreadcrumbs(slug)
+    .filter((item) => item.href)
+    .map((item, index) => ({
+      '@type': 'ListItem', position: index + 1, name: item.label, item: siteUrl(item.href),
+    })),
 };
 ---
 <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />

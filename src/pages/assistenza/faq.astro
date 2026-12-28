@@ -18,6 +18,21 @@ const searchItems = faqCategories.flatMap(category =>
   }))),
 );
 
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqCategories.flatMap(category =>
+    category.groups.flatMap(group => group.questions.map(question => ({
+      '@type': 'Question',
+      name: question.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: question.answer,
+      },
+    }))),
+  ),
+};
+
 const iconForGroup = (title: string, fallback: string) => {
   if (/come aprire|registrazione|apertura|minorenni|under 18/i.test(title)) return 'condivisione';
   if (/conto|carta|informazioni/i.test(title)) return 'conto-carta';
@@ -30,6 +45,8 @@ const iconForGroup = (title: string, fallback: string) => {
   socialImage="/social/faq-struttura.png"
   socialImageAlt="Domande frequenti di Tinaba di Banca Profilo organizzate per argomento">
   <ProfileBreadcrumbData slug="assistenza/faq" />
+  <script is:inline type="application/ld+json"
+    set:html={JSON.stringify(faqStructuredData).replaceAll('<', '\\u003c')} />
   <main id="contenuto" class="faq-page">
     <header class="faq-hero">
       <div class="faq-wrap">
