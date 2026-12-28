@@ -113,19 +113,18 @@
   border-radius: var(--radius);
   background: var(--wishope-light);
 }
-.wishope-christmas-intro, .wishope-participate {
+.wishope-participate {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 4.5vw, 4rem);
   align-items: center;
 }
 .wishope-christmas-intro {
-  gap: clamp(.85rem, 3vw, 2.5rem);
   padding: .25rem 0 clamp(1rem, 3vw, 1.65rem);
 }
 .wishope-christmas-intro .eyebrow { margin-bottom: .6rem; }
 .wishope .wishope-christmas-dates { margin-top: .65rem; color: var(--ink-soft); font-size: .9rem; }
-.wishope-christmas-summary { max-width: 49ch; color: var(--ink-soft); }
+.wishope-christmas-summary { margin-top: 1rem; max-width: 72ch; color: var(--ink-soft); }
 .wishope .wishope-christmas-claim { margin-bottom: .35rem; color: var(--ink); font-size: 1.1rem; font-weight: 700; }
 .wishope-participate h2 + p { max-width: 48ch; margin-top: .9rem; }
 .wishope-gifts {
@@ -141,29 +140,44 @@
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
-  row-gap: .35rem;
+  row-gap: .875rem;
   margin-bottom: .85rem;
-  padding-bottom: .65rem;
+  padding-bottom: 1.25rem;
   background: #fff;
   border: 1px solid var(--wishope-line);
   border-radius: .85rem;
 }
 .wishope-gifts li:has(a) { grid-row: span 5; }
-.wishope-gifts img {
+.wishope-gifts li > img {
   width: 100%;
-  aspect-ratio: 2.84;
-  max-height: 9.5rem;
+  height: auto;
+  aspect-ratio: 2.4;
   object-fit: cover;
   border-radius: calc(.85rem - 1px) calc(.85rem - 1px) 0 0;
 }
 .wishope-gifts li > :not(img) { margin-inline: var(--card-inset); }
 .wishope-gifts h3 {
   margin-top: .45rem;
-  font-size: clamp(1.12rem, 2vw, 1.3rem);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.25;
+  letter-spacing: -.02em;
   text-wrap: pretty;
 }
-.wishope-gifts p { color: var(--ink-soft); font-size: .95rem; }
-.wishope-gifts .wishope-gift-partner { color: var(--wishope-blue); font-size: .875rem; font-weight: 700; }
+.wishope-gifts p { color: var(--ink-soft); font-size: .8125rem; }
+.wishope-gifts .wishope-gift-partner {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  color: var(--wishope-blue);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.wishope-gift-partner img {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
 .wishope-gifts .wishope-link { font-size: .92rem; }
 .wishope-all-projects {
   display: flex;
@@ -175,8 +189,17 @@
   padding-top: clamp(.9rem, 2.75vw, 1.35rem);
   border-top: 1px solid var(--wishope-line);
 }
+.wishope-all-projects > div { flex: 1 1 59ch; container-type: inline-size; }
+.wishope-all-projects img {
+  float: left;
+  transform: scale(1.38);
+  transform-origin: left center;
+  width: clamp(2.5rem, calc(50cqi - 16rem), min(5rem, 8.5vw));
+  height: auto;
+  margin-right: calc(clamp(2.5rem, calc(50cqi - 16rem), min(5rem, 8.5vw)) * .38 + clamp(1rem, 3cqi, 1.5rem));
+}
 .wishope-all-projects h3 { font-size: clamp(1.2rem, 2.4vw, 1.55rem); }
-.wishope-all-projects p { max-width: 59ch; margin-top: .45rem; color: var(--ink-soft); }
+.wishope-all-projects p { max-width: calc(59ch + 6rem); margin-top: .45rem; color: var(--ink-soft); }
 .wishope-all-projects .button { margin: 0; }
 .wishope-roles { margin: 0; }
 .wishope-roles > div { padding: .8rem 0; border-top: 1px solid var(--wishope-line); }
@@ -250,6 +273,7 @@
 
 @media (min-width: 1060px) {
   .wishope-gifts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wishope-gifts li > img { aspect-ratio: 2; }
 }
 
 @media (701px <= width <= 900px) {
@@ -264,7 +288,7 @@
 }
 
 @media (max-width: 700px) {
-  .wishope-hero-layout, .wishope-how, .wishope-christmas-intro, .wishope-participate { grid-template-columns: 1fr; }
+  .wishope-hero-layout, .wishope-how, .wishope-participate { grid-template-columns: 1fr; }
   .wishope-hero figure { max-width: 27rem; }
   .wishope-editions { grid-template-columns: minmax(0, 29rem); row-gap: 1rem; }
   .wishope-edition { grid-row: auto; grid-template-rows: none; }
@@ -276,5 +300,5 @@
     grid-row: auto;
     grid-template-rows: none;
   }
-  .wishope-gifts img { max-height: 6.75rem; }
+  .wishope-gifts li > img { aspect-ratio: 2; }
 }

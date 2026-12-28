@@ -8,7 +8,7 @@ import { christmas2026, wishopePath, wishopeResults, wishopeSlug, wishopeSteps }
 import '../../styles/wishope.css';
 
 const description = 'Con WISHOPe scegli un regalo solidale e le associazioni lo consegnano a chi ne ha bisogno. Scopri i progetti e come partecipare.';
-const giftAlt = 'Due persone si passano un pacco regalo bianco con un fiocco arancione';
+const giftAlt = 'Due mani porgono un regalo solidale con il logo WISHOPe e un fiocco arancione';
 const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date());
 const christmasOpen = date >= christmas2026.start && date <= christmas2026.end;
 const christmasEnded = date > christmas2026.end;
@@ -16,7 +16,7 @@ const { wishopeProposal } = siteConfig.destinations;
 ---
 
 <LandingPageLayout title="WISHOPe, regali solidali | Tinaba di Banca Profilo"
-  {description} path={wishopePath} socialImage="/social/wishope.png" socialImageAlt={giftAlt}>
+  {description} path={wishopePath} socialImage="/social/wishope-regalo-solidale.jpg" socialImageMeta={{ type: "image/jpeg", width: 1200, height: 1200 }} socialImageAlt={giftAlt}>
   <ProfileBreadcrumbData slug={wishopeSlug} />
   <main id="contenuto" class="wishope">
     <header class="wishope-hero">
@@ -30,8 +30,8 @@ const { wishopeProposal } = siteConfig.destinations;
             <a class="button" href="#progetti">Esplora i progetti <span aria-hidden="true">↓</span></a>
           </div>
           <figure>
-            <AssetImage src="/assets/community/wishope-header.png" alt={giftAlt}
-              widths={[360, 540, 780, 1040]} sizes="(max-width: 700px) min(88vw, 29rem), min(43vw, 34rem)"
+            <AssetImage src="/assets/community/wishope-regalo-solidale.webp" alt={giftAlt}
+              width={1088} quality={80} widths={[360, 432, 544, 720, 864, 1088]} sizes="(max-width: 700px) min(90vw, 27rem), min(43vw, 34rem)"
               format="webp" loading="eager" fetchpriority="high" />
           </figure>
         </div>
@@ -68,10 +68,6 @@ const { wishopeProposal } = siteConfig.destinations;
             <div>
               <p class="eyebrow">{christmasOpen ? 'Progetto in corso' : 'Campagna solidale'}</p>
               <h2 id="wishope-projects-title">WISHOPe Natale 2026</h2>
-              <p class="wishope-christmas-dates">
-                Dal <time datetime={christmas2026.start}>26 novembre 2026</time>
-                al <time datetime={christmas2026.end}>10 gennaio 2027</time>
-              </p>
             </div>
             <div class="wishope-christmas-summary">
               <p class="wishope-christmas-claim">Il regalo che serve davvero</p>
@@ -80,16 +76,23 @@ const { wishopeProposal } = siteConfig.destinations;
                   ? 'L’edizione è conclusa. Qui puoi scoprire che cosa hanno portato avanti le quattro associazioni.'
                   : 'Scegli un regalo tra i quattro progetti di Natale. Puoi aggiungere un augurio: i volontari porteranno il tuo messaggio insieme al regalo.'}
               </p>
+              <p class="wishope-christmas-dates">
+                Dal <time datetime={christmas2026.start}>26 novembre 2026</time>
+                al <time datetime={christmas2026.end}>10 gennaio 2027</time>
+              </p>
             </div>
           </div>
           <ul class="wishope-gifts" role="list">
-            {christmas2026.gifts.map(({ title, partner, text, image, alt, href, cta }) => (
+            {christmas2026.gifts.map(({ title, partner, logo, text, image, alt, href, cta }) => (
               <li>
-                <AssetImage src={image} {alt} widths={[320, 480, 640, 960]}
+                <AssetImage src={image} {alt} width={960} quality={78} widths={[272, 360, 480, 544, 720, 960, 1080]}
                   sizes="(max-width: 570px) calc(100vw - 2.5rem), (max-width: 1059px) 46vw, min(22vw, 17rem)"
                   format="webp" loading="lazy" />
                 <h3>{title}</h3>
-                <p class="wishope-gift-partner">{partner}</p>
+                <p class="wishope-gift-partner">
+                  <AssetImage src={logo} alt="" widths={[48, 96, 128]} sizes="48px" format="webp" quality={90} loading="lazy" />
+                  {partner}
+                </p>
                 <p>{text}</p>
                 {christmasOpen && <a class="wishope-link" {href}>{cta} <span aria-hidden="true">↗</span></a>}
               </li>
@@ -98,6 +101,9 @@ const { wishopeProposal } = siteConfig.destinations;
           {christmasOpen && (
             <div class="wishope-all-projects">
               <div>
+                <AssetImage src="/assets/community/wishope-natale-2026/tutti-progetti.png"
+                  alt="Box WISHOPe con alimenti, prodotti per l’igiene, materiale scolastico e indumenti invernali"
+                  width={224} widths={[56, 112, 168, 224]} sizes="(max-width: 700px) 56px, 111px" format="webp" loading="lazy" />
                 <h3>Un regalo per tutti e quattro i progetti</h3>
                 <p>Con la box «Tutti i progetti» sostieni le quattro associazioni con un solo acquisto. WISHOPe aggiunge il proprio contributo al tuo.</p>
               </div>
@@ -133,7 +139,7 @@ const { wishopeProposal } = siteConfig.destinations;
           {wishopeResults.map(({ year, end, endLabel, gifts, donors, people, href, video, image, alt }) => (
             <article class="wishope-edition">
               <AssetImage class="wishope-edition-image" src={image} {alt}
-                widths={[320, 480, 640]} sizes="(max-width: 700px) min(90vw, 29rem), min(28vw, 24rem)"
+                width={720} quality={78} widths={[320, 384, 480, 640, 720, 812]} sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 900px) 40vw, min(28vw, 24rem)"
                 format="webp" loading="lazy" />
               <div class="wishope-edition-heading">
                 <h3>WISHOPe Natale {year}</h3>
