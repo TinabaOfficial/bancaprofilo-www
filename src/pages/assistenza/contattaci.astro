@@ -68,7 +68,14 @@ const structuredData = {
           <a class="contact-action" href={`mailto:${contact.email}`}>Invia un’email <span aria-hidden="true">↗</span></a>
         </article>
         <article class="contact-card contact-card-chat">
-          <ProfileServiceIcon service="supporto" />
+          <span class="contact-symbol" aria-hidden="true">
+            <svg viewBox="0 0 64 48" focusable="false">
+              <path d="M16 6h32a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9H29l-14 8v-8a9 9 0 0 1-8-9V15a9 9 0 0 1 9-9Z" fill="currentColor" />
+              <circle cx="22" cy="22" r="2.5" fill="var(--white)" />
+              <circle cx="32" cy="22" r="2.5" fill="var(--white)" />
+              <circle cx="42" cy="22" r="2.5" fill="var(--white)" />
+            </svg>
+          </span>
           <h3>Apri la chat</h3>
           <p>Accedi al supporto online per parlare con un operatore.</p>
           <div class="contact-card-detail">

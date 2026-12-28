@@ -661,3 +661,14 @@ casi corretti superati localmente; check/build/output/A11Y superati.
 modifica a pagine, asset, configurazioni o workflow. Rapporto e backup:
 docs/staging-tests-20261218.md e outputs/staging-tests-20261218/.
 Produzione e WordPress esclusi; verificare il risultato del workflow dopo invio.
+
+
+## Contattaci: fumetto chat nello staging — 28 dicembre 2026
+
+Su richiesta, dalla base ecdc853 sostituita la sola icona della scheda chat
+con un fumetto blu a tre puntini; telefono invariato. Nessun testo o link
+modificato. Confronto: 168 HTML e tutti gli asset invariati; nell’unico HTML
+diverso cambia solo il simbolo. Check/build/output/A11Y superati. L’ultimo
+staging aveva già dieci test browser falliti su altre pagine: non modificati
+né quei contenuti né i test. Confrontare gli esiti remoti prima della consegna.
+Produzione e WordPress esclusi. Dettagli: docs/contattaci-chat-staging-20261228.md.
