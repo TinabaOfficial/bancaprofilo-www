@@ -6,6 +6,7 @@ if (page) {
   const categories = [...page.querySelectorAll<HTMLElement>('[data-category]')];
   const results = page.querySelector<HTMLElement>('[data-faq-results]')!;
   const form = page.querySelector<HTMLFormElement>('[data-faq-search]')!;
+  const searchBand = page.querySelector<HTMLElement>('[data-faq-search-band]')!;
   const input = page.querySelector<HTMLInputElement>('#faq-search-input')!;
   const searchItems = [...page.querySelectorAll<HTMLElement>('[data-search-item]')];
   const status = page.querySelector<HTMLElement>('[data-result-status]')!;
@@ -16,6 +17,7 @@ if (page) {
     .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('it');
 
   form.hidden = false;
+  searchBand.hidden = false;
   page.querySelectorAll<HTMLButtonElement>('[data-expand]').forEach(button => {
     button.hidden = false;
     const details = [...button.closest('[data-group]')!.querySelectorAll<HTMLDetailsElement>('details')];
@@ -36,8 +38,12 @@ if (page) {
   function renderRoute(focus = false, scroll = true) {
     let id = '';
     try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { /* malformed hash: show index */ }
+    const questionTarget = id
+      ? page.querySelector<HTMLDetailsElement>(`[data-faq-question][id="${CSS.escape(id)}"]`)
+      : null;
     const selectedCategory = categories.find(category => category.id === id
-      || [...category.querySelectorAll<HTMLElement>('[data-group]')].some(group => group.id === id));
+      || category.querySelector<HTMLElement>(`[data-group][id="${CSS.escape(id)}"]`)
+      || (questionTarget && category.contains(questionTarget)));
     audience = selectedCategory?.dataset.audience
       ?? (audienceIndexes.some(index => index.id === id) ? id : audience);
     audienceIndexes.forEach(index => { index.hidden = index.dataset.audienceIndex !== audience; });
@@ -47,25 +53,31 @@ if (page) {
     });
     input.placeholder = audience === 'business'
       ? 'Es. incassi, registrazione, sicurezza' : 'Es. bonifico, carta, Conto Deposito';
-    const selectedGroup = selectedCategory?.querySelector<HTMLElement>(`[data-group="${CSS.escape(id)}"]`);
+    const selectedGroup = selectedCategory
+      ? [...selectedCategory.querySelectorAll<HTMLElement>('[data-group]')]
+        .find(group => group.id === id || (questionTarget && group.contains(questionTarget)))
+      : null;
+    if (questionTarget) questionTarget.open = true;
     root.hidden = Boolean(selectedCategory);
     browser.hidden = !selectedCategory;
     categories.forEach(category => {
       category.hidden = category !== selectedCategory;
       category.querySelector<HTMLElement>('[data-group-overview]')!.hidden = Boolean(selectedGroup);
       category.querySelector<HTMLElement>('[data-detail-layout]')!.hidden = !selectedGroup;
+      category.querySelector<HTMLElement>('[data-group-overview-back]')!.hidden = Boolean(selectedGroup);
+      category.querySelector<HTMLElement>('[data-detail-parent]')!.hidden = !selectedGroup;
       category.querySelectorAll<HTMLElement>('[data-group]').forEach(group => {
         group.hidden = group !== selectedGroup;
       });
     });
     page.querySelectorAll<HTMLAnchorElement>('[data-group-nav]').forEach(link => {
-      if (link.dataset.groupNav === id) link.setAttribute('aria-current', 'location');
+      if (link.dataset.groupNav === selectedGroup?.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    const target = selectedGroup ?? selectedCategory
+    const target = questionTarget ?? selectedGroup ?? selectedCategory
       ?? (id ? document.getElementById(id) : null);
     if (target) {
-      if (focus) target.querySelector<HTMLElement>('h2, h3')?.focus({ preventScroll: true });
+      if (focus) (questionTarget?.querySelector<HTMLElement>('summary') ?? target.querySelector<HTMLElement>('h2, h3'))?.focus({ preventScroll: true });
       if (scroll) target.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
@@ -83,7 +95,7 @@ if (page) {
       if (!item.hidden) count += 1;
     });
     status.textContent = count
-      ? `${count} ${count === 1 ? 'argomento trovato' : 'argomenti trovati'}. La ricerca non include ancora le risposte.`
+      ? `${count} ${count === 1 ? 'risposta trovata' : 'risposte trovate'}.`
       : 'Nessun argomento trovato. Prova un altro termine oppure contatta l’assistenza.';
   }
 
