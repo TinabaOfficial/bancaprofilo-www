@@ -1,6 +1,9 @@
-.about-page:has(.charity-source-page) .about-editorial-hero {
-  padding-bottom: 1.5rem;
+.cc-hero.charity-hero { grid-template-columns: 1.4fr 1fr; gap: 2.5rem; }
+@media (max-width: 900px) {
+  .cc-hero.charity-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .charity-hero .cc-hero-photo { width: min(100%, 480px); margin-inline: auto; }
 }
+.charity-hero .cc-hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; max-height: none; border-radius: 0; object-fit: contain; }
 .about-page .charity-start {
   padding-top: 1.5rem;
 }
@@ -13,16 +16,11 @@
 .charity-source-page figure {
   margin: 0;
 }
-.charity-start .cc-split img, .charity-shop img {
+.charity-shop img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 1.4rem;
-}
-.charity-start figcaption {
-  margin-top: .75rem;
-  color: var(--ink-soft);
-  font-size: .8rem;
 }
 .charity-feature-grid {
   display: grid;
@@ -47,7 +45,7 @@
 }
 .charity-project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
 }
 .charity-project-grid article {
@@ -63,7 +61,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.5;
+  aspect-ratio: 7 / 5;
   object-fit: cover;
 }
 .charity-project-copy {
@@ -89,6 +87,9 @@
 }
 .charity-contact {
   background: #dce9f1;
+}
+@media (min-width: 1001px) {
+  .charity-project-copy { padding: 1rem; }
 }
 @media (max-width: 1000px) {
   .charity-project-grid {

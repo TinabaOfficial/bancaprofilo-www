@@ -4,36 +4,27 @@ import ProfileServiceIcon from '../ProfileServiceIcon.astro';
 import { charityCampaigns } from '../../data/charity';
 import { siteConfig } from '../../config/site';
 import '../../styles/charity-page.css';
+const orderedCampaigns = [...charityCampaigns].sort((a, b) => Number(a.closed) - Number(b.closed));
 const features = [
-  { icon: 'condivisione', title: 'Condividi la tua causa', text: 'Diffondi l’iniziativa sui social e nei messaggi, per coinvolgere le persone vicine al tuo progetto.' },
-  { icon: 'progetti-comuni', title: 'Racconta i progressi', text: 'Pubblica foto, risultati e aggiornamenti per mantenere sempre aggiornati i partecipanti.' },
-  { icon: 'pagamenti', title: 'Invita a contribuire', text: 'Ricevi contributi tramite App Tinaba, carta o bonifico, secondo le modalità della raccolta.' },
+  { icon: 'condivisione', image: '/assets/charity/C1.svg', title: 'Condividi la tua causa', text: 'Diffondi l’iniziativa sui social e nei messaggi, per coinvolgere le persone vicine al tuo progetto.' },
+  { icon: 'progetti-comuni', image: '/assets/charity/C2.svg', title: 'Racconta i progressi', text: 'Pubblica foto, risultati e aggiornamenti per mantenere sempre aggiornati i partecipanti.' },
+  { icon: 'pagamenti', image: '/assets/charity/C3.svg', title: 'Invita a contribuire', text: 'Ricevi contributi tramite App Tinaba, carta o bonifico, secondo le modalità della raccolta.' },
 ];
 ---
 
 <div class="charity-source-page">
   <section class="cc-section charity-start" aria-labelledby="charity-start-title">
     <div class="cc-wrap">
-      <div class="cc-split">
-        <div>
-          <p class="eyebrow">Per enti, associazioni e aziende</p>
-          <h2 id="charity-start-title">Crea la tua<br /><em>iniziativa di Charity</em></h2>
-          <p>Definisci l’obiettivo della raccolta e presenta il tuo progetto in una pagina
-            responsive, ottimizzata per desktop, smartphone e tablet.</p>
-          <p>Puoi coinvolgere i tuoi sostenitori, ricevere contributi e condividere gli
-            aggiornamenti dell’iniziativa.</p>
-          <a class="button" href="#cosa-puoi-fare">Cosa puoi fare <span aria-hidden="true">↓</span></a>
-        </div>
-        <figure>
-          <AssetImage src="/assets/charity/city-angels.png"
-            alt="Volontari dei City Angels aiutano una persona in strada"
-            width={900} widths={[440, 700, 900]} sizes="(max-width: 760px) 92vw, 45vw" loading="eager" />
-          <figcaption>Una delle iniziative presentate nella sezione Charity.</figcaption>
-        </figure>
-      </div>
+      <p class="eyebrow">Per enti, associazioni e aziende</p>
+      <h2 id="charity-start-title">Crea la tua <em>iniziativa di Charity</em></h2>
+      <p>Definisci l’obiettivo della raccolta e presenta il tuo progetto in una pagina
+        responsive, ottimizzata per desktop, smartphone e tablet.</p>
+      <p>Puoi coinvolgere i tuoi sostenitori, ricevere contributi e condividere gli
+        aggiornamenti dell’iniziativa.</p>
+      <a class="button" href="#cosa-puoi-fare">Cosa puoi fare <span aria-hidden="true">↓</span></a>
       <div id="cosa-puoi-fare" class="charity-feature-grid">
         {features.map(feature => <article>
-          <ProfileServiceIcon service={feature.icon} />
+          <ProfileServiceIcon service={feature.icon} image={feature.image} />
           <h3>{feature.title}</h3><p>{feature.text}</p>
         </article>)}
       </div>
@@ -48,9 +39,9 @@ const features = [
         <p>Scopri alcune delle raccolte create.</p>
       </div>
       <div class="charity-project-grid">
-        {charityCampaigns.map(campaign => <article>
+        {orderedCampaigns.map(campaign => <article>
           <figure><AssetImage src={`/assets/charity/${campaign.image}`} alt={campaign.alt}
-            width={650} widths={[320, 440, 650]} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 44vw, 28vw"
+            width={650} widths={[320, 440, 650]} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 44vw, 22vw"
             loading="lazy" /></figure>
           <div class="charity-project-copy">
             <p class="eyebrow">{campaign.organization}</p>
@@ -79,9 +70,9 @@ const features = [
           Vai allo store <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <figure><AssetImage src="/assets/charity/negozio-solidale.jpg"
-        alt="Una bambina raffigurata nell’iniziativa del negozio solidale della Fondazione Il Fatto Quotidiano"
-        width={900} widths={[440, 650, 900]} sizes="(max-width: 760px) 92vw, 45vw" loading="lazy" /></figure>
+      <figure><AssetImage src="/assets/charity/negozio-solidale-maglietta-fondazione-il-fatto-quotidiano.webp"
+        alt="Una bambina indossa una maglietta bianca con il logo della Fondazione Il Fatto Quotidiano"
+        width={980} height={700} widths={[420, 700, 980, 1400]} format="webp" quality={82} sizes="(max-width: 760px) 92vw, 45vw" loading="lazy" /></figure>
     </div>
   </section>
 
