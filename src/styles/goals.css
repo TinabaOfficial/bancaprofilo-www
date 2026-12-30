@@ -23,44 +23,15 @@
   left: 17%;
   top: 19%;
   transform: none;
-  animation-delay: 1s;
 }
 .goals-phones img:nth-child(3) {
   width: 99%;
   left: -18%;
   top: 31.5%;
   transform: none;
-  animation-delay: 2s;
 }
 @media (max-width: 760px) {
   .goals-phones { order: 2; max-width: 340px; }
-}
-.goals-phones button { display: none; }
-@keyframes goal-screen {
-  0%, 53.5%, 100% { opacity: 0; translate: 0 8px; }
-  3.5%, 50% { opacity: 1; translate: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .goals-phones.is-visible img {
-    animation-name: goal-screen;
-    animation-duration: 6s;
-    animation-iteration-count: infinite;
-    animation-fill-mode: both;
-  }
-  .goals-phones.is-paused img { animation-play-state: paused; }
-  .goals-phones.is-visible button {
-    display: block;
-    position: absolute;
-    bottom: 4%;
-    right: 3%;
-    min-height: 44px;
-    padding: 0 .75rem;
-    background: white;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 2rem;
-    cursor: pointer;
-  }
 }
 
 .goals-benefits { padding-block: 1.8rem; }
@@ -97,19 +68,27 @@
 }
 .goals-examples article > :is(h3, p) { margin: 0; }
 .goals-examples h3 { font-size: clamp(1.6rem, 2.5vw, 2rem); }
+.goals-examples .profile-service-icon { position: static; transform: none; width: 48px; height: 36px; color: var(--accent); filter: none; }
 .save-page .goals-example-category { font-size: .85rem; color: var(--ink-soft); }
 .goals-manual-note { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .save-page .goals-transparency { font-size: .85rem; color: var(--ink-soft); margin-top: 1.5rem; }
 .goals-transparency a { color: inherit; text-underline-offset: .2em; }
+.goals-availability { margin-top: 1.5rem; border-left: 3px solid var(--accent); padding-left: 1rem; }
+.goals-availability h3 { font-size: 1.2rem; }
+.goals-availability p { margin-bottom: 0; }
+.goals-deposit-comparison { display: grid; gap: 1.5rem; margin-block: 2rem; text-align: left; }
+.goals-deposit-comparison > div { background: #e6eff6; border-radius: .8rem; padding: 1.5rem; }
+.goals-deposit-comparison dt { font-weight: 700; font-size: 1.25rem; }
+.goals-deposit-comparison dd { margin: .7rem 0 0; line-height: 1.7; }
 @media (min-width: 1000px) {
   .save-page--goals .goals-ideas-heading { max-width: none; }
-  .save-page--goals #goals-ideas-title { text-wrap: nowrap; }
 }
 @media (max-width: 760px) {
   .goals-benefits dd { font-size: 1.1rem; }
   .goals-title-continuation { display: block; }
 }
 @media (min-width: 761px) {
+  .goals-deposit-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .goals-benefits dl { grid-template-columns: 1fr 1.1fr .85fr; }
   .goals-benefits dd { font-size: clamp(1rem, 1.8vw, 1.3rem); }
   .goals-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }

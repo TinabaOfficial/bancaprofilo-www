@@ -4,9 +4,19 @@ const pages = [
   ['/privati/pagamenti/pagare-e-trasferire-denaro/', 'transfer'],
   ['/privati/pagamenti/alipay-plus/', 'world'],
   ['/privati/profili/confronta-i-profili/', 'profile'],
-  ['/privati/risparmi/salvadanaio/', 'saving'],
   ['/privati/risparmi/conto-deposito/', 'safe'],
 ] as const;
+
+test('Salvadanaio: tre smartphone statici senza Pausa o Riprendi', async ({ page }) => {
+  await page.goto('/privati/risparmi/salvadanaio/');
+  await expect(page.locator('.goals-phones img')).toHaveCount(3);
+  await expect(page.getByRole('button', { name: /pausa|riprendi/i })).toHaveCount(0);
+  for (const motion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion: motion });
+    expect(await page.locator('.goals-phones img').evaluateAll(images =>
+      images.every(image => getComputedStyle(image).animationName === 'none'))).toBe(true);
+  }
+});
 
 for (const [route, kind] of pages) {
   test(`${kind}: automatic motion, reduced motion and responsive containment`, async ({ page }) => {

@@ -683,3 +683,13 @@ Preservati badge tasso, schermate App e animazioni già pubblicati.
 Gli altri 168 HTML restano invariati, salvo nomi CSS generati.
 Noindex e prefisso preview conservati. Produzione e WordPress esclusi.
 Perimetro e controlli: docs/conto-deposito-staging-20261230.md.
+
+## Staging Salvadanaio — 30 dicembre 2026
+
+Su richiesta esplicita, trasferita l’ultima revisione approvata sulla base d8c86ad.
+Gratuità, risparmio automatico, pianificazione, disponibilità delle somme e
+confronto Conto Deposito. Tre smartphone statici senza Pausa/Riprendi.
+Gli altri 168 HTML equivalenti: soli nomi CSS e SVG identici nei byte normalizzati.
+Noindex conservato; produzione e WordPress esclusi.
+Evidenze: docs/salvadanaio-staging-20261230.md.
+

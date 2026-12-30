@@ -239,3 +239,13 @@ e nella consegna. Pubblicazione limitata allo staging, produzione esclusa.
 - [x] Altri 168 HTML invariati, salvo nomi CSS generati; noindex mantenuto.
 
 Il controllo online segue il workflow Pages. Produzione e WordPress esclusi.
+
+### Staging Salvadanaio — 30 dicembre 2026
+
+- [x] Richiesta esplicita e trasferimento selettivo dalla base d8c86ad.
+- [x] Check, build, 169 HTML e A11Y strutturale superati.
+- [x] Altri 168 HTML equivalenti; noindex e route conservati.
+- [x] QA su cinque viewport e contenuti senza JavaScript.
+
+Evidenze: docs/salvadanaio-staging-20261230.md. Produzione esclusa.
+
