@@ -1,7 +1,7 @@
 ---
 import AboutPageLayout from '../layouts/AboutPageLayout.astro';
 import AssetImage from '../components/AssetImage.astro';
-import { sitePath } from '../config/site';
+import { siteConfig, sitePath } from '../config/site';
 import '../styles/about-story.css';
 
 const heroPhotos = [
@@ -21,13 +21,13 @@ const milestones = [
   { date: '2015', title: 'Nasce Tinaba', text: 'Con il supporto del fondo Sator e la collaborazione con Banca Profilo, prende forma il progetto che unisce tecnologia e servizi bancari.' },
   { date: '2016–2022', title: 'Cresce l’esperienza digitale', text: 'Nuovi prodotti, collaborazioni e competenze ampliano le possibilità di pagamento, condivisione e gestione del denaro.' },
   { date: '2023', title: 'Tecnologia anche per le banche', text: 'Il percorso si amplia con un modello di offerta che permette alle banche di integrare nuovi servizi digitali.' },
-  { date: '2026', title: 'Tinaba di Banca Profilo', text: 'La collaborazione evolve: Banca Profilo segue più direttamente la relazione con i clienti digitali, Tinaba mette a disposizione la piattaforma tecnologica.' },
+  { date: '2026', title: 'Tinaba di Banca Profilo', text: 'Il percorso iniziato nel 2015 si consolida sotto il nome Tinaba di Banca Profilo. Conto, pagamenti, risparmio e investimenti si incontrano in un’unica App.' },
 ];
 ---
 
 <AboutPageLayout slug="chi-siamo"
   title="Chi siamo | Tinaba di Banca Profilo"
-  description="Da Tinaba a Tinaba di Banca Profilo: la nostra evoluzione, i valori e i progetti che mettono in relazione persone, banca e tecnologia."
+  description="Tinaba di Banca Profilo: la nostra evoluzione, i valori e i progetti che mettono in relazione persone, banca e tecnologia."
   socialImage="social/chi-siamo.png"
   socialImageAlt="Due persone condividono un momento davanti allo smartphone"
 >
@@ -36,6 +36,7 @@ const milestones = [
       <div>
         <p class="eyebrow">Tinaba di Banca Profilo</p>
         <h1>Competenze bancarie.<br /><em>Esperienza digitale.</em></h1>
+        <p class="about-v2-lead">L’esperienza di una banca italiana e l’innovazione tecnologica si incontrano per offrirti un modo semplice, evoluto e completo di gestire il tuo denaro.</p>
       </div>
       <figure class="about-hero-photos">
         {heroPhotos.map(({ file, alt }, index) => (
@@ -54,25 +55,21 @@ const milestones = [
         <AssetImage class="about-evolution-logo" src="/assets/about/logo-verticale.svg" alt="" width={733} height={655} />
         <div>
           <p class="eyebrow">Un percorso iniziato nel 2015</p>
-          <h2 id="evolution-title">Da Tinaba a<br /><em>Tinaba di Banca Profilo</em></h2>
-          <p>Dal primo progetto fintech del 2015, la collaborazione tra Banca Profilo e
-            Tinaba ha ampliato l’offerta digitale e avvicinato nuove persone ai servizi della banca.</p>
-          <p>Nel 2026 questo percorso compie un ulteriore passo: Banca Profilo assume un ruolo
-            più diretto nella gestione della relazione con la clientela digitale, mentre Tinaba
-            mette a disposizione la propria piattaforma tecnologica.</p>
-          <p class="about-evolution-note">È il modello <strong>Fintech as a Service</strong>:
-            competenze bancarie e tecnologia lavorano insieme per la tua esperienza in App.</p>
+          <h2 id="evolution-title"><em>Tinaba di Banca Profilo</em></h2>
+          <p>Dal 2015 uniamo l’esperienza di Banca Profilo all’innovazione tecnologica di Tinaba, con l’obiettivo di rendere i servizi bancari e finanziari più semplici e accessibili.</p>
+          <p>Nel 2026 questo percorso si consolida in Tinaba di Banca Profilo: un’esperienza bancaria digitale che integra conto, pagamenti, risparmio e investimenti attraverso un’unica App.</p>
+          <p class="about-evolution-note"><strong>La tecnologia evolve. La fiducia resta.</strong></p>
         </div>
       </div>
       <div class="about-role-pair">
         <article><span class="about-role-label">La relazione bancaria</span><h3>Banca Profilo</h3>
-          <p>È la banca che offre i prodotti e i servizi bancari e finanziari e segue la
-            relazione con la clientela digitale. Le sue competenze nella gestione del patrimonio
-            accompagnano le esigenze di privati e imprenditori.</p>
+          <p>Banca italiana specializzata nel Private &amp; Investment Banking, dal 1995 offre soluzioni per la gestione del patrimonio e le esigenze finanziarie di privati e imprese.</p>
+          <p>È il tuo interlocutore per i prodotti e i servizi bancari e finanziari disponibili tramite l’App Tinaba.</p>
+          <a class="cc-link" href={siteConfig.destinations.bancaProfilo}>Visita il sito di Banca Profilo <span aria-hidden="true">↗</span></a>
         </article>
         <article><span class="about-role-label">L’esperienza tecnologica</span><h3>Tinaba</h3>
-          <p>Mette a disposizione la piattaforma e la tecnologia attraverso cui accedi ai
-            servizi. Un punto di incontro tra conto, pagamenti, risparmi e investimenti.</p>
+          <p>Realtà tecnologica nata nel 2015 per integrare l’esperienza bancaria con le opportunità offerte dal digitale.</p>
+          <p>Sviluppa la piattaforma e l’App attraverso cui accedi ai servizi di Banca Profilo e alle funzionalità digitali disponibili.</p>
         </article>
       </div>
     </div>
@@ -106,6 +103,18 @@ const milestones = [
           <div class="about-value-icon"><AssetImage src={value.icon} alt="" width={32} height={32} /></div>
           <h3>{value.title}</h3><p>{value.text}</p>
         </article>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="sicurezza-e-fiducia" class="cc-section" aria-labelledby="security-title">
+    <div class="cc-wrap">
+      <div class="cc-heading">
+        <p class="eyebrow">Sicurezza e fiducia</p>
+        <h2 id="security-title">La solidità di Banca Profilo.<br /><em>Elevati standard di sicurezza.</em></h2>
+        <p>La fiducia che riponi in Banca Profilo si fonda anche sull’impegno della banca a proteggere i tuoi dati e le tue operazioni.</p>
+        <p>Nei servizi digitali disponibili tramite l’App Tinaba, questo impegno si traduce in misure di sicurezza come la crittografia, il riconoscimento biometrico e il monitoraggio in tempo reale.</p>
+        <a class="cc-link" href={sitePath('/sicurezza/')}>Leggi la guida alla sicurezza <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -149,25 +158,8 @@ const milestones = [
         <h2 id="connections-title">Insieme, per offrirti<br /><em>più possibilità</em></h2>
         <p>Partner con competenze diverse contribuiscono alla piattaforma digitale,
           ai servizi e alle iniziative di Tinaba di Banca Profilo.</p>
+        <a class="cc-link" href={sitePath('/chi-siamo/partnership/')}>Scopri i nostri partner <span aria-hidden="true">↗</span></a>
       </div>
-      <nav class="about-collaboration-links" aria-label="Esplora le nostre collaborazioni">
-        <a href={sitePath('/chi-siamo/partnership/#partner-tecnologici')}>
-          <span class="about-collaboration-icon"><AssetImage src="/assets/about/collaborazioni/E1.svg" alt="" width={34} height={28} /></span>
-          <span>
-            <strong>Partner tecnologici</strong>
-            <span>Le competenze che contribuiscono alla piattaforma e ai servizi digitali.</span>
-            <span class="about-collaboration-action">Esplora i partner tecnologici <span aria-hidden="true">↗</span></span>
-          </span>
-        </a>
-        <a href={sitePath('/chi-siamo/partnership/#partner-commerciali-e-di-servizio')}>
-          <span class="about-collaboration-icon"><AssetImage src="/assets/about/collaborazioni/E2.svg" alt="" width={34} height={28} /></span>
-          <span>
-            <strong>Partner commerciali e di servizio</strong>
-            <span>Collaborazioni per i servizi, la formazione e le esperienze dedicate ai clienti.</span>
-            <span class="about-collaboration-action">Esplora le collaborazioni <span aria-hidden="true">↗</span></span>
-          </span>
-        </a>
-      </nav>
     </div>
   </section>
 </AboutPageLayout>

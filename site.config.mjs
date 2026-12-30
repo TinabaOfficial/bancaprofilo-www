@@ -20,6 +20,7 @@ export const siteConfig = {
   previewUrl: 'https://tinabaofficial.github.io/bancaprofilo-www',
   productionHostname: 'tinaba.bancaprofilo.it',
   destinations: {
+    bancaProfilo: 'https://www.bancaprofilo.it/',
     charityShop: 'https://shop.tinaba.it/1011812/public/1006543/1005935',
     charityCaffe: 'https://crowdfunding.bancaprofilo.it/1006480',
     charityPane: 'https://crowdfunding.tinaba.it/agg-ungiornoperunbarile',

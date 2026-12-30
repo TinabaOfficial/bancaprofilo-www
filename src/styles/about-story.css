@@ -330,3 +330,12 @@
     transform: none;
   }
 }
+.about-page .about-v2-opening .about-v2-lead {
+  margin-top: 1.25rem;
+  max-width: 68ch;
+}
+.about-role-pair .cc-link,
+#sicurezza-e-fiducia .cc-link,
+.about-collaborations .cc-link {
+  margin-top: 1rem;
+}
