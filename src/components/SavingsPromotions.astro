@@ -1,0 +1,14 @@
+---
+import { getActiveSavingsPromotions } from '../data/savings-promotions';
+import { sitePath } from '../config/site';
+const promotions = getActiveSavingsPromotions();
+---
+{promotions.length > 0 && <aside class="so-promotions" aria-label="Promozioni Conto Deposito">
+  {promotions.map(promotion => (
+    <a class="so-promotion" data-promotion={promotion.id} href={sitePath(promotion.href)}
+      aria-describedby={`${promotion.id}-note`}>
+      <span>{promotion.lead}{' '}<strong>{promotion.rate.toLocaleString('it-IT')}%</strong></span>
+      <span>{promotion.rateLabel}<sup>*</sup></span>
+    </a>
+  ))}
+</aside>}

@@ -693,3 +693,11 @@ Gli altri 168 HTML equivalenti: soli nomi CSS e SVG identici nei byte normalizza
 Noindex conservato; produzione e WordPress esclusi.
 Evidenze: docs/salvadanaio-staging-20261230.md.
 
+## Staging vetrina Risparmi — 30 dicembre 2026
+
+Richiesta esplicita sulla base be3a730. Trasferita la sola vetrina approvata:
+apertura con Banca Profilo, accantonamento distinto dal prodotto Conto
+Deposito, richiamo promozionale aggiornabile e pianificazione finanziaria.
+Nuovi stili isolati dalla pagina Criptovalute; asset e layout conservati.
+Tassi e pagine prodotto invariati. Nessuna nuova offerta anticipata.
+Perimetro ed esiti: docs/vetrina-risparmi-staging-20261230.md.

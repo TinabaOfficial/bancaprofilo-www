@@ -8,11 +8,11 @@ export const savingsPaths = {
 export const savingsPages = {
   overview: {
     title: 'Soluzioni di risparmio | Tinaba di Banca Profilo',
-    description: 'Dai spazio ai tuoi progetti con Salvadanaio e Conto Deposito di Banca Profilo. Scopri il risparmio automatico e le soluzioni per valorizzare i tuoi risparmi.',
+    description: 'Organizza i tuoi risparmi con il Salvadanaio o ottieni interessi con il Conto Deposito. Scopri le soluzioni con il conto di Banca Profilo e l’App Tinaba.',
     eyebrow: 'Soluzioni di risparmio',
-    heading: 'I tuoi progetti.',
-    accent: 'Il risparmio per realizzarli.',
-    intro: 'Dal prossimo viaggio a un progetto importante: trova il tuo modo di risparmiare, un po’ alla volta o partendo da una somma già disponibile.',
+    heading: 'Dai valore',
+    accent: 'ai tuoi risparmi.',
+    intro: 'Che tu voglia mettere da parte denaro per il futuro o ottenere un rendimento sui risparmi che hai già, scopri le soluzioni disponibili con il conto di Banca Profilo e l’App Tinaba.',
     image: '/assets/savings/overview/a1-coppia-sul-divano.webp',
     alt: 'Una coppia guarda insieme lo schermo dello smartphone sul divano',
     jump: '#soluzioni',
@@ -47,23 +47,23 @@ export const savingsPages = {
 export const savingsChoices = [
   {
     name: 'Salvadanaio', icon: '/assets/savings/overview/B2.svg',
-    need: 'Per mettere da parte un po’ alla volta',
-    text: 'Dai forma ai tuoi desideri. Con la ricarica Smart scegli una ricorrenza e metti da parte in automatico, un passo alla volta.',
+    need: 'Uno strumento per accantonare',
+    text: 'Organizza le somme per spese, imprevisti e obiettivi personali. Con le ricariche manuali o automatiche decidi quanto mettere da parte e puoi usare gli importi quando ti servono.',
     facts: [
-      'Un obiettivo scelto da te',
-      'Ricariche automatiche o manuali',
-      'I tuoi progressi sempre visibili',
+      'Creazione gratuita',
+      'Ricariche manuali o automatiche',
+      'Un obiettivo per ogni Salvadanaio',
     ],
     href: savingsPaths.goals, action: 'Esplora il Salvadanaio',
   },
   {
     name: 'Conto Deposito', icon: '/assets/savings/overview/B1.svg',
-    need: 'Per una somma già da parte',
-    text: 'Hai già una somma da parte? Scegli una durata e valorizza i tuoi risparmi con gli interessi, anche per un progetto a breve termine.',
+    need: 'Un prodotto di risparmio con interessi',
+    text: 'Con il Conto Deposito di Banca Profilo vincoli una somma già disponibile per la durata che scegli e ottieni gli interessi al tasso previsto alla sottoscrizione.',
     facts: [
-      'Fino al 4% annuo lordo',
       'A partire da 1.000 €',
       'Durate da 3 a 24 mesi',
+      'Apertura e gestione senza costi',
     ],
     href: savingsPaths.deposit, action: 'Esplora il Conto Deposito',
   },

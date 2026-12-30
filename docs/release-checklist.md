@@ -249,3 +249,11 @@ Il controllo online segue il workflow Pages. Produzione e WordPress esclusi.
 
 Evidenze: docs/salvadanaio-staging-20261230.md. Produzione esclusa.
 
+### Staging vetrina Risparmi — 30 dicembre 2026
+
+- [x] Richiesta esplicita e trasferimento selettivo dalla base be3a730.
+- [x] Check, build preview, 169 HTML e A11Y strutturale superati.
+- [x] Nove test dedicati e QA della copia statica con prefisso preview.
+- [x] Noindex, layout condivisi, asset e pagine prodotto conservati.
+
+Evidenze: docs/vetrina-risparmi-staging-20261230.md. Produzione esclusa.

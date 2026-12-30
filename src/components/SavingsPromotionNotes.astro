@@ -1,0 +1,14 @@
+---
+import { getActiveSavingsPromotions } from '../data/savings-promotions';
+import { formatDepositDate } from '../data/deposit-offer';
+import { sitePath } from '../config/site';
+const promotions = getActiveSavingsPromotions();
+---
+{promotions.length > 0 && <div class="so-promotion-notes">
+  {promotions.map(promotion => (
+    <p id={`${promotion.id}-note`}><strong>*{promotion.product} — {promotion.label}.</strong>{' '}{promotion.description}
+      {' '}Per vincoli entro il <time datetime={promotion.validUntil}>{formatDepositDate(promotion.validUntil)}</time>.
+      {' '}{promotion.note}{' '}<a href={sitePath(promotion.href)}>{promotion.action}<span aria-hidden="true"> ↗</span></a>
+    </p>
+  ))}
+</div>}

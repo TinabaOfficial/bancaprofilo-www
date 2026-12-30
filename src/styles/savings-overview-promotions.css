@@ -1,0 +1,19 @@
+.save-page--overview .cc-hero-photo { position: relative; }
+.so-product-overlay { position: absolute; width: 65%; right: -1.3rem; bottom: -2.4rem; }
+.so-product-overlay img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
+.save-page--overview .so-investing-panel .eyebrow { color: #ffb08a; }
+.save-choice-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 70px; }
+.save-choice-top > img { width: 50px; height: 50px; }
+.so-promotions { display: grid; gap: .5rem; }
+.so-promotion { display: grid; padding: .5rem .85rem; border-radius: .65rem; background: #fff1e6; color: #a43800; text-decoration: none; line-height: 1.2; }
+.so-promotion > span:first-child { font-size: .85rem; }
+.so-promotion strong { font-size: 1.85rem; letter-spacing: -.04em; }
+.so-promotion > span:last-child { font-size: .8rem; }
+.so-promotion:hover { text-decoration: underline; text-underline-offset: .15em; }
+.so-promotion-notes { margin-top: 1.25rem; }
+.save-page .so-promotion-notes p { font-size: .8rem; color: var(--ink-soft); margin-bottom: .5rem; }
+.so-promotion-notes a { color: inherit; text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .save-page--overview .cc-hero-photo:has(.so-product-overlay) { margin-bottom: 1.5rem; }
+  .so-product-overlay { width: clamp(172px, 52%, 228px); right: -.5rem; bottom: -1.8rem; }
+}
