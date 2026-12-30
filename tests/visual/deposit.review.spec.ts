@@ -1,19 +1,29 @@
 import { expect, test } from '@playwright/test';
 import { depositRateOptions, estimateDeposit } from '../../src/data/deposit-offer';
 
-test('Conto Deposito: tutti i tassi e massimo subito visibili', async ({ page }) => {
+test('Conto Deposito: profili separati, condizioni stipendio e Premium', async ({ page }) => {
   await page.goto('/privati/risparmi/conto-deposito/');
-  await expect(page.locator('.deposit-table-rate')).toHaveText([
-    '3,00%', '3,00%', '3,00%', '3,50%', '3,50%',
-    '4,00%', '2,00%', '2,55%', '2,00%', '2,55%',
+  await expect(page.locator('[data-rate-profile="premium"] [data-rate-case="base"]')).toHaveText([
+    '3,00%', '3,00%', '3,50%', '2,55%', '2,55%',
   ]);
-  await expect(page.locator('.deposit-table-base')).toHaveText([
-    '2,50% senza stipendio', '3,00% senza stipendio',
-    '3,00% senza stipendio', '3,50% senza stipendio',
+  await expect(page.locator('[data-rate-profile="premium"] [data-rate-case="salary"]')).toHaveText([
+    '3,00%', '3,50%', '4,00%', '2,55%', '2,55%',
+  ]);
+  await expect(page.locator('[data-rate-profile="start"] [data-rate-case="base"]')).toHaveText([
+    '3,00%', '2,50%', '3,00%', '2,00%', '2,00%',
+  ]);
+  await expect(page.locator('[data-rate-profile="start"] [data-rate-case="salary"]')).toHaveText([
+    '3,00%', '3,00%', '3,50%', '2,00%', '2,00%',
   ]);
   await expect(page.locator('.deposit-rate-featured')).toContainText('4,00%');
-  await expect(page.locator('.deposit-rate-table')).toHaveCount(1);
-  await expect(page.locator('#requisiti-stipendio')).toHaveCount(0);
+  await expect(page.locator('.deposit-rate-table')).toHaveCount(2);
+  await page.locator('#requisiti-stipendio summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#requisiti-stipendio')).toHaveAttribute('open', '');
+  await expect(page.locator('#requisiti-stipendio')).toContainText('12 marzo 2027');
+  await expect(page.locator('#requisiti-stipendio')).toContainText(/almeno quattro/i);
+  await expect(page.locator('#tassi a').filter({ hasText: 'Scopri vantaggi e costi di Premium' }))
+    .toHaveAttribute('href', '/privati/profili/premium/');
   await expect(page.locator('.deposit-calculator-notes details')).toHaveCount(0);
   await expect(page.locator('.deposit-calculator-notes a')).toHaveAttribute('href', '/trasparenza/');
   await expect(page.locator('.deposit-value-grid article')).toHaveCount(2);

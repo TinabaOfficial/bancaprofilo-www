@@ -4,6 +4,7 @@ import ProfileServiceIcon from '../../../components/ProfileServiceIcon.astro';
 import AssetImage from '../../../components/AssetImage.astro';
 import DepositCalculator from '../../../components/DepositCalculator.astro';
 import DepositRates from '../../../components/DepositRates.astro';
+import { depositOffer, formatDepositDate } from '../../../data/deposit-offer';
 import { siteConfig, sitePath } from '../../../config/site';
 import '../../../styles/deposit.css';
 
@@ -16,10 +17,11 @@ const screens = [
 <SavingsLayout kind="deposit">
   <div slot="hero-copy" class="deposit-hero-copy">
     <p class="eyebrow">Conto Deposito</p>
-    <h1 id="save-title">Il tuo Conto Deposito</h1>
-    <p class="cc-lead">Parti da <strong>1.000 €</strong>, con durate da
-      <strong>3 mesi</strong>. Apri il Conto Deposito in pochi minuti nell’App Tinaba,
-      tutto in digitale, senza costi di apertura e gestione.</p>
+    <h1 id="save-title">Un tasso fisso per i tuoi progetti</h1>
+    <p class="cc-lead">Con il <strong>Conto Deposito di Banca Profilo</strong>
+      scegli la durata e conosci il tasso fin dall’apertura.
+      Parti da <strong>1.000 €</strong>, anche per <strong>3 mesi</strong>.
+      Attivi tutto nell’App Tinaba, senza costi di apertura e gestione.</p>
     <p class="deposit-hero-terms">*Scopri <a href="#condizioni-offerta">condizioni e requisiti dell’offerta</a>.</p>
     <div class="cc-actions">
       <a class="button" href="#simulatore">Simula il rendimento <span aria-hidden="true">↓</span></a>
@@ -45,18 +47,37 @@ const screens = [
   <section id="tassi" class="cc-section" aria-labelledby="rates-title">
     <div class="cc-wrap">
       <div class="cc-heading">
-        <p class="eyebrow">Scegli il tuo rendimento</p>
-        <h2 id="rates-title">Una durata per ogni progetto</h2>
-        <p>Con Premium e l’accredito dello stipendio, il tuo Conto Deposito
-          a 12 mesi arriva al <strong>4% annuo lordo</strong>. Scopri tutte le durate.</p>
+        <h2 id="rates-title">Con lo stipendio, un tasso in più</h2>
+        <p>Accredita lo stipendio e ottieni <strong>0,50 punti percentuali in più</strong>
+          sui vincoli a 6 o 12 mesi, alle condizioni della promozione.</p>
       </div>
       <DepositRates />
       <p id="condizioni-offerta" class="cc-small save-rate-note">*Il 4% annuo lordo
         richiede Premium, vincolo a 12 mesi e requisiti stipendio rispettati.
-        Tassi per vincoli entro il 9 dicembre 2026, salvo esaurimento del plafond
+        Tassi per vincoli entro il {formatDepositDate(depositOffer.deadline)}, salvo esaurimento del plafond
         della promozione. Bollo a carico del cliente; Premium attiva fino alla scadenza.</p>
+      <details id="requisiti-stipendio" class="deposit-salary-details">
+        <summary>Come ottenere il tasso con accredito dello stipendio?</summary>
+        <div class="deposit-detail-body">
+          <p>Per i vincoli a 6 o 12 mesi aperti dal {formatDepositDate(depositOffer.validFrom)}
+            al {formatDepositDate(depositOffer.deadline)}, fino a esaurimento del plafond:</p>
+          <ul>
+            <li><strong>Primo stipendio entro il {formatDepositDate(depositOffer.salaryDeadline)}</strong>
+              sul tuo conto attivo di Banca Profilo.</li>
+            <li><strong>Almeno quattro accrediti mensili</strong>, anche non consecutivi,
+              durante il vincolo. Valgono i bonifici con causale ABI27 o gli stipendi
+              ricevuti tramite il sistema Tinaba.</li>
+            <li><strong>Deposito mantenuto fino alla scadenza</strong>, senza chiusura
+              o svincolo totale anticipato.</li>
+          </ul>
+          <p>Per il <strong>4% a 12 mesi</strong>, mantieni anche la
+            <a href={sitePath('/privati/profili/premium/')}>Membership Premium</a> fino alla scadenza.</p>
+          <p>Se le condizioni per la maggiorazione non sono rispettate, si applica
+            il tasso base del tuo profilo e durata, se ne ricorrono le condizioni.</p>
+        </div>
+      </details>
       <div class="cc-actions deposit-rate-documents">
-        <a class="cc-link" href={siteConfig.destinations.depositoNovembre}>
+        <a class="cc-link" href={siteConfig.destinations.depositoDicembre}>
           Foglio informativo (PDF) <span aria-hidden="true">↗</span>
         </a>
         <a class="cc-link" href={sitePath('/trasparenza/')}>
@@ -161,7 +182,7 @@ const screens = [
       <p class="cc-small">Messaggio pubblicitario con finalità promozionale.
         Per le condizioni contrattuali ed economiche consulta i fogli informativi.</p>
       <ul class="cc-document-links">
-        <li><a href={siteConfig.destinations.depositoNovembre}>Foglio informativo e documento di sintesi (PDF) <span aria-hidden="true">↗</span></a></li>
+        <li><a href={siteConfig.destinations.depositoDicembre}>Foglio informativo e documento di sintesi (PDF) <span aria-hidden="true">↗</span></a></li>
         <li><a href={siteConfig.destinations.bankingTransparency}>Trasparenza Bancaria <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>

@@ -1,33 +1,52 @@
 ---
-import { depositRateOptions, formatDepositRate } from '../data/deposit-offer';
+import { depositRateOptions, formatDepositRate, type DepositRateRow } from '../data/deposit-offer';
+import { sitePath } from '../config/site';
+
+interface Props {
+  rates?: readonly DepositRateRow[];
+  idPrefix?: string;
+}
+
+const { rates = depositRateOptions, idPrefix = 'deposit' } = Astro.props;
+const profiles = [
+  { id: 'premium', title: 'Membership Premium' },
+  { id: 'start', title: 'Profilo Start' },
+] as const;
 ---
-<div data-deposit-rates>
-  <table class="save-rates deposit-rate-table">
-    <caption>Tassi annui lordi. A 6 e 12 mesi, in evidenza il vantaggio con accredito dello stipendio.</caption>
-    <thead>
-      <tr><th scope="col">Durata</th><th scope="col">Start</th><th scope="col">Premium</th></tr>
-    </thead>
-    <tbody>
-      {depositRateOptions.map(rate => (
-        <tr>
-          <th scope="row">{rate.months} mesi</th>
-          {(['start', 'premium'] as const).map(profile => (
-            <td data-months={rate.months} data-profile={profile}>
-              <div class="deposit-rate-options">
-                {rate.salaryBonus > 0 && (
-                  <span class="deposit-table-base">
-                    <strong>{formatDepositRate(rate[profile])}</strong> <span class="deposit-table-label">senza stipendio</span>
-                  </span>
-                )}
-                <span class:list={{ 'deposit-rate-featured': rate.months === 12 && profile === 'premium' }}>
-                  <strong class="deposit-table-rate">{formatDepositRate(rate[profile] + rate.salaryBonus)}</strong>
-                  {rate.salaryBonus > 0 && <span class="deposit-table-label">con stipendio</span>}
-                </span>
-              </div>
-            </td>
+<div class="deposit-rate-tables" data-deposit-rates>
+  {profiles.map(profile => (
+    <section class:list={['deposit-rate-panel', { 'deposit-rate-panel-premium': profile.id === 'premium' }]}
+      aria-labelledby={`${idPrefix}-${profile.id}-title`}>
+      <h3 id={`${idPrefix}-${profile.id}-title`}>{profile.title}</h3>
+      <p class="deposit-profile-link">
+        {profile.id === 'premium'
+          ? <a href={sitePath('/privati/profili/premium/')}>Scopri vantaggi e costi di Premium <span aria-hidden="true">↗</span></a>
+          : <a href={sitePath('/privati/profili/start/')}>Scopri il profilo Start <span aria-hidden="true">↗</span></a>}
+      </p>
+      <table class="save-rates deposit-rate-table" data-rate-profile={profile.id}>
+        <caption aria-label={`Tassi annui lordi · ${profile.title}`}>Tassi annui lordi</caption>
+        <thead>
+          <tr>
+            <th scope="col">Durata</th>
+            <th scope="col">Tasso base</th>
+            <th scope="col">Con stipendio*</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rates.map(rate => (
+            <tr>
+              <th scope="row">{rate.months} mesi</th>
+              <td data-months={rate.months} data-profile={profile.id} data-rate-case="base">
+                <strong class="deposit-table-rate">{formatDepositRate(rate[profile.id])}</strong>
+              </td>
+              <td data-months={rate.months} data-profile={profile.id} data-rate-case="salary"
+                class:list={{ 'deposit-rate-featured': rate.months === 12 && profile.id === 'premium' }}>
+                <strong class="deposit-table-rate">{formatDepositRate(rate[profile.id] + rate.salaryBonus)}</strong>
+              </td>
+            </tr>
           ))}
-        </tr>
-      ))}
-    </tbody>
-  </table>
+        </tbody>
+      </table>
+    </section>
+  ))}
 </div>

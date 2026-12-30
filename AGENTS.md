@@ -672,3 +672,14 @@ diverso cambia solo il simbolo. Check/build/output/A11Y superati. L’ultimo
 staging aveva già dieci test browser falliti su altre pagine: non modificati
 né quei contenuti né i test. Confrontare gli esiti remoti prima della consegna.
 Produzione e WordPress esclusi. Dettagli: docs/contattaci-chat-staging-20261228.md.
+
+## Staging Conto Deposito — 30 dicembre 2026
+
+Su richiesta esplicita, recepiti i feedback approvati della pagina Conto
+Deposito sulla base remota 18f6ee3: nuovo titolo e ruolo Banca Profilo,
+tabelle Premium/Start con tasso base e stipendio, link ai profili e dettaglio
+requisiti. Percentuali e simulatore invariati; date dal foglio di dicembre.
+Preservati badge tasso, schermate App e animazioni già pubblicati.
+Gli altri 168 HTML restano invariati, salvo nomi CSS generati.
+Noindex e prefisso preview conservati. Produzione e WordPress esclusi.
+Perimetro e controlli: docs/conto-deposito-staging-20261230.md.

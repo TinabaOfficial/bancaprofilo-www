@@ -84,6 +84,7 @@ export const siteConfig = {
     meseRegulations: 'https://tinaba.bancaprofilo.it/promozioni-e-regolamenti-valore',
     meseApp: 'https://deeplink.tinaba.it/?section=home',
     depositoNovembre: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2026/11/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_novembre.pdf',
+    depositoDicembre: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf',
     pressAlipayChina: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2026/01/CS-Tinaba-in-Cina.pdf',
     pressAthora: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2026/11/Comunicato_Stampa_Banca-Profilo_Athora_Italia_def-11nov2026.pdf',
     pressMdotm: 'https://tinaba.bancaprofilo.it/wp-content/uploads/2026/10/Comunicato_Banca_Profilo_MDOTM.pdf',

@@ -228,3 +228,14 @@ e nella consegna. Pubblicazione limitata allo staging, produzione esclusa.
 - [x] Suite browser: tutti i 201 casi verificati, con ripetizioni mirate dei timeout
   e verifica del collegamento Charity corretto. Nessun aggiornamento dello snapshot
   delle altre pagine.
+
+### Staging Conto Deposito — 30 dicembre 2026
+
+- [x] Richiesta esplicita di pubblicare i feedback approvati.
+- [x] Base remota 18f6ee3 e trasferimento selettivo.
+- [x] Conservati grafica, schermate e animazioni correnti del prodotto.
+- [x] Check, build, 169 HTML e A11Y strutturale superati.
+- [x] Dieci test dedicati superati.
+- [x] Altri 168 HTML invariati, salvo nomi CSS generati; noindex mantenuto.
+
+Il controllo online segue il workflow Pages. Produzione e WordPress esclusi.
